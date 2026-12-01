@@ -1,6 +1,6 @@
 # Teachings not filed under a topic yet
 
-27 posts chain verses from several books to build a point but aren't in `review/topics.json` yet. Add each under `"posts"` with its topics, theme, title and summary (or `"teaching": false` to leave it out), then rerun `python3 tools/clean_studies.py`.
+28 posts chain verses from several books to build a point but aren't in `review/topics.json` yet. Add each under `"posts"` with its topics, theme, title and summary (or `"teaching": false` to leave it out), then rerun `python3 tools/clean_studies.py`.
 
 Regenerated on every run; don't edit it.
 
@@ -58,3 +58,5 @@ Regenerated on every run; don't edit it.
   > David's Psalm of praise and glory to God contains doctrine and prophecy. Acknowledging the power of the Lord, the weakness of man, the need for salvat
 - `added-drive-psalms-66` · 2026-11-23 · Psalms 66 · Numbers 30:2, Ecclesiastes 5:4–5, Matthew 5:33–37, Deuteronomy 23:22
   > A song or psalm of praise and worship unto God; Psalm 66 contains the adoration and blessings towards the Lord for His mighty and terrible works. Whil
+- `added-drive-psalms-68` · 2026-11-30 · Psalms 68 · Isaiah 65:1, Hosea 2:23, Ephesians 2:19, Hebrews 2:11–12
+  > Let God arise. Psalm 68, a song of David, begins with the prayer for God's judgement. That the wicked perish at the presence of God, but let the right
