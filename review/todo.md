@@ -9,11 +9,12 @@ Taking a break here. Next time, in this order:
 
 - [ ] **Genesis 26**: the author writes the study (none was ever posted), then its deck; then decks for Genesis 27 on,
   in the Genesis class pattern.
-- [ ] **New Psalms decks** as the daily studies come in (the decks run through Psalm 65; next group from Psalm 66).
+- [ ] **New Psalms decks** as the daily studies come in (the decks run through Psalm 69; next group from Psalm 70).
 - [x] **Psalms 64 and 65** added from Telegram (18 and 20 Nov 2026), with Drive docs and the Psalms 64–65 deck (v2.56).
-- [x] **Psalm 66** added from Telegram (23 Nov 2026), with its Drive doc (v2.59). Its deck waits for the next group.
-- [x] **Psalms 67 and 68** added from Telegram (24 Nov and 30 Nov–1 Dec 2026) (v2.60). Their decks wait for the next group.
-- [x] **Psalm 69** added (v2.61). Its deck waits for the next group.
+- [x] **Psalm 66** added from Telegram (23 Nov 2026), with its Drive doc (v2.59).
+- [x] **Psalms 67 and 68** added from Telegram (24 Nov and 30 Nov–1 Dec 2026) (v2.60).
+- [x] **Psalm 69** added (v2.61).
+- [x] **Psalms 66–67 and 68–69 decks** made (4 Dec 2026, v2.62).
 - [ ] **Psalms 72 and 103**: decks from their older one-off studies, if wanted (offered, not yet asked for).
 - [ ] **Chapter panel on Romans**, last.
 - [x] **Raw link text on slides** fixed (Genesis 8 showed "[[lesson:genesis-9-…"); six decks rebuilt, and the
