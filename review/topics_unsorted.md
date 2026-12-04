@@ -1,6 +1,6 @@
 # Teachings not filed under a topic yet
 
-28 posts chain verses from several books to build a point but aren't in `review/topics.json` yet. Add each under `"posts"` with its topics, theme, title and summary (or `"teaching": false` to leave it out), then rerun `python3 tools/clean_studies.py`.
+29 posts chain verses from several books to build a point but aren't in `review/topics.json` yet. Add each under `"posts"` with its topics, theme, title and summary (or `"teaching": false` to leave it out), then rerun `python3 tools/clean_studies.py`.
 
 Regenerated on every run; don't edit it.
 
@@ -60,3 +60,5 @@ Regenerated on every run; don't edit it.
   > A song or psalm of praise and worship unto God; Psalm 66 contains the adoration and blessings towards the Lord for His mighty and terrible works. Whil
 - `added-drive-psalms-68` · 2026-11-30 · Psalms 68 · Isaiah 65:1, Hosea 2:23, Ephesians 2:19, Hebrews 2:11–12
   > Let God arise. Psalm 68, a song of David, begins with the prayer for God's judgement. That the wicked perish at the presence of God, but let the right
+- `added-drive-psalms-69` · 2026-12-03 · Psalms 69 · John 19:28–30, John 15:24–25, Hebrews 12:2–3, John 2:13–17
+  > Psalm 69, which may have been written during Absalom's rebellion, is a deeply prophetic song of Christ Jesus, interwoven with the appeal of a believer
