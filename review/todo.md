@@ -15,6 +15,7 @@ Taking a break here. Next time, in this order:
 - [x] **Psalms 67 and 68** added from Telegram (24 Nov and 30 Nov–1 Dec 2026) (v2.60).
 - [x] **Psalm 69** added (v2.61).
 - [x] **Psalms 66–67 and 68–69 decks** made (4 Dec 2026, v2.62).
+- [x] **Psalm 70** added from Telegram (6 Dec 2026), saved to Drive with Psalm 69 (v2.63). Its deck waits for the next group.
 - [ ] **Psalms 72 and 103**: decks from their older one-off studies, if wanted (offered, not yet asked for).
 - [ ] **Chapter panel on Romans**, last.
 - [x] **Raw link text on slides** fixed (Genesis 8 showed "[[lesson:genesis-9-…"); six decks rebuilt, and the
