@@ -9,14 +9,14 @@ Taking a break here. Next time, in this order:
 
 - [ ] **Genesis 26**: the author writes the study (none was ever posted), then its deck; then decks for Genesis 27 on,
   in the Genesis class pattern.
-- [ ] **New Psalms decks** as the daily studies come in (the decks run through Psalm 69; next group from Psalm 70).
+- [ ] **New Psalms decks** as the daily studies come in (the decks run through Psalm 71; next group from Psalm 72).
 - [x] **Psalms 64 and 65** added from Telegram (18 and 20 Nov 2026), with Drive docs and the Psalms 64–65 deck (v2.56).
 - [x] **Psalm 66** added from Telegram (23 Nov 2026), with its Drive doc (v2.59).
 - [x] **Psalms 67 and 68** added from Telegram (24 Nov and 30 Nov–1 Dec 2026) (v2.60).
 - [x] **Psalm 69** added (v2.61).
 - [x] **Psalms 66–67 and 68–69 decks** made (4 Dec 2026, v2.62).
-- [x] **Psalm 70** added from Telegram (6 Dec 2026), saved to Drive with Psalm 69 (v2.63). Its deck waits for the next group.
-- [x] **Psalm 71** added from Telegram (8–9 Dec 2026, posts 18151–18158), with its Drive doc (v2.65). Its deck waits for the next group.
+- [x] **Psalm 70** added from Telegram (6 Dec 2026), saved to Drive with Psalm 69 (v2.63). Deck: Psalms 70–71 (v2.66).
+- [x] **Psalm 71** added from Telegram (8–9 Dec 2026, posts 18151–18158), with its Drive doc (v2.65). Deck: Psalms 70–71 (v2.66).
 - [x] **Love Your Enemies: quotes from Pastor Jack Hyles** (the author's doc in the Baptist history folder), a deck on the From other preachers shelf (9 Dec 2026, v2.64).
 - [ ] **Psalms 72 and 103**: decks from their older one-off studies, if wanted (offered, not yet asked for).
 - [ ] **Chapter panel on Romans**, last.
