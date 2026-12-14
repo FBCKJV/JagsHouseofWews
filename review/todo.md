@@ -17,8 +17,9 @@ Taking a break here. Next time, in this order:
 - [x] **Psalms 66–67 and 68–69 decks** made (4 Dec 2026, v2.62).
 - [x] **Psalm 70** added from Telegram (6 Dec 2026), saved to Drive with Psalm 69 (v2.63). Deck: Psalms 70–71 (v2.66).
 - [x] **Psalm 71** added from Telegram (8–9 Dec 2026, posts 18151–18158), with its Drive doc (v2.65). Deck: Psalms 70–71 (v2.66).
+- [x] **Psalm 72** added from Telegram (13 Dec 2026, posts 18159–18162), with its Drive doc (v2.67); the 2024 one-off study stays as a second tab. Its deck waits for the next group.
 - [x] **Love Your Enemies: quotes from Pastor Jack Hyles** (the author's doc in the Baptist history folder), a deck on the From other preachers shelf (9 Dec 2026, v2.64).
-- [ ] **Psalms 72 and 103**: decks from their older one-off studies, if wanted (offered, not yet asked for).
+- [ ] **Psalm 103**: a deck from its older one-off study, if wanted (offered, not yet asked for). Psalm 72 now has its series study.
 - [ ] **Chapter panel on Romans**, last.
 - [x] **Raw link text on slides** fixed (Genesis 8 showed "[[lesson:genesis-9-…"); six decks rebuilt, and the
   builder now stops on any slide that would show raw link code or asterisks (Nov 20, 2026, PR #137).

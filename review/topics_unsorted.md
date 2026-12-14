@@ -1,6 +1,6 @@
 # Teachings not filed under a topic yet
 
-30 posts chain verses from several books to build a point but aren't in `review/topics.json` yet. Add each under `"posts"` with its topics, theme, title and summary (or `"teaching": false` to leave it out), then rerun `python3 tools/clean_studies.py`.
+31 posts chain verses from several books to build a point but aren't in `review/topics.json` yet. Add each under `"posts"` with its topics, theme, title and summary (or `"teaching": false` to leave it out), then rerun `python3 tools/clean_studies.py`.
 
 Regenerated on every run; don't edit it.
 
@@ -64,3 +64,5 @@ Regenerated on every run; don't edit it.
   > Psalm 69, which may have been written during Absalom's rebellion, is a deeply prophetic song of Christ Jesus, interwoven with the appeal of a believer
 - `added-drive-psalms-71` · 2026-12-08 · Psalms 71 · 2 Corinthians 5:21, Psalm 51:5, Job 33:4, Romans 3:22–26
   > Psalm 71 finds the psalmist near the end of his life, reflecting on the truth that God has redeemed him, and the promises that have been given to save
+- `added-drive-psalms-72` · 2026-12-13 · Psalms 72 · 1 Corinthians 15:24–28, Hebrews 2:8–9, Matthew 2:1–10, Genesis 15:18
+  > Psalm 72, is A Psalm for Solomon, the prayer for his son by David, dripping with prophecies of Christ, the hope the King had for his heir, reflecting 
