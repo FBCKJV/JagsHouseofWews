@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Psalms 70–71: Make Haste to Help Me, and Forsake Me Not When I Am Old</title>
+<script src="../deck-extras.js"></script>
+<meta name="description" content="Psalms 70 and 71 in the King James Bible: make haste, O God, to deliver me, a short prayer and a digest of Psalm 40, then in thee, O LORD, do I put my trust, holden up from the womb, cast me not off in the time of old age, shewing thy strength unto this generation, and the hope of the resurrection, from the Psalms series studies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --ink:#130f0a;
+  --ink-2:#1d1710;
+  --vellum:#ecdfc2;
+  --vellum-dim:#b9a985;
+  --gold:#c9a24b;
+  --gold-bright:#e6c676;
+  --crimson:#9b2226;
+  --lapis:#5b7fbf;
+  --lapis-text:#a9c1ea;
+  --rule:rgba(201,162,75,.38);
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --initial:"Cinzel Decorative", "Cinzel", Georgia, serif;
+  --body:"Cormorant Garamond", "Garamond", "Georgia", serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:radial-gradient(ellipse at 50% 35%, #2a1f13 0%, var(--ink) 62%, #0a0805 100%);
+  color:var(--vellum);
+  font-family:var(--body);
+  font-size:clamp(1.12rem, 1.55vw, 1.5rem);
+  line-height:1.5;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:2px}
+
+/* ---------- Slides ---------- */
+.deck{position:fixed;inset:0}
+.slide{
+  position:absolute;inset:0;
+  display:none;flex-direction:column;
+  overflow-y:auto;overflow-x:hidden;
+  padding:calc(env(safe-area-inset-top,0px) + 3vh) 4vw calc(env(safe-area-inset-bottom,0px) + 5.25rem);
+}
+.slide.active{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide.active{animation:none}}
+
+/* A centered, measured column keeps widescreen slides balanced */
+.page{
+  margin:auto;width:100%;max-width:980px;position:relative;
+  padding:clamp(1.4rem,3.2vw,3rem) clamp(1.2rem,3.6vw,3.4rem);
+  border:1px solid var(--rule);
+  outline:1px solid var(--rule);outline-offset:7px;
+  background:linear-gradient(180deg, rgba(39,30,20,.55), rgba(19,15,10,.35));
+}
+.page.wide{max-width:1240px}
+.page::before,.page::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--gold)}
+.page::before{top:-9px;left:-9px;border-right:none;border-bottom:none}
+.page::after{bottom:-9px;right:-9px;border-left:none;border-top:none}
+
+h1,h2,h3{font-family:var(--display);font-weight:600;color:var(--gold-bright);margin:0}
+h2{font-size:clamp(1.55rem,3vw,2.5rem);line-height:1.15;letter-spacing:.02em;margin-bottom:1.2rem;text-align:center}
+h2::after{content:"✦";display:block;font-size:.45em;color:var(--gold);margin-top:.45rem;letter-spacing:0}
+h3{font-size:clamp(1.02rem,1.55vw,1.3rem);letter-spacing:.03em;margin-bottom:.5rem}
+p{margin:0 0 .85rem}
+.sub{color:var(--vellum-dim);font-style:italic}
+.center{text-align:center}
+.rule{height:1px;background:var(--rule);border:0;margin:1.2rem 0}
+.fleuron{display:block;text-align:center;color:var(--gold);font-size:1.2rem;margin:.6rem 0;letter-spacing:.6em}
+
+.lead{display:flow-root}
+/* Illuminated initial */
+.lead::first-letter{
+  font-family:var(--initial);float:left;
+  font-size:3.4em;line-height:.85;
+  padding:.12em .14em .06em;margin:.06em .16em 0 0;
+  color:var(--gold-bright);background:var(--crimson);
+  border:2px solid var(--gold);
+}
+
+/* Scripture */
+blockquote{margin:0 0 1rem;padding:.2rem 0 .2rem 1.1rem;border-left:3px solid var(--crimson);font-style:italic}
+blockquote cite{display:block;font-style:normal;font-family:var(--display);font-size:.7em;color:var(--gold);margin-top:.35rem;letter-spacing:.06em}
+.big-verse{font-size:1.3em;line-height:1.4}
+.lord{font-variant:small-caps;letter-spacing:.04em}
+.scripture{font-size:.98em;line-height:1.75}
+.scripture sup{font-family:var(--display);font-size:.55em;color:var(--gold);margin:0 .2em 0 .35em}
+mark.w{border-bottom:0}
+.kicker{font-family:var(--display);font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:center;margin:0 0 .2rem}
+.vps{margin:.6rem 0 .4rem;clear:both}
+@media (min-width:980px){.vps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}.vps .vp{margin:0}}
+.vp{margin:0 0 .8rem;padding:.7rem 1.1rem;border:1px solid var(--rule);border-left:4px solid var(--gold);background:rgba(19,15,10,.55)}
+.vp h3{margin:0 0 .25rem}
+.vp blockquote{margin:.2rem 0 .5rem;padding-left:0;border-left:0}
+.vp p:last-child{margin-bottom:0}
+.vp.lit{border-left-color:var(--crimson)}
+.vp.rev{border-left:6px double var(--gold);background:rgba(201,162,75,.10)}
+.par{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:.8rem 0;border:1px solid var(--rule)}
+.par>div{padding:.55rem .8rem;border-bottom:1px solid var(--rule);line-height:1.45}
+.par>div:nth-child(odd){border-right:1px solid var(--rule)}
+.par .h{font-family:var(--display);color:var(--gold-bright);background:rgba(201,162,75,.10)}
+.par .h small{display:block;font-family:inherit;font-size:.7em;color:var(--vellum-dim);letter-spacing:.04em}
+.par .ref{margin-right:.6rem}
+.par .same{color:var(--vellum-dim)}
+.par .add{font-style:italic;color:var(--vellum-dim)}
+.xr{list-style:none;margin:.8rem 0;padding:0}
+.xr li{padding:.55rem 0;border-top:1px solid var(--rule)}
+.xr li:last-child{border-bottom:1px solid var(--rule)}
+.xr li .ref{display:inline-block;margin-right:.9rem}
+.grp{padding:.55rem 0;border-top:1px solid var(--rule)}
+.grp h3{margin:0;color:var(--gold-bright)}
+.grp span{display:block;color:var(--vellum-dim);font-style:italic;margin:.1rem 0 .3rem}
+.grp .chips .ref{margin-right:.7rem}
+.tbl{clear:both;overflow-x:auto;margin:.8rem 0}
+.tbl table{border-collapse:collapse;width:100%}
+.tbl th,.tbl td{border:1px solid var(--rule);padding:.5rem .7rem;text-align:left;vertical-align:top;line-height:1.45}
+.tbl th{font-family:var(--display);color:var(--gold-bright);background:rgba(201,162,75,.10);font-weight:400}
+@media (max-width:520px){.tbl th,.tbl td{padding:.4rem .45rem;font-size:.92em}}
+.pic{margin:1rem 0;text-align:center}
+.pic img{max-width:100%;height:auto;border:1px solid var(--rule)}
+.title-page .pic{margin:.6rem 0 0}.title-page .pic img{max-height:30vh;width:auto}
+/* On a computer, TV or projector a picture never runs past the screen; tap it to see it full size */
+@media (min-width:700px) and (min-height:480px){.pic img{max-height:calc(100vh - 19rem);width:auto}}
+.pic img{cursor:zoom-in}
+/* A chart with numbered dots: each dot opens its verses; the key below lists the same */
+.pw{position:relative;display:inline-block;max-width:100%;line-height:0}
+.pw .spot{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;min-width:16px;padding:0;margin:0;border:2px solid var(--gold-bright);border-radius:50%;
+  background:transparent;color:transparent;font-size:0;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.pw .spot:hover,.pw .spot:focus-visible{background:rgba(230,198,118,.35);box-shadow:0 0 0 4px var(--gold-bright)}
+.spotkey{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.1rem;margin:.2rem 0 .6rem}
+.spotkey .ref{white-space:normal;text-align:left}
+@media (min-width:900px) and (min-aspect-ratio:4/3){
+  .chartwrap.side{display:grid;grid-template-columns:auto minmax(14rem,34%);align-items:center;gap:1.4rem}
+  .chartwrap.side .pic{margin:0}
+  .chartwrap.side .spotkey{flex-direction:column;align-items:flex-start;gap:.55rem;margin:0}}
+.spotkey .ref b{display:inline-block;min-width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;background:var(--crimson);color:#fff;font-size:.85em;margin-right:.25em}
+#picDlg{width:auto;max-width:98vw;max-height:98vh;padding:0;background:#000;border:0;outline:0}
+#picDlg img{display:block;max-width:98vw;max-height:98vh;width:auto;height:auto;cursor:zoom-out}
+.pic figcaption{font-size:.85em;color:var(--vellum-dim);font-style:italic;margin-top:.3rem}
+.take{margin:1.1rem 0 0;padding-top:.8rem;border-top:3px double var(--rule);font-style:italic;text-align:center}
+mark{background:none;color:var(--gold-bright);font-weight:600;border-bottom:2px solid var(--crimson);padding:0 .05em}
+
+/* Reference chips */
+.ref{
+  background:none;border:none;padding:0 .05em;margin:0;cursor:pointer;
+  font-family:var(--display);font-size:.72em;letter-spacing:.05em;
+  color:var(--gold);border-bottom:1px dotted var(--gold);white-space:nowrap;font-style:normal;
+}
+.ref.lesson-link{text-decoration:none;font-size:.8em;white-space:normal;display:inline-block;max-width:100%;text-align:left}
+.ref:hover{color:var(--gold-bright);border-bottom-style:solid}
+.refs{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:.4rem 0 1rem}
+.refs.center{justify-content:center}
+
+/* Layout helpers */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.5vw,2rem)}
+.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+@media (max-width:820px){.cols,.cols-3{grid-template-columns:1fr}}
+
+.panel{padding:1rem 1.2rem;border:1px solid var(--rule);background:rgba(19,15,10,.55)}
+.panel.believers{border-left:4px solid var(--gold)}
+.panel.angels{border-left:4px solid var(--lapis)}
+.panel.angels h3{color:var(--lapis-text)}
+.panel.cain{border-left:4px solid var(--crimson)}
+.panel p:last-child,.panel ul:last-child{margin-bottom:0}
+
+ul.marks{list-style:none;padding:0;margin:0 0 1rem}
+ul.marks li{position:relative;padding-left:1.4rem;margin-bottom:.55rem}
+ul.marks li::before{content:"✦";position:absolute;left:0;top:.05em;color:var(--gold);font-size:.8em}
+.angels ul.marks li::before{color:var(--lapis)}
+
+.callout{margin-top:1rem;padding:.9rem 1.2rem;border:1px solid var(--gold);background:rgba(155,34,38,.16)}
+.callout p:last-child{margin-bottom:0}
+.callout.honest{border-color:var(--lapis);background:rgba(44,63,99,.25)}
+
+/* Two views, named */
+.view-name{font-family:var(--display);font-weight:600;letter-spacing:.03em}
+.view-name.b{color:var(--gold-bright)}
+.view-name.a{color:var(--lapis-text)}
+
+/* Title slide */
+.title-page{text-align:center;padding-top:clamp(2rem,6vh,4rem);padding-bottom:clamp(2rem,6vh,4rem)}
+.title-page .overline{font-family:var(--display);color:var(--gold);letter-spacing:.32em;font-size:.8em;margin-bottom:1rem}
+.title-page h1{font-family:var(--initial);font-size:clamp(2.4rem,min(8vw,10vh),6.2rem);line-height:1;color:var(--gold-bright);text-shadow:0 2px 0 #5a1013, 0 0 28px rgba(201,162,75,.25)}
+.title-page .sub{max-width:40ch;margin:1.2rem auto 1.4rem;font-size:1.15em}
+.hint{color:var(--vellum-dim);font-size:.8em;margin-top:1.6rem}
+
+/* Lineage */
+.lineage{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.35rem .3rem;margin:1rem 0 1.2rem;font-family:var(--display);font-size:.88em}
+.lineage span{padding:.25rem .55rem;border:1px solid var(--rule);background:rgba(19,15,10,.6)}
+.lineage span.key{border-color:var(--gold);color:var(--gold-bright)}
+.lineage i{color:var(--gold);font-style:normal}
+
+/* Two-line comparison table */
+.duo{width:100%;border-collapse:collapse;margin:.6rem 0 1rem}
+.duo th{font-family:var(--display);font-weight:600;font-size:.82em;letter-spacing:.06em;text-align:left;padding:.6rem .8rem;border-bottom:2px solid var(--rule)}
+.duo th.c{color:#e07a7d}.duo th.s{color:var(--gold-bright)}
+.duo td{vertical-align:top;padding:.75rem .8rem;border-bottom:1px solid var(--rule)}
+.duo td.name{font-family:var(--display);color:var(--gold);white-space:nowrap}
+
+/* Sequences */
+ol.order{list-style:none;counter-reset:step;padding:0;margin:.4rem 0 1rem;position:relative}
+ol.order::before{content:"";position:absolute;left:1.05rem;top:.6rem;bottom:.6rem;width:2px;background:linear-gradient(var(--gold),var(--crimson))}
+ol.order li{counter-increment:step;position:relative;padding:0 0 .95rem 3.2rem}
+ol.order li::before{
+  content:counter(step,upper-roman);position:absolute;left:0;top:0;
+  width:2.15rem;height:2.15rem;display:grid;place-items:center;
+  font-family:var(--display);font-size:.7em;font-weight:700;
+  background:var(--ink);border:2px solid var(--gold);color:var(--gold-bright);border-radius:50%;
+}
+ol.order li strong{font-family:var(--display);font-weight:600;color:var(--gold-bright);font-size:.86em;letter-spacing:.03em;display:block}
+ol.order li.verdict::before{background:var(--crimson)}
+ol.order li.focus{background:rgba(155,34,38,.16);border:1px solid var(--gold);padding:.7rem .9rem .7rem 3.6rem;margin:0 0 .95rem -.4rem}
+ol.order li.focus::before{left:.4rem;top:.7rem}
+
+/* Tally */
+.gen6{display:grid;grid-template-columns:1fr 210px;gap:2rem}
+.tally{display:grid;gap:.9rem;align-content:start}
+.tally div{padding:1rem 1.1rem;border:1px solid var(--gold);text-align:center;background:rgba(19,15,10,.6)}
+.tally .n{display:block;font-family:var(--initial);font-size:2.6em;line-height:1;color:var(--gold-bright)}
+.tally .none .n{color:var(--lapis)}
+.tally .lbl{font-family:var(--display);font-size:.72em;letter-spacing:.06em;color:var(--vellum-dim)}
+@media (max-width:820px){.gen6{grid-template-columns:1fr}.tally{grid-template-columns:1fr 1fr}}
+
+/* Proof-text chart */
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4rem;font-size:.8em;color:var(--vellum-dim);margin-bottom:.8rem}
+.legend b{display:inline-block;width:.9rem;height:.9rem;vertical-align:-.1rem;margin-right:.4rem}
+.chart{width:100%;border-collapse:collapse;font-size:.78em;line-height:1.42}
+.chart th{position:sticky;top:0;z-index:1;background:var(--ink-2);font-family:var(--display);font-weight:600;font-size:.86em;letter-spacing:.05em;text-align:left;padding:.65rem .75rem;border-bottom:2px solid var(--gold)}
+.chart th.t{color:var(--vellum)}
+.chart th.angels{color:var(--lapis-text);border-bottom-color:var(--lapis)}
+.chart th.believers{color:var(--gold-bright)}
+.chart td{vertical-align:top;padding:.7rem .75rem;border-bottom:1px solid var(--rule)}
+.chart td.t{width:15%}
+.chart td.angels{width:32%;background:rgba(44,63,99,.18)}
+.chart td.believers{background:rgba(201,162,75,.06)}
+.chart td.t .ref{font-size:.95em;display:inline-block;margin-bottom:.25rem}
+.chart .ref{font-size:.85em}
+.tag{display:inline-block;font-family:var(--display);font-size:.62em;letter-spacing:.06em;padding:.12rem .4rem;border:1px solid var(--lapis);color:var(--lapis-text);margin-top:.2rem}
+.chart tr.strong td.t{box-shadow:inset 3px 0 0 var(--lapis)}
+@media (max-width:760px){
+  .chart,.chart thead,.chart tbody,.chart tr,.chart td{display:block;width:auto!important}
+  .chart thead{display:none}
+  .chart tr{border:1px solid var(--rule);margin-bottom:1rem}
+  .chart td{border-bottom:none}
+  .chart td.angels::before,.chart td.believers::before{display:block;font-family:var(--display);font-size:.78em;letter-spacing:.05em;margin-bottom:.25rem}
+  .chart td.angels::before{content:"Sons are angels";color:var(--lapis-text)}
+  .chart td.believers::before{content:"Sons are believers";color:var(--gold-bright)}
+}
+
+/* Footer */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:5;
+  display:flex;align-items:center;gap:1rem;
+  padding:.55rem 4vw calc(env(safe-area-inset-bottom,0px) + .55rem);
+  background:linear-gradient(0deg, rgba(10,8,5,.97), rgba(10,8,5,.82));
+  border-top:1px solid var(--rule);
+  font-family:var(--display);font-size:.72rem;letter-spacing:.06em;color:var(--vellum-dim);
+}
+.bar .section{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--gold)}
+.bar .progress{flex:2;height:2px;background:rgba(201,162,75,.18);position:relative}
+.bar .progress span{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transition:width .3s}
+.bar .count{white-space:nowrap}
+.bar .nav{display:flex;gap:.4rem}
+.bar .nav button{background:var(--ink-2);border:1px solid var(--rule);cursor:pointer;padding:.4rem .75rem;font-family:var(--display);font-size:.72rem;letter-spacing:.06em;color:var(--vellum)}
+.bar .nav button:hover{border-color:var(--gold);color:var(--gold-bright)}
+@media (max-width:620px){.bar .progress{display:none}}
+
+/* Dialogs */
+dialog{border:1px solid var(--gold);outline:1px solid var(--rule);outline-offset:5px;background:var(--ink-2);color:var(--vellum);width:min(680px,92vw);max-height:84vh;padding:0}
+dialog::backdrop{background:rgba(5,4,2,.78)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.2rem;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--ink-2)}
+.dlg-head h3{margin:0}
+.dlg-close{background:none;border:1px solid var(--rule);cursor:pointer;padding:.2rem .6rem;font-family:var(--display);font-size:.75rem}
+.dlg-body{padding:1rem 1.3rem 1.3rem;overflow-y:auto;max-height:calc(84vh - 4rem)}
+.dlg-body h4{font-family:var(--display);font-weight:600;color:var(--gold);font-size:.95rem;letter-spacing:.05em;margin:1rem 0 .4rem}
+.dlg-body h4:first-child{margin-top:0}
+.dlg-body p{font-size:1.15rem;line-height:1.6}
+.dlg-body .say-cite{font-size:.85rem;font-style:italic;color:var(--vellum-dim);border-top:1px solid var(--rule);padding-top:.6rem;margin-top:1rem}
+.ref.say{border-bottom-style:dashed}
+.ref.say::before{content:"\201C";margin-right:.15em}
+.dlg-body sup{font-family:var(--display);font-size:.6em;color:var(--gold);margin-right:.25em}
+.toc-list{list-style:none;padding:0;margin:0}
+.toc-list li{border-bottom:1px solid rgba(201,162,75,.15)}
+.toc-list .sec{font-family:var(--display);font-size:.68rem;letter-spacing:.08em;color:#e07a7d;padding:.8rem 0 .2rem;border:none}
+.toc-list button{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:.5rem .2rem;font-size:1.08rem}
+.toc-list button:hover,.toc-list button[aria-current="true"]{color:var(--gold-bright)}
+.toc-list button span{font-family:var(--display);font-size:.7rem;color:var(--gold);display:inline-block;width:2.2rem}
+
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin:1rem 0}
+.dims div{padding:.9rem;border:1px solid var(--gold);text-align:center;background:rgba(19,15,10,.6)}
+.dims .n{display:block;font-family:var(--initial);font-size:2em;line-height:1.1;color:var(--gold-bright)}
+.dims .lbl{font-family:var(--display);font-size:.7em;letter-spacing:.06em;color:var(--vellum-dim)}
+.ifs .panel h3{font-size:1em}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1rem 0}
+.timeline div{padding:.8rem;border:1px solid var(--rule);background:rgba(19,15,10,.6);text-align:center}
+.timeline .n{display:block;font-family:var(--display);font-weight:700;font-size:1.25em;color:var(--gold-bright)}
+.timeline .lbl{font-size:.85em}
+@media (max-width:820px){.timeline{grid-template-columns:1fr 1fr}.dims{grid-template-columns:1fr}}
+/* steps: a vertical timeline for eras and longer entries (date on the left, text beside it) */
+.steps{clear:both;margin:1rem 0;border-left:2px solid var(--rule);padding-left:1.1rem}
+.steps .st{position:relative;display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;margin:0 0 1rem}
+.steps .st::before{content:"";position:absolute;left:-1.55rem;top:.45em;width:.7rem;height:.7rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--ink)}
+.steps .when{font-family:var(--display);font-weight:700;color:var(--gold-bright);line-height:1.3}
+@media (max-width:820px){.steps .st{grid-template-columns:1fr;gap:.2rem}}
+/* title slides after the first carry a smaller heading */
+.title-page.later h1{font-size:clamp(2.1rem,5.2vw,4rem)}
+.title-page.long h1{font-size:clamp(2rem,min(5.4vw,7.5vh),4.4rem)}
+@media print{
+  body{overflow:visible;background:#fff;color:#000}
+  .bar{display:none}
+  .deck{position:static}
+  .slide{display:block!important;position:static;page-break-after:always;overflow:visible;padding:1cm}
+}
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide" data-section="Introduction" data-title="Psalms 70–71" data-ctx="">
+  <div class="page title-page">
+    <div class="overline">The Book of Psalms</div>
+    <h1>Psalms 70–71</h1>
+    <p class="sub">Make haste, O God, to deliver me • Cast me not off in the time of old age</p>
+    <div class="refs center"><button class="ref" data-v="Psalms 70:1">Psalm 70:1</button><button class="ref" data-v="Psalms 71:9">Psalm 71:9</button></div>
+    <span class="fleuron">✦ ✦ ✦</span>
+    <p class="hint">Use the arrow keys or swipe to move. Tap any reference to read the verse. Press C for the whole chapter.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-section="Psalm 70" data-title="Psalm 70" data-ctx="">
+  <div class="page title-page later">
+    <div class="overline">The Book of Psalms</div>
+    <h1>Psalm 70</h1>
+    <p class="sub">Make haste, O God, to deliver me</p>
+    <div class="refs center"><button class="ref" data-v="Psalms 70:1">Psalm 70:1</button></div>
+    <span class="fleuron">✦ ✦ ✦</span>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-section="Psalm 70" data-title="To bring to remembrance" data-ctx="Psalms 70:1">
+  <div class="page">
+    <div class="kicker">Psalm 70 · Make haste</div>
+    <h2>To bring to remembrance</h2>
+    <blockquote class="big-verse"><mark>MAKE HASTE, O <span class="lord">God</span>, TO DELIVER ME</mark>; MAKE HASTE TO HELP ME, O <span class="lord">Lord</span>.<cite>Psalm 70:1</cite></blockquote>
+    <p><strong>Psalm 70</strong>, To the chief Musician, A Psalm of David, to bring to remembrance. A short and prayerful song, that opens with a very rare, all capital letter plea for God to deliver with haste, to help.</p>
+    <p>The psalm is a call for God's active attention to the psalmist's distress, the urgency is bookended in the final verse, asking the Lord to not tarry in His help.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-section="Psalm 70" data-title="Ashamed, and those that seek thee" data-ctx="Psalms 70:2-4">
+  <div class="page">
+    <div class="kicker">Psalm 70 · Let God be magnified</div>
+    <h2>Ashamed, and those that seek thee</h2>
+    <blockquote class="scripture" style="font-style:italic"><mark>Let them be ashamed and confounded that seek after my soul</mark>: let them be turned backward, and put to confusion, that desire my hurt. Let them be turned back for a reward of their shame that say, Aha, aha. Let all those that seek thee rejoice and be glad in thee: and let such as love thy salvation say continually, <mark>Let God be magnified</mark>.<cite>Psalm 70:2-4</cite></blockquote>
+    <p>Like many similar psalms, David presents his petition for help, followed by his imprecatory curse against those who seek his hurt, that they be ashamed and receive recompense for their evil, followed by a blessing for those that seek the Lord. Those who fear God. That they praise and bless the Lord continually for His salvation.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-section="Psalm 70" data-title="Make no tarrying" data-ctx="Psalms 70:5">
+  <div class="page">
+    <div class="kicker">Psalm 70 · Poor and needy</div>
+    <h2>Make no tarrying</h2>
+    <blockquote class="big-verse"><mark>But I am poor and needy</mark>: make haste unto me, O God: thou art my help and my deliverer; <mark>O <span class="lord">Lord</span>, make no tarrying</mark>.<cite>Psalm 70:5</cite></blockquote>
+    <p>Closing with the humble acknowledgement that we cannot save ourselves, and all our trust is in Him.</p>
+    <p><strong>Psalm 70</strong> serves as a quick prayer, a model we could memorize and sing, and be always applicable. We need God. Every day. We pray He makes haste, whether it is showing us His will, protecting us from evil, or delivering us from temptation. Or, especially that the day of the Lord that we wait for comes soon. Even so Lord, hurry. Amen.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-section="Psalm 70" data-title="A digest of Psalm 40" data-ctx="Psalms 40:13-17">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 70:1</div>
+    <h2>A digest of Psalm 40</h2>
+    <p><strong>Psalm 70</strong> also serves as a standalone digest of the end of <strong>Psalm 40</strong>:</p>
+    <blockquote class="scripture" style="font-style:italic">Be pleased, O <span class="lord">Lord</span>, to deliver me: <mark>O <span class="lord">Lord</span>, make haste to help me</mark>. Let them be ashamed and confounded together that seek after my soul to destroy it; let them be driven backward and put to shame that wish me evil. Let them be desolate for a reward of their shame that say unto me, Aha, aha. Let all those that seek thee rejoice and be glad in thee: let such as love thy salvation say continually, The <span class="lord">Lord</span> be magnified. But I am poor and needy; yet the Lord thinketh upon me: thou art my help and my deliverer; <mark>make no tarrying, O my God</mark>.<cite>Psalm 40:13-17</cite></blockquote>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-section="Psalm 70" data-title="A pattern of prayer" data-ctx="Psalms 40:13-17">
+  <div class="page">
+    <div class="kicker">Psalm 70 · All scripture</div>
+    <h2>A pattern of prayer</h2>
+    <p>All scripture is given that we may be perfect, complete, that we may be throughly furnished, having everything we need, for all good works. The Psalms are no different, and provide us with an understanding of what devotional prayer means for our life, and how to use it. Make each Psalm a pattern of prayer, and a way of remembering we are poor and needy people, dependent upon a mighty God.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-section="Psalm 71" data-title="Psalm 71" data-ctx="Psalms 40:13-17">
+  <div class="page title-page later">
+    <div class="overline">The Book of Psalms</div>
+    <h1>Psalm 71</h1>
+    <p class="sub">Cast me not off in the time of old age</p>
+    <div class="refs center"><button class="ref" data-v="Psalms 71:9">Psalm 71:9</button></div>
+    <span class="fleuron">✦ ✦ ✦</span>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-section="Psalm 71" data-title="In thee, O LORD, do I put my trust" data-ctx="Psalms 71:1">
+  <div class="page">
+    <div class="kicker">Psalm 71 · Near the end of his life</div>
+    <h2>In thee, O LORD, do I put my trust</h2>
+    <blockquote class="big-verse"><mark>In thee, O <span class="lord">Lord</span>, do I put my trust</mark>: let me never be put to confusion.<cite>Psalm 71:1</cite></blockquote>
+    <p><strong>Psalm 71</strong> finds the psalmist near the end of his life, reflecting on the truth that God has redeemed him, and the promises that have been given to save him by the Lord's righteousness.</p>
+    <p>It is beautifully touching, and you can feel the concern with what enemies may do in these last days, even after his death, as he sings of God's good praises and trust in Him.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-section="Psalm 71" data-title="Nothing else we can trust" data-ctx="Psalms 71:1">
+  <div class="page">
+    <div class="kicker">Psalm 71 · All our trust</div>
+    <h2>Nothing else we can trust</h2>
+    <p>All our trust must be in the Lord to deliver. It cannot be in anything else. And in the end, whether it is age or disease or anything else, that brings us to reflect on life, and how little there may be left, the more clear that truth becomes.</p>
+    <p>We can't trust ourselves. That truth has humbled us to trust in God in the first place. We know we cannot trust others. Many may seek our hurt. But even without cruel men rising up against us, we all have been betrayed or let down by others. Our riches and our possessions become worthless in death. A sober reflection reveals that there is nothing else we can trust. Not even the sweetest frame can compare.</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-section="Psalm 71" data-title="My rock and my fortress" data-ctx="Psalms 71:2-4">
+  <div class="page">
+    <div class="kicker">Psalm 71 · My strong habitation</div>
+    <h2>My rock and my fortress</h2>
+    <blockquote class="scripture" style="font-style:italic">Deliver me in thy righteousness, and cause me to escape: incline thine ear unto me, and save me. <mark>Be thou my strong habitation, whereunto I may continually resort</mark>: thou hast given commandment to save me; for <mark>thou art my rock and my fortress</mark>. Deliver me, O my God, out of the hand of the wicked, out of the hand of the unrighteous and cruel man.<cite>Psalm 71:2-4</cite></blockquote>
+    <p>Our strong habitation, where we may know we will continually resort, eternally secure, is in our rock and fortress, Jesus Christ. He is the righteousness of God, given to man that we may be delivered.</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-section="Psalm 71" data-title="The righteousness of God in him" data-ctx="2 Corinthians 5:21">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 71:2</div>
+    <h2>The righteousness of God in him</h2>
+    <blockquote class="big-verse">For he hath made him to be sin for us, who knew no sin; <mark>that we might be made the righteousness of God in him</mark>.<cite>2 Corinthians 5:21</cite></blockquote>
+    <p>This is our blessed hope.</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-section="Psalm 71" data-title="Holden up from the womb" data-ctx="Psalms 71:5-6">
+  <div class="page">
+    <div class="kicker">Psalm 71 · My trust from my youth</div>
+    <h2>Holden up from the womb</h2>
+    <blockquote class="scripture" style="font-style:italic">For thou art my hope, O Lord <span class="lord">God</span>: <mark>thou art my trust from my youth</mark>. <mark>By thee have I been holden up from the womb</mark>: thou art he that took me out of my mother’s bowels: my praise shall be continually of thee.<cite>Psalm 71:5-6</cite></blockquote>
+    <p>Assuming <strong>Psalm 71</strong> is a song of David, and I believe it is, it is good to note verse 6</p>
+    <p>He recognizes that it is God Who gives us life. It is God Who brings us into this world and holds us up that we may become His.</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-section="Psalm 71" data-title="Shapen in iniquity" data-ctx="Psalms 51:5">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 71:6</div>
+    <h2>Shapen in iniquity</h2>
+    <p>Contrast this with</p>
+    <blockquote class="big-verse">Behold, <mark>I was shapen in iniquity</mark>; and in sin did my mother conceive me.<cite>Psalm 51:5</cite></blockquote>
+    <p>While David evaluated his own wretched condition when he went in to Bathsheba and murdered just Uriah, as just wicked from conception, and iniquity from birth, he also contrasts this with the understanding that God was with him as well.</p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-section="Psalm 71" data-title="Given life by Him" data-ctx="Job 33:4">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 71:6</div>
+    <h2>Given life by Him</h2>
+    <p>Again, we don't take a doctrine of "original sin" from a dramatic rendering of a confessional plea for forgiveness, and so we shouldn't then leap to the opposite extreme here, endorsing Calvinist election, that simply isn't in the text. But it is a wonderful juxtaposition between the truth of our existence in the world, shaped in sin, and the truth that we all are in the world by the will of God. Every person born was given life by Him.</p>
+    <blockquote class="big-verse">The spirit of God hath made me, and <mark>the breath of the Almighty hath given me life</mark>.<cite>Job 33:4</cite></blockquote>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-section="Psalm 71" data-title="He giveth to all life, and breath" data-ctx="Daniel 5:23|Acts 17:25|Isaiah 43:7">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 71:6</div>
+    <h2>He giveth to all life, and breath</h2>
+    <p><em><button class="ref" data-v="Daniel 5:23">God in whose hand thy breath is</button></em>, as Daniel says, <em>seeing he giveth to all life, and breath, and all things</em> as it is written in <strong><button class="ref" data-v="Acts 17:25">Acts 17:25</button></strong>.</p>
+    <p>The truth that no matter what our lives may have led to, or the sin we may have done, we were put on this earth for His glory, to do the wonderful works of His hands that He has prepared for us. And while most will never know or acknowledge this, and be blotted out of the book of life, by dying in unbelief, it is a wondrous thing that all God's children by faith should recognize. <em><button class="ref" data-v="Isaiah 43:7">For I have created him for my glory, I have formed him; yea, I have made him.</button></em> We are the image and glory of God.</p>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-section="Psalm 71" data-title="A wonder unto many" data-ctx="Psalms 71:7-8">
+  <div class="page">
+    <div class="kicker">Psalm 71 · My strong refuge</div>
+    <h2>A wonder unto many</h2>
+    <blockquote class="scripture" style="font-style:italic"><mark>I am as a wonder unto many</mark>; <mark>but thou art my strong refuge</mark>. Let my mouth be filled with thy praise and with thy honour all the day.<cite>Psalm 71:7-8</cite></blockquote>
+    <p>And while we may be a <em>wonder to many</em>, a gazingstock, a reproach, we may still rest in the strong refuge that is Christ.</p>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-section="Psalm 71" data-title="Justified freely by his grace" data-ctx="Romans 3:22-26">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 71:2</div>
+    <h2>Justified freely by his grace</h2>
+    <blockquote class="scripture" style="font-style:italic">Even the righteousness of God which is by faith of Jesus Christ unto all and upon all them that believe: for there is no difference: For all have sinned, and come short of the glory of God; <mark>Being justified freely by his grace</mark> through the redemption that is in Christ Jesus: Whom God hath set forth to be a propitiation through faith in his blood, to declare his righteousness for the remission of sins that are past, through the forbearance of God; To declare, I say, at this time his righteousness: that he might be just, and <mark>the justifier of him which believeth in Jesus</mark>.<cite>Romans 3:22-26</cite></blockquote>
+    <p>Whether you're young or old, healthy, sick, you should take comfort in this understanding that we are His righteousness before God. Not by works of righteousness which we have done but by faith in Christ Jesus. Being justified by His blood, and by the grace of the Father to all who believe, calling upon His name.</p>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-section="Psalm 71" data-title="While we were yet sinners" data-ctx="Romans 5:7-9">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 71:2</div>
+    <h2>While we were yet sinners</h2>
+    <p>Not by deeds of the law. Not by good works. Not by our repentance or remorse for sin (for all have sinned and come short of the glory of God), but by His perfect work and His precious blood and by the rich mercy of God towards us. His love.</p>
+    <blockquote class="scripture" style="font-style:italic">For scarcely for a righteous man will one die: yet peradventure for a good man some would even dare to die. But God commendeth his love toward us, in that, <mark>while we were yet sinners, Christ died for us</mark>. Much more then, being now justified by his blood, we shall be saved from wrath through him.<cite>Romans 5:7-9</cite></blockquote>
+    <p>Never let your current situation or your current state of sin lead you away from the truth that, if you are in Christ, God sees only Jesus' perfection when He looks upon you. You can always trust in his strong habitation and the forgiveness that He extends. Calling upon His holy name.</p>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-section="Psalm 71" data-title="Cast me not off in the time of old age" data-ctx="Psalms 71:9-11">
+  <div class="page">
+    <div class="kicker">Psalm 71 · When my strength faileth</div>
+    <h2>Cast me not off in the time of old age</h2>
+    <blockquote class="scripture" style="font-style:italic"><mark>Cast me not off in the time of old age</mark>; forsake me not when my strength faileth. For mine enemies speak against me; and they that lay wait for my soul take counsel together, Saying, <mark>God hath forsaken him</mark>: persecute and take him; for there is none to deliver him.<cite>Psalm 71:9-11</cite></blockquote>
+    <p><strong>Psalm 71</strong> continues in verse 9;</p>
+    <p>David, nearing death sees those laying in wait for time to take its toll, scheming against him and cursing his age and health as a sign that the Lord has abandoned him.</p>
+    <p>It can be hard to wake in pain, in the middle of the night, or worse, be bedridden. Unable to care for yourself and in your ill health, hear those around you express these negative claims against you and your God.</p>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-section="Psalm 71" data-title="King David was old" data-ctx="1 Kings 1:1-5">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 71:9</div>
+    <h2>King David was old</h2>
+    <blockquote class="scripture" style="font-style:italic"><mark>Now king David was old and stricken in years</mark>; and they covered him with clothes, but he gat no heat. Wherefore his servants said unto him, Let there be sought for my lord the king a young virgin: and let her stand before the king, and let her cherish him, and let her lie in thy bosom, that my lord the king may get heat. So they sought for a fair damsel throughout all the coasts of Israel, and found Abishag a Shunammite, and brought her to the king. And the damsel was very fair, and cherished the king, and ministered to him: but the king knew her not. Then <mark>Adonijah the son of Haggith exalted himself</mark>, saying, I will be king: and he prepared him chariots and horsemen, and fifty men to run before him.<cite>1 Kings 1:1-5</cite></blockquote>
+    <p>Now, even without palace intrigue, you may deal with children fighting over the inheritance, relatives waiting for you to be gone so they can divide what you have, and feel a little detached from the sweet salvation, hearing them say God has forsaken you.</p>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-section="Psalm 71" data-title="When thou shalt be old" data-ctx="John 21:18">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 71:9</div>
+    <h2>When thou shalt be old</h2>
+    <blockquote class="big-verse">Verily, verily, I say unto thee, When thou wast young, thou girdedst thyself, and walkedst whither thou wouldest: but <mark>when thou shalt be old</mark>, thou shalt stretch forth thy hands, and another shall gird thee, and carry thee whither thou wouldest not.<cite>John 21:18</cite></blockquote>
+    <p>Jesus' words to Peter, and the prophecy of martyrdom in his later years, resonate for the senior saints today.</p>
+    <p>But even in the shadow of death, the Lord is there.</p>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-section="Psalm 71" data-title="Be not far from me" data-ctx="Psalms 71:12">
+  <div class="page">
+    <div class="kicker">Psalm 71 · Make haste for my help</div>
+    <h2>Be not far from me</h2>
+    <blockquote class="big-verse"><mark>O God, be not far from me</mark>: O my God, make haste for my help.<cite>Psalm 71:12</cite></blockquote>
+    <p>He is never far from those who call upon Him for deliverance.</p>
+    <p>Set your mind to the faith that redeemed you. Be of good cheer.</p>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-section="Psalm 71" data-title="More and more" data-ctx="Psalms 71:13-14">
+  <div class="page">
+    <div class="kicker">Psalm 71 · I will hope continually</div>
+    <h2>More and more</h2>
+    <blockquote class="scripture" style="font-style:italic">Let them be confounded and consumed that are adversaries to my soul; let them be covered with reproach and dishonour that seek my hurt. <mark>But I will hope continually, and will yet praise thee more and more</mark>.<cite>Psalm 71:13-14</cite></blockquote>
+    <p>In times of trial and sickness, old age and death on the horizon, or even at the door, hope continually and praise Him more and more. Don't let the naysayers and schemers get you down. Don't let the whispers of the young who see your state as "proof" God abandoned you darken your heart. They will be judged, and God willing, they will gain your perspective when they face the same mortality, because of your hope and praise.</p>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-section="Psalm 71" data-title="I know not the numbers thereof" data-ctx="Psalms 71:15-16">
+  <div class="page">
+    <div class="kicker">Psalm 71 · Thy righteousness, even of thine only</div>
+    <h2>I know not the numbers thereof</h2>
+    <blockquote class="scripture" style="font-style:italic">My mouth shall shew forth thy righteousness and thy salvation all the day; <mark>for I know not the numbers thereof</mark>. I will go in the strength of the Lord <span class="lord">God</span>: <mark>I will make mention of thy righteousness, even of thine only</mark>.<cite>Psalm 71:15-16</cite></blockquote>
+    <p>We don't know how long we have in this life. All our days are numbered. The earlier you steel yourself to sing of the righteousness of Christ Jesus and His sweet salvation, the better. Going on in the strength of the Lord. Making mention of His righteousness only, for ours are as filthy rags, and it is in His that we trust.</p>
+  </div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-section="Psalm 71" data-title="Take no thought for the morrow" data-ctx="Matthew 6:27|Matthew 6:34">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 71:15</div>
+    <h2>Take no thought for the morrow</h2>
+    <p>Young people die all the time. Healthy people. You know not the number of your days. We shouldn't worry about tomorrow, but give thought today to praising our God. The Lord of our salvation. Even as those days dwindle down.</p>
+    <blockquote class="big-verse"><mark>Which of you by taking thought can add one cubit unto his stature</mark>?<cite>Matthew 6:27</cite></blockquote>
+    <blockquote class="big-verse"><mark>Take therefore no thought for the morrow</mark>: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof.<cite>Matthew 6:34</cite></blockquote>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-section="Psalm 71" data-title="Old and greyheaded" data-ctx="Psalms 71:17-18">
+  <div class="page">
+    <div class="kicker">Psalm 71 · Elders, make this your prayer</div>
+    <h2>Old and greyheaded</h2>
+    <blockquote class="scripture" style="font-style:italic">O God, thou hast taught me from my youth: and hitherto have I declared thy wondrous works. <mark>Now also when I am old and greyheaded, O God, forsake me not</mark>; <mark>until I have shewed thy strength unto this generation</mark>, and thy power to every one that is to come.<cite>Psalm 71:17-18</cite></blockquote>
+    <p>Elders, make this your prayer. Hoary headed as a crown of glory, ask God to be able to use your time to declare Him to all.</p>
+    <p>Our legacy is in the souls won to Christ. To the additions to His Kingdom by our testimony of His power. Even more as the day approaches where we will be called home, we should seek Him first, and preach His righteousness to all. Have a burden for souls more and more.</p>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-section="Psalm 71" data-title="Who is like unto thee" data-ctx="Psalms 71:19">
+  <div class="page">
+    <div class="kicker">Psalm 71 · Great things</div>
+    <h2>Who is like unto thee</h2>
+    <blockquote class="big-verse">Thy righteousness also, O God, is very high, who hast done great things: <mark>O God, who is like unto thee</mark>!<cite>Psalm 71:19</cite></blockquote>
+    <p>There is none other in Whom we can trust. Put away the fears and regret. Exalt in His righteousness. Praise Him in thanksgiving for all that He has done. Knowing what He began He will finish.</p>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-section="Psalm 71" data-title="Shalt quicken me again" data-ctx="Psalms 71:20-21">
+  <div class="page">
+    <div class="kicker">Psalm 71 · From the depths of the earth</div>
+    <h2>Shalt quicken me again</h2>
+    <blockquote class="scripture" style="font-style:italic">Thou, which hast shewed me great and sore troubles, <mark>shalt quicken me again, and shalt bring me up again from the depths of the earth</mark>. Thou shalt increase my greatness, and comfort me on every side.<cite>Psalm 71:20-21</cite></blockquote>
+    <p>The gospel promise of the resurrection into glory was what David kept as his lively hope. <em>Thou shalt increase my greatness, and comfort me on every side.</em></p>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-section="Psalm 71" data-title="No more death" data-ctx="Revelation 21:3-4">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 71:20</div>
+    <h2>No more death</h2>
+    <blockquote class="scripture" style="font-style:italic">And I heard a great voice out of heaven saying, Behold, the tabernacle of God is with men, and he will dwell with them, and they shall be his people, and God himself shall be with them, and be their God. And God shall wipe away all tears from their eyes; and <mark>there shall be no more death</mark>, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away.<cite>Revelation 21:3-4</cite></blockquote>
+    <p>We cannot overlook the gospel promise known to David even in the ancient times, before the earthly coming of Jesus in the flesh. This was always the faith that the great cloud of Old Testament witnesses testified of. It wasn't some new thing introduced 2000 years ago. It was the faith of everlasting life that was testified of by Moses and the prophets. It is the blessed hope we trust in today.</p>
+  </div>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-section="Psalm 71" data-title="The dead in Christ shall rise first" data-ctx="1 Thessalonians 4:13-18">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 71:20</div>
+    <h2>The dead in Christ shall rise first</h2>
+    <p>And those that are dead in Christ will be redeemed into glory, this is our great comfort.</p>
+    <blockquote class="scripture" style="font-style:italic">But I would not have you to be ignorant, brethren, concerning them which are asleep, that ye sorrow not, even as others which have no hope. For if we believe that Jesus died and rose again, even so them also which sleep in Jesus will God bring with him. For this we say unto you by the word of the Lord, that we which are alive and remain unto the coming of the Lord shall not prevent them which are asleep. For the Lord himself shall descend from heaven with a shout, with the voice of the archangel, and with the trump of God: and <mark>the dead in Christ shall rise first</mark>: Then we which are alive and remain shall be caught up together with them in the clouds, to meet the Lord in the air: and so shall we ever be with the Lord. <mark>Wherefore comfort one another with these words</mark>.<cite>1 Thessalonians 4:13-18</cite></blockquote>
+  </div>
+</section>
+
+<!-- 32 -->
+<section class="slide" data-section="Psalm 71" data-title="My soul, which thou hast redeemed" data-ctx="Psalms 71:22-24">
+  <div class="page">
+    <div class="kicker">Psalm 71 · Sing unto the Holy One of Israel</div>
+    <h2>My soul, which thou hast redeemed</h2>
+    <blockquote class="scripture" style="font-style:italic">I will also praise thee with the psaltery, even thy truth, O my God: unto thee will I sing with the harp, <mark>O thou Holy One of Israel</mark>. My lips shall greatly rejoice when I sing unto thee; and <mark>my soul, which thou hast redeemed</mark>. My tongue also shall talk of thy righteousness all the day long: for they are confounded, for they are brought unto shame, that seek my hurt.<cite>Psalm 71:22-24</cite></blockquote>
+    <p>And so, with this sure knowledge, call upon Him in confidence, even as your flesh fails you and the youth despise your age. It is the legacy of your testimony that will endure. Generations ahead which you may touch by your faith, even long after you've gone home to Jesus, being absent from the body and present with the Lord.</p>
+    <p>So praise Him in song, lift up your voice. Sing unto the Holy One of Israel, greatly rejoice in His name. Talk of the righteousness of Jesus, and the benefits He gives us by His blood. The grace of the Father towards us. Let those who seek your hurt be ashamed. Amen</p>
+  </div>
+</section>
+
+<!-- 33 -->
+<section class="slide" data-section="Psalm 71" data-title="Read on" data-ctx="Psalms 71:22-24">
+  <div class="page">
+    <div class="kicker">Psalms 70–71</div>
+    <h2>Read on</h2>
+    <div class="refs center"><a class="ref lesson-link" href="../../studies/#lesson-psalms-68-69" target="_blank" rel="noopener">Psalms 68–69 ↗</a><a class="ref lesson-link" href="../../studies/#lesson-psalms-66-67" target="_blank" rel="noopener">Psalms 66–67 ↗</a><a class="ref lesson-link" href="../../studies/#lesson-psalms-1-5" target="_blank" rel="noopener">Back to Psalms 1–5 ↗</a></div>
+    <p class="sub center">The chapter studies</p>
+    <div class="refs center"><a class="ref lesson-link" href="../../studies/#Psalms-70" target="_blank" rel="noopener">Psalm 70 ↗</a><a class="ref lesson-link" href="../../studies/#Psalms-71" target="_blank" rel="noopener">Psalm 71 ↗</a></div>
+  </div>
+</section>
+
+</main>
+
+<nav class="bar" aria-label="Slide navigation">
+  <div class="section" id="barSection"></div>
+  <div class="progress"><span id="barProgress"></span></div>
+  <div class="count" id="barCount"></div>
+  <div class="nav">
+    <button id="prevBtn" aria-label="Previous slide">‹ Prev</button>
+    <button id="tocBtn">Contents</button>
+    <button id="nextBtn" aria-label="Next slide">Next ›</button>
+  </div>
+</nav>
+
+<dialog id="verseDlg" aria-labelledby="verseTitle">
+  <div class="dlg-head"><h3 id="verseTitle">Scripture</h3><button class="dlg-close" data-close>Close</button></div>
+  <div class="dlg-body" id="verseBody"></div>
+</dialog>
+
+<dialog id="picDlg" aria-label="Picture, full size"><img alt=""></dialog>
+
+<dialog id="tocDlg" aria-labelledby="tocTitle">
+  <div class="dlg-head"><h3 id="tocTitle">Contents</h3><button class="dlg-close" data-close>Close</button></div>
+  <div class="dlg-body"><ul class="toc-list" id="tocList"></ul></div>
+</dialog>
+
+<script>
+const BOOKS = {};
+
+const V = {
+  "Acts 17:25":[[25, "Neither is worshipped with men’s hands, as though he needed any thing, seeing he giveth to all life, and breath, and all things;"]],
+  "Daniel 5:23":[[23, "But hast lifted up thyself against the Lord of heaven; and they have brought the vessels of his house before thee, and thou, and thy lords, thy wives, and thy concubines, have drunk wine in them; and thou hast praised the gods of silver, and gold, of brass, iron, wood, and stone, which see not, nor hear, nor know: and the God in whose hand thy breath is, and whose are all thy ways, hast thou not glorified:"]],
+  "Isaiah 43:7":[[7, "Even every one that is called by my name: for I have created him for my glory, I have formed him; yea, I have made him."]],
+  "Psalms 70:1":[[1, "MAKE HASTE, O GOD, TO DELIVER ME; MAKE HASTE TO HELP ME, O LORD."]],
+  "Psalms 71:9":[[9, "Cast me not off in the time of old age; forsake me not when my strength faileth."]]
+};
+
+// The Chapter panel (key C): whole chapters, and each slide's verses in data-ctx. null when the deck has none.
+window.DECK_CTX = {"home": [], "ch": {"Psalms 70": [[1, "MAKE HASTE, O GOD, TO DELIVER ME; MAKE HASTE TO HELP ME, O LORD."], [2, "Let them be ashamed and confounded that seek after my soul: let them be turned backward, and put to confusion, that desire my hurt."], [3, "Let them be turned back for a reward of their shame that say, Aha, aha."], [4, "Let all those that seek thee rejoice and be glad in thee: and let such as love thy salvation say continually, Let God be magnified."], [5, "But I am poor and needy: make haste unto me, O God: thou art my help and my deliverer; O LORD, make no tarrying."]], "Psalms 40": [[1, "I waited patiently for the LORD; and he inclined unto me, and heard my cry."], [2, "He brought me up also out of an horrible pit, out of the miry clay, and set my feet upon a rock, and established my goings."], [3, "And he hath put a new song in my mouth, even praise unto our God: many shall see it, and fear, and shall trust in the LORD."], [4, "Blessed is that man that maketh the LORD his trust, and respecteth not the proud, nor such as turn aside to lies."], [5, "Many, O LORD my God, are thy wonderful works which thou hast done, and thy thoughts which are to us-ward: they cannot be reckoned up in order unto thee: if I would declare and speak of them, they are more than can be numbered."], [6, "Sacrifice and offering thou didst not desire; mine ears hast thou opened: burnt offering and sin offering hast thou not required."], [7, "Then said I, Lo, I come: in the volume of the book it is written of me,"], [8, "I delight to do thy will, O my God: yea, thy law is within my heart."], [9, "I have preached righteousness in the great congregation: lo, I have not refrained my lips, O LORD, thou knowest."], [10, "I have not hid thy righteousness within my heart; I have declared thy faithfulness and thy salvation: I have not concealed thy lovingkindness and thy truth from the great congregation."], [11, "Withhold not thou thy tender mercies from me, O LORD: let thy lovingkindness and thy truth continually preserve me."], [12, "For innumerable evils have compassed me about: mine iniquities have taken hold upon me, so that I am not able to look up; they are more than the hairs of mine head: therefore my heart faileth me."], [13, "Be pleased, O LORD, to deliver me: O LORD, make haste to help me."], [14, "Let them be ashamed and confounded together that seek after my soul to destroy it; let them be driven backward and put to shame that wish me evil."], [15, "Let them be desolate for a reward of their shame that say unto me, Aha, aha."], [16, "Let all those that seek thee rejoice and be glad in thee: let such as love thy salvation say continually, The LORD be magnified."], [17, "But I am poor and needy; yet the Lord thinketh upon me: thou art my help and my deliverer; make no tarrying, O my God."]], "Psalms 71": [[1, "In thee, O LORD, do I put my trust: let me never be put to confusion."], [2, "Deliver me in thy righteousness, and cause me to escape: incline thine ear unto me, and save me."], [3, "Be thou my strong habitation, whereunto I may continually resort: thou hast given commandment to save me; for thou art my rock and my fortress."], [4, "Deliver me, O my God, out of the hand of the wicked, out of the hand of the unrighteous and cruel man."], [5, "For thou art my hope, O Lord GOD: thou art my trust from my youth."], [6, "By thee have I been holden up from the womb: thou art he that took me out of my mother’s bowels: my praise shall be continually of thee."], [7, "I am as a wonder unto many; but thou art my strong refuge."], [8, "Let my mouth be filled with thy praise and with thy honour all the day."], [9, "Cast me not off in the time of old age; forsake me not when my strength faileth."], [10, "For mine enemies speak against me; and they that lay wait for my soul take counsel together,"], [11, "Saying, God hath forsaken him: persecute and take him; for there is none to deliver him."], [12, "O God, be not far from me: O my God, make haste for my help."], [13, "Let them be confounded and consumed that are adversaries to my soul; let them be covered with reproach and dishonour that seek my hurt."], [14, "But I will hope continually, and will yet praise thee more and more."], [15, "My mouth shall shew forth thy righteousness and thy salvation all the day; for I know not the numbers thereof."], [16, "I will go in the strength of the Lord GOD: I will make mention of thy righteousness, even of thine only."], [17, "O God, thou hast taught me from my youth: and hitherto have I declared thy wondrous works."], [18, "Now also when I am old and greyheaded, O God, forsake me not; until I have shewed thy strength unto this generation, and thy power to every one that is to come."], [19, "Thy righteousness also, O God, is very high, who hast done great things: O God, who is like unto thee!"], [20, "Thou, which hast shewed me great and sore troubles, shalt quicken me again, and shalt bring me up again from the depths of the earth."], [21, "Thou shalt increase my greatness, and comfort me on every side."], [22, "I will also praise thee with the psaltery, even thy truth, O my God: unto thee will I sing with the harp, O thou Holy One of Israel."], [23, "My lips shall greatly rejoice when I sing unto thee; and my soul, which thou hast redeemed."], [24, "My tongue also shall talk of thy righteousness all the day long: for they are confounded, for they are brought unto shame, that seek my hurt."]], "2 Corinthians 5": [[1, "For we know that if our earthly house of this tabernacle were dissolved, we have a building of God, an house not made with hands, eternal in the heavens."], [2, "For in this we groan, earnestly desiring to be clothed upon with our house which is from heaven:"], [3, "If so be that being clothed we shall not be found naked."], [4, "For we that are in this tabernacle do groan, being burdened: not for that we would be unclothed, but clothed upon, that mortality might be swallowed up of life."], [5, "Now he that hath wrought us for the selfsame thing is God, who also hath given unto us the earnest of the Spirit."], [6, "Therefore we are always confident, knowing that, whilst we are at home in the body, we are absent from the Lord:"], [7, "(For we walk by faith, not by sight:)"], [8, "We are confident, I say, and willing rather to be absent from the body, and to be present with the Lord."], [9, "Wherefore we labour, that, whether present or absent, we may be accepted of him."], [10, "For we must all appear before the judgment seat of Christ; that every one may receive the things done in his body, according to that he hath done, whether it be good or bad."], [11, "Knowing therefore the terror of the Lord, we persuade men; but we are made manifest unto God; and I trust also are made manifest in your consciences."], [12, "For we commend not ourselves again unto you, but give you occasion to glory on our behalf, that ye may have somewhat to answer them which glory in appearance, and not in heart."], [13, "For whether we be beside ourselves, it is to God: or whether we be sober, it is for your cause."], [14, "For the love of Christ constraineth us; because we thus judge, that if one died for all, then were all dead:"], [15, "And that he died for all, that they which live should not henceforth live unto themselves, but unto him which died for them, and rose again."], [16, "Wherefore henceforth know we no man after the flesh: yea, though we have known Christ after the flesh, yet now henceforth know we him no more."], [17, "Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new."], [18, "And all things are of God, who hath reconciled us to himself by Jesus Christ, and hath given to us the ministry of reconciliation;"], [19, "To wit, that God was in Christ, reconciling the world unto himself, not imputing their trespasses unto them; and hath committed unto us the word of reconciliation."], [20, "Now then we are ambassadors for Christ, as though God did beseech you by us: we pray you in Christ’s stead, be ye reconciled to God."], [21, "For he hath made him to be sin for us, who knew no sin; that we might be made the righteousness of God in him."]], "Psalms 51": [[1, "Have mercy upon me, O God, according to thy lovingkindness: according unto the multitude of thy tender mercies blot out my transgressions."], [2, "Wash me throughly from mine iniquity, and cleanse me from my sin."], [3, "For I acknowledge my transgressions: and my sin is ever before me."], [4, "Against thee, thee only, have I sinned, and done this evil in thy sight: that thou mightest be justified when thou speakest, and be clear when thou judgest."], [5, "Behold, I was shapen in iniquity; and in sin did my mother conceive me."], [6, "Behold, thou desirest truth in the inward parts: and in the hidden part thou shalt make me to know wisdom."], [7, "Purge me with hyssop, and I shall be clean: wash me, and I shall be whiter than snow."], [8, "Make me to hear joy and gladness; that the bones which thou hast broken may rejoice."], [9, "Hide thy face from my sins, and blot out all mine iniquities."], [10, "Create in me a clean heart, O God; and renew a right spirit within me."], [11, "Cast me not away from thy presence; and take not thy holy spirit from me."], [12, "Restore unto me the joy of thy salvation; and uphold me with thy free spirit."], [13, "Then will I teach transgressors thy ways; and sinners shall be converted unto thee."], [14, "Deliver me from bloodguiltiness, O God, thou God of my salvation: and my tongue shall sing aloud of thy righteousness."], [15, "O Lord, open thou my lips; and my mouth shall shew forth thy praise."], [16, "For thou desirest not sacrifice; else would I give it: thou delightest not in burnt offering."], [17, "The sacrifices of God are a broken spirit: a broken and a contrite heart, O God, thou wilt not despise."], [18, "Do good in thy good pleasure unto Zion: build thou the walls of Jerusalem."], [19, "Then shalt thou be pleased with the sacrifices of righteousness, with burnt offering and whole burnt offering: then shall they offer bullocks upon thine altar."]], "Job 33": [[1, "Wherefore, Job, I pray thee, hear my speeches, and hearken to all my words."], [2, "Behold, now I have opened my mouth, my tongue hath spoken in my mouth."], [3, "My words shall be of the uprightness of my heart: and my lips shall utter knowledge clearly."], [4, "The spirit of God hath made me, and the breath of the Almighty hath given me life."], [5, "If thou canst answer me, set thy words in order before me, stand up."], [6, "Behold, I am according to thy wish in God’s stead: I also am formed out of the clay."], [7, "Behold, my terror shall not make thee afraid, neither shall my hand be heavy upon thee."], [8, "Surely thou hast spoken in mine hearing, and I have heard the voice of thy words, saying,"], [9, "I am clean without transgression, I am innocent; neither is there iniquity in me."], [10, "Behold, he findeth occasions against me, he counteth me for his enemy,"], [11, "He putteth my feet in the stocks, he marketh all my paths."], [12, "Behold, in this thou art not just: I will answer thee, that God is greater than man."], [13, "Why dost thou strive against him? for he giveth not account of any of his matters."], [14, "For God speaketh once, yea twice, yet man perceiveth it not."], [15, "In a dream, in a vision of the night, when deep sleep falleth upon men, in slumberings upon the bed;"], [16, "Then he openeth the ears of men, and sealeth their instruction,"], [17, "That he may withdraw man from his purpose, and hide pride from man."], [18, "He keepeth back his soul from the pit, and his life from perishing by the sword."], [19, "He is chastened also with pain upon his bed, and the multitude of his bones with strong pain:"], [20, "So that his life abhorreth bread, and his soul dainty meat."], [21, "His flesh is consumed away, that it cannot be seen; and his bones that were not seen stick out."], [22, "Yea, his soul draweth near unto the grave, and his life to the destroyers."], [23, "If there be a messenger with him, an interpreter, one among a thousand, to shew unto man his uprightness:"], [24, "Then he is gracious unto him, and saith, Deliver him from going down to the pit: I have found a ransom."], [25, "His flesh shall be fresher than a child’s: he shall return to the days of his youth:"], [26, "He shall pray unto God, and he will be favourable unto him: and he shall see his face with joy: for he will render unto man his righteousness."], [27, "He looketh upon men, and if any say, I have sinned, and perverted that which was right, and it profited me not;"], [28, "He will deliver his soul from going into the pit, and his life shall see the light."], [29, "Lo, all these things worketh God oftentimes with man,"], [30, "To bring back his soul from the pit, to be enlightened with the light of the living."], [31, "Mark well, O Job, hearken unto me: hold thy peace, and I will speak."], [32, "If thou hast anything to say, answer me: speak, for I desire to justify thee."], [33, "If not, hearken unto me: hold thy peace, and I shall teach thee wisdom."]], "Daniel 5": [[1, "Belshazzar the king made a great feast to a thousand of his lords, and drank wine before the thousand."], [2, "Belshazzar, whiles he tasted the wine, commanded to bring the golden and silver vessels which his father Nebuchadnezzar had taken out of the temple which was in Jerusalem; that the king, and his princes, his wives, and his concubines, might drink therein."], [3, "Then they brought the golden vessels that were taken out of the temple of the house of God which was at Jerusalem; and the king, and his princes, his wives, and his concubines, drank in them."], [4, "They drank wine, and praised the gods of gold, and of silver, of brass, of iron, of wood, and of stone."], [5, "In the same hour came forth fingers of a man’s hand, and wrote over against the candlestick upon the plaister of the wall of the king’s palace: and the king saw the part of the hand that wrote."], [6, "Then the king’s countenance was changed, and his thoughts troubled him, so that the joints of his loins were loosed, and his knees smote one against another."], [7, "The king cried aloud to bring in the astrologers, the Chaldeans, and the soothsayers. And the king spake, and said to the wise men of Babylon, Whosoever shall read this writing, and shew me the interpretation thereof, shall be clothed with scarlet, and have a chain of gold about his neck, and shall be the third ruler in the kingdom."], [8, "Then came in all the king’s wise men: but they could not read the writing, nor make known to the king the interpretation thereof."], [9, "Then was king Belshazzar greatly troubled, and his countenance was changed in him, and his lords were astonied."], [10, "Now the queen by reason of the words of the king and his lords came into the banquet house: and the queen spake and said, O king, live for ever: let not thy thoughts trouble thee, nor let thy countenance be changed:"], [11, "There is a man in thy kingdom, in whom is the spirit of the holy gods; and in the days of thy father light and understanding and wisdom, like the wisdom of the gods, was found in him; whom the king Nebuchadnezzar thy father, the king, I say, thy father, made master of the magicians, astrologers, Chaldeans, and soothsayers;"], [12, "Forasmuch as an excellent spirit, and knowledge, and understanding, interpreting of dreams, and shewing of hard sentences, and dissolving of doubts, were found in the same Daniel, whom the king named Belteshazzar: now let Daniel be called, and he will shew the interpretation."], [13, "Then was Daniel brought in before the king. And the king spake and said unto Daniel, Art thou that Daniel, which art of the children of the captivity of Judah, whom the king my father brought out of Jewry?"], [14, "I have even heard of thee, that the spirit of the gods is in thee, and that light and understanding and excellent wisdom is found in thee."], [15, "And now the wise men, the astrologers, have been brought in before me, that they should read this writing, and make known unto me the interpretation thereof: but they could not shew the interpretation of the thing:"], [16, "And I have heard of thee, that thou canst make interpretations, and dissolve doubts: now if thou canst read the writing, and make known to me the interpretation thereof, thou shalt be clothed with scarlet, and have a chain of gold about thy neck, and shalt be the third ruler in the kingdom."], [17, "Then Daniel answered and said before the king, Let thy gifts be to thyself, and give thy rewards to another; yet I will read the writing unto the king, and make known to him the interpretation."], [18, "O thou king, the most high God gave Nebuchadnezzar thy father a kingdom, and majesty, and glory, and honour:"], [19, "And for the majesty that he gave him, all people, nations, and languages, trembled and feared before him: whom he would he slew; and whom he would he kept alive; and whom he would he set up; and whom he would he put down."], [20, "But when his heart was lifted up, and his mind hardened in pride, he was deposed from his kingly throne, and they took his glory from him:"], [21, "And he was driven from the sons of men; and his heart was made like the beasts, and his dwelling was with the wild asses: they fed him with grass like oxen, and his body was wet with the dew of heaven; till he knew that the most high God ruled in the kingdom of men, and that he appointeth over it whomsoever he will."], [22, "And thou his son, O Belshazzar, hast not humbled thine heart, though thou knewest all this;"], [23, "But hast lifted up thyself against the Lord of heaven; and they have brought the vessels of his house before thee, and thou, and thy lords, thy wives, and thy concubines, have drunk wine in them; and thou hast praised the gods of silver, and gold, of brass, iron, wood, and stone, which see not, nor hear, nor know: and the God in whose hand thy breath is, and whose are all thy ways, hast thou not glorified:"], [24, "Then was the part of the hand sent from him; and this writing was written."], [25, "And this is the writing that was written, MENE, MENE, TEKEL, UPHARSIN."], [26, "This is the interpretation of the thing: MENE; God hath numbered thy kingdom, and finished it."], [27, "TEKEL; Thou art weighed in the balances, and art found wanting."], [28, "PERES; Thy kingdom is divided, and given to the Medes and Persians."], [29, "Then commanded Belshazzar, and they clothed Daniel with scarlet, and put a chain of gold about his neck, and made a proclamation concerning him, that he should be the third ruler in the kingdom."], [30, "In that night was Belshazzar the king of the Chaldeans slain."], [31, "And Darius the Median took the kingdom, being about threescore and two years old."]], "Acts 17": [[1, "Now when they had passed through Amphipolis and Apollonia, they came to Thessalonica, where was a synagogue of the Jews:"], [2, "And Paul, as his manner was, went in unto them, and three sabbath days reasoned with them out of the scriptures,"], [3, "Opening and alleging, that Christ must needs have suffered, and risen again from the dead; and that this Jesus, whom I preach unto you, is Christ."], [4, "And some of them believed, and consorted with Paul and Silas; and of the devout Greeks a great multitude, and of the chief women not a few."], [5, "But the Jews which believed not, moved with envy, took unto them certain lewd fellows of the baser sort, and gathered a company, and set all the city on an uproar, and assaulted the house of Jason, and sought to bring them out to the people."], [6, "And when they found them not, they drew Jason and certain brethren unto the rulers of the city, crying, These that have turned the world upside down are come hither also;"], [7, "Whom Jason hath received: and these all do contrary to the decrees of Caesar, saying that there is another king, one Jesus."], [8, "And they troubled the people and the rulers of the city, when they heard these things."], [9, "And when they had taken security of Jason, and of the other, they let them go."], [10, "And the brethren immediately sent away Paul and Silas by night unto Berea: who coming thither went into the synagogue of the Jews."], [11, "These were more noble than those in Thessalonica, in that they received the word with all readiness of mind, and searched the scriptures daily, whether those things were so."], [12, "Therefore many of them believed; also of honourable women which were Greeks, and of men, not a few."], [13, "But when the Jews of Thessalonica had knowledge that the word of God was preached of Paul at Berea, they came thither also, and stirred up the people."], [14, "And then immediately the brethren sent away Paul to go as it were to the sea: but Silas and Timotheus abode there still."], [15, "And they that conducted Paul brought him unto Athens: and receiving a commandment unto Silas and Timotheus for to come to him with all speed, they departed."], [16, "Now while Paul waited for them at Athens, his spirit was stirred in him, when he saw the city wholly given to idolatry."], [17, "Therefore disputed he in the synagogue with the Jews, and with the devout persons, and in the market daily with them that met with him."], [18, "Then certain philosophers of the Epicureans, and of the Stoicks, encountered him. And some said, What will this babbler say? other some, He seemeth to be a setter forth of strange gods: because he preached unto them Jesus, and the resurrection."], [19, "And they took him, and brought him unto Areopagus, saying, May we know what this new doctrine, whereof thou speakest, is?"], [20, "For thou bringest certain strange things to our ears: we would know therefore what these things mean."], [21, "(For all the Athenians and strangers which were there spent their time in nothing else, but either to tell, or to hear some new thing.)"], [22, "Then Paul stood in the midst of Mars’ hill, and said, Ye men of Athens, I perceive that in all things ye are too superstitious."], [23, "For as I passed by, and beheld your devotions, I found an altar with this inscription, TO THE UNKNOWN GOD. Whom therefore ye ignorantly worship, him declare I unto you."], [24, "God that made the world and all things therein, seeing that he is Lord of heaven and earth, dwelleth not in temples made with hands;"], [25, "Neither is worshipped with men’s hands, as though he needed any thing, seeing he giveth to all life, and breath, and all things;"], [26, "And hath made of one blood all nations of men for to dwell on all the face of the earth, and hath determined the times before appointed, and the bounds of their habitation;"], [27, "That they should seek the Lord, if haply they might feel after him, and find him, though he be not far from every one of us:"], [28, "For in him we live, and move, and have our being; as certain also of your own poets have said, For we are also his offspring."], [29, "Forasmuch then as we are the offspring of God, we ought not to think that the Godhead is like unto gold, or silver, or stone, graven by art and man’s device."], [30, "And the times of this ignorance God winked at; but now commandeth all men every where to repent:"], [31, "Because he hath appointed a day, in the which he will judge the world in righteousness by that man whom he hath ordained; whereof he hath given assurance unto all men, in that he hath raised him from the dead."], [32, "And when they heard of the resurrection of the dead, some mocked: and others said, We will hear thee again of this matter."], [33, "So Paul departed from among them."], [34, "Howbeit certain men clave unto him, and believed: among the which was Dionysius the Areopagite, and a woman named Damaris, and others with them."]], "Isaiah 43": [[1, "But now thus saith the LORD that created thee, O Jacob, and he that formed thee, O Israel, Fear not: for I have redeemed thee, I have called thee by thy name; thou art mine."], [2, "When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee: when thou walkest through the fire, thou shalt not be burned; neither shall the flame kindle upon thee."], [3, "For I am the LORD thy God, the Holy One of Israel, thy Saviour: I gave Egypt for thy ransom, Ethiopia and Seba for thee."], [4, "Since thou wast precious in my sight, thou hast been honourable, and I have loved thee: therefore will I give men for thee, and people for thy life."], [5, "Fear not: for I am with thee: I will bring thy seed from the east, and gather thee from the west;"], [6, "I will say to the north, Give up; and to the south, Keep not back: bring my sons from far, and my daughters from the ends of the earth;"], [7, "Even every one that is called by my name: for I have created him for my glory, I have formed him; yea, I have made him."], [8, "Bring forth the blind people that have eyes, and the deaf that have ears."], [9, "Let all the nations be gathered together, and let the people be assembled: who among them can declare this, and shew us former things? let them bring forth their witnesses, that they may be justified: or let them hear, and say, It is truth."], [10, "Ye are my witnesses, saith the LORD, and my servant whom I have chosen: that ye may know and believe me, and understand that I am he: before me there was no God formed, neither shall there be after me."], [11, "I, even I, am the LORD; and beside me there is no saviour."], [12, "I have declared, and have saved, and I have shewed, when there was no strange god among you: therefore ye are my witnesses, saith the LORD, that I am God."], [13, "Yea, before the day was I am he; and there is none that can deliver out of my hand: I will work, and who shall let it?"], [14, "Thus saith the LORD, your redeemer, the Holy One of Israel; For your sake I have sent to Babylon, and have brought down all their nobles, and the Chaldeans, whose cry is in the ships."], [15, "I am the LORD, your Holy One, the creator of Israel, your King."], [16, "Thus saith the LORD, which maketh a way in the sea, and a path in the mighty waters;"], [17, "Which bringeth forth the chariot and horse, the army and the power; they shall lie down together, they shall not rise: they are extinct, they are quenched as tow."], [18, "Remember ye not the former things, neither consider the things of old."], [19, "Behold, I will do a new thing; now it shall spring forth; shall ye not know it? I will even make a way in the wilderness, and rivers in the desert."], [20, "The beast of the field shall honour me, the dragons and the owls: because I give waters in the wilderness, and rivers in the desert, to give drink to my people, my chosen."], [21, "This people have I formed for myself; they shall shew forth my praise."], [22, "But thou hast not called upon me, O Jacob; but thou hast been weary of me, O Israel."], [23, "Thou hast not brought me the small cattle of thy burnt offerings; neither hast thou honoured me with thy sacrifices. I have not caused thee to serve with an offering, nor wearied thee with incense."], [24, "Thou hast bought me no sweet cane with money, neither hast thou filled me with the fat of thy sacrifices: but thou hast made me to serve with thy sins, thou hast wearied me with thine iniquities."], [25, "I, even I, am he that blotteth out thy transgressions for mine own sake, and will not remember thy sins."], [26, "Put me in remembrance: let us plead together: declare thou, that thou mayest be justified."], [27, "Thy first father hath sinned, and thy teachers have transgressed against me."], [28, "Therefore I have profaned the princes of the sanctuary, and have given Jacob to the curse, and Israel to reproaches."]], "Romans 3": [[1, "What advantage then hath the Jew? or what profit is there of circumcision?"], [2, "Much every way: chiefly, because that unto them were committed the oracles of God."], [3, "For what if some did not believe? shall their unbelief make the faith of God without effect?"], [4, "God forbid: yea, let God be true, but every man a liar; as it is written, That thou mightest be justified in thy sayings, and mightest overcome when thou art judged."], [5, "But if our unrighteousness commend the righteousness of God, what shall we say? Is God unrighteous who taketh vengeance? (I speak as a man)"], [6, "God forbid: for then how shall God judge the world?"], [7, "For if the truth of God hath more abounded through my lie unto his glory; why yet am I also judged as a sinner?"], [8, "And not rather, (as we be slanderously reported, and as some affirm that we say,) Let us do evil, that good may come? whose damnation is just."], [9, "What then? are we better than they? No, in no wise: for we have before proved both Jews and Gentiles, that they are all under sin;"], [10, "As it is written, There is none righteous, no, not one:"], [11, "There is none that understandeth, there is none that seeketh after God."], [12, "They are all gone out of the way, they are together become unprofitable; there is none that doeth good, no, not one."], [13, "Their throat is an open sepulchre; with their tongues they have used deceit; the poison of asps is under their lips:"], [14, "Whose mouth is full of cursing and bitterness:"], [15, "Their feet are swift to shed blood:"], [16, "Destruction and misery are in their ways:"], [17, "And the way of peace have they not known:"], [18, "There is no fear of God before their eyes."], [19, "Now we know that what things soever the law saith, it saith to them who are under the law: that every mouth may be stopped, and all the world may become guilty before God."], [20, "Therefore by the deeds of the law there shall no flesh be justified in his sight: for by the law is the knowledge of sin."], [21, "But now the righteousness of God without the law is manifested, being witnessed by the law and the prophets;"], [22, "Even the righteousness of God which is by faith of Jesus Christ unto all and upon all them that believe: for there is no difference:"], [23, "For all have sinned, and come short of the glory of God;"], [24, "Being justified freely by his grace through the redemption that is in Christ Jesus:"], [25, "Whom God hath set forth to be a propitiation through faith in his blood, to declare his righteousness for the remission of sins that are past, through the forbearance of God;"], [26, "To declare, I say, at this time his righteousness: that he might be just, and the justifier of him which believeth in Jesus."], [27, "Where is boasting then? It is excluded. By what law? of works? Nay: but by the law of faith."], [28, "Therefore we conclude that a man is justified by faith without the deeds of the law."], [29, "Is he the God of the Jews only? is he not also of the Gentiles? Yes, of the Gentiles also:"], [30, "Seeing it is one God, which shall justify the circumcision by faith, and uncircumcision through faith."], [31, "Do we then make void the law through faith? God forbid: yea, we establish the law."]], "Romans 5": [[1, "Therefore being justified by faith, we have peace with God through our Lord Jesus Christ:"], [2, "By whom also we have access by faith into this grace wherein we stand, and rejoice in hope of the glory of God."], [3, "And not only so, but we glory in tribulations also: knowing that tribulation worketh patience;"], [4, "And patience, experience; and experience, hope:"], [5, "And hope maketh not ashamed; because the love of God is shed abroad in our hearts by the Holy Ghost which is given unto us."], [6, "For when we were yet without strength, in due time Christ died for the ungodly."], [7, "For scarcely for a righteous man will one die: yet peradventure for a good man some would even dare to die."], [8, "But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us."], [9, "Much more then, being now justified by his blood, we shall be saved from wrath through him."], [10, "For if, when we were enemies, we were reconciled to God by the death of his Son, much more, being reconciled, we shall be saved by his life."], [11, "And not only so, but we also joy in God through our Lord Jesus Christ, by whom we have now received the atonement."], [12, "Wherefore, as by one man sin entered into the world, and death by sin; and so death passed upon all men, for that all have sinned:"], [13, "(For until the law sin was in the world: but sin is not imputed when there is no law."], [14, "Nevertheless death reigned from Adam to Moses, even over them that had not sinned after the similitude of Adam’s transgression, who is the figure of him that was to come."], [15, "But not as the offence, so also is the free gift. For if through the offence of one many be dead, much more the grace of God, and the gift by grace, which is by one man, Jesus Christ, hath abounded unto many."], [16, "And not as it was by one that sinned, so is the gift: for the judgment was by one to condemnation, but the free gift is of many offences unto justification."], [17, "For if by one man’s offence death reigned by one; much more they which receive abundance of grace and of the gift of righteousness shall reign in life by one, Jesus Christ.)"], [18, "Therefore as by the offence of one judgment came upon all men to condemnation; even so by the righteousness of one the free gift came upon all men unto justification of life."], [19, "For as by one man’s disobedience many were made sinners, so by the obedience of one shall many be made righteous."], [20, "Moreover the law entered, that the offence might abound. But where sin abounded, grace did much more abound:"], [21, "That as sin hath reigned unto death, even so might grace reign through righteousness unto eternal life by Jesus Christ our Lord."]], "1 Kings 1": [[1, "Now king David was old and stricken in years; and they covered him with clothes, but he gat no heat."], [2, "Wherefore his servants said unto him, Let there be sought for my lord the king a young virgin: and let her stand before the king, and let her cherish him, and let her lie in thy bosom, that my lord the king may get heat."], [3, "So they sought for a fair damsel throughout all the coasts of Israel, and found Abishag a Shunammite, and brought her to the king."], [4, "And the damsel was very fair, and cherished the king, and ministered to him: but the king knew her not."], [5, "Then Adonijah the son of Haggith exalted himself, saying, I will be king: and he prepared him chariots and horsemen, and fifty men to run before him."], [6, "And his father had not displeased him at any time in saying, Why hast thou done so? and he also was a very goodly man; and his mother bare him after Absalom."], [7, "And he conferred with Joab the son of Zeruiah, and with Abiathar the priest: and they following Adonijah helped him."], [8, "But Zadok the priest, and Benaiah the son of Jehoiada, and Nathan the prophet, and Shimei, and Rei, and the mighty men which belonged to David, were not with Adonijah."], [9, "And Adonijah slew sheep and oxen and fat cattle by the stone of Zoheleth, which is by Enrogel, and called all his brethren the king’s sons, and all the men of Judah the king’s servants:"], [10, "But Nathan the prophet, and Benaiah, and the mighty men, and Solomon his brother, he called not."], [11, "Wherefore Nathan spake unto Bathsheba the mother of Solomon, saying, Hast thou not heard that Adonijah the son of Haggith doth reign, and David our lord knoweth it not?"], [12, "Now therefore come, let me, I pray thee, give thee counsel, that thou mayest save thine own life, and the life of thy son Solomon."], [13, "Go and get thee in unto king David, and say unto him, Didst not thou, my lord, O king, swear unto thine handmaid, saying, Assuredly Solomon thy son shall reign after me, and he shall sit upon my throne? why then doth Adonijah reign?"], [14, "Behold, while thou yet talkest there with the king, I also will come in after thee, and confirm thy words."], [15, "And Bathsheba went in unto the king into the chamber: and the king was very old; and Abishag the Shunammite ministered unto the king."], [16, "And Bathsheba bowed, and did obeisance unto the king. And the king said, What wouldest thou?"], [17, "And she said unto him, My lord, thou swarest by the LORD thy God unto thine handmaid, saying, Assuredly Solomon thy son shall reign after me, and he shall sit upon my throne."], [18, "And now, behold, Adonijah reigneth; and now, my lord the king, thou knowest it not:"], [19, "And he hath slain oxen and fat cattle and sheep in abundance, and hath called all the sons of the king, and Abiathar the priest, and Joab the captain of the host: but Solomon thy servant hath he not called."], [20, "And thou, my lord, O king, the eyes of all Israel are upon thee, that thou shouldest tell them who shall sit on the throne of my lord the king after him."], [21, "Otherwise it shall come to pass, when my lord the king shall sleep with his fathers, that I and my son Solomon shall be counted offenders."], [22, "And, lo, while she yet talked with the king, Nathan the prophet also came in."], [23, "And they told the king, saying, Behold Nathan the prophet. And when he was come in before the king, he bowed himself before the king with his face to the ground."], [24, "And Nathan said, My lord, O king, hast thou said, Adonijah shall reign after me, and he shall sit upon my throne?"], [25, "For he is gone down this day, and hath slain oxen and fat cattle and sheep in abundance, and hath called all the king’s sons, and the captains of the host, and Abiathar the priest; and, behold, they eat and drink before him, and say, God save king Adonijah."], [26, "But me, even me thy servant, and Zadok the priest, and Benaiah the son of Jehoiada, and thy servant Solomon, hath he not called."], [27, "Is this thing done by my lord the king, and thou hast not shewed it unto thy servant, who should sit on the throne of my lord the king after him?"], [28, "Then king David answered and said, Call me Bathsheba. And she came into the king’s presence, and stood before the king."], [29, "And the king sware, and said, As the LORD liveth, that hath redeemed my soul out of all distress,"], [30, "Even as I sware unto thee by the LORD God of Israel, saying, Assuredly Solomon thy son shall reign after me, and he shall sit upon my throne in my stead; even so will I certainly do this day."], [31, "Then Bathsheba bowed with her face to the earth, and did reverence to the king, and said, Let my lord king David live for ever."], [32, "And king David said, Call me Zadok the priest, and Nathan the prophet, and Benaiah the son of Jehoiada. And they came before the king."], [33, "The king also said unto them, Take with you the servants of your lord, and cause Solomon my son to ride upon mine own mule, and bring him down to Gihon:"], [34, "And let Zadok the priest and Nathan the prophet anoint him there king over Israel: and blow ye with the trumpet, and say, God save king Solomon."], [35, "Then ye shall come up after him, that he may come and sit upon my throne; for he shall be king in my stead: and I have appointed him to be ruler over Israel and over Judah."], [36, "And Benaiah the son of Jehoiada answered the king, and said, Amen: the LORD God of my lord the king say so too."], [37, "As the LORD hath been with my lord the king, even so be he with Solomon, and make his throne greater than the throne of my lord king David."], [38, "So Zadok the priest, and Nathan the prophet, and Benaiah the son of Jehoiada, and the Cherethites, and the Pelethites, went down, and caused Solomon to ride upon king David’s mule, and brought him to Gihon."], [39, "And Zadok the priest took an horn of oil out of the tabernacle, and anointed Solomon. And they blew the trumpet; and all the people said, God save king Solomon."], [40, "And all the people came up after him, and the people piped with pipes, and rejoiced with great joy, so that the earth rent with the sound of them."], [41, "And Adonijah and all the guests that were with him heard it as they had made an end of eating. And when Joab heard the sound of the trumpet, he said, Wherefore is this noise of the city being in an uproar?"], [42, "And while he yet spake, behold, Jonathan the son of Abiathar the priest came; and Adonijah said unto him, Come in; for thou art a valiant man, and bringest good tidings."], [43, "And Jonathan answered and said to Adonijah, Verily our lord king David hath made Solomon king."], [44, "And the king hath sent with him Zadok the priest, and Nathan the prophet, and Benaiah the son of Jehoiada, and the Cherethites, and the Pelethites, and they have caused him to ride upon the king’s mule:"], [45, "And Zadok the priest and Nathan the prophet have anointed him king in Gihon: and they are come up from thence rejoicing, so that the city rang again. This is the noise that ye have heard."], [46, "And also Solomon sitteth on the throne of the kingdom."], [47, "And moreover the king’s servants came to bless our lord king David, saying, God make the name of Solomon better than thy name, and make his throne greater than thy throne. And the king bowed himself upon the bed."], [48, "And also thus said the king, Blessed be the LORD God of Israel, which hath given one to sit on my throne this day, mine eyes even seeing it."], [49, "And all the guests that were with Adonijah were afraid, and rose up, and went every man his way."], [50, "And Adonijah feared because of Solomon, and arose, and went, and caught hold on the horns of the altar."], [51, "And it was told Solomon, saying, Behold, Adonijah feareth king Solomon: for, lo, he hath caught hold on the horns of the altar, saying, Let king Solomon swear unto me today that he will not slay his servant with the sword."], [52, "And Solomon said, If he will shew himself a worthy man, there shall not an hair of him fall to the earth: but if wickedness shall be found in him, he shall die."], [53, "So king Solomon sent, and they brought him down from the altar. And he came and bowed himself to king Solomon: and Solomon said unto him, Go to thine house."]], "John 21": [[1, "After these things Jesus shewed himself again to the disciples at the sea of Tiberias; and on this wise shewed he himself."], [2, "There were together Simon Peter, and Thomas called Didymus, and Nathanael of Cana in Galilee, and the sons of Zebedee, and two other of his disciples."], [3, "Simon Peter saith unto them, I go a fishing. They say unto him, We also go with thee. They went forth, and entered into a ship immediately; and that night they caught nothing."], [4, "But when the morning was now come, Jesus stood on the shore: but the disciples knew not that it was Jesus."], [5, "Then Jesus saith unto them, Children, have ye any meat? They answered him, No."], [6, "And he said unto them, Cast the net on the right side of the ship, and ye shall find. They cast therefore, and now they were not able to draw it for the multitude of fishes."], [7, "Therefore that disciple whom Jesus loved saith unto Peter, It is the Lord. Now when Simon Peter heard that it was the Lord, he girt his fisher’s coat unto him, (for he was naked,) and did cast himself into the sea."], [8, "And the other disciples came in a little ship; (for they were not far from land, but as it were two hundred cubits,) dragging the net with fishes."], [9, "As soon then as they were come to land, they saw a fire of coals there, and fish laid thereon, and bread."], [10, "Jesus saith unto them, Bring of the fish which ye have now caught."], [11, "Simon Peter went up, and drew the net to land full of great fishes, an hundred and fifty and three: and for all there were so many, yet was not the net broken."], [12, "Jesus saith unto them, Come and dine. And none of the disciples durst ask him, Who art thou? knowing that it was the Lord."], [13, "Jesus then cometh, and taketh bread, and giveth them, and fish likewise."], [14, "This is now the third time that Jesus shewed himself to his disciples, after that he was risen from the dead."], [15, "So when they had dined, Jesus saith to Simon Peter, Simon, son of Jonas, lovest thou me more than these? He saith unto him, Yea, Lord; thou knowest that I love thee. He saith unto him, Feed my lambs."], [16, "He saith to him again the second time, Simon, son of Jonas, lovest thou me? He saith unto him, Yea, Lord; thou knowest that I love thee. He saith unto him, Feed my sheep."], [17, "He saith unto him the third time, Simon, son of Jonas, lovest thou me? Peter was grieved because he said unto him the third time, Lovest thou me? And he said unto him, Lord, thou knowest all things; thou knowest that I love thee. Jesus saith unto him, Feed my sheep."], [18, "Verily, verily, I say unto thee, When thou wast young, thou girdedst thyself, and walkedst whither thou wouldest: but when thou shalt be old, thou shalt stretch forth thy hands, and another shall gird thee, and carry thee whither thou wouldest not."], [19, "This spake he, signifying by what death he should glorify God. And when he had spoken this, he saith unto him, Follow me."], [20, "Then Peter, turning about, seeth the disciple whom Jesus loved following; which also leaned on his breast at supper, and said, Lord, which is he that betrayeth thee?"], [21, "Peter seeing him saith to Jesus, Lord, and what shall this man do?"], [22, "Jesus saith unto him, If I will that he tarry till I come, what is that to thee? follow thou me."], [23, "Then went this saying abroad among the brethren, that that disciple should not die: yet Jesus said not unto him, He shall not die; but, If I will that he tarry till I come, what is that to thee?"], [24, "This is the disciple which testifieth of these things, and wrote these things: and we know that his testimony is true."], [25, "And there are also many other things which Jesus did, the which, if they should be written every one, I suppose that even the world itself could not contain the books that should be written. Amen."]], "Matthew 6": [[1, "Take heed that ye do not your alms before men, to be seen of them: otherwise ye have no reward of your Father which is in heaven."], [2, "Therefore when thou doest thine alms, do not sound a trumpet before thee, as the hypocrites do in the synagogues and in the streets, that they may have glory of men. Verily I say unto you, They have their reward."], [3, "But when thou doest alms, let not thy left hand know what thy right hand doeth:"], [4, "That thine alms may be in secret: and thy Father which seeth in secret himself shall reward thee openly."], [5, "And when thou prayest, thou shalt not be as the hypocrites are: for they love to pray standing in the synagogues and in the corners of the streets, that they may be seen of men. Verily I say unto you, They have their reward."], [6, "But thou, when thou prayest, enter into thy closet, and when thou hast shut thy door, pray to thy Father which is in secret; and thy Father which seeth in secret shall reward thee openly."], [7, "But when ye pray, use not vain repetitions, as the heathen do: for they think that they shall be heard for their much speaking."], [8, "Be not ye therefore like unto them: for your Father knoweth what things ye have need of, before ye ask him."], [9, "After this manner therefore pray ye: Our Father which art in heaven, Hallowed be thy name."], [10, "Thy kingdom come. Thy will be done in earth, as it is in heaven."], [11, "Give us this day our daily bread."], [12, "And forgive us our debts, as we forgive our debtors."], [13, "And lead us not into temptation, but deliver us from evil: For thine is the kingdom, and the power, and the glory, for ever. Amen."], [14, "For if ye forgive men their trespasses, your heavenly Father will also forgive you:"], [15, "But if ye forgive not men their trespasses, neither will your Father forgive your trespasses."], [16, "Moreover when ye fast, be not, as the hypocrites, of a sad countenance: for they disfigure their faces, that they may appear unto men to fast. Verily I say unto you, They have their reward."], [17, "But thou, when thou fastest, anoint thine head, and wash thy face;"], [18, "That thou appear not unto men to fast, but unto thy Father which is in secret: and thy Father, which seeth in secret, shall reward thee openly."], [19, "Lay not up for yourselves treasures upon earth, where moth and rust doth corrupt, and where thieves break through and steal:"], [20, "But lay up for yourselves treasures in heaven, where neither moth nor rust doth corrupt, and where thieves do not break through nor steal:"], [21, "For where your treasure is, there will your heart be also."], [22, "The light of the body is the eye: if therefore thine eye be single, thy whole body shall be full of light."], [23, "But if thine eye be evil, thy whole body shall be full of darkness. If therefore the light that is in thee be darkness, how great is that darkness!"], [24, "No man can serve two masters: for either he will hate the one, and love the other; or else he will hold to the one, and despise the other. Ye cannot serve God and mammon."], [25, "Therefore I say unto you, Take no thought for your life, what ye shall eat, or what ye shall drink; nor yet for your body, what ye shall put on. Is not the life more than meat, and the body than raiment?"], [26, "Behold the fowls of the air: for they sow not, neither do they reap, nor gather into barns; yet your heavenly Father feedeth them. Are ye not much better than they?"], [27, "Which of you by taking thought can add one cubit unto his stature?"], [28, "And why take ye thought for raiment? Consider the lilies of the field, how they grow; they toil not, neither do they spin:"], [29, "And yet I say unto you, That even Solomon in all his glory was not arrayed like one of these."], [30, "Wherefore, if God so clothe the grass of the field, which to day is, and to morrow is cast into the oven, shall he not much more clothe you, O ye of little faith?"], [31, "Therefore take no thought, saying, What shall we eat? or, What shall we drink? or, Wherewithal shall we be clothed?"], [32, "(For after all these things do the Gentiles seek:) for your heavenly Father knoweth that ye have need of all these things."], [33, "But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you."], [34, "Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof."]], "Revelation 21": [[1, "And I saw a new heaven and a new earth: for the first heaven and the first earth were passed away; and there was no more sea."], [2, "And I John saw the holy city, new Jerusalem, coming down from God out of heaven, prepared as a bride adorned for her husband."], [3, "And I heard a great voice out of heaven saying, Behold, the tabernacle of God is with men, and he will dwell with them, and they shall be his people, and God himself shall be with them, and be their God."], [4, "And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away."], [5, "And he that sat upon the throne said, Behold, I make all things new. And he said unto me, Write: for these words are true and faithful."], [6, "And he said unto me, It is done. I am Alpha and Omega, the beginning and the end. I will give unto him that is athirst of the fountain of the water of life freely."], [7, "He that overcometh shall inherit all things; and I will be his God, and he shall be my son."], [8, "But the fearful, and unbelieving, and the abominable, and murderers, and whoremongers, and sorcerers, and idolaters, and all liars, shall have their part in the lake which burneth with fire and brimstone: which is the second death."], [9, "And there came unto me one of the seven angels which had the seven vials full of the seven last plagues, and talked with me, saying, Come hither, I will shew thee the bride, the Lamb’s wife."], [10, "And he carried me away in the spirit to a great and high mountain, and shewed me that great city, the holy Jerusalem, descending out of heaven from God,"], [11, "Having the glory of God: and her light was like unto a stone most precious, even like a jasper stone, clear as crystal;"], [12, "And had a wall great and high, and had twelve gates, and at the gates twelve angels, and names written thereon, which are the names of the twelve tribes of the children of Israel:"], [13, "On the east three gates; on the north three gates; on the south three gates; and on the west three gates."], [14, "And the wall of the city had twelve foundations, and in them the names of the twelve apostles of the Lamb."], [15, "And he that talked with me had a golden reed to measure the city, and the gates thereof, and the wall thereof."], [16, "And the city lieth foursquare, and the length is as large as the breadth: and he measured the city with the reed, twelve thousand furlongs. The length and the breadth and the height of it are equal."], [17, "And he measured the wall thereof, an hundred and forty and four cubits, according to the measure of a man, that is, of the angel."], [18, "And the building of the wall of it was of jasper: and the city was pure gold, like unto clear glass."], [19, "And the foundations of the wall of the city were garnished with all manner of precious stones. The first foundation was jasper; the second, sapphire; the third, a chalcedony; the fourth, an emerald;"], [20, "The fifth, sardonyx; the sixth, sardius; the seventh, chrysolyte; the eighth, beryl; the ninth, a topaz; the tenth, a chrysoprasus; the eleventh, a jacinth; the twelfth, an amethyst."], [21, "And the twelve gates were twelve pearls: every several gate was of one pearl: and the street of the city was pure gold, as it were transparent glass."], [22, "And I saw no temple therein: for the Lord God Almighty and the Lamb are the temple of it."], [23, "And the city had no need of the sun, neither of the moon, to shine in it: for the glory of God did lighten it, and the Lamb is the light thereof."], [24, "And the nations of them which are saved shall walk in the light of it: and the kings of the earth do bring their glory and honour into it."], [25, "And the gates of it shall not be shut at all by day: for there shall be no night there."], [26, "And they shall bring the glory and honour of the nations into it."], [27, "And there shall in no wise enter into it any thing that defileth, neither whatsoever worketh abomination, or maketh a lie: but they which are written in the Lamb’s book of life."]], "1 Thessalonians 4": [[1, "Furthermore then we beseech you, brethren, and exhort you by the Lord Jesus, that as ye have received of us how ye ought to walk and to please God, so ye would abound more and more."], [2, "For ye know what commandments we gave you by the Lord Jesus."], [3, "For this is the will of God, even your sanctification, that ye should abstain from fornication:"], [4, "That every one of you should know how to possess his vessel in sanctification and honour;"], [5, "Not in the lust of concupiscence, even as the Gentiles which know not God:"], [6, "That no man go beyond and defraud his brother in any matter: because that the Lord is the avenger of all such, as we also have forewarned you and testified."], [7, "For God hath not called us unto uncleanness, but unto holiness."], [8, "He therefore that despiseth, despiseth not man, but God, who hath also given unto us his holy Spirit."], [9, "But as touching brotherly love ye need not that I write unto you: for ye yourselves are taught of God to love one another."], [10, "And indeed ye do it toward all the brethren which are in all Macedonia: but we beseech you, brethren, that ye increase more and more;"], [11, "And that ye study to be quiet, and to do your own business, and to work with your own hands, as we commanded you;"], [12, "That ye may walk honestly toward them that are without, and that ye may have lack of nothing."], [13, "But I would not have you to be ignorant, brethren, concerning them which are asleep, that ye sorrow not, even as others which have no hope."], [14, "For if we believe that Jesus died and rose again, even so them also which sleep in Jesus will God bring with him."], [15, "For this we say unto you by the word of the Lord, that we which are alive and remain unto the coming of the Lord shall not prevent them which are asleep."], [16, "For the Lord himself shall descend from heaven with a shout, with the voice of the archangel, and with the trump of God: and the dead in Christ shall rise first:"], [17, "Then we which are alive and remain shall be caught up together with them in the clouds, to meet the Lord in the air: and so shall we ever be with the Lord."], [18, "Wherefore comfort one another with these words."]]}};
+
+// Quotations from other writings (say: in the deck): their words open like a verse.
+const Q = {};
+
+function refTitle(key){
+  const i = key.lastIndexOf(" ");
+  const book = key.slice(0, i), cv = key.slice(i + 1);
+  if (book === "Jude") return "Jude " + cv.replace(/^1:/, "");
+  return (BOOKS[book] || book) + " " + cv;
+}
+function smallCaps(t){
+  return t.replace(/\bLORD\b/g, '<span class="lord">Lord</span>').replace(/\bGOD\b/g, '<span class="lord">God</span>');
+}
+
+/* ---------- Slides ---------- */
+const slides = Array.from(document.querySelectorAll(".slide"));
+const barSection = document.getElementById("barSection");
+const barCount = document.getElementById("barCount");
+const barProgress = document.getElementById("barProgress");
+let cur = 0;
+
+function go(n){
+  n = Math.max(0, Math.min(slides.length - 1, n));
+  slides[cur].classList.remove("active");
+  cur = n;
+  const s = slides[cur];
+  s.classList.add("active");
+  s.scrollTop = 0;
+  barSection.textContent = s.dataset.section || "";
+  barCount.textContent = (cur + 1) + " / " + slides.length;
+  barProgress.style.width = ((cur + 1) / slides.length * 100) + "%";
+  try { history.replaceState(null, "", "#" + (cur + 1)); } catch(e) {}
+}
+
+document.getElementById("prevBtn").addEventListener("click", () => go(cur - 1));
+document.getElementById("nextBtn").addEventListener("click", () => go(cur + 1));
+
+const verseDlg = document.getElementById("verseDlg");
+const tocDlg = document.getElementById("tocDlg");
+const picDlg = document.getElementById("picDlg");
+function anyOpen(){ return verseDlg.open || tocDlg.open || picDlg.open; }
+document.addEventListener("click", e => {
+  const im = e.target.closest(".pic img");
+  if (!im) return;
+  const big = picDlg.querySelector("img");
+  big.src = im.currentSrc || im.src; big.alt = im.alt;
+  picDlg.showModal();
+});
+picDlg.addEventListener("click", () => picDlg.close());
+
+document.addEventListener("keydown", e => {
+  if (anyOpen()) return;
+  if (["ArrowRight","PageDown"," "].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === "Home") { go(0); }
+  else if (e.key === "End") { go(slides.length - 1); }
+});
+
+let tx = null, ty = null;
+const deck = document.getElementById("deck");
+deck.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+deck.addEventListener("touchend", e => {
+  if (tx === null || anyOpen()) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+  tx = ty = null;
+}, {passive:true});
+
+/* ---------- Verse dialog ---------- */
+const verseBody = document.getElementById("verseBody");
+const verseTitle = document.getElementById("verseTitle");
+
+function openVerse(keys, label){
+  const list = keys.split("|");
+  verseTitle.textContent = label;
+  let html = "";
+  list.forEach(k => {
+    const data = V[k];
+    if (list.length > 1) html += "<h4>" + refTitle(k) + "</h4>";
+    if (!data) { html += "<p>Passage not loaded.</p>"; return; }
+    html += "<p>" + data.map(([n, t]) => smallCaps(t)).join(" ") + "</p>";
+  });
+  verseBody.innerHTML = html;
+  verseDlg.showModal();
+  verseBody.scrollTop = 0;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".ref");
+  if (b && b.tagName === "A") return;   // a link to a lesson in the app, not a verse
+  if (b && b.dataset.q) {
+    const q = Q[b.dataset.q];
+    verseTitle.textContent = q ? q.t : b.textContent.trim();
+    verseBody.innerHTML = q ? q.h : "<p>Not loaded.</p>";
+    verseDlg.showModal();
+    verseBody.scrollTop = 0;
+    return;
+  }
+  if (b) {
+    const keys = b.dataset.v;
+    const label = b.dataset.label || (keys.includes("|") ? b.textContent.trim() : refTitle(keys));
+    openVerse(keys, label);
+    return;
+  }
+  if (e.target.matches("[data-close]")) e.target.closest("dialog").close();
+});
+[verseDlg, tocDlg].forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+
+/* ---------- Contents ---------- */
+const tocList = document.getElementById("tocList");
+(function buildToc(){
+  let html = "", lastSec = "";
+  slides.forEach((s, i) => {
+    if (s.dataset.section !== lastSec) {
+      lastSec = s.dataset.section;
+      html += '<li class="sec">' + lastSec + "</li>";
+    }
+    html += '<li><button data-go="' + i + '"><span>' + (i + 1) + "</span>" + s.dataset.title + "</button></li>";
+  });
+  tocList.innerHTML = html;
+})();
+document.getElementById("tocBtn").addEventListener("click", () => {
+  tocList.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(Number(b.dataset.go) === cur)));
+  tocDlg.showModal();
+});
+tocList.addEventListener("click", e => {
+  const b = e.target.closest("[data-go]");
+  if (b) { tocDlg.close(); go(Number(b.dataset.go)); }
+});
+
+/* ---------- Start ---------- */
+const start = parseInt((location.hash || "").replace("#", ""), 10);
+go(Number.isFinite(start) ? start - 1 : 0);
+</script>
+</body>
+</html>
