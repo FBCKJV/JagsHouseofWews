@@ -1,6 +1,6 @@
 # Teachings not filed under a topic yet
 
-31 posts chain verses from several books to build a point but aren't in `review/topics.json` yet. Add each under `"posts"` with its topics, theme, title and summary (or `"teaching": false` to leave it out), then rerun `python3 tools/clean_studies.py`.
+32 posts chain verses from several books to build a point but aren't in `review/topics.json` yet. Add each under `"posts"` with its topics, theme, title and summary (or `"teaching": false` to leave it out), then rerun `python3 tools/clean_studies.py`.
 
 Regenerated on every run; don't edit it.
 
@@ -66,3 +66,5 @@ Regenerated on every run; don't edit it.
   > Psalm 71 finds the psalmist near the end of his life, reflecting on the truth that God has redeemed him, and the promises that have been given to save
 - `added-drive-psalms-72` · 2026-12-13 · Psalms 72 · 1 Corinthians 15:24–28, Hebrews 2:8–9, Matthew 2:1–10, Genesis 15:18
   > Psalm 72, is A Psalm for Solomon, the prayer for his son by David, dripping with prophecies of Christ, the hope the King had for his heir, reflecting 
+- `added-drive-psalms-73` · 2026-12-15 · Psalms 73 · 1 Chronicles 15:14–19, 2 Chronicles 29:30, Matthew 18:5–6
+  > Psalm 73, A Psalm of Asaph, begins the third part of the book of Psalms. Organized into five sections. The first 41 are traditionally seen as David's 
