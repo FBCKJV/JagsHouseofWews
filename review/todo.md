@@ -19,6 +19,7 @@ Taking a break here. Next time, in this order:
 - [x] **Psalm 71** added from Telegram (8–9 Dec 2026, posts 18151–18158), with its Drive doc (v2.65). Deck: Psalms 70–71 (v2.66).
 - [x] **Psalm 72** added from Telegram (13 Dec 2026, posts 18159–18162), with its Drive doc (v2.67); the 2024 one-off study stays as a second tab. Deck: Psalms 72–73 (v2.69).
 - [x] **Psalm 73** added from Telegram (15 Dec 2026, posts 18169–18172), with its Drive doc (v2.68). Deck: Psalms 72–73 (v2.69).
+- [x] **Psalm 74** added from Telegram (16–17 Dec 2026, posts 18173–18175 and 18177), with its Drive doc (v2.70). Its deck waits for the next group.
 - [x] **Love Your Enemies: quotes from Pastor Jack Hyles** (the author's doc in the Baptist history folder), a deck on the From other preachers shelf (9 Dec 2026, v2.64).
 - [ ] **Psalm 103**: a deck from its older one-off study, if wanted (offered, not yet asked for). Psalm 72 now has its series study.
 - [ ] **Chapter panel on Romans**, last.

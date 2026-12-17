@@ -1,6 +1,6 @@
 # Teachings not filed under a topic yet
 
-32 posts chain verses from several books to build a point but aren't in `review/topics.json` yet. Add each under `"posts"` with its topics, theme, title and summary (or `"teaching": false` to leave it out), then rerun `python3 tools/clean_studies.py`.
+33 posts chain verses from several books to build a point but aren't in `review/topics.json` yet. Add each under `"posts"` with its topics, theme, title and summary (or `"teaching": false` to leave it out), then rerun `python3 tools/clean_studies.py`.
 
 Regenerated on every run; don't edit it.
 
@@ -68,3 +68,5 @@ Regenerated on every run; don't edit it.
   > Psalm 72, is A Psalm for Solomon, the prayer for his son by David, dripping with prophecies of Christ, the hope the King had for his heir, reflecting 
 - `added-drive-psalms-73` · 2026-12-15 · Psalms 73 · 1 Chronicles 15:14–19, 2 Chronicles 29:30, Matthew 18:5–6
   > Psalm 73, A Psalm of Asaph, begins the third part of the book of Psalms. Organized into five sections. The first 41 are traditionally seen as David's 
+- `added-drive-psalms-74` · 2026-12-17 · Psalms 74 · 1 Samuel 4:1–2, 1 Samuel 4:3–4, Psalm 78:58–64, Genesis 49:8–10
+  > Psalm 74 is another Psalm of Asaph, the Levite musician, called a seer and said to use his talents for prophesying. Here, he writes a song of lament a
