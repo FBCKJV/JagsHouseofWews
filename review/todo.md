@@ -9,7 +9,7 @@ Taking a break here. Next time, in this order:
 
 - [ ] **Genesis 26**: the author writes the study (none was ever posted), then its deck; then decks for Genesis 27 on,
   in the Genesis class pattern.
-- [ ] **New Psalms decks** as the daily studies come in (the decks run through Psalm 71; next group from Psalm 72).
+- [ ] **New Psalms decks** as the daily studies come in (the decks run through Psalm 73; next group from Psalm 74).
 - [x] **Psalms 64 and 65** added from Telegram (18 and 20 Nov 2026), with Drive docs and the Psalms 64–65 deck (v2.56).
 - [x] **Psalm 66** added from Telegram (23 Nov 2026), with its Drive doc (v2.59).
 - [x] **Psalms 67 and 68** added from Telegram (24 Nov and 30 Nov–1 Dec 2026) (v2.60).
@@ -17,8 +17,8 @@ Taking a break here. Next time, in this order:
 - [x] **Psalms 66–67 and 68–69 decks** made (4 Dec 2026, v2.62).
 - [x] **Psalm 70** added from Telegram (6 Dec 2026), saved to Drive with Psalm 69 (v2.63). Deck: Psalms 70–71 (v2.66).
 - [x] **Psalm 71** added from Telegram (8–9 Dec 2026, posts 18151–18158), with its Drive doc (v2.65). Deck: Psalms 70–71 (v2.66).
-- [x] **Psalm 72** added from Telegram (13 Dec 2026, posts 18159–18162), with its Drive doc (v2.67); the 2024 one-off study stays as a second tab. Its deck waits for the next group.
-- [x] **Psalm 73** added from Telegram (15 Dec 2026, posts 18169–18172), with its Drive doc (v2.68). Its deck waits for the next group.
+- [x] **Psalm 72** added from Telegram (13 Dec 2026, posts 18159–18162), with its Drive doc (v2.67); the 2024 one-off study stays as a second tab. Deck: Psalms 72–73 (v2.69).
+- [x] **Psalm 73** added from Telegram (15 Dec 2026, posts 18169–18172), with its Drive doc (v2.68). Deck: Psalms 72–73 (v2.69).
 - [x] **Love Your Enemies: quotes from Pastor Jack Hyles** (the author's doc in the Baptist history folder), a deck on the From other preachers shelf (9 Dec 2026, v2.64).
 - [ ] **Psalm 103**: a deck from its older one-off study, if wanted (offered, not yet asked for). Psalm 72 now has its series study.
 - [ ] **Chapter panel on Romans**, last.

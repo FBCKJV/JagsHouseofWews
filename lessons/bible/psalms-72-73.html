@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Psalms 72–73: Give the King Thy Judgments, and It Is Good to Draw Near to God</title>
+<script src="../deck-extras.js"></script>
+<meta name="description" content="Psalms 72 and 73 in the King James Bible: a Psalm for Solomon and the Son of David&#x27;s eternal reign, all things put under him, the kings of Sheba and Seba and the wise men from the east, Daniel&#x27;s seventy weeks and the Star out of Jacob; then Asaph envious at the prosperity of the wicked, until I went into the sanctuary of God, and it is good for me to draw near to God, from the Psalms series studies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --ink:#130f0a;
+  --ink-2:#1d1710;
+  --vellum:#ecdfc2;
+  --vellum-dim:#b9a985;
+  --gold:#c9a24b;
+  --gold-bright:#e6c676;
+  --crimson:#9b2226;
+  --lapis:#5b7fbf;
+  --lapis-text:#a9c1ea;
+  --rule:rgba(201,162,75,.38);
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --initial:"Cinzel Decorative", "Cinzel", Georgia, serif;
+  --body:"Cormorant Garamond", "Garamond", "Georgia", serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:radial-gradient(ellipse at 50% 35%, #2a1f13 0%, var(--ink) 62%, #0a0805 100%);
+  color:var(--vellum);
+  font-family:var(--body);
+  font-size:clamp(1.12rem, 1.55vw, 1.5rem);
+  line-height:1.5;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:2px}
+
+/* ---------- Slides ---------- */
+.deck{position:fixed;inset:0}
+.slide{
+  position:absolute;inset:0;
+  display:none;flex-direction:column;
+  overflow-y:auto;overflow-x:hidden;
+  padding:calc(env(safe-area-inset-top,0px) + 3vh) 4vw calc(env(safe-area-inset-bottom,0px) + 5.25rem);
+}
+.slide.active{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide.active{animation:none}}
+
+/* A centered, measured column keeps widescreen slides balanced */
+.page{
+  margin:auto;width:100%;max-width:980px;position:relative;
+  padding:clamp(1.4rem,3.2vw,3rem) clamp(1.2rem,3.6vw,3.4rem);
+  border:1px solid var(--rule);
+  outline:1px solid var(--rule);outline-offset:7px;
+  background:linear-gradient(180deg, rgba(39,30,20,.55), rgba(19,15,10,.35));
+}
+.page.wide{max-width:1240px}
+.page::before,.page::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--gold)}
+.page::before{top:-9px;left:-9px;border-right:none;border-bottom:none}
+.page::after{bottom:-9px;right:-9px;border-left:none;border-top:none}
+
+h1,h2,h3{font-family:var(--display);font-weight:600;color:var(--gold-bright);margin:0}
+h2{font-size:clamp(1.55rem,3vw,2.5rem);line-height:1.15;letter-spacing:.02em;margin-bottom:1.2rem;text-align:center}
+h2::after{content:"✦";display:block;font-size:.45em;color:var(--gold);margin-top:.45rem;letter-spacing:0}
+h3{font-size:clamp(1.02rem,1.55vw,1.3rem);letter-spacing:.03em;margin-bottom:.5rem}
+p{margin:0 0 .85rem}
+.sub{color:var(--vellum-dim);font-style:italic}
+.center{text-align:center}
+.rule{height:1px;background:var(--rule);border:0;margin:1.2rem 0}
+.fleuron{display:block;text-align:center;color:var(--gold);font-size:1.2rem;margin:.6rem 0;letter-spacing:.6em}
+
+.lead{display:flow-root}
+/* Illuminated initial */
+.lead::first-letter{
+  font-family:var(--initial);float:left;
+  font-size:3.4em;line-height:.85;
+  padding:.12em .14em .06em;margin:.06em .16em 0 0;
+  color:var(--gold-bright);background:var(--crimson);
+  border:2px solid var(--gold);
+}
+
+/* Scripture */
+blockquote{margin:0 0 1rem;padding:.2rem 0 .2rem 1.1rem;border-left:3px solid var(--crimson);font-style:italic}
+blockquote cite{display:block;font-style:normal;font-family:var(--display);font-size:.7em;color:var(--gold);margin-top:.35rem;letter-spacing:.06em}
+.big-verse{font-size:1.3em;line-height:1.4}
+.lord{font-variant:small-caps;letter-spacing:.04em}
+.scripture{font-size:.98em;line-height:1.75}
+.scripture sup{font-family:var(--display);font-size:.55em;color:var(--gold);margin:0 .2em 0 .35em}
+mark.w{border-bottom:0}
+.kicker{font-family:var(--display);font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:center;margin:0 0 .2rem}
+.vps{margin:.6rem 0 .4rem;clear:both}
+@media (min-width:980px){.vps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}.vps .vp{margin:0}}
+.vp{margin:0 0 .8rem;padding:.7rem 1.1rem;border:1px solid var(--rule);border-left:4px solid var(--gold);background:rgba(19,15,10,.55)}
+.vp h3{margin:0 0 .25rem}
+.vp blockquote{margin:.2rem 0 .5rem;padding-left:0;border-left:0}
+.vp p:last-child{margin-bottom:0}
+.vp.lit{border-left-color:var(--crimson)}
+.vp.rev{border-left:6px double var(--gold);background:rgba(201,162,75,.10)}
+.par{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:.8rem 0;border:1px solid var(--rule)}
+.par>div{padding:.55rem .8rem;border-bottom:1px solid var(--rule);line-height:1.45}
+.par>div:nth-child(odd){border-right:1px solid var(--rule)}
+.par .h{font-family:var(--display);color:var(--gold-bright);background:rgba(201,162,75,.10)}
+.par .h small{display:block;font-family:inherit;font-size:.7em;color:var(--vellum-dim);letter-spacing:.04em}
+.par .ref{margin-right:.6rem}
+.par .same{color:var(--vellum-dim)}
+.par .add{font-style:italic;color:var(--vellum-dim)}
+.xr{list-style:none;margin:.8rem 0;padding:0}
+.xr li{padding:.55rem 0;border-top:1px solid var(--rule)}
+.xr li:last-child{border-bottom:1px solid var(--rule)}
+.xr li .ref{display:inline-block;margin-right:.9rem}
+.grp{padding:.55rem 0;border-top:1px solid var(--rule)}
+.grp h3{margin:0;color:var(--gold-bright)}
+.grp span{display:block;color:var(--vellum-dim);font-style:italic;margin:.1rem 0 .3rem}
+.grp .chips .ref{margin-right:.7rem}
+.tbl{clear:both;overflow-x:auto;margin:.8rem 0}
+.tbl table{border-collapse:collapse;width:100%}
+.tbl th,.tbl td{border:1px solid var(--rule);padding:.5rem .7rem;text-align:left;vertical-align:top;line-height:1.45}
+.tbl th{font-family:var(--display);color:var(--gold-bright);background:rgba(201,162,75,.10);font-weight:400}
+@media (max-width:520px){.tbl th,.tbl td{padding:.4rem .45rem;font-size:.92em}}
+.pic{margin:1rem 0;text-align:center}
+.pic img{max-width:100%;height:auto;border:1px solid var(--rule)}
+.title-page .pic{margin:.6rem 0 0}.title-page .pic img{max-height:30vh;width:auto}
+/* On a computer, TV or projector a picture never runs past the screen; tap it to see it full size */
+@media (min-width:700px) and (min-height:480px){.pic img{max-height:calc(100vh - 19rem);width:auto}}
+.pic img{cursor:zoom-in}
+/* A chart with numbered dots: each dot opens its verses; the key below lists the same */
+.pw{position:relative;display:inline-block;max-width:100%;line-height:0}
+.pw .spot{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;min-width:16px;padding:0;margin:0;border:2px solid var(--gold-bright);border-radius:50%;
+  background:transparent;color:transparent;font-size:0;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.pw .spot:hover,.pw .spot:focus-visible{background:rgba(230,198,118,.35);box-shadow:0 0 0 4px var(--gold-bright)}
+.spotkey{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.1rem;margin:.2rem 0 .6rem}
+.spotkey .ref{white-space:normal;text-align:left}
+@media (min-width:900px) and (min-aspect-ratio:4/3){
+  .chartwrap.side{display:grid;grid-template-columns:auto minmax(14rem,34%);align-items:center;gap:1.4rem}
+  .chartwrap.side .pic{margin:0}
+  .chartwrap.side .spotkey{flex-direction:column;align-items:flex-start;gap:.55rem;margin:0}}
+.spotkey .ref b{display:inline-block;min-width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;background:var(--crimson);color:#fff;font-size:.85em;margin-right:.25em}
+#picDlg{width:auto;max-width:98vw;max-height:98vh;padding:0;background:#000;border:0;outline:0}
+#picDlg img{display:block;max-width:98vw;max-height:98vh;width:auto;height:auto;cursor:zoom-out}
+.pic figcaption{font-size:.85em;color:var(--vellum-dim);font-style:italic;margin-top:.3rem}
+.take{margin:1.1rem 0 0;padding-top:.8rem;border-top:3px double var(--rule);font-style:italic;text-align:center}
+mark{background:none;color:var(--gold-bright);font-weight:600;border-bottom:2px solid var(--crimson);padding:0 .05em}
+
+/* Reference chips */
+.ref{
+  background:none;border:none;padding:0 .05em;margin:0;cursor:pointer;
+  font-family:var(--display);font-size:.72em;letter-spacing:.05em;
+  color:var(--gold);border-bottom:1px dotted var(--gold);white-space:nowrap;font-style:normal;
+}
+.ref.lesson-link{text-decoration:none;font-size:.8em;white-space:normal;display:inline-block;max-width:100%;text-align:left}
+.ref:hover{color:var(--gold-bright);border-bottom-style:solid}
+.refs{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:.4rem 0 1rem}
+.refs.center{justify-content:center}
+
+/* Layout helpers */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.5vw,2rem)}
+.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+@media (max-width:820px){.cols,.cols-3{grid-template-columns:1fr}}
+
+.panel{padding:1rem 1.2rem;border:1px solid var(--rule);background:rgba(19,15,10,.55)}
+.panel.believers{border-left:4px solid var(--gold)}
+.panel.angels{border-left:4px solid var(--lapis)}
+.panel.angels h3{color:var(--lapis-text)}
+.panel.cain{border-left:4px solid var(--crimson)}
+.panel p:last-child,.panel ul:last-child{margin-bottom:0}
+
+ul.marks{list-style:none;padding:0;margin:0 0 1rem}
+ul.marks li{position:relative;padding-left:1.4rem;margin-bottom:.55rem}
+ul.marks li::before{content:"✦";position:absolute;left:0;top:.05em;color:var(--gold);font-size:.8em}
+.angels ul.marks li::before{color:var(--lapis)}
+
+.callout{margin-top:1rem;padding:.9rem 1.2rem;border:1px solid var(--gold);background:rgba(155,34,38,.16)}
+.callout p:last-child{margin-bottom:0}
+.callout.honest{border-color:var(--lapis);background:rgba(44,63,99,.25)}
+
+/* Two views, named */
+.view-name{font-family:var(--display);font-weight:600;letter-spacing:.03em}
+.view-name.b{color:var(--gold-bright)}
+.view-name.a{color:var(--lapis-text)}
+
+/* Title slide */
+.title-page{text-align:center;padding-top:clamp(2rem,6vh,4rem);padding-bottom:clamp(2rem,6vh,4rem)}
+.title-page .overline{font-family:var(--display);color:var(--gold);letter-spacing:.32em;font-size:.8em;margin-bottom:1rem}
+.title-page h1{font-family:var(--initial);font-size:clamp(2.4rem,min(8vw,10vh),6.2rem);line-height:1;color:var(--gold-bright);text-shadow:0 2px 0 #5a1013, 0 0 28px rgba(201,162,75,.25)}
+.title-page .sub{max-width:40ch;margin:1.2rem auto 1.4rem;font-size:1.15em}
+.hint{color:var(--vellum-dim);font-size:.8em;margin-top:1.6rem}
+
+/* Lineage */
+.lineage{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.35rem .3rem;margin:1rem 0 1.2rem;font-family:var(--display);font-size:.88em}
+.lineage span{padding:.25rem .55rem;border:1px solid var(--rule);background:rgba(19,15,10,.6)}
+.lineage span.key{border-color:var(--gold);color:var(--gold-bright)}
+.lineage i{color:var(--gold);font-style:normal}
+
+/* Two-line comparison table */
+.duo{width:100%;border-collapse:collapse;margin:.6rem 0 1rem}
+.duo th{font-family:var(--display);font-weight:600;font-size:.82em;letter-spacing:.06em;text-align:left;padding:.6rem .8rem;border-bottom:2px solid var(--rule)}
+.duo th.c{color:#e07a7d}.duo th.s{color:var(--gold-bright)}
+.duo td{vertical-align:top;padding:.75rem .8rem;border-bottom:1px solid var(--rule)}
+.duo td.name{font-family:var(--display);color:var(--gold);white-space:nowrap}
+
+/* Sequences */
+ol.order{list-style:none;counter-reset:step;padding:0;margin:.4rem 0 1rem;position:relative}
+ol.order::before{content:"";position:absolute;left:1.05rem;top:.6rem;bottom:.6rem;width:2px;background:linear-gradient(var(--gold),var(--crimson))}
+ol.order li{counter-increment:step;position:relative;padding:0 0 .95rem 3.2rem}
+ol.order li::before{
+  content:counter(step,upper-roman);position:absolute;left:0;top:0;
+  width:2.15rem;height:2.15rem;display:grid;place-items:center;
+  font-family:var(--display);font-size:.7em;font-weight:700;
+  background:var(--ink);border:2px solid var(--gold);color:var(--gold-bright);border-radius:50%;
+}
+ol.order li strong{font-family:var(--display);font-weight:600;color:var(--gold-bright);font-size:.86em;letter-spacing:.03em;display:block}
+ol.order li.verdict::before{background:var(--crimson)}
+ol.order li.focus{background:rgba(155,34,38,.16);border:1px solid var(--gold);padding:.7rem .9rem .7rem 3.6rem;margin:0 0 .95rem -.4rem}
+ol.order li.focus::before{left:.4rem;top:.7rem}
+
+/* Tally */
+.gen6{display:grid;grid-template-columns:1fr 210px;gap:2rem}
+.tally{display:grid;gap:.9rem;align-content:start}
+.tally div{padding:1rem 1.1rem;border:1px solid var(--gold);text-align:center;background:rgba(19,15,10,.6)}
+.tally .n{display:block;font-family:var(--initial);font-size:2.6em;line-height:1;color:var(--gold-bright)}
+.tally .none .n{color:var(--lapis)}
+.tally .lbl{font-family:var(--display);font-size:.72em;letter-spacing:.06em;color:var(--vellum-dim)}
+@media (max-width:820px){.gen6{grid-template-columns:1fr}.tally{grid-template-columns:1fr 1fr}}
+
+/* Proof-text chart */
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4rem;font-size:.8em;color:var(--vellum-dim);margin-bottom:.8rem}
+.legend b{display:inline-block;width:.9rem;height:.9rem;vertical-align:-.1rem;margin-right:.4rem}
+.chart{width:100%;border-collapse:collapse;font-size:.78em;line-height:1.42}
+.chart th{position:sticky;top:0;z-index:1;background:var(--ink-2);font-family:var(--display);font-weight:600;font-size:.86em;letter-spacing:.05em;text-align:left;padding:.65rem .75rem;border-bottom:2px solid var(--gold)}
+.chart th.t{color:var(--vellum)}
+.chart th.angels{color:var(--lapis-text);border-bottom-color:var(--lapis)}
+.chart th.believers{color:var(--gold-bright)}
+.chart td{vertical-align:top;padding:.7rem .75rem;border-bottom:1px solid var(--rule)}
+.chart td.t{width:15%}
+.chart td.angels{width:32%;background:rgba(44,63,99,.18)}
+.chart td.believers{background:rgba(201,162,75,.06)}
+.chart td.t .ref{font-size:.95em;display:inline-block;margin-bottom:.25rem}
+.chart .ref{font-size:.85em}
+.tag{display:inline-block;font-family:var(--display);font-size:.62em;letter-spacing:.06em;padding:.12rem .4rem;border:1px solid var(--lapis);color:var(--lapis-text);margin-top:.2rem}
+.chart tr.strong td.t{box-shadow:inset 3px 0 0 var(--lapis)}
+@media (max-width:760px){
+  .chart,.chart thead,.chart tbody,.chart tr,.chart td{display:block;width:auto!important}
+  .chart thead{display:none}
+  .chart tr{border:1px solid var(--rule);margin-bottom:1rem}
+  .chart td{border-bottom:none}
+  .chart td.angels::before,.chart td.believers::before{display:block;font-family:var(--display);font-size:.78em;letter-spacing:.05em;margin-bottom:.25rem}
+  .chart td.angels::before{content:"Sons are angels";color:var(--lapis-text)}
+  .chart td.believers::before{content:"Sons are believers";color:var(--gold-bright)}
+}
+
+/* Footer */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:5;
+  display:flex;align-items:center;gap:1rem;
+  padding:.55rem 4vw calc(env(safe-area-inset-bottom,0px) + .55rem);
+  background:linear-gradient(0deg, rgba(10,8,5,.97), rgba(10,8,5,.82));
+  border-top:1px solid var(--rule);
+  font-family:var(--display);font-size:.72rem;letter-spacing:.06em;color:var(--vellum-dim);
+}
+.bar .section{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--gold)}
+.bar .progress{flex:2;height:2px;background:rgba(201,162,75,.18);position:relative}
+.bar .progress span{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transition:width .3s}
+.bar .count{white-space:nowrap}
+.bar .nav{display:flex;gap:.4rem}
+.bar .nav button{background:var(--ink-2);border:1px solid var(--rule);cursor:pointer;padding:.4rem .75rem;font-family:var(--display);font-size:.72rem;letter-spacing:.06em;color:var(--vellum)}
+.bar .nav button:hover{border-color:var(--gold);color:var(--gold-bright)}
+@media (max-width:620px){.bar .progress{display:none}}
+
+/* Dialogs */
+dialog{border:1px solid var(--gold);outline:1px solid var(--rule);outline-offset:5px;background:var(--ink-2);color:var(--vellum);width:min(680px,92vw);max-height:84vh;padding:0}
+dialog::backdrop{background:rgba(5,4,2,.78)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.2rem;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--ink-2)}
+.dlg-head h3{margin:0}
+.dlg-close{background:none;border:1px solid var(--rule);cursor:pointer;padding:.2rem .6rem;font-family:var(--display);font-size:.75rem}
+.dlg-body{padding:1rem 1.3rem 1.3rem;overflow-y:auto;max-height:calc(84vh - 4rem)}
+.dlg-body h4{font-family:var(--display);font-weight:600;color:var(--gold);font-size:.95rem;letter-spacing:.05em;margin:1rem 0 .4rem}
+.dlg-body h4:first-child{margin-top:0}
+.dlg-body p{font-size:1.15rem;line-height:1.6}
+.dlg-body .say-cite{font-size:.85rem;font-style:italic;color:var(--vellum-dim);border-top:1px solid var(--rule);padding-top:.6rem;margin-top:1rem}
+.ref.say{border-bottom-style:dashed}
+.ref.say::before{content:"\201C";margin-right:.15em}
+.dlg-body sup{font-family:var(--display);font-size:.6em;color:var(--gold);margin-right:.25em}
+.toc-list{list-style:none;padding:0;margin:0}
+.toc-list li{border-bottom:1px solid rgba(201,162,75,.15)}
+.toc-list .sec{font-family:var(--display);font-size:.68rem;letter-spacing:.08em;color:#e07a7d;padding:.8rem 0 .2rem;border:none}
+.toc-list button{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:.5rem .2rem;font-size:1.08rem}
+.toc-list button:hover,.toc-list button[aria-current="true"]{color:var(--gold-bright)}
+.toc-list button span{font-family:var(--display);font-size:.7rem;color:var(--gold);display:inline-block;width:2.2rem}
+
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin:1rem 0}
+.dims div{padding:.9rem;border:1px solid var(--gold);text-align:center;background:rgba(19,15,10,.6)}
+.dims .n{display:block;font-family:var(--initial);font-size:2em;line-height:1.1;color:var(--gold-bright)}
+.dims .lbl{font-family:var(--display);font-size:.7em;letter-spacing:.06em;color:var(--vellum-dim)}
+.ifs .panel h3{font-size:1em}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1rem 0}
+.timeline div{padding:.8rem;border:1px solid var(--rule);background:rgba(19,15,10,.6);text-align:center}
+.timeline .n{display:block;font-family:var(--display);font-weight:700;font-size:1.25em;color:var(--gold-bright)}
+.timeline .lbl{font-size:.85em}
+@media (max-width:820px){.timeline{grid-template-columns:1fr 1fr}.dims{grid-template-columns:1fr}}
+/* steps: a vertical timeline for eras and longer entries (date on the left, text beside it) */
+.steps{clear:both;margin:1rem 0;border-left:2px solid var(--rule);padding-left:1.1rem}
+.steps .st{position:relative;display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;margin:0 0 1rem}
+.steps .st::before{content:"";position:absolute;left:-1.55rem;top:.45em;width:.7rem;height:.7rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--ink)}
+.steps .when{font-family:var(--display);font-weight:700;color:var(--gold-bright);line-height:1.3}
+@media (max-width:820px){.steps .st{grid-template-columns:1fr;gap:.2rem}}
+/* title slides after the first carry a smaller heading */
+.title-page.later h1{font-size:clamp(2.1rem,5.2vw,4rem)}
+.title-page.long h1{font-size:clamp(2rem,min(5.4vw,7.5vh),4.4rem)}
+@media print{
+  body{overflow:visible;background:#fff;color:#000}
+  .bar{display:none}
+  .deck{position:static}
+  .slide{display:block!important;position:static;page-break-after:always;overflow:visible;padding:1cm}
+}
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide" data-section="Introduction" data-title="Psalms 72–73" data-ctx="">
+  <div class="page title-page">
+    <div class="overline">The Book of Psalms</div>
+    <h1>Psalms 72–73</h1>
+    <p class="sub">Give the king thy judgments, O God • It is good for me to draw near to God</p>
+    <div class="refs center"><button class="ref" data-v="Psalms 72:1">Psalm 72:1</button><button class="ref" data-v="Psalms 73:28">Psalm 73:28</button></div>
+    <span class="fleuron">✦ ✦ ✦</span>
+    <p class="hint">Use the arrow keys or swipe to move. Tap any reference to read the verse. Press C for the whole chapter.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-section="Psalm 72" data-title="Psalm 72" data-ctx="">
+  <div class="page title-page later">
+    <div class="overline">The Book of Psalms</div>
+    <h1>Psalm 72</h1>
+    <p class="sub">A Psalm for Solomon</p>
+    <div class="refs center"><button class="ref" data-v="Psalms 72:1">Psalm 72:1</button></div>
+    <span class="fleuron">✦ ✦ ✦</span>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-section="Psalm 72" data-title="A Psalm for Solomon" data-ctx="Psalms 72:1-2">
+  <div class="page">
+    <div class="kicker">Psalm 72 · The king's son</div>
+    <h2>A Psalm for Solomon</h2>
+    <blockquote class="scripture" style="font-style:italic"><mark>Give the king thy judgments, O God, and thy righteousness unto the king’s son</mark>. He shall judge thy people with righteousness, and thy poor with judgment.<cite>Psalm 72:1-2</cite></blockquote>
+    <p><strong>Psalm 72</strong>, is <em>A Psalm for Solomon</em>, the prayer for his son by David, dripping with prophecies of Christ, the hope the King had for his heir, reflecting the ultimate truth found in Jesus.</p>
+    <p>For his intended heir, Solomon, the son of Bathsheba, David wished the Lord God of Israel to bless his reign with righteousness, judgment, and peace. To bring hope to the poor and fear to the oppressors, bounty to the land, dominion of the earth, respect of the other surrounding kingdoms and an eternal dominion, memorialized forever.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-section="Psalm 72" data-title="The Father&#x27;s plan for His Son" data-ctx="2 Samuel 7:12-16">
+  <div class="page">
+    <div class="kicker">Psalm 72 · The Son of David</div>
+    <h2>The Father's plan for His Son</h2>
+    <p>But more than a father's hope for his son, we see the Father's plan for His Son.</p>
+    <p>Christ, in His Kingdom will fulfill all these prayers, as the Son of David Who rules in righteousness.</p>
+    <p>When the gospels repeatedly call Jesus the "Son of David" it is directly invoking God's covenant oath to David in <strong><button class="ref" data-v="2 Samuel 7:12-16">2 Samuel 7</button></strong> and <strong>1 Kings</strong>, and <strong>Psalm 72</strong> turns this covenant into a prayer prophesying the Messiah's eternal reign.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-section="Psalm 72" data-title="First, the Christ must suffer" data-ctx="2 Samuel 7:12-16">
+  <div class="page">
+    <div class="kicker">Psalm 72 · The King the Jews sought</div>
+    <h2>First, the Christ must suffer</h2>
+    <p>This is the Son of David who Israel was waiting for. This is the King that the Jews sought. This is the Kingdom they wanted established.</p>
+    <p>But they missed the point that first, the Christ must suffer. They coveted the respect and wealth, the tribute of kings and domination of the world, without the judgment and redemption. They wanted the carnal over the spiritual things of God.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-section="Psalm 72" data-title="The mountains shall bring peace" data-ctx="Psalms 72:3-5">
+  <div class="page">
+    <div class="kicker">Psalm 72 · By righteousness</div>
+    <h2>The mountains shall bring peace</h2>
+    <blockquote class="scripture" style="font-style:italic"><mark>The mountains shall bring peace to the people</mark>, and the little hills, by righteousness. He shall judge the poor of the people, he shall save the children of the needy, and shall break in pieces the oppressor. <mark>They shall fear thee as long as the sun and moon endure</mark>, throughout all generations.<cite>Psalm 72:3-5</cite></blockquote>
+    <p>The redemption of the land and atonement for the people is necessary before the Kingdom could come. The Messiah had to die to conquer death. The peace of the mountain and the righteousness of the hills, all creation needed His redeeming blood.</p>
+    <p>Jesus is the propitiation that brings peace, goodwill towards men, from the Father. The poor and needy singing His praises for the grace we are given in Jesus. The fear of the Lord, forever. As long as the sun and moon endure. Throughout all generations.</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-section="Psalm 72" data-title="Like rain upon the mown grass" data-ctx="Psalms 72:6-7">
+  <div class="page">
+    <div class="kicker">Psalm 72 · In his days</div>
+    <h2>Like rain upon the mown grass</h2>
+    <blockquote class="scripture" style="font-style:italic"><mark>He shall come down like rain upon the mown grass</mark>: as showers that water the earth. <mark>In his days shall the righteous flourish</mark>; and abundance of peace so long as the moon endureth.<cite>Psalm 72:6-7</cite></blockquote>
+    <p>His Spirit is like the rains of Heaven, growing the grass all around. And in His days, during His Kingdom, the Righteous shall flourish.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-section="Psalm 72" data-title="From sea to sea" data-ctx="Psalms 72:8-9">
+  <div class="page">
+    <div class="kicker">Psalm 72 · Dominion</div>
+    <h2>From sea to sea</h2>
+    <blockquote class="scripture" style="font-style:italic"><mark>He shall have dominion also from sea to sea</mark>, and from the river unto the ends of the earth. They that dwell in the wilderness shall bow before him; and <mark>his enemies shall lick the dust</mark>.<cite>Psalm 72:8-9</cite></blockquote>
+    <p>He shall have dominion over all things, from sea to sea. From the river to the ends of the earth. Until all things be in subjection.</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-section="Psalm 72" data-title="He must reign" data-ctx="1 Corinthians 15:24-28">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 72:8</div>
+    <h2>He must reign</h2>
+    <blockquote class="scripture" style="font-style:italic">Then cometh the end, when he shall have delivered up the kingdom to God, even the Father; when he shall have put down all rule and all authority and power. <mark>For he must reign, till he hath put all enemies under his feet</mark>. The last enemy that shall be destroyed is death. For he hath put all things under his feet. But when he saith all things are put under him, it is manifest that he is excepted, which did put all things under him. And when all things shall be subdued unto him, then shall the Son also himself be subject unto him that put all things under him, <mark>that God may be all in all</mark>.<cite>1 Corinthians 15:24-28</cite></blockquote>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-section="Psalm 72" data-title="But now we see not yet" data-ctx="Hebrews 2:8-9">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 72:8</div>
+    <h2>But now we see not yet</h2>
+    <p>But this is not yet.</p>
+    <blockquote class="scripture" style="font-style:italic">Thou hast put all things in subjection under his feet. For in that he put all in subjection under him, he left nothing that is not put under him. But now we see not yet all things put under him. But we see Jesus, who was made a little lower than the angels for the suffering of death, crowned with glory and honour; that he by the grace of God should taste death for every man.<cite>Hebrews 2:8-9</cite></blockquote>
+    <p>At His return, we shall glory in that even death is made powerless, and He will lead captivity captive. And His enemies shall lick the dust. Amen</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-section="Psalm 72" data-title="The kings of Sheba and Seba" data-ctx="Psalms 72:10-11">
+  <div class="page">
+    <div class="kicker">Psalm 72 · Presents and gifts</div>
+    <h2>The kings of Sheba and Seba</h2>
+    <blockquote class="scripture" style="font-style:italic">The kings of Tarshish and of the isles shall bring presents: <mark>the kings of Sheba and Seba shall offer gifts</mark>. Yea, <mark>all kings shall fall down before him</mark>: all nations shall serve him.<cite>Psalm 72:10-11</cite></blockquote>
+    <p>This verse, which absolutely applied to Solomon, who entertained the Queen of Sheba, brought in ships full of gold from Tarshish and made the Arabian kings his tributaries, is often used to claim the wisemen of the nativity story, were three Kings from these lands. But scripture doesn't say this:</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-section="Psalm 72" data-title="Wise men from the east" data-ctx="Matthew 2:1-6">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 72:10</div>
+    <h2>Wise men from the east</h2>
+    <blockquote class="scripture" style="font-style:italic">Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, <mark>there came wise men from the east to Jerusalem</mark>, Saying, Where is he that is born King of the Jews? for <mark>we have seen his star in the east</mark>, and are come to worship him. When Herod the king had heard these things, he was troubled, and all Jerusalem with him. And when he had gathered all the chief priests and scribes of the people together, he demanded of them where Christ should be born. And they said unto him, In Bethlehem of Judaea: for thus it is written by the prophet, And thou Bethlehem, in the land of Juda, art not the least among the princes of Juda: for out of thee shall come a Governor, that shall rule my people Israel.<cite>Matthew 2:1-6</cite></blockquote>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-section="Psalm 72" data-title="Wise men from the east, continued" data-ctx="Matthew 2:7-10">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 72:10</div>
+    <h2>Wise men from the east, continued</h2>
+    <blockquote class="scripture" style="font-style:italic">Then Herod, when he had privily called the wise men, enquired of them diligently what time the star appeared. And he sent them to Bethlehem, and said, Go and search diligently for the young child; and when ye have found him, bring me word again, that I may come and worship him also. When they had heard the king, they departed; and, lo, <mark>the star, which they saw in the east, went before them</mark>, till it came and stood over where the young child was. When they saw the star, they rejoiced with exceeding great joy.<cite>Matthew 2:7-10</cite></blockquote>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-section="Psalm 72" data-title="From all directions, except the east" data-ctx="Matthew 2:7-10">
+  <div class="page">
+    <div class="kicker">Psalm 72 · Tarshish, Sheba and Seba</div>
+    <h2>From all directions, except the east</h2>
+    <p>Tarshish, to the west, Seba (south to Ethiopia, and Cush, on the African side of the Red Sea), and Sheba (the Arabian side of the Red Sea), represent Kingdoms or power from all directions, except the east.</p>
+    <p>From the perspective of Jerusalem these specific regions represent the farthest reaches of maritime and overland trade across the known world. But the east, to the river Euphrates, where the Babylonian and Persians are, was considered Israel's by covenant. Thus <strong>Psalm 72</strong> treats the Euphrates as an internal border rather than a foreign tributary.</p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-section="Psalm 72" data-title="Unto the great river" data-ctx="Genesis 15:18|Joshua 1:4">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 72:8</div>
+    <h2>Unto the great river</h2>
+    <blockquote class="big-verse">In the same day the <span class="lord">Lord</span> made a covenant with Abram, saying, Unto thy seed have I given this land, from the river of Egypt <mark>unto the great river, the river Euphrates</mark>:<cite>Genesis 15:18</cite></blockquote>
+    <p>This is a promise repeated in other scripture, such as in <strong><button class="ref" data-v="Deuteronomy 11:24">Deuteronomy 11:24</button></strong>, and repeated elsewhere;</p>
+    <blockquote class="big-verse">From the wilderness and this Lebanon <mark>even unto the great river, the river Euphrates</mark>, all the land of the Hittites, and unto the great sea toward the going down of the sun, shall be your coast.<cite>Joshua 1:4</cite></blockquote>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-section="Psalm 72" data-title="Not three kings" data-ctx="Daniel 2:48">
+  <div class="page">
+    <div class="kicker">Psalm 72 · The wise men</div>
+    <h2>Not three kings</h2>
+    <p>All this to say that when the wisemen came from the east, they were not the three Kings, but believers out from the diaspora, the 70 year captivity that ended hundreds of years before Christ.</p>
+    <p>We know that believing Jews in the captivity converted many to the faith. And a prophet of God taught them His ways;</p>
+    <blockquote class="big-verse">Then the king made Daniel a great man, and gave him many great gifts, and made him ruler over the whole province of Babylon, and <mark>chief of the governors over all the wise men of Babylon</mark>.<cite>Daniel 2:48</cite></blockquote>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-section="Psalm 72" data-title="Master of the magicians" data-ctx="Daniel 4:9">
+  <div class="page">
+    <div class="kicker">Psalm 72 · The wise men</div>
+    <h2>Master of the magicians</h2>
+    <p>In <strong>Daniel 4:9</strong>, King Nebuchadnezzar's appointment is referenced again, Belteshazzar being the Babylonian name for Daniel;</p>
+    <blockquote class="big-verse"><mark>O Belteshazzar, master of the magicians</mark>, because I know that the spirit of the holy gods is in thee, and no secret troubleth thee, tell me the visions of my dream that I have seen, and the interpretation thereof.<cite>Daniel 4:9</cite></blockquote>
+    <p>The influence of Daniel and other believers, was long lasting and the wisemen, hundreds of years later still sought the Christ. Possibly the timing was reckoned by Daniel's prophecy of the four centuries between himself and Christ.</p>
+    <p>As chief over the Babylonian wisemen and a high-ranking official under the Medes and Persians, Daniel left behind an explicit prophetic calendar pointing roughly four to five centuries ahead.</p>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-section="Psalm 72" data-title="Seventy weeks" data-ctx="Daniel 9:21-23">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 72:10</div>
+    <h2>Seventy weeks</h2>
+    <blockquote class="scripture" style="font-style:italic">Yea, whiles I was speaking in prayer, even the man Gabriel, whom I had seen in the vision at the beginning, being caused to fly swiftly, touched me about the time of the evening oblation. And he informed me, and talked with me, and said, O Daniel, <mark>I am now come forth to give thee skill and understanding</mark>. At the beginning of thy supplications the commandment came forth, and I am come to shew thee; for thou art greatly beloved: therefore understand the matter, and consider the vision.<cite>Daniel 9:21-23</cite></blockquote>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-section="Psalm 72" data-title="Seventy weeks, continued" data-ctx="Daniel 9:24-26">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 72:10</div>
+    <h2>Seventy weeks, continued</h2>
+    <blockquote class="scripture" style="font-style:italic">Seventy weeks are determined upon thy people and upon thy holy city, to finish the transgression, and to make an end of sins, and to make reconciliation for iniquity, and to bring in everlasting righteousness, and to seal up the vision and prophecy, and to anoint the most Holy. Know therefore and understand, that from the going forth of the commandment to restore and to build Jerusalem <mark>unto the Messiah the Prince shall be seven weeks, and threescore and two weeks</mark>: the street shall be built again, and the wall, even in troublous times. And after threescore and two weeks <mark>shall Messiah be cut off, but not for himself</mark>: and the people of the prince that shall come shall destroy the city and the sanctuary; and the end thereof shall be with a flood, and unto the end of the war desolations are determined.<cite>Daniel 9:24-26</cite></blockquote>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-section="Psalm 72" data-title="The when, and the sign" data-ctx="Daniel 9:24-26">
+  <div class="page">
+    <div class="kicker">Psalm 72 · The wise men</div>
+    <h2>The when, and the sign</h2>
+    <p>The timing of the rebuilt temple and walls of Jerusalem came from Cyrus, Darius and Artaxerxes I. And so the Magi had concrete historical starting points from which to calculate the 69 "weeks" (483 prophetic years) leading to Messiah the Prince. They had starting dates from which to work, and the precise prophecies that came true during those centuries would have convinced them more and more of their truth.</p>
+    <p>And while Daniel provided the when, Balaam, a "prophet" who himself came from Mesopotamia near the Euphrates, gave them the sign when he was overcome by the Spirit;</p>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-section="Psalm 72" data-title="A Star out of Jacob" data-ctx="Numbers 24:17">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 72:10</div>
+    <h2>A Star out of Jacob</h2>
+    <blockquote class="big-verse">I shall see him, but not now: I shall behold him, but not nigh: <mark>there shall come a Star out of Jacob, and a Sceptre shall rise out of Israel</mark>, and shall smite the corners of Moab, and destroy all the children of Sheth.<cite>Numbers 24:17</cite></blockquote>
+    <p>The Star out of Jacob, which they followed to Jerusalem, seeking the Christ.</p>
+    <p>And they knew by the scepter, they sought a King. The same as the prophecy of Jacob's blessing from <strong><button class="ref" data-v="Genesis 49:10">Genesis 49:10</button></strong>, <em>The sceptre shall not depart from Judah... until Shiloh come</em>.</p>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-section="Psalm 72" data-title="Gold and incense" data-ctx="Isaiah 60:6">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 72:10</div>
+    <h2>Gold and incense</h2>
+    <p>When the timeline matured and the Star appeared, the eastern Magi crossed the Euphrates into the covenant land, bringing gold, frankincense, and myrrh, echoing the tribute of Sheba and Seba in <strong>Psalm 72:10</strong>.</p>
+    <blockquote class="big-verse">The multitude of camels shall cover thee, the dromedaries of Midian and Ephah; <mark>all they from Sheba shall come: they shall bring gold and incense</mark>; and they shall shew forth the praises of the <span class="lord">Lord</span>.<cite>Isaiah 60:6</cite></blockquote>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-section="Psalm 72" data-title="Bethlehem Ephratah" data-ctx="Micah 5:2">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 72:10</div>
+    <h2>Bethlehem Ephratah</h2>
+    <p>This gave them the timing, the sign and the general location, but they needed further guidance and so they came to King Herod.</p>
+    <p>Of course, the Edomite King of the Jews, Herod, who knew so little of scripture he had to consult the scribes to find the exact location.</p>
+    <blockquote class="big-verse"><mark>But thou, Bethlehem Ephratah</mark>, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting.<cite>Micah 5:2</cite></blockquote>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-section="Psalm 72" data-title="All nations shall call him blessed" data-ctx="Psalms 72:12-17">
+  <div class="page">
+    <div class="kicker">Psalm 72 · The millennium Kingdom</div>
+    <h2>All nations shall call him blessed</h2>
+    <blockquote class="scripture" style="font-style:italic">For he shall deliver the needy when he crieth; the poor also, and him that hath no helper. <mark>He shall spare the poor and needy</mark>, and shall save the souls of the needy. He shall redeem their soul from deceit and violence: and precious shall their blood be in his sight. And he shall live, and to him shall be given of the gold of Sheba: prayer also shall be made for him continually; and daily shall he be praised. There shall be an handful of corn in the earth upon the top of the mountains; the fruit thereof shall shake like Lebanon: and they of the city shall flourish like grass of the earth. <mark>His name shall endure for ever</mark>: his name shall be continued as long as the sun: and men shall be blessed in him: <mark>all nations shall call him blessed</mark>.<cite>Psalm 72:12-17</cite></blockquote>
+    <p>In the millennium Kingdom, all kings shall bow to Jesus, and confess He is the Christ. Lord of lords. King of kings. And all will pay tribute to Him.</p>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-section="Psalm 72" data-title="More than the three kings" data-ctx="Psalms 72:12-17">
+  <div class="page">
+    <div class="kicker">Psalm 72 · The wise men</div>
+    <h2>More than the three kings</h2>
+    <p>And so, the story of the Magi, or wisemen, is more than the story of the three kings mythos that came from later Christian tradition directly merged <strong>Psalm 72:10</strong> with <strong>Matthew 2</strong>. But the text says differently, and the truth is even more magnificent and speaks to the power of God's word, connecting the Old Testament to New seamlessly, showing it all points to Christ.</p>
+  </div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-section="Psalm 72" data-title="The prayers of David are ended" data-ctx="Psalms 72:18-20">
+  <div class="page">
+    <div class="kicker">Psalm 72 · Amen, and Amen</div>
+    <h2>The prayers of David are ended</h2>
+    <blockquote class="scripture" style="font-style:italic">Blessed be the <span class="lord">Lord</span> God, the God of Israel, who only doeth wondrous things. And blessed be his glorious name for ever: and <mark>let the whole earth be filled with his glory</mark>; <mark>Amen, and Amen</mark>. The prayers of David the son of Jesse are ended.<cite>Psalm 72:18-20</cite></blockquote>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-section="Psalm 73" data-title="Psalm 73" data-ctx="Psalms 72:18-20">
+  <div class="page title-page later">
+    <div class="overline">The Book of Psalms</div>
+    <h1>Psalm 73</h1>
+    <p class="sub">A Psalm of Asaph</p>
+    <div class="refs center"><button class="ref" data-v="Psalms 73:1">Psalm 73:1</button></div>
+    <span class="fleuron">✦ ✦ ✦</span>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-section="Psalm 73" data-title="The third book of Psalms" data-ctx="Psalms 72:18-20">
+  <div class="page">
+    <div class="kicker">Psalm 73 · A Psalm of Asaph</div>
+    <h2>The third book of Psalms</h2>
+    <p><strong>Psalm 73</strong>, <em>A Psalm of Asaph</em>, begins the third part of the book of Psalms. Organized into five sections.</p>
+    <p>The first 41 are traditionally seen as David's prayers and laments, and the blessings of trusting in the Lord. The second, which ends with <strong>Psalm 72</strong>, sees the focus shift to the Kingdom, personal loss and failings, and redemption.</p>
+    <p>This Psalm, by Asaph, begins the reflection on vanity and wickedness, and the frustration that can cause in a believer. The third section runs from this psalm through <strong>Psalm 89</strong>, and the focus shifts to heavier lament and national crisis.</p>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-section="Psalm 73" data-title="Asaph the son of Berechiah" data-ctx="1 Chronicles 15:14-16">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 73</div>
+    <h2>Asaph the son of Berechiah</h2>
+    <p>Asaph was a prominent Levite musician, worship leader, and <em>seer</em> appointed by King David to oversee musical praise before the Ark of the Covenant.</p>
+    <blockquote class="scripture" style="font-style:italic">So the priests and the Levites sanctified themselves to bring up the ark of the <span class="lord">Lord</span> God of Israel. And the children of the Levites bare the ark of God upon their shoulders with the staves thereon, as Moses commanded according to the word of the <span class="lord">Lord</span>. And David spake to the chief of the Levites to appoint their brethren <mark>to be the singers with instruments of musick</mark>, psalteries and harps and cymbals, sounding, by lifting up the voice with joy.<cite>1 Chronicles 15:14-16</cite></blockquote>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-section="Psalm 73" data-title="Asaph the son of Berechiah, continued" data-ctx="1 Chronicles 15:17-19">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 73</div>
+    <h2>Asaph the son of Berechiah, continued</h2>
+    <blockquote class="scripture" style="font-style:italic">So the Levites appointed Heman the son of Joel; and of his brethren, <mark>Asaph the son of Berechiah</mark>; and of the sons of Merari their brethren, Ethan the son of Kushaiah; And with them their brethren of the second degree, Zechariah, Ben, and Jaaziel, and Shemiramoth, and Jehiel, and Unni, Eliab, and Benaiah, and Maaseiah, and Mattithiah, and Elipheleh, and Mikneiah, and Obededom, and Jeiel, the porters. <mark>So the singers, Heman, Asaph, and Ethan</mark>, were appointed to sound with cymbals of brass;<cite>1 Chronicles 15:17-19</cite></blockquote>
+  </div>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-section="Psalm 73" data-title="The words of David, and of Asaph the seer" data-ctx="2 Chronicles 29:30">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 73</div>
+    <h2>The words of David, and of Asaph the seer</h2>
+    <p>Asaph's psalms were among those sung by the people under the revival of King Hezekiah.</p>
+    <blockquote class="big-verse">Moreover Hezekiah the king and the princes commanded the Levites to sing praise unto the <span class="lord">Lord</span> <mark>with the words of David, and of Asaph the seer</mark>. And they sang praises with gladness, and they bowed their heads and worshipped.<cite>2 Chronicles 29:30</cite></blockquote>
+    <p>Twelve psalms bear his name in their titles, and they reflect a sense of warning against the failure of Israel as a covenant people, forgetting God and what He has done for them, the foreign enemies they faced and rebukes of unjust judges.</p>
+  </div>
+</section>
+
+<!-- 32 -->
+<section class="slide" data-section="Psalm 73" data-title="Envious at the foolish" data-ctx="Psalms 73:1-3">
+  <div class="page">
+    <div class="kicker">Psalm 73 · My steps had well nigh slipped</div>
+    <h2>Envious at the foolish</h2>
+    <blockquote class="scripture" style="font-style:italic">Truly God is good to Israel, even to such as are of a clean heart. But as for me, <mark>my feet were almost gone</mark>; my steps had well nigh slipped. For <mark>I was envious at the foolish, when I saw the prosperity of the wicked</mark>.<cite>Psalm 73:1-3</cite></blockquote>
+    <p>But <strong>Psalm 73</strong> strikes a personal reflection on the envy of the wicked he felt, seeing them apparently prosper while he was struggling with his own clean heart. He struggled with his faith because of this envy.</p>
+  </div>
+</section>
+
+<!-- 33 -->
+<section class="slide" data-section="Psalm 73" data-title="Not in trouble as other men" data-ctx="Psalms 73:4-7">
+  <div class="page">
+    <div class="kicker">Psalm 73 · The prosperity of the wicked</div>
+    <h2>Not in trouble as other men</h2>
+    <blockquote class="scripture" style="font-style:italic">For there are no bands in their death: but their strength is firm. <mark>They are not in trouble as other men</mark>; neither are they plagued like other men. Therefore <mark>pride compasseth them about as a chain</mark>; violence covereth them as a garment. Their eyes stand out with fatness: they have more than heart could wish.<cite>Psalm 73:4-7</cite></blockquote>
+    <p>He observes the wicked not having the same struggles the poor and just had. Their wealth, ill-gotten gains, protected them from the same snares of life Asaph witnessed among the common man, and likely his own fortunes.</p>
+    <p>He notices that due to their prosperity the foolish, those that knowingly go against the law, the wicked get puffed up with pride and a feeling of invincibility. They feel comfortable with violence and are made fat from their wicked behavior.</p>
+  </div>
+</section>
+
+<!-- 34 -->
+<section class="slide" data-section="Psalm 73" data-title="How doth God know?" data-ctx="Psalms 73:8-12">
+  <div class="page">
+    <div class="kicker">Psalm 73 · They speak loftily</div>
+    <h2>How doth God know?</h2>
+    <blockquote class="scripture" style="font-style:italic">They are corrupt, and speak wickedly concerning oppression: <mark>they speak loftily</mark>. They set their mouth against the heavens, and their tongue walketh through the earth. Therefore his people return hither: and waters of a full cup are wrung out to them. And they say, <mark>How doth God know? and is there knowledge in the most High</mark>? Behold, these are the ungodly, who prosper in the world; they increase in riches.<cite>Psalm 73:8-12</cite></blockquote>
+    <p>They are proud of their sins, they think themselves better than those who they oppress with their lies and violence. And this pride leads them to make people to ask <em>How doth God know? and is there knowledge in the most High?</em></p>
+    <p>To question why the ungodly increase in riches.</p>
+  </div>
+</section>
+
+<!-- 35 -->
+<section class="slide" data-section="Psalm 73" data-title="Cleansed my heart in vain" data-ctx="Psalms 73:13-15">
+  <div class="page">
+    <div class="kicker">Psalm 73 · Offend the generation of thy children</div>
+    <h2>Cleansed my heart in vain</h2>
+    <blockquote class="scripture" style="font-style:italic"><mark>Verily I have cleansed my heart in vain</mark>, and washed my hands in innocency. For all the day long have I been plagued, and chastened every morning. If I say, I will speak thus; behold, <mark>I should offend against the generation of thy children</mark>.<cite>Psalm 73:13-15</cite></blockquote>
+    <p>Asaph reflects on his own piety, which seems in vain. A good conscience towards God and sanctified by the diverse washings of the Levitical law, clean spiritually and physically, only to suffer these feelings of resentment that the wicked go on, seemingly without rebuke.</p>
+    <p>He recognizes that if he were to express this attitude, he could overthrow the faith of some, offending the children.</p>
+  </div>
+</section>
+
+<!-- 36 -->
+<section class="slide" data-section="Psalm 73" data-title="One of these little ones" data-ctx="Matthew 18:5-6">
+  <div class="page">
+    <div class="kicker">Cross references • Psalm 73:15</div>
+    <h2>One of these little ones</h2>
+    <blockquote class="scripture" style="font-style:italic">And whoso shall receive one such little child in my name receiveth me. But <mark>whoso shall offend one of these little ones which believe in me</mark>, it were better for him that a millstone were hanged about his neck, and that he were drowned in the depth of the sea.<cite>Matthew 18:5-6</cite></blockquote>
+    <p>Causing little ones to doubt the truth of God and His gospel, to offend them, is a grave sin. Asaph feels caught between his own hurt and not wishing to become wicked himself, and so he does what we should all do when we feel low and don't understand what God's plan is; he went to church.</p>
+  </div>
+</section>
+
+<!-- 37 -->
+<section class="slide" data-section="Psalm 73" data-title="Until I went into the sanctuary of God" data-ctx="Psalms 73:16-17">
+  <div class="page">
+    <div class="kicker">Psalm 73 · Then understood I their end</div>
+    <h2>Until I went into the sanctuary of God</h2>
+    <blockquote class="scripture" style="font-style:italic">When I thought to know this, it was too painful for me; <mark>Until I went into the sanctuary of God</mark>; <mark>then understood I their end</mark>.<cite>Psalm 73:16-17</cite></blockquote>
+    <p>Entering into the sanctuary of God, as a Levite, meant being visibly reminded of the need for atonement, redemption and forgiveness. The truth of God's wrath and judgments and the blessing of being in good standing before the consuming fire of the Lord.</p>
+    <p>Realizing the temporary gains of wealth and comfort in this life aren't worth the sudden destruction that follows and the eternity that awaits them.</p>
+  </div>
+</section>
+
+<!-- 38 -->
+<section class="slide" data-section="Psalm 73" data-title="Slippery places" data-ctx="Psalms 73:18-20">
+  <div class="page">
+    <div class="kicker">Psalm 73 · As in a moment</div>
+    <h2>Slippery places</h2>
+    <blockquote class="scripture" style="font-style:italic"><mark>Surely thou didst set them in slippery places</mark>: thou castedst them down into destruction. How are they brought into desolation, <mark>as in a moment</mark>! they are utterly consumed with terrors. As a dream when one awaketh; so, O Lord, when thou awakest, thou shalt despise their image.<cite>Psalm 73:18-20</cite></blockquote>
+    <p>By the word of God we see that He has already set them in precarious places. Slippery holds built by sin, ready to be cast down into destruction. Their end is never good.</p>
+    <p>They are consumed with terrors, constant fear and paranoia that plagues bloody men. That their own snares will be turned back on them. The pit they dug for others will take them. Judgment is inevitable.</p>
+    <p><button class="ref" data-v="Hebrews 10:31">It is a fearful thing to fall into the hands of the living God.</button></p>
+  </div>
+</section>
+
+<!-- 39 -->
+<section class="slide" data-section="Psalm 73" data-title="Afterward receive me to glory" data-ctx="Psalms 73:21-24">
+  <div class="page">
+    <div class="kicker">Psalm 73 · Thou hast holden me</div>
+    <h2>Afterward receive me to glory</h2>
+    <blockquote class="scripture" style="font-style:italic">Thus my heart was grieved, and I was pricked in my reins. <mark>So foolish was I, and ignorant</mark>: I was as a beast before thee. Nevertheless I am continually with thee: <mark>thou hast holden me by my right hand</mark>. Thou shalt guide me with thy counsel, and <mark>afterward receive me to glory</mark>.<cite>Psalm 73:21-24</cite></blockquote>
+    <p>Asaph confesses his foolishness before God, the ignorance that he allowed to consume him. The envy for the wicked he felt. And he turns his bitterness to sweet, savoring the wonderful salvation found in the Lord.</p>
+    <p>God has held us up by His powerful right hand, set us up in His ways that we may be blessed, and afterwards, to receive us into glory.</p>
+    <p>How can we resent the wicked when our heavenly end is assured by Christ? When they will suffer everlasting torment in the outer darkness of the lake of fire?</p>
+  </div>
+</section>
+
+<!-- 40 -->
+<section class="slide" data-section="Psalm 73" data-title="Whom have I in heaven but thee?" data-ctx="Psalms 73:25-26">
+  <div class="page">
+    <div class="kicker">Psalm 73 · My portion for ever</div>
+    <h2>Whom have I in heaven but thee?</h2>
+    <blockquote class="scripture" style="font-style:italic"><mark>Whom have I in heaven but thee</mark>? and there is none upon earth that I desire beside thee. My flesh and my heart faileth: but <mark>God is the strength of my heart, and my portion for ever</mark>.<cite>Psalm 73:25-26</cite></blockquote>
+    <p>Not riches and gold, not power and status, these things are fleeting and vain. The results of lawlessness which ends in death and Hell.</p>
+    <p>But God is the strength of our hearts and His provisions are our portion, forever. The Eternal Kingdom is ours in Him.</p>
+  </div>
+</section>
+
+<!-- 41 -->
+<section class="slide" data-section="Psalm 73" data-title="Good for me to draw near to God" data-ctx="Psalms 73:27-28">
+  <div class="page">
+    <div class="kicker">Psalm 73 · That I may declare all thy works</div>
+    <h2>Good for me to draw near to God</h2>
+    <blockquote class="scripture" style="font-style:italic">For, lo, they that are far from thee shall perish: thou hast destroyed all them that go a whoring from thee. <mark>But it is good for me to draw near to God</mark>: I have put my trust in the Lord <span class="lord">God</span>, that I may declare all thy works.<cite>Psalm 73:27-28</cite></blockquote>
+    <p>The vengeance that belongs to God sets the scales right. The unfair balances of the wicked are made correct in His due time.</p>
+    <p class="center">Amen!</p>
+  </div>
+</section>
+
+<!-- 42 -->
+<section class="slide" data-section="Psalm 73" data-title="Read on" data-ctx="Psalms 73:27-28">
+  <div class="page">
+    <div class="kicker">Psalms 72–73</div>
+    <h2>Read on</h2>
+    <div class="refs center"><a class="ref lesson-link" href="../../studies/#lesson-psalms-70-71" target="_blank" rel="noopener">Psalms 70–71 ↗</a><a class="ref lesson-link" href="../../studies/#lesson-psalms-68-69" target="_blank" rel="noopener">Psalms 68–69 ↗</a><a class="ref lesson-link" href="../../studies/#lesson-psalms-1-5" target="_blank" rel="noopener">Back to Psalms 1–5 ↗</a></div>
+    <p class="sub center">The chapter studies</p>
+    <div class="refs center"><a class="ref lesson-link" href="../../studies/#Psalms-72" target="_blank" rel="noopener">Psalm 72 ↗</a><a class="ref lesson-link" href="../../studies/#Psalms-73" target="_blank" rel="noopener">Psalm 73 ↗</a></div>
+  </div>
+</section>
+
+</main>
+
+<nav class="bar" aria-label="Slide navigation">
+  <div class="section" id="barSection"></div>
+  <div class="progress"><span id="barProgress"></span></div>
+  <div class="count" id="barCount"></div>
+  <div class="nav">
+    <button id="prevBtn" aria-label="Previous slide">‹ Prev</button>
+    <button id="tocBtn">Contents</button>
+    <button id="nextBtn" aria-label="Next slide">Next ›</button>
+  </div>
+</nav>
+
+<dialog id="verseDlg" aria-labelledby="verseTitle">
+  <div class="dlg-head"><h3 id="verseTitle">Scripture</h3><button class="dlg-close" data-close>Close</button></div>
+  <div class="dlg-body" id="verseBody"></div>
+</dialog>
+
+<dialog id="picDlg" aria-label="Picture, full size"><img alt=""></dialog>
+
+<dialog id="tocDlg" aria-labelledby="tocTitle">
+  <div class="dlg-head"><h3 id="tocTitle">Contents</h3><button class="dlg-close" data-close>Close</button></div>
+  <div class="dlg-body"><ul class="toc-list" id="tocList"></ul></div>
+</dialog>
+
+<script>
+const BOOKS = {};
+
+const V = {
+  "2 Samuel 7:12-16":[[12, "And when thy days be fulfilled, and thou shalt sleep with thy fathers, I will set up thy seed after thee, which shall proceed out of thy bowels, and I will establish his kingdom."], [13, "He shall build an house for my name, and I will stablish the throne of his kingdom for ever."], [14, "I will be his father, and he shall be my son. If he commit iniquity, I will chasten him with the rod of men, and with the stripes of the children of men:"], [15, "But my mercy shall not depart away from him, as I took it from Saul, whom I put away before thee."], [16, "And thine house and thy kingdom shall be established for ever before thee: thy throne shall be established for ever."]],
+  "Deuteronomy 11:24":[[24, "Every place whereon the soles of your feet shall tread shall be yours: from the wilderness and Lebanon, from the river, the river Euphrates, even unto the uttermost sea shall your coast be."]],
+  "Genesis 49:10":[[10, "The sceptre shall not depart from Judah, nor a lawgiver from between his feet, until Shiloh come; and unto him shall the gathering of the people be."]],
+  "Hebrews 10:31":[[31, "It is a fearful thing to fall into the hands of the living God."]],
+  "Psalms 72:1":[[1, "Give the king thy judgments, O God, and thy righteousness unto the king’s son."]],
+  "Psalms 73:1":[[1, "Truly God is good to Israel, even to such as are of a clean heart."]],
+  "Psalms 73:28":[[28, "But it is good for me to draw near to God: I have put my trust in the Lord GOD, that I may declare all thy works."]]
+};
+
+// The Chapter panel (key C): whole chapters, and each slide's verses in data-ctx. null when the deck has none.
+window.DECK_CTX = {"home": [], "ch": {"Psalms 72": [[1, "Give the king thy judgments, O God, and thy righteousness unto the king’s son."], [2, "He shall judge thy people with righteousness, and thy poor with judgment."], [3, "The mountains shall bring peace to the people, and the little hills, by righteousness."], [4, "He shall judge the poor of the people, he shall save the children of the needy, and shall break in pieces the oppressor."], [5, "They shall fear thee as long as the sun and moon endure, throughout all generations."], [6, "He shall come down like rain upon the mown grass: as showers that water the earth."], [7, "In his days shall the righteous flourish; and abundance of peace so long as the moon endureth."], [8, "He shall have dominion also from sea to sea, and from the river unto the ends of the earth."], [9, "They that dwell in the wilderness shall bow before him; and his enemies shall lick the dust."], [10, "The kings of Tarshish and of the isles shall bring presents: the kings of Sheba and Seba shall offer gifts."], [11, "Yea, all kings shall fall down before him: all nations shall serve him."], [12, "For he shall deliver the needy when he crieth; the poor also, and him that hath no helper."], [13, "He shall spare the poor and needy, and shall save the souls of the needy."], [14, "He shall redeem their soul from deceit and violence: and precious shall their blood be in his sight."], [15, "And he shall live, and to him shall be given of the gold of Sheba: prayer also shall be made for him continually; and daily shall he be praised."], [16, "There shall be an handful of corn in the earth upon the top of the mountains; the fruit thereof shall shake like Lebanon: and they of the city shall flourish like grass of the earth."], [17, "His name shall endure for ever: his name shall be continued as long as the sun: and men shall be blessed in him: all nations shall call him blessed."], [18, "Blessed be the LORD God, the God of Israel, who only doeth wondrous things."], [19, "And blessed be his glorious name for ever: and let the whole earth be filled with his glory; Amen, and Amen."], [20, "The prayers of David the son of Jesse are ended."]], "2 Samuel 7": [[1, "And it came to pass, when the king sat in his house, and the LORD had given him rest round about from all his enemies;"], [2, "That the king said unto Nathan the prophet, See now, I dwell in an house of cedar, but the ark of God dwelleth within curtains."], [3, "And Nathan said to the king, Go, do all that is in thine heart; for the LORD is with thee."], [4, "And it came to pass that night, that the word of the LORD came unto Nathan, saying,"], [5, "Go and tell my servant David, Thus saith the LORD, Shalt thou build me an house for me to dwell in?"], [6, "Whereas I have not dwelt in any house since the time that I brought up the children of Israel out of Egypt, even to this day, but have walked in a tent and in a tabernacle."], [7, "In all the places wherein I have walked with all the children of Israel spake I a word with any of the tribes of Israel, whom I commanded to feed my people Israel, saying, Why build ye not me an house of cedar?"], [8, "Now therefore so shalt thou say unto my servant David, Thus saith the LORD of hosts, I took thee from the sheepcote, from following the sheep, to be ruler over my people, over Israel:"], [9, "And I was with thee whithersoever thou wentest, and have cut off all thine enemies out of thy sight, and have made thee a great name, like unto the name of the great men that are in the earth."], [10, "Moreover I will appoint a place for my people Israel, and will plant them, that they may dwell in a place of their own, and move no more; neither shall the children of wickedness afflict them any more, as beforetime,"], [11, "And as since the time that I commanded judges to be over my people Israel, and have caused thee to rest from all thine enemies. Also the LORD telleth thee that he will make thee an house."], [12, "And when thy days be fulfilled, and thou shalt sleep with thy fathers, I will set up thy seed after thee, which shall proceed out of thy bowels, and I will establish his kingdom."], [13, "He shall build an house for my name, and I will stablish the throne of his kingdom for ever."], [14, "I will be his father, and he shall be my son. If he commit iniquity, I will chasten him with the rod of men, and with the stripes of the children of men:"], [15, "But my mercy shall not depart away from him, as I took it from Saul, whom I put away before thee."], [16, "And thine house and thy kingdom shall be established for ever before thee: thy throne shall be established for ever."], [17, "According to all these words, and according to all this vision, so did Nathan speak unto David."], [18, "Then went king David in, and sat before the LORD, and he said, Who am I, O Lord GOD? and what is my house, that thou hast brought me hitherto?"], [19, "And this was yet a small thing in thy sight, O Lord GOD; but thou hast spoken also of thy servant’s house for a great while to come. And is this the manner of man, O Lord GOD?"], [20, "And what can David say more unto thee? for thou, Lord GOD, knowest thy servant."], [21, "For thy word’s sake, and according to thine own heart, hast thou done all these great things, to make thy servant know them."], [22, "Wherefore thou art great, O LORD God: for there is none like thee, neither is there any God beside thee, according to all that we have heard with our ears."], [23, "And what one nation in the earth is like thy people, even like Israel, whom God went to redeem for a people to himself, and to make him a name, and to do for you great things and terrible, for thy land, before thy people, which thou redeemedst to thee from Egypt, from the nations and their gods?"], [24, "For thou hast confirmed to thyself thy people Israel to be a people unto thee for ever: and thou, LORD, art become their God."], [25, "And now, O LORD God, the word that thou hast spoken concerning thy servant, and concerning his house, establish it for ever, and do as thou hast said."], [26, "And let thy name be magnified for ever, saying, The LORD of hosts is the God over Israel: and let the house of thy servant David be established before thee."], [27, "For thou, O LORD of hosts, God of Israel, hast revealed to thy servant, saying, I will build thee an house: therefore hath thy servant found in his heart to pray this prayer unto thee."], [28, "And now, O Lord GOD, thou art that God, and thy words be true, and thou hast promised this goodness unto thy servant:"], [29, "Therefore now let it please thee to bless the house of thy servant, that it may continue for ever before thee: for thou, O Lord GOD, hast spoken it: and with thy blessing let the house of thy servant be blessed for ever."]], "1 Corinthians 15": [[1, "Moreover, brethren, I declare unto you the gospel which I preached unto you, which also ye have received, and wherein ye stand;"], [2, "By which also ye are saved, if ye keep in memory what I preached unto you, unless ye have believed in vain."], [3, "For I delivered unto you first of all that which I also received, how that Christ died for our sins according to the scriptures;"], [4, "And that he was buried, and that he rose again the third day according to the scriptures:"], [5, "And that he was seen of Cephas, then of the twelve:"], [6, "After that, he was seen of above five hundred brethren at once; of whom the greater part remain unto this present, but some are fallen asleep."], [7, "After that, he was seen of James; then of all the apostles."], [8, "And last of all he was seen of me also, as of one born out of due time."], [9, "For I am the least of the apostles, that am not meet to be called an apostle, because I persecuted the church of God."], [10, "But by the grace of God I am what I am: and his grace which was bestowed upon me was not in vain; but I laboured more abundantly than they all: yet not I, but the grace of God which was with me."], [11, "Therefore whether it were I or they, so we preach, and so ye believed."], [12, "Now if Christ be preached that he rose from the dead, how say some among you that there is no resurrection of the dead?"], [13, "But if there be no resurrection of the dead, then is Christ not risen:"], [14, "And if Christ be not risen, then is our preaching vain, and your faith is also vain."], [15, "Yea, and we are found false witnesses of God; because we have testified of God that he raised up Christ: whom he raised not up, if so be that the dead rise not."], [16, "For if the dead rise not, then is not Christ raised:"], [17, "And if Christ be not raised, your faith is vain; ye are yet in your sins."], [18, "Then they also which are fallen asleep in Christ are perished."], [19, "If in this life only we have hope in Christ, we are of all men most miserable."], [20, "But now is Christ risen from the dead, and become the firstfruits of them that slept."], [21, "For since by man came death, by man came also the resurrection of the dead."], [22, "For as in Adam all die, even so in Christ shall all be made alive."], [23, "But every man in his own order: Christ the firstfruits; afterward they that are Christ’s at his coming."], [24, "Then cometh the end, when he shall have delivered up the kingdom to God, even the Father; when he shall have put down all rule and all authority and power."], [25, "For he must reign, till he hath put all enemies under his feet."], [26, "The last enemy that shall be destroyed is death."], [27, "For he hath put all things under his feet. But when he saith all things are put under him, it is manifest that he is excepted, which did put all things under him."], [28, "And when all things shall be subdued unto him, then shall the Son also himself be subject unto him that put all things under him, that God may be all in all."], [29, "Else what shall they do which are baptized for the dead, if the dead rise not at all? why are they then baptized for the dead?"], [30, "And why stand we in jeopardy every hour?"], [31, "I protest by your rejoicing which I have in Christ Jesus our LORD, I die daily."], [32, "If after the manner of men I have fought with beasts at Ephesus, what advantageth it me, if the dead rise not? let us eat and drink; for to morrow we die."], [33, "Be not deceived: evil communications corrupt good manners."], [34, "Awake to righteousness, and sin not; for some have not the knowledge of God: I speak this to your shame."], [35, "But some man will say, How are the dead raised up? and with what body do they come?"], [36, "Thou fool, that which thou sowest is not quickened, except it die:"], [37, "And that which thou sowest, thou sowest not that body that shall be, but bare grain, it may chance of wheat, or of some other grain:"], [38, "But God giveth it a body as it hath pleased him, and to every seed his own body."], [39, "All flesh is not the same flesh: but there is one kind of flesh of men, another flesh of beasts, another of fishes, and another of birds."], [40, "There are also celestial bodies, and bodies terrestrial: but the glory of the celestial is one, and the glory of the terrestrial is another."], [41, "There is one glory of the sun, and another glory of the moon, and another glory of the stars: for one star differeth from another star in glory."], [42, "So also is the resurrection of the dead. It is sown in corruption; it is raised in incorruption:"], [43, "It is sown in dishonour; it is raised in glory: it is sown in weakness; it is raised in power:"], [44, "It is sown a natural body; it is raised a spiritual body. There is a natural body, and there is a spiritual body."], [45, "And so it is written, The first man Adam was made a living soul; the last Adam was made a quickening spirit."], [46, "Howbeit that was not first which is spiritual, but that which is natural; and afterward that which is spiritual."], [47, "The first man is of the earth, earthy: the second man is the Lord from heaven."], [48, "As is the earthy, such are they also that are earthy: and as is the heavenly, such are they also that are heavenly."], [49, "And as we have borne the image of the earthy, we shall also bear the image of the heavenly."], [50, "Now this I say, brethren, that flesh and blood cannot inherit the kingdom of God; neither doth corruption inherit incorruption."], [51, "Behold, I shew you a mystery; We shall not all sleep, but we shall all be changed,"], [52, "In a moment, in the twinkling of an eye, at the last trump: for the trumpet shall sound, and the dead shall be raised incorruptible, and we shall be changed."], [53, "For this corruptible must put on incorruption, and this mortal must put on immortality."], [54, "So when this corruptible shall have put on incorruption, and this mortal shall have put on immortality, then shall be brought to pass the saying that is written, Death is swallowed up in victory."], [55, "O death, where is thy sting? O grave, where is thy victory?"], [56, "The sting of death is sin; and the strength of sin is the law."], [57, "But thanks be to God, which giveth us the victory through our Lord Jesus Christ."], [58, "Therefore, my beloved brethren, be ye stedfast, unmoveable, always abounding in the work of the Lord, forasmuch as ye know that your labour is not in vain in the Lord."]], "Hebrews 2": [[1, "Therefore we ought to give the more earnest heed to the things which we have heard, lest at any time we should let them slip."], [2, "For if the word spoken by angels was stedfast, and every transgression and disobedience received a just recompence of reward;"], [3, "How shall we escape, if we neglect so great salvation; which at the first began to be spoken by the Lord, and was confirmed unto us by them that heard him;"], [4, "God also bearing them witness, both with signs and wonders, and with divers miracles, and gifts of the Holy Ghost, according to his own will?"], [5, "For unto the angels hath he not put in subjection the world to come, whereof we speak."], [6, "But one in a certain place testified, saying, What is man, that thou art mindful of him? or the son of man, that thou visitest him?"], [7, "Thou madest him a little lower than the angels; thou crownedst him with glory and honour, and didst set him over the works of thy hands:"], [8, "Thou hast put all things in subjection under his feet. For in that he put all in subjection under him, he left nothing that is not put under him. But now we see not yet all things put under him."], [9, "But we see Jesus, who was made a little lower than the angels for the suffering of death, crowned with glory and honour; that he by the grace of God should taste death for every man."], [10, "For it became him, for whom are all things, and by whom are all things, in bringing many sons unto glory, to make the captain of their salvation perfect through sufferings."], [11, "For both he that sanctifieth and they who are sanctified are all of one: for which cause he is not ashamed to call them brethren,"], [12, "Saying, I will declare thy name unto my brethren, in the midst of the church will I sing praise unto thee."], [13, "And again, I will put my trust in him. And again, Behold I and the children which God hath given me."], [14, "Forasmuch then as the children are partakers of flesh and blood, he also himself likewise took part of the same; that through death he might destroy him that had the power of death, that is, the devil;"], [15, "And deliver them who through fear of death were all their lifetime subject to bondage."], [16, "For verily he took not on him the nature of angels; but he took on him the seed of Abraham."], [17, "Wherefore in all things it behoved him to be made like unto his brethren, that he might be a merciful and faithful high priest in things pertaining to God, to make reconciliation for the sins of the people."], [18, "For in that he himself hath suffered being tempted, he is able to succour them that are tempted."]], "Matthew 2": [[1, "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,"], [2, "Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him."], [3, "When Herod the king had heard these things, he was troubled, and all Jerusalem with him."], [4, "And when he had gathered all the chief priests and scribes of the people together, he demanded of them where Christ should be born."], [5, "And they said unto him, In Bethlehem of Judaea: for thus it is written by the prophet,"], [6, "And thou Bethlehem, in the land of Juda, art not the least among the princes of Juda: for out of thee shall come a Governor, that shall rule my people Israel."], [7, "Then Herod, when he had privily called the wise men, enquired of them diligently what time the star appeared."], [8, "And he sent them to Bethlehem, and said, Go and search diligently for the young child; and when ye have found him, bring me word again, that I may come and worship him also."], [9, "When they had heard the king, they departed; and, lo, the star, which they saw in the east, went before them, till it came and stood over where the young child was."], [10, "When they saw the star, they rejoiced with exceeding great joy."], [11, "And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh."], [12, "And being warned of God in a dream that they should not return to Herod, they departed into their own country another way."], [13, "And when they were departed, behold, the angel of the Lord appeareth to Joseph in a dream, saying, Arise, and take the young child and his mother, and flee into Egypt, and be thou there until I bring thee word: for Herod will seek the young child to destroy him."], [14, "When he arose, he took the young child and his mother by night, and departed into Egypt:"], [15, "And was there until the death of Herod: that it might be fulfilled which was spoken of the Lord by the prophet, saying, Out of Egypt have I called my son."], [16, "Then Herod, when he saw that he was mocked of the wise men, was exceeding wroth, and sent forth, and slew all the children that were in Bethlehem, and in all the coasts thereof, from two years old and under, according to the time which he had diligently enquired of the wise men."], [17, "Then was fulfilled that which was spoken by Jeremy the prophet, saying,"], [18, "In Rama was there a voice heard, lamentation, and weeping, and great mourning, Rachel weeping for her children, and would not be comforted, because they are not."], [19, "But when Herod was dead, behold, an angel of the Lord appeareth in a dream to Joseph in Egypt,"], [20, "Saying, Arise, and take the young child and his mother, and go into the land of Israel: for they are dead which sought the young child’s life."], [21, "And he arose, and took the young child and his mother, and came into the land of Israel."], [22, "But when he heard that Archelaus did reign in Judaea in the room of his father Herod, he was afraid to go thither: notwithstanding, being warned of God in a dream, he turned aside into the parts of Galilee:"], [23, "And he came and dwelt in a city called Nazareth: that it might be fulfilled which was spoken by the prophets, He shall be called a Nazarene."]], "Genesis 15": [[1, "After these things the word of the LORD came unto Abram in a vision, saying, Fear not, Abram: I am thy shield, and thy exceeding great reward."], [2, "And Abram said, LORD God, what wilt thou give me, seeing I go childless, and the steward of my house is this Eliezer of Damascus?"], [3, "And Abram said, Behold, to me thou hast given no seed: and, lo, one born in my house is mine heir."], [4, "And, behold, the word of the LORD came unto him, saying, This shall not be thine heir; but he that shall come forth out of thine own bowels shall be thine heir."], [5, "And he brought him forth abroad, and said, Look now toward heaven, and tell the stars, if thou be able to number them: and he said unto him, So shall thy seed be."], [6, "And he believed in the LORD; and he counted it to him for righteousness."], [7, "And he said unto him, I am the LORD that brought thee out of Ur of the Chaldees, to give thee this land to inherit it."], [8, "And he said, LORD God, whereby shall I know that I shall inherit it?"], [9, "And he said unto him, Take me an heifer of three years old, and a she goat of three years old, and a ram of three years old, and a turtledove, and a young pigeon."], [10, "And he took unto him all these, and divided them in the midst, and laid each piece one against another: but the birds divided he not."], [11, "And when the fowls came down upon the carcases, Abram drove them away."], [12, "And when the sun was going down, a deep sleep fell upon Abram; and, lo, an horror of great darkness fell upon him."], [13, "And he said unto Abram, Know of a surety that thy seed shall be a stranger in a land that is not theirs, and shall serve them; and they shall afflict them four hundred years;"], [14, "And also that nation, whom they shall serve, will I judge: and afterward shall they come out with great substance."], [15, "And thou shalt go to thy fathers in peace; thou shalt be buried in a good old age."], [16, "But in the fourth generation they shall come hither again: for the iniquity of the Amorites is not yet full."], [17, "And it came to pass, that, when the sun went down, and it was dark, behold a smoking furnace, and a burning lamp that passed between those pieces."], [18, "In the same day the LORD made a covenant with Abram, saying, Unto thy seed have I given this land, from the river of Egypt unto the great river, the river Euphrates:"], [19, "The Kenites, and the Kenizzites, and the Kadmonites,"], [20, "And the Hittites, and the Perizzites, and the Rephaims,"], [21, "And the Amorites, and the Canaanites, and the Girgashites, and the Jebusites."]], "Joshua 1": [[1, "Now after the death of Moses the servant of the LORD it came to pass, that the LORD spake unto Joshua the son of Nun, Moses’ minister, saying,"], [2, "Moses my servant is dead; now therefore arise, go over this Jordan, thou, and all this people, unto the land which I do give to them, even to the children of Israel."], [3, "Every place that the sole of your foot shall tread upon, that have I given unto you, as I said unto Moses."], [4, "From the wilderness and this Lebanon even unto the great river, the river Euphrates, all the land of the Hittites, and unto the great sea toward the going down of the sun, shall be your coast."], [5, "There shall not any man be able to stand before thee all the days of thy life: as I was with Moses, so I will be with thee: I will not fail thee, nor forsake thee."], [6, "Be strong and of a good courage: for unto this people shalt thou divide for an inheritance the land, which I sware unto their fathers to give them."], [7, "Only be thou strong and very courageous, that thou mayest observe to do according to all the law, which Moses my servant commanded thee: turn not from it to the right hand or to the left, that thou mayest prosper whithersoever thou goest."], [8, "This book of the law shall not depart out of thy mouth; but thou shalt meditate therein day and night, that thou mayest observe to do according to all that is written therein: for then thou shalt make thy way prosperous, and then thou shalt have good success."], [9, "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest."], [10, "Then Joshua commanded the officers of the people, saying,"], [11, "Pass through the host, and command the people, saying, Prepare you victuals; for within three days ye shall pass over this Jordan, to go in to possess the land, which the LORD your God giveth you to possess it."], [12, "And to the Reubenites, and to the Gadites, and to half the tribe of Manasseh, spake Joshua, saying,"], [13, "Remember the word which Moses the servant of the LORD commanded you, saying, The LORD your God hath given you rest, and hath given you this land."], [14, "Your wives, your little ones, and your cattle, shall remain in the land which Moses gave you on this side Jordan; but ye shall pass before your brethren armed, all the mighty men of valour, and help them;"], [15, "Until the LORD have given your brethren rest, as he hath given you, and they also have possessed the land which the LORD your God giveth them: then ye shall return unto the land of your possession, and enjoy it, which Moses the LORD’s servant gave you on this side Jordan toward the sunrising."], [16, "And they answered Joshua, saying, All that thou commandest us we will do, and whithersoever thou sendest us, we will go."], [17, "According as we hearkened unto Moses in all things, so will we hearken unto thee: only the LORD thy God be with thee, as he was with Moses."], [18, "Whosoever he be that doth rebel against thy commandment, and will not hearken unto thy words in all that thou commandest him, he shall be put to death: only be strong and of a good courage."]], "Daniel 2": [[1, "And in the second year of the reign of Nebuchadnezzar Nebuchadnezzar dreamed dreams, wherewith his spirit was troubled, and his sleep brake from him."], [2, "Then the king commanded to call the magicians, and the astrologers, and the sorcerers, and the Chaldeans, for to shew the king his dreams. So they came and stood before the king."], [3, "And the king said unto them, I have dreamed a dream, and my spirit was troubled to know the dream."], [4, "Then spake the Chaldeans to the king in Syriack, O king, live for ever: tell thy servants the dream, and we will shew the interpretation."], [5, "The king answered and said to the Chaldeans, The thing is gone from me: if ye will not make known unto me the dream, with the interpretation thereof, ye shall be cut in pieces, and your houses shall be made a dunghill."], [6, "But if ye shew the dream, and the interpretation thereof, ye shall receive of me gifts and rewards and great honour: therefore shew me the dream, and the interpretation thereof."], [7, "They answered again and said, Let the king tell his servants the dream, and we will shew the interpretation of it."], [8, "The king answered and said, I know of certainty that ye would gain the time, because ye see the thing is gone from me."], [9, "But if ye will not make known unto me the dream, there is but one decree for you: for ye have prepared lying and corrupt words to speak before me, till the time be changed: therefore tell me the dream, and I shall know that ye can shew me the interpretation thereof."], [10, "The Chaldeans answered before the king, and said, There is not a man upon the earth that can shew the king’s matter: therefore there is no king, lord, nor ruler, that asked such things at any magician, or astrologer, or Chaldean."], [11, "And it is a rare thing that the king requireth, and there is none other that can shew it before the king, except the gods, whose dwelling is not with flesh."], [12, "For this cause the king was angry and very furious, and commanded to destroy all the wise men of Babylon."], [13, "And the decree went forth that the wise men should be slain; and they sought Daniel and his fellows to be slain."], [14, "Then Daniel answered with counsel and wisdom to Arioch the captain of the king’s guard, which was gone forth to slay the wise men of Babylon:"], [15, "He answered and said to Arioch the king’s captain, Why is the decree so hasty from the king? Then Arioch made the thing known to Daniel."], [16, "Then Daniel went in, and desired of the king that he would give him time, and that he would shew the king the interpretation."], [17, "Then Daniel went to his house, and made the thing known to Hananiah, Mishael, and Azariah, his companions:"], [18, "That they would desire mercies of the God of heaven concerning this secret; that Daniel and his fellows should not perish with the rest of the wise men of Babylon."], [19, "Then was the secret revealed unto Daniel in a night vision. Then Daniel blessed the God of heaven."], [20, "Daniel answered and said, Blessed be the name of God for ever and ever: for wisdom and might are his:"], [21, "And he changeth the times and the seasons: he removeth kings, and setteth up kings: he giveth wisdom unto the wise, and knowledge to them that know understanding:"], [22, "He revealeth the deep and secret things: he knoweth what is in the darkness, and the light dwelleth with him."], [23, "I thank thee, and praise thee, O thou God of my fathers, who hast given me wisdom and might, and hast made known unto me now what we desired of thee: for thou hast now made known unto us the king’s matter."], [24, "Therefore Daniel went in unto Arioch, whom the king had ordained to destroy the wise men of Babylon: he went and said thus unto him; Destroy not the wise men of Babylon: bring me in before the king, and I will shew unto the king the interpretation."], [25, "Then Arioch brought in Daniel before the king in haste, and said thus unto him, I have found a man of the captives of Judah, that will make known unto the king the interpretation."], [26, "The king answered and said to Daniel, whose name was Belteshazzar, Art thou able to make known unto me the dream which I have seen, and the interpretation thereof?"], [27, "Daniel answered in the presence of the king, and said, The secret which the king hath demanded cannot the wise men, the astrologers, the magicians, the soothsayers, shew unto the king;"], [28, "But there is a God in heaven that revealeth secrets, and maketh known to the king Nebuchadnezzar what shall be in the latter days. Thy dream, and the visions of thy head upon thy bed, are these;"], [29, "As for thee, O king, thy thoughts came into thy mind upon thy bed, what should come to pass hereafter: and he that revealeth secrets maketh known to thee what shall come to pass."], [30, "But as for me, this secret is not revealed to me for any wisdom that I have more than any living, but for their sakes that shall make known the interpretation to the king, and that thou mightest know the thoughts of thy heart."], [31, "Thou, O king, sawest, and behold a great image. This great image, whose brightness was excellent, stood before thee; and the form thereof was terrible."], [32, "This image’s head was of fine gold, his breast and his arms of silver, his belly and his thighs of brass,"], [33, "His legs of iron, his feet part of iron and part of clay."], [34, "Thou sawest till that a stone was cut out without hands, which smote the image upon his feet that were of iron and clay, and brake them to pieces."], [35, "Then was the iron, the clay, the brass, the silver, and the gold, broken to pieces together, and became like the chaff of the summer threshingfloors; and the wind carried them away, that no place was found for them: and the stone that smote the image became a great mountain, and filled the whole earth."], [36, "This is the dream; and we will tell the interpretation thereof before the king."], [37, "Thou, O king, art a king of kings: for the God of heaven hath given thee a kingdom, power, and strength, and glory."], [38, "And wheresoever the children of men dwell, the beasts of the field and the fowls of the heaven hath he given into thine hand, and hath made thee ruler over them all. Thou art this head of gold."], [39, "And after thee shall arise another kingdom inferior to thee, and another third kingdom of brass, which shall bear rule over all the earth."], [40, "And the fourth kingdom shall be strong as iron: forasmuch as iron breaketh in pieces and subdueth all things: and as iron that breaketh all these, shall it break in pieces and bruise."], [41, "And whereas thou sawest the feet and toes, part of potters’ clay, and part of iron, the kingdom shall be divided; but there shall be in it of the strength of the iron, forasmuch as thou sawest the iron mixed with miry clay."], [42, "And as the toes of the feet were part of iron, and part of clay, so the kingdom shall be partly strong, and partly broken."], [43, "And whereas thou sawest iron mixed with miry clay, they shall mingle themselves with the seed of men: but they shall not cleave one to another, even as iron is not mixed with clay."], [44, "And in the days of these kings shall the God of heaven set up a kingdom, which shall never be destroyed: and the kingdom shall not be left to other people, but it shall break in pieces and consume all these kingdoms, and it shall stand for ever."], [45, "Forasmuch as thou sawest that the stone was cut out of the mountain without hands, and that it brake in pieces the iron, the brass, the clay, the silver, and the gold; the great God hath made known to the king what shall come to pass hereafter: and the dream is certain, and the interpretation thereof sure."], [46, "Then the king Nebuchadnezzar fell upon his face, and worshipped Daniel, and commanded that they should offer an oblation and sweet odours unto him."], [47, "The king answered unto Daniel, and said, Of a truth it is, that your God is a God of gods, and a Lord of kings, and a revealer of secrets, seeing thou couldest reveal this secret."], [48, "Then the king made Daniel a great man, and gave him many great gifts, and made him ruler over the whole province of Babylon, and chief of the governors over all the wise men of Babylon."], [49, "Then Daniel requested of the king, and he set Shadrach, Meshach, and Abednego, over the affairs of the province of Babylon: but Daniel sat in the gate of the king."]], "Daniel 4": [[1, "Nebuchadnezzar the king, unto all people, nations, and languages, that dwell in all the earth; Peace be multiplied unto you."], [2, "I thought it good to shew the signs and wonders that the high God hath wrought toward me."], [3, "How great are his signs! and how mighty are his wonders! his kingdom is an everlasting kingdom, and his dominion is from generation to generation."], [4, "I Nebuchadnezzar was at rest in mine house, and flourishing in my palace:"], [5, "I saw a dream which made me afraid, and the thoughts upon my bed and the visions of my head troubled me."], [6, "Therefore made I a decree to bring in all the wise men of Babylon before me, that they might make known unto me the interpretation of the dream."], [7, "Then came in the magicians, the astrologers, the Chaldeans, and the soothsayers: and I told the dream before them; but they did not make known unto me the interpretation thereof."], [8, "But at the last Daniel came in before me, whose name was Belteshazzar, according to the name of my God, and in whom is the spirit of the holy gods: and before him I told the dream, saying,"], [9, "O Belteshazzar, master of the magicians, because I know that the spirit of the holy gods is in thee, and no secret troubleth thee, tell me the visions of my dream that I have seen, and the interpretation thereof."], [10, "Thus were the visions of mine head in my bed; I saw, and behold a tree in the midst of the earth, and the height thereof was great."], [11, "The tree grew, and was strong, and the height thereof reached unto heaven, and the sight thereof to the end of all the earth:"], [12, "The leaves thereof were fair, and the fruit thereof much, and in it was meat for all: the beasts of the field had shadow under it, and the fowls of the heaven dwelt in the boughs thereof, and all flesh was fed of it."], [13, "I saw in the visions of my head upon my bed, and, behold, a watcher and an holy one came down from heaven;"], [14, "He cried aloud, and said thus, Hew down the tree, and cut off his branches, shake off his leaves, and scatter his fruit: let the beasts get away from under it, and the fowls from his branches:"], [15, "Nevertheless leave the stump of his roots in the earth, even with a band of iron and brass, in the tender grass of the field; and let it be wet with the dew of heaven, and let his portion be with the beasts in the grass of the earth:"], [16, "Let his heart be changed from man’s, and let a beast’s heart be given unto him; and let seven times pass over him."], [17, "This matter is by the decree of the watchers, and the demand by the word of the holy ones: to the intent that the living may know that the most High ruleth in the kingdom of men, and giveth it to whomsoever he will, and setteth up over it the basest of men."], [18, "This dream I king Nebuchadnezzar have seen. Now thou, O Belteshazzar, declare the interpretation thereof, forasmuch as all the wise men of my kingdom are not able to make known unto me the interpretation: but thou art able; for the spirit of the holy gods is in thee."], [19, "Then Daniel, whose name was Belteshazzar, was astonied for one hour, and his thoughts troubled him. The king spake, and said, Belteshazzar, let not the dream, or the interpretation thereof, trouble thee. Belteshazzar answered and said, My lord, the dream be to them that hate thee, and the interpretation thereof to thine enemies."], [20, "The tree that thou sawest, which grew, and was strong, whose height reached unto the heaven, and the sight thereof to all the earth;"], [21, "Whose leaves were fair, and the fruit thereof much, and in it was meat for all; under which the beasts of the field dwelt, and upon whose branches the fowls of the heaven had their habitation:"], [22, "It is thou, O king, that art grown and become strong: for thy greatness is grown, and reacheth unto heaven, and thy dominion to the end of the earth."], [23, "And whereas the king saw a watcher and an holy one coming down from heaven, and saying, Hew the tree down, and destroy it; yet leave the stump of the roots thereof in the earth, even with a band of iron and brass, in the tender grass of the field; and let it be wet with the dew of heaven, and let his portion be with the beasts of the field, till seven times pass over him;"], [24, "This is the interpretation, O king, and this is the decree of the most High, which is come upon my lord the king:"], [25, "That they shall drive thee from men, and thy dwelling shall be with the beasts of the field, and they shall make thee to eat grass as oxen, and they shall wet thee with the dew of heaven, and seven times shall pass over thee, till thou know that the most High ruleth in the kingdom of men, and giveth it to whomsoever he will."], [26, "And whereas they commanded to leave the stump of the tree roots; thy kingdom shall be sure unto thee, after that thou shalt have known that the heavens do rule."], [27, "Wherefore, O king, let my counsel be acceptable unto thee, and break off thy sins by righteousness, and thine iniquities by shewing mercy to the poor; if it may be a lengthening of thy tranquillity."], [28, "All this came upon the king Nebuchadnezzar."], [29, "At the end of twelve months he walked in the palace of the kingdom of Babylon."], [30, "The king spake, and said, Is not this great Babylon, that I have built for the house of the kingdom by the might of my power, and for the honour of my majesty?"], [31, "While the word was in the king’s mouth, there fell a voice from heaven, saying, O king Nebuchadnezzar, to thee it is spoken; The kingdom is departed from thee."], [32, "And they shall drive thee from men, and thy dwelling shall be with the beasts of the field: they shall make thee to eat grass as oxen, and seven times shall pass over thee, until thou know that the most High ruleth in the kingdom of men, and giveth it to whomsoever he will."], [33, "The same hour was the thing fulfilled upon Nebuchadnezzar: and he was driven from men, and did eat grass as oxen, and his body was wet with the dew of heaven, till his hairs were grown like eagles’ feathers, and his nails like birds’ claws."], [34, "And at the end of the days I Nebuchadnezzar lifted up mine eyes unto heaven, and mine understanding returned unto me, and I blessed the most High, and I praised and honoured him that liveth for ever, whose dominion is an everlasting dominion, and his kingdom is from generation to generation:"], [35, "And all the inhabitants of the earth are reputed as nothing: and he doeth according to his will in the army of heaven, and among the inhabitants of the earth: and none can stay his hand, or say unto him, What doest thou?"], [36, "At the same time my reason returned unto me; and for the glory of my kingdom, mine honour and brightness returned unto me; and my counsellors and my lords sought unto me; and I was established in my kingdom, and excellent majesty was added unto me."], [37, "Now I Nebuchadnezzar praise and extol and honour the King of heaven, all whose works are truth, and his ways judgment: and those that walk in pride he is able to abase."]], "Daniel 9": [[1, "In the first year of Darius the son of Ahasuerus, of the seed of the Medes, which was made king over the realm of the Chaldeans;"], [2, "In the first year of his reign I Daniel understood by books the number of the years, whereof the word of the LORD came to Jeremiah the prophet, that he would accomplish seventy years in the desolations of Jerusalem."], [3, "And I set my face unto the Lord God, to seek by prayer and supplications, with fasting, and sackcloth, and ashes:"], [4, "And I prayed unto the LORD my God, and made my confession, and said, O Lord, the great and dreadful God, keeping the covenant and mercy to them that love him, and to them that keep his commandments;"], [5, "We have sinned, and have committed iniquity, and have done wickedly, and have rebelled, even by departing from thy precepts and from thy judgments:"], [6, "Neither have we hearkened unto thy servants the prophets, which spake in thy name to our kings, our princes, and our fathers, and to all the people of the land."], [7, "O LORD, righteousness belongeth unto thee, but unto us confusion of faces, as at this day; to the men of Judah, and to the inhabitants of Jerusalem, and unto all Israel, that are near, and that are far off, through all the countries whither thou hast driven them, because of their trespass that they have trespassed against thee."], [8, "O Lord, to us belongeth confusion of face, to our kings, to our princes, and to our fathers, because we have sinned against thee."], [9, "To the Lord our God belong mercies and forgivenesses, though we have rebelled against him;"], [10, "Neither have we obeyed the voice of the LORD our God, to walk in his laws, which he set before us by his servants the prophets."], [11, "Yea, all Israel have transgressed thy law, even by departing, that they might not obey thy voice; therefore the curse is poured upon us, and the oath that is written in the law of Moses the servant of God, because we have sinned against him."], [12, "And he hath confirmed his words, which he spake against us, and against our judges that judged us, by bringing upon us a great evil: for under the whole heaven hath not been done as hath been done upon Jerusalem."], [13, "As it is written in the law of Moses, all this evil is come upon us: yet made we not our prayer before the LORD our God, that we might turn from our iniquities, and understand thy truth."], [14, "Therefore hath the LORD watched upon the evil, and brought it upon us: for the LORD our God is righteous in all his works which he doeth: for we obeyed not his voice."], [15, "And now, O Lord our God, that hast brought thy people forth out of the land of Egypt with a mighty hand, and hast gotten thee renown, as at this day; we have sinned, we have done wickedly."], [16, "O LORD, according to all thy righteousness, I beseech thee, let thine anger and thy fury be turned away from thy city Jerusalem, thy holy mountain: because for our sins, and for the iniquities of our fathers, Jerusalem and thy people are become a reproach to all that are about us."], [17, "Now therefore, O our God, hear the prayer of thy servant, and his supplications, and cause thy face to shine upon thy sanctuary that is desolate, for the Lord’s sake."], [18, "O my God, incline thine ear, and hear; open thine eyes, and behold our desolations, and the city which is called by thy name: for we do not present our supplications before thee for our righteousnesses, but for thy great mercies."], [19, "O Lord, hear; O Lord, forgive; O Lord, hearken and do; defer not, for thine own sake, O my God: for thy city and thy people are called by thy name."], [20, "And whiles I was speaking, and praying, and confessing my sin and the sin of my people Israel, and presenting my supplication before the LORD my God for the holy mountain of my God;"], [21, "Yea, whiles I was speaking in prayer, even the man Gabriel, whom I had seen in the vision at the beginning, being caused to fly swiftly, touched me about the time of the evening oblation."], [22, "And he informed me, and talked with me, and said, O Daniel, I am now come forth to give thee skill and understanding."], [23, "At the beginning of thy supplications the commandment came forth, and I am come to shew thee; for thou art greatly beloved: therefore understand the matter, and consider the vision."], [24, "Seventy weeks are determined upon thy people and upon thy holy city, to finish the transgression, and to make an end of sins, and to make reconciliation for iniquity, and to bring in everlasting righteousness, and to seal up the vision and prophecy, and to anoint the most Holy."], [25, "Know therefore and understand, that from the going forth of the commandment to restore and to build Jerusalem unto the Messiah the Prince shall be seven weeks, and threescore and two weeks: the street shall be built again, and the wall, even in troublous times."], [26, "And after threescore and two weeks shall Messiah be cut off, but not for himself: and the people of the prince that shall come shall destroy the city and the sanctuary; and the end thereof shall be with a flood, and unto the end of the war desolations are determined."], [27, "And he shall confirm the covenant with many for one week: and in the midst of the week he shall cause the sacrifice and the oblation to cease, and for the overspreading of abominations he shall make it desolate, even until the consummation, and that determined shall be poured upon the desolate."]], "Numbers 24": [[1, "And when Balaam saw that it pleased the LORD to bless Israel, he went not, as at other times, to seek for enchantments, but he set his face toward the wilderness."], [2, "And Balaam lifted up his eyes, and he saw Israel abiding in his tents according to their tribes; and the spirit of God came upon him."], [3, "And he took up his parable, and said, Balaam the son of Beor hath said, and the man whose eyes are open hath said:"], [4, "He hath said, which heard the words of God, which saw the vision of the Almighty, falling into a trance, but having his eyes open:"], [5, "How goodly are thy tents, O Jacob, and thy tabernacles, O Israel!"], [6, "As the valleys are they spread forth, as gardens by the river’s side, as the trees of lign aloes which the LORD hath planted, and as cedar trees beside the waters."], [7, "He shall pour the water out of his buckets, and his seed shall be in many waters, and his king shall be higher than Agag, and his kingdom shall be exalted."], [8, "God brought him forth out of Egypt; he hath as it were the strength of an unicorn: he shall eat up the nations his enemies, and shall break their bones, and pierce them through with his arrows."], [9, "He couched, he lay down as a lion, and as a great lion: who shall stir him up? Blessed is he that blesseth thee, and cursed is he that curseth thee."], [10, "And Balak’s anger was kindled against Balaam, and he smote his hands together: and Balak said unto Balaam, I called thee to curse mine enemies, and, behold, thou hast altogether blessed them these three times."], [11, "Therefore now flee thou to thy place: I thought to promote thee unto great honour; but, lo, the LORD hath kept thee back from honour."], [12, "And Balaam said unto Balak, Spake I not also to thy messengers which thou sentest unto me, saying,"], [13, "If Balak would give me his house full of silver and gold, I cannot go beyond the commandment of the LORD, to do either good or bad of mine own mind; but what the LORD saith, that will I speak?"], [14, "And now, behold, I go unto my people: come therefore, and I will advertise thee what this people shall do to thy people in the latter days."], [15, "And he took up his parable, and said, Balaam the son of Beor hath said, and the man whose eyes are open hath said:"], [16, "He hath said, which heard the words of God, and knew the knowledge of the most High, which saw the vision of the Almighty, falling into a trance, but having his eyes open:"], [17, "I shall see him, but not now: I shall behold him, but not nigh: there shall come a Star out of Jacob, and a Sceptre shall rise out of Israel, and shall smite the corners of Moab, and destroy all the children of Sheth."], [18, "And Edom shall be a possession, Seir also shall be a possession for his enemies; and Israel shall do valiantly."], [19, "Out of Jacob shall come he that shall have dominion, and shall destroy him that remaineth of the city."], [20, "And when he looked on Amalek, he took up his parable, and said, Amalek was the first of the nations; but his latter end shall be that he perish for ever."], [21, "And he looked on the Kenites, and took up his parable, and said, Strong is thy dwellingplace, and thou puttest thy nest in a rock."], [22, "Nevertheless the Kenite shall be wasted, until Asshur shall carry thee away captive."], [23, "And he took up his parable, and said, Alas, who shall live when God doeth this!"], [24, "And ships shall come from the coast of Chittim, and shall afflict Asshur, and shall afflict Eber, and he also shall perish for ever."], [25, "And Balaam rose up, and went and returned to his place: and Balak also went his way."]], "Isaiah 60": [[1, "Arise, shine; for thy light is come, and the glory of the LORD is risen upon thee."], [2, "For, behold, the darkness shall cover the earth, and gross darkness the people: but the LORD shall arise upon thee, and his glory shall be seen upon thee."], [3, "And the Gentiles shall come to thy light, and kings to the brightness of thy rising."], [4, "Lift up thine eyes round about, and see: all they gather themselves together, they come to thee: thy sons shall come from far, and thy daughters shall be nursed at thy side."], [5, "Then thou shalt see, and flow together, and thine heart shall fear, and be enlarged; because the abundance of the sea shall be converted unto thee, the forces of the Gentiles shall come unto thee."], [6, "The multitude of camels shall cover thee, the dromedaries of Midian and Ephah; all they from Sheba shall come: they shall bring gold and incense; and they shall shew forth the praises of the LORD."], [7, "All the flocks of Kedar shall be gathered together unto thee, the rams of Nebaioth shall minister unto thee: they shall come up with acceptance on mine altar, and I will glorify the house of my glory."], [8, "Who are these that fly as a cloud, and as the doves to their windows?"], [9, "Surely the isles shall wait for me, and the ships of Tarshish first, to bring thy sons from far, their silver and their gold with them, unto the name of the LORD thy God, and to the Holy One of Israel, because he hath glorified thee."], [10, "And the sons of strangers shall build up thy walls, and their kings shall minister unto thee: for in my wrath I smote thee, but in my favour have I had mercy on thee."], [11, "Therefore thy gates shall be open continually; they shall not be shut day nor night; that men may bring unto thee the forces of the Gentiles, and that their kings may be brought."], [12, "For the nation and kingdom that will not serve thee shall perish; yea, those nations shall be utterly wasted."], [13, "The glory of Lebanon shall come unto thee, the fir tree, the pine tree, and the box together, to beautify the place of my sanctuary; and I will make the place of my feet glorious."], [14, "The sons also of them that afflicted thee shall come bending unto thee; and all they that despised thee shall bow themselves down at the soles of thy feet; and they shall call thee, The city of the LORD, The Zion of the Holy One of Israel."], [15, "Whereas thou hast been forsaken and hated, so that no man went through thee, I will make thee an eternal excellency, a joy of many generations."], [16, "Thou shalt also suck the milk of the Gentiles, and shalt suck the breast of kings: and thou shalt know that I the LORD am thy Saviour and thy Redeemer, the mighty One of Jacob."], [17, "For brass I will bring gold, and for iron I will bring silver, and for wood brass, and for stones iron: I will also make thy officers peace, and thine exactors righteousness."], [18, "Violence shall no more be heard in thy land, wasting nor destruction within thy borders; but thou shalt call thy walls Salvation, and thy gates Praise."], [19, "The sun shall be no more thy light by day; neither for brightness shall the moon give light unto thee: but the LORD shall be unto thee an everlasting light, and thy God thy glory."], [20, "Thy sun shall no more go down; neither shall thy moon withdraw itself: for the LORD shall be thine everlasting light, and the days of thy mourning shall be ended."], [21, "Thy people also shall be all righteous: they shall inherit the land for ever, the branch of my planting, the work of my hands, that I may be glorified."], [22, "A little one shall become a thousand, and a small one a strong nation: I the LORD will hasten it in his time."]], "Micah 5": [[1, "Now gather thyself in troops, O daughter of troops: he hath laid siege against us: they shall smite the judge of Israel with a rod upon the cheek."], [2, "But thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting."], [3, "Therefore will he give them up, until the time that she which travaileth hath brought forth: then the remnant of his brethren shall return unto the children of Israel."], [4, "And he shall stand and feed in the strength of the LORD, in the majesty of the name of the LORD his God; and they shall abide: for now shall he be great unto the ends of the earth."], [5, "And this man shall be the peace, when the Assyrian shall come into our land: and when he shall tread in our palaces, then shall we raise against him seven shepherds, and eight principal men."], [6, "And they shall waste the land of Assyria with the sword, and the land of Nimrod in the entrances thereof: thus shall he deliver us from the Assyrian, when he cometh into our land, and when he treadeth within our borders."], [7, "And the remnant of Jacob shall be in the midst of many people as a dew from the LORD, as the showers upon the grass, that tarrieth not for man, nor waiteth for the sons of men."], [8, "And the remnant of Jacob shall be among the Gentiles in the midst of many people as a lion among the beasts of the forest, as a young lion among the flocks of sheep: who, if he go through, both treadeth down, and teareth in pieces, and none can deliver."], [9, "Thine hand shall be lifted up upon thine adversaries, and all thine enemies shall be cut off."], [10, "And it shall come to pass in that day, saith the LORD, that I will cut off thy horses out of the midst of thee, and I will destroy thy chariots:"], [11, "And I will cut off the cities of thy land, and throw down all thy strong holds:"], [12, "And I will cut off witchcrafts out of thine hand; and thou shalt have no more soothsayers:"], [13, "Thy graven images also will I cut off, and thy standing images out of the midst of thee; and thou shalt no more worship the work of thine hands."], [14, "And I will pluck up thy groves out of the midst of thee: so will I destroy thy cities."], [15, "And I will execute vengeance in anger and fury upon the heathen, such as they have not heard."]], "1 Chronicles 15": [[1, "And David made him houses in the city of David, and prepared a place for the ark of God, and pitched for it a tent."], [2, "Then David said, None ought to carry the ark of God but the Levites: for them hath the LORD chosen to carry the ark of God, and to minister unto him for ever."], [3, "And David gathered all Israel together to Jerusalem, to bring up the ark of the LORD unto his place, which he had prepared for it."], [4, "And David assembled the children of Aaron, and the Levites:"], [5, "Of the sons of Kohath; Uriel the chief, and his brethren an hundred and twenty:"], [6, "Of the sons of Merari; Asaiah the chief, and his brethren two hundred and twenty:"], [7, "Of the sons of Gershom; Joel the chief, and his brethren an hundred and thirty:"], [8, "Of the sons of Elizaphan; Shemaiah the chief, and his brethren two hundred:"], [9, "Of the sons of Hebron; Eliel the chief, and his brethren fourscore:"], [10, "Of the sons of Uzziel; Amminadab the chief, and his brethren an hundred and twelve."], [11, "And David called for Zadok and Abiathar the priests, and for the Levites, for Uriel, Asaiah, and Joel, Shemaiah, and Eliel, and Amminadab,"], [12, "And said unto them, Ye are the chief of the fathers of the Levites: sanctify yourselves, both ye and your brethren, that ye may bring up the ark of the LORD God of Israel unto the place that I have prepared for it."], [13, "For because ye did it not at the first, the LORD our God made a breach upon us, for that we sought him not after the due order."], [14, "So the priests and the Levites sanctified themselves to bring up the ark of the LORD God of Israel."], [15, "And the children of the Levites bare the ark of God upon their shoulders with the staves thereon, as Moses commanded according to the word of the LORD."], [16, "And David spake to the chief of the Levites to appoint their brethren to be the singers with instruments of musick, psalteries and harps and cymbals, sounding, by lifting up the voice with joy."], [17, "So the Levites appointed Heman the son of Joel; and of his brethren, Asaph the son of Berechiah; and of the sons of Merari their brethren, Ethan the son of Kushaiah;"], [18, "And with them their brethren of the second degree, Zechariah, Ben, and Jaaziel, and Shemiramoth, and Jehiel, and Unni, Eliab, and Benaiah, and Maaseiah, and Mattithiah, and Elipheleh, and Mikneiah, and Obededom, and Jeiel, the porters."], [19, "So the singers, Heman, Asaph, and Ethan, were appointed to sound with cymbals of brass;"], [20, "And Zechariah, and Aziel, and Shemiramoth, and Jehiel, and Unni, and Eliab, and Maaseiah, and Benaiah, with psalteries on Alamoth;"], [21, "And Mattithiah, and Elipheleh, and Mikneiah, and Obededom, and Jeiel, and Azaziah, with harps on the Sheminith to excel."], [22, "And Chenaniah, chief of the Levites, was for song: he instructed about the song, because he was skilful."], [23, "And Berechiah and Elkanah were doorkeepers for the ark."], [24, "And Shebaniah, and Jehoshaphat, and Nethaneel, and Amasai, and Zechariah, and Benaiah, and Eliezer, the priests, did blow with the trumpets before the ark of God: and Obededom and Jehiah were doorkeepers for the ark."], [25, "So David, and the elders of Israel, and the captains over thousands, went to bring up the ark of the covenant of the LORD out of the house of Obededom with joy."], [26, "And it came to pass, when God helped the Levites that bare the ark of the covenant of the LORD, that they offered seven bullocks and seven rams."], [27, "And David was clothed with a robe of fine linen, and all the Levites that bare the ark, and the singers, and Chenaniah the master of the song with the singers: David also had upon him an ephod of linen."], [28, "Thus all Israel brought up the ark of the covenant of the LORD with shouting, and with sound of the cornet, and with trumpets, and with cymbals, making a noise with psalteries and harps."], [29, "And it came to pass, as the ark of the covenant of the LORD came to the city of David, that Michal, the daughter of Saul looking out at a window saw king David dancing and playing: and she despised him in her heart."]], "2 Chronicles 29": [[1, "Hezekiah began to reign when he was five and twenty years old, and he reigned nine and twenty years in Jerusalem. And his mother’s name was Abijah, the daughter of Zechariah."], [2, "And he did that which was right in the sight of the LORD, according to all that David his father had done."], [3, "He in the first year of his reign, in the first month, opened the doors of the house of the LORD, and repaired them."], [4, "And he brought in the priests and the Levites, and gathered them together into the east street,"], [5, "And said unto them, Hear me, ye Levites, sanctify now yourselves, and sanctify the house of the LORD God of your fathers, and carry forth the filthiness out of the holy place."], [6, "For our fathers have trespassed, and done that which was evil in the eyes of the LORD our God, and have forsaken him, and have turned away their faces from the habitation of the LORD, and turned their backs."], [7, "Also they have shut up the doors of the porch, and put out the lamps, and have not burned incense nor offered burnt offerings in the holy place unto the God of Israel."], [8, "Wherefore the wrath of the LORD was upon Judah and Jerusalem, and he hath delivered them to trouble, to astonishment, and to hissing, as ye see with your eyes."], [9, "For, lo, our fathers have fallen by the sword, and our sons and our daughters and our wives are in captivity for this."], [10, "Now it is in mine heart to make a covenant with the LORD God of Israel, that his fierce wrath may turn away from us."], [11, "My sons, be not now negligent: for the LORD hath chosen you to stand before him, to serve him, and that ye should minister unto him, and burn incense."], [12, "Then the Levites arose, Mahath the son of Amasai, and Joel the son of Azariah, of the sons of the Kohathites: and of the sons of Merari, Kish the son of Abdi, and Azariah the son of Jehalelel: and of the Gershonites; Joah the son of Zimmah, and Eden the son of Joah:"], [13, "And of the sons of Elizaphan; Shimri, and Jeiel: and of the sons of Asaph; Zechariah, and Mattaniah:"], [14, "And of the sons of Heman; Jehiel, and Shimei: and of the sons of Jeduthun; Shemaiah, and Uzziel."], [15, "And they gathered their brethren, and sanctified themselves, and came, according to the commandment of the king, by the words of the LORD, to cleanse the house of the LORD."], [16, "And the priests went into the inner part of the house of the LORD, to cleanse it, and brought out all the uncleanness that they found in the temple of the LORD into the court of the house of the LORD. And the Levites took it, to carry it out abroad into the brook Kidron."], [17, "Now they began on the first day of the first month to sanctify, and on the eighth day of the month came they to the porch of the LORD: so they sanctified the house of the LORD in eight days; and in the sixteenth day of the first month they made an end."], [18, "Then they went in to Hezekiah the king, and said, We have cleansed all the house of the LORD, and the altar of burnt offering, with all the vessels thereof, and the shewbread table, with all the vessels thereof."], [19, "Moreover all the vessels, which king Ahaz in his reign did cast away in his transgression, have we prepared and sanctified, and, behold, they are before the altar of the LORD."], [20, "Then Hezekiah the king rose early, and gathered the rulers of the city, and went up to the house of the LORD."], [21, "And they brought seven bullocks, and seven rams, and seven lambs, and seven he goats, for a sin offering for the kingdom, and for the sanctuary, and for Judah. And he commanded the priests the sons of Aaron to offer them on the altar of the LORD."], [22, "So they killed the bullocks, and the priests received the blood, and sprinkled it on the altar: likewise, when they had killed the rams, they sprinkled the blood upon the altar: they killed also the lambs, and they sprinkled the blood upon the altar."], [23, "And they brought forth the he goats for the sin offering before the king and the congregation; and they laid their hands upon them:"], [24, "And the priests killed them, and they made reconciliation with their blood upon the altar, to make an atonement for all Israel: for the king commanded that the burnt offering and the sin offering should be made for all Israel."], [25, "And he set the Levites in the house of the LORD with cymbals, with psalteries, and with harps, according to the commandment of David, and of Gad the king’s seer, and Nathan the prophet: for so was the commandment of the LORD by his prophets."], [26, "And the Levites stood with the instruments of David, and the priests with the trumpets."], [27, "And Hezekiah commanded to offer the burnt offering upon the altar. And when the burnt offering began, the song of the LORD began also with the trumpets, and with the instruments ordained by David king of Israel."], [28, "And all the congregation worshipped, and the singers sang, and the trumpeters sounded: and all this continued until the burnt offering was finished."], [29, "And when they had made an end of offering, the king and all that were present with him bowed themselves, and worshipped."], [30, "Moreover Hezekiah the king and the princes commanded the Levites to sing praise unto the LORD with the words of David, and of Asaph the seer. And they sang praises with gladness, and they bowed their heads and worshipped."], [31, "Then Hezekiah answered and said, Now ye have consecrated yourselves unto the LORD, come near and bring sacrifices and thank offerings into the house of the LORD. And the congregation brought in sacrifices and thank offerings; and as many as were of a free heart burnt offerings."], [32, "And the number of the burnt offerings, which the congregation brought, was threescore and ten bullocks, an hundred rams, and two hundred lambs: all these were for a burnt offering to the LORD."], [33, "And the consecrated things were six hundred oxen and three thousand sheep."], [34, "But the priests were too few, so that they could not flay all the burnt offerings: wherefore their brethren the Levites did help them, till the work was ended, and until the other priests had sanctified themselves: for the Levites were more upright in heart to sanctify themselves than the priests."], [35, "And also the burnt offerings were in abundance, with the fat of the peace offerings, and the drink offerings for every burnt offering. So the service of the house of the LORD was set in order."], [36, "And Hezekiah rejoiced, and all the people, that God had prepared the people: for the thing was done suddenly."]], "Psalms 73": [[1, "Truly God is good to Israel, even to such as are of a clean heart."], [2, "But as for me, my feet were almost gone; my steps had well nigh slipped."], [3, "For I was envious at the foolish, when I saw the prosperity of the wicked."], [4, "For there are no bands in their death: but their strength is firm."], [5, "They are not in trouble as other men; neither are they plagued like other men."], [6, "Therefore pride compasseth them about as a chain; violence covereth them as a garment."], [7, "Their eyes stand out with fatness: they have more than heart could wish."], [8, "They are corrupt, and speak wickedly concerning oppression: they speak loftily."], [9, "They set their mouth against the heavens, and their tongue walketh through the earth."], [10, "Therefore his people return hither: and waters of a full cup are wrung out to them."], [11, "And they say, How doth God know? and is there knowledge in the most High?"], [12, "Behold, these are the ungodly, who prosper in the world; they increase in riches."], [13, "Verily I have cleansed my heart in vain, and washed my hands in innocency."], [14, "For all the day long have I been plagued, and chastened every morning."], [15, "If I say, I will speak thus; behold, I should offend against the generation of thy children."], [16, "When I thought to know this, it was too painful for me;"], [17, "Until I went into the sanctuary of God; then understood I their end."], [18, "Surely thou didst set them in slippery places: thou castedst them down into destruction."], [19, "How are they brought into desolation, as in a moment! they are utterly consumed with terrors."], [20, "As a dream when one awaketh; so, O Lord, when thou awakest, thou shalt despise their image."], [21, "Thus my heart was grieved, and I was pricked in my reins."], [22, "So foolish was I, and ignorant: I was as a beast before thee."], [23, "Nevertheless I am continually with thee: thou hast holden me by my right hand."], [24, "Thou shalt guide me with thy counsel, and afterward receive me to glory."], [25, "Whom have I in heaven but thee? and there is none upon earth that I desire beside thee."], [26, "My flesh and my heart faileth: but God is the strength of my heart, and my portion for ever."], [27, "For, lo, they that are far from thee shall perish: thou hast destroyed all them that go a whoring from thee."], [28, "But it is good for me to draw near to God: I have put my trust in the Lord GOD, that I may declare all thy works."]], "Matthew 18": [[1, "At the same time came the disciples unto Jesus, saying, Who is the greatest in the kingdom of heaven?"], [2, "And Jesus called a little child unto him, and set him in the midst of them,"], [3, "And said, Verily I say unto you, Except ye be converted, and become as little children, ye shall not enter into the kingdom of heaven."], [4, "Whosoever therefore shall humble himself as this little child, the same is greatest in the kingdom of heaven."], [5, "And whoso shall receive one such little child in my name receiveth me."], [6, "But whoso shall offend one of these little ones which believe in me, it were better for him that a millstone were hanged about his neck, and that he were drowned in the depth of the sea."], [7, "Woe unto the world because of offences! for it must needs be that offences come; but woe to that man by whom the offence cometh!"], [8, "Wherefore if thy hand or thy foot offend thee, cut them off, and cast them from thee: it is better for thee to enter into life halt or maimed, rather than having two hands or two feet to be cast into everlasting fire."], [9, "And if thine eye offend thee, pluck it out, and cast it from thee: it is better for thee to enter into life with one eye, rather than having two eyes to be cast into hell fire."], [10, "Take heed that ye despise not one of these little ones; for I say unto you, That in heaven their angels do always behold the face of my Father which is in heaven."], [11, "For the Son of man is come to save that which was lost."], [12, "How think ye? if a man have an hundred sheep, and one of them be gone astray, doth he not leave the ninety and nine, and goeth into the mountains, and seeketh that which is gone astray?"], [13, "And if so be that he find it, verily I say unto you, he rejoiceth more of that sheep, than of the ninety and nine which went not astray."], [14, "Even so it is not the will of your Father which is in heaven, that one of these little ones should perish."], [15, "Moreover if thy brother shall trespass against thee, go and tell him his fault between thee and him alone: if he shall hear thee, thou hast gained thy brother."], [16, "But if he will not hear thee, then take with thee one or two more, that in the mouth of two or three witnesses every word may be established."], [17, "And if he shall neglect to hear them, tell it unto the church: but if he neglect to hear the church, let him be unto thee as an heathen man and a publican."], [18, "Verily I say unto you, Whatsoever ye shall bind on earth shall be bound in heaven: and whatsoever ye shall loose on earth shall be loosed in heaven."], [19, "Again I say unto you, That if two of you shall agree on earth as touching any thing that they shall ask, it shall be done for them of my Father which is in heaven."], [20, "For where two or three are gathered together in my name, there am I in the midst of them."], [21, "Then came Peter to him, and said, Lord, how oft shall my brother sin against me, and I forgive him? till seven times?"], [22, "Jesus saith unto him, I say not unto thee, Until seven times: but, Until seventy times seven."], [23, "Therefore is the kingdom of heaven likened unto a certain king, which would take account of his servants."], [24, "And when he had begun to reckon, one was brought unto him, which owed him ten thousand talents."], [25, "But forasmuch as he had not to pay, his lord commanded him to be sold, and his wife, and children, and all that he had, and payment to be made."], [26, "The servant therefore fell down, and worshipped him, saying, Lord, have patience with me, and I will pay thee all."], [27, "Then the lord of that servant was moved with compassion, and loosed him, and forgave him the debt."], [28, "But the same servant went out, and found one of his fellowservants, which owed him an hundred pence: and he laid hands on him, and took him by the throat, saying, Pay me that thou owest."], [29, "And his fellowservant fell down at his feet, and besought him, saying, Have patience with me, and I will pay thee all."], [30, "And he would not: but went and cast him into prison, till he should pay the debt."], [31, "So when his fellowservants saw what was done, they were very sorry, and came and told unto their lord all that was done."], [32, "Then his lord, after that he had called him, said unto him, O thou wicked servant, I forgave thee all that debt, because thou desiredst me:"], [33, "Shouldest not thou also have had compassion on thy fellowservant, even as I had pity on thee?"], [34, "And his lord was wroth, and delivered him to the tormentors, till he should pay all that was due unto him."], [35, "So likewise shall my heavenly Father do also unto you, if ye from your hearts forgive not every one his brother their trespasses."]]}};
+
+// Quotations from other writings (say: in the deck): their words open like a verse.
+const Q = {};
+
+function refTitle(key){
+  const i = key.lastIndexOf(" ");
+  const book = key.slice(0, i), cv = key.slice(i + 1);
+  if (book === "Jude") return "Jude " + cv.replace(/^1:/, "");
+  return (BOOKS[book] || book) + " " + cv;
+}
+function smallCaps(t){
+  return t.replace(/\bLORD\b/g, '<span class="lord">Lord</span>').replace(/\bGOD\b/g, '<span class="lord">God</span>');
+}
+
+/* ---------- Slides ---------- */
+const slides = Array.from(document.querySelectorAll(".slide"));
+const barSection = document.getElementById("barSection");
+const barCount = document.getElementById("barCount");
+const barProgress = document.getElementById("barProgress");
+let cur = 0;
+
+function go(n){
+  n = Math.max(0, Math.min(slides.length - 1, n));
+  slides[cur].classList.remove("active");
+  cur = n;
+  const s = slides[cur];
+  s.classList.add("active");
+  s.scrollTop = 0;
+  barSection.textContent = s.dataset.section || "";
+  barCount.textContent = (cur + 1) + " / " + slides.length;
+  barProgress.style.width = ((cur + 1) / slides.length * 100) + "%";
+  try { history.replaceState(null, "", "#" + (cur + 1)); } catch(e) {}
+}
+
+document.getElementById("prevBtn").addEventListener("click", () => go(cur - 1));
+document.getElementById("nextBtn").addEventListener("click", () => go(cur + 1));
+
+const verseDlg = document.getElementById("verseDlg");
+const tocDlg = document.getElementById("tocDlg");
+const picDlg = document.getElementById("picDlg");
+function anyOpen(){ return verseDlg.open || tocDlg.open || picDlg.open; }
+document.addEventListener("click", e => {
+  const im = e.target.closest(".pic img");
+  if (!im) return;
+  const big = picDlg.querySelector("img");
+  big.src = im.currentSrc || im.src; big.alt = im.alt;
+  picDlg.showModal();
+});
+picDlg.addEventListener("click", () => picDlg.close());
+
+document.addEventListener("keydown", e => {
+  if (anyOpen()) return;
+  if (["ArrowRight","PageDown"," "].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === "Home") { go(0); }
+  else if (e.key === "End") { go(slides.length - 1); }
+});
+
+let tx = null, ty = null;
+const deck = document.getElementById("deck");
+deck.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+deck.addEventListener("touchend", e => {
+  if (tx === null || anyOpen()) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+  tx = ty = null;
+}, {passive:true});
+
+/* ---------- Verse dialog ---------- */
+const verseBody = document.getElementById("verseBody");
+const verseTitle = document.getElementById("verseTitle");
+
+function openVerse(keys, label){
+  const list = keys.split("|");
+  verseTitle.textContent = label;
+  let html = "";
+  list.forEach(k => {
+    const data = V[k];
+    if (list.length > 1) html += "<h4>" + refTitle(k) + "</h4>";
+    if (!data) { html += "<p>Passage not loaded.</p>"; return; }
+    html += "<p>" + data.map(([n, t]) => smallCaps(t)).join(" ") + "</p>";
+  });
+  verseBody.innerHTML = html;
+  verseDlg.showModal();
+  verseBody.scrollTop = 0;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".ref");
+  if (b && b.tagName === "A") return;   // a link to a lesson in the app, not a verse
+  if (b && b.dataset.q) {
+    const q = Q[b.dataset.q];
+    verseTitle.textContent = q ? q.t : b.textContent.trim();
+    verseBody.innerHTML = q ? q.h : "<p>Not loaded.</p>";
+    verseDlg.showModal();
+    verseBody.scrollTop = 0;
+    return;
+  }
+  if (b) {
+    const keys = b.dataset.v;
+    const label = b.dataset.label || (keys.includes("|") ? b.textContent.trim() : refTitle(keys));
+    openVerse(keys, label);
+    return;
+  }
+  if (e.target.matches("[data-close]")) e.target.closest("dialog").close();
+});
+[verseDlg, tocDlg].forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+
+/* ---------- Contents ---------- */
+const tocList = document.getElementById("tocList");
+(function buildToc(){
+  let html = "", lastSec = "";
+  slides.forEach((s, i) => {
+    if (s.dataset.section !== lastSec) {
+      lastSec = s.dataset.section;
+      html += '<li class="sec">' + lastSec + "</li>";
+    }
+    html += '<li><button data-go="' + i + '"><span>' + (i + 1) + "</span>" + s.dataset.title + "</button></li>";
+  });
+  tocList.innerHTML = html;
+})();
+document.getElementById("tocBtn").addEventListener("click", () => {
+  tocList.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(Number(b.dataset.go) === cur)));
+  tocDlg.showModal();
+});
+tocList.addEventListener("click", e => {
+  const b = e.target.closest("[data-go]");
+  if (b) { tocDlg.close(); go(Number(b.dataset.go)); }
+});
+
+/* ---------- Start ---------- */
+const start = parseInt((location.hash || "").replace("#", ""), 10);
+go(Number.isFinite(start) ? start - 1 : 0);
+</script>
+</body>
+</html>
