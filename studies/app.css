@@ -42,6 +42,7 @@ body {
 a { color: var(--gold); }
 a:hover { color: var(--gold-l); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+::selection { background: var(--gold-d); color: var(--text); }
 
 /* HEADER (like the Bible app's) */
 #header {
@@ -106,7 +107,7 @@ a:hover { color: var(--gold-l); }
   min-height: 28px;
 }
 .crumbs[hidden], .btn[hidden] { display: none; }
-.crumbs a { color: var(--text-m); text-decoration: none; }
+.crumbs a { color: var(--text-m); text-decoration: none; display: inline-block; padding: 5px 0; margin: -5px 0; }  /* taller tap area, same layout */
 .crumbs a:hover { color: var(--gold); }
 .crumbs .sep { padding: 0 7px; color: var(--gold-d); }
 .crumbs .here { color: var(--gold-t); }
@@ -458,7 +459,7 @@ details.pass .pass-body { padding: 4px 14px 14px; border-top: 1px solid var(--bo
 details.pass .actions { justify-content: flex-start; }
 
 .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--border); }
-.pager a { font-family: var(--font-read); font-size: 16px; text-decoration: none; color: var(--gold); }
+.pager a { font-family: var(--font-read); font-size: 16px; text-decoration: none; color: var(--gold); display: inline-block; padding: 12px 0; margin: -12px 0; }  /* 44px tap area, same layout */
 .pager .st-none-link { color: var(--text-m); }
 .main:has(.readbar) { padding-bottom: 90px; }
 
@@ -584,7 +585,9 @@ body.sheet-open { overflow: hidden; }
   border-radius: 10px;
   padding: 9px 12px;
 }
-.jump input:focus { outline: none; border-color: var(--gold-d); }
+/* Focus shows as a gold ring in every theme (gold-d was nearly the border colour in light and sepia) */
+.jump input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.jump input { caret-color: var(--gold); }
 .jump input::placeholder { color: var(--text-m); font-style: italic; }
 .jump .btn { padding: 8px 16px; }
 .jump-hint { min-height: 1.4em; margin-top: 5px; font-family: var(--font-read); font-size: 14px; color: var(--gold-t); font-style: italic; }
