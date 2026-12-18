@@ -102,7 +102,7 @@ The site opens at `index.html`, which only redirects to `studies/`. Everything p
 | `studies/sw.js` | `CACHE = 'wews-studies-vX.YY'`. Keep it equal to `APP_VERSION` |
 | `studies/data/books/*.json` | One file per book (66): the chapter studies. **Built by `tools/clean_studies.py`** |
 | `studies/data/lessons.json` | **Built by `tools/build_lessons.py`** from `review/lessons.json` |
-| `studies/data/search.json` | **Built by `tools/build_search.py`** |
+| `studies/data/search/` | **Built by `tools/build_search.py`**: `index.json` (titles, links, verse index) and parts of about 1 MB (`s1`…, `t1`, `d1`…, `l1`, `m1`) the app loads in parallel |
 | `studies/data/notes/`, `topics/`, `topics.json`, `books.json` | Outlines, topic pages and indexes the app reads |
 | `studies/heaven.html`, `about.md` | Stand-alone pages |
 | `lessons/src/*.deck` | Deck **sources** (~196). The only place a deck is written |
@@ -110,15 +110,15 @@ The site opens at `index.html`, which only redirects to `studies/`. Everything p
 | `lessons/deck-extras.js`, `tools/deck/template.html` | The one look and control set for every deck |
 | `review/` | The hand-edited catalogue and working lists: `lessons.json` (catalogue), `refile.json` (Drive studies and moves), `standalone.json`, `deck_migration.md`, `todo.md`, corrections and screening notes |
 | `telegram_chapter_studies/` | The Telegram export: `chapter_studies.json`, `by_book/NN Book.md`, `coverage.csv`, `extract_studies.py` |
-| `img/` | Logos, icons, and `pictures/` (the Memes tab) |
+| `img/` | Logos, icons, and `pictures/` (the Memes tab); `pictures/thumbs/` are the grid's small copies, **made by `tools/build_lessons.py`** (needs Pillow) |
 
 ## Build order
 Run what applies, in this order, then check:
 ```
 python3 tools/clean_studies.py          # Telegram export + review/refile.json -> studies/data/books
 python3 tools/build_deck.py <src.deck>  # or with no argument for every deck
-python3 tools/build_lessons.py          # review/lessons.json -> studies/data/lessons.json
-python3 tools/build_search.py           # after the two above -> studies/data/search.json
+python3 tools/build_lessons.py          # review/lessons.json -> studies/data/lessons.json, and meme thumbnails
+python3 tools/build_search.py           # after the two above -> studies/data/search/
 node tools/check_decks.js <built decks> # deck fit and style rules
 ```
 Helpers: `tools/find_corrections.py` (likely mislabeled references and typos to review), `tools/sort_images.py` (sort channel images for the Memes tab), `tools/make_daniels_70th_week.py` (makes that deck's chart).

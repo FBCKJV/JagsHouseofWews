@@ -14,6 +14,43 @@ SRC = os.path.join(ROOT, 'review', 'lessons.json')
 OUT = os.path.join(ROOT, 'studies', 'data', 'lessons.json')
 
 
+THUMB_W = 400   # the memes grid shows pictures about 150-220 px wide; 400 is sharp on phone screens
+
+
+def thumbnail(file):
+    """A small copy of a picture for the memes grid: img/pictures/thumbs/<name>.jpg, made when it is
+    missing or older than the picture. Needs Pillow; without it the grid uses the full picture.
+    Returns (path, w, h) or None."""
+    src = os.path.join(ROOT, file)
+    rel = os.path.join(os.path.dirname(file), 'thumbs', os.path.splitext(os.path.basename(file))[0] + '.jpg')
+    dst = os.path.join(ROOT, rel)
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+    if Image and (not os.path.isfile(dst) or os.path.getmtime(dst) < os.path.getmtime(src)):
+        with Image.open(src) as im:
+            im = im.convert('RGB')
+            # The grid fills square-ish cells (1 to 1.5 times wider than tall) from the middle of the
+            # picture, so keep only that middle: the cells look the same, tall charts weigh far less.
+            w, h = im.size
+            if h > w:
+                im = im.crop((0, (h - w) // 2, w, (h - w) // 2 + w))
+            elif w > 1.5 * h:
+                cw = round(1.5 * h)
+                im = im.crop(((w - cw) // 2, 0, (w - cw) // 2 + cw, h))
+            if im.width > THUMB_W:
+                im = im.resize((THUMB_W, round(im.height * THUMB_W / im.width)), Image.LANCZOS)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            im.save(dst, 'JPEG', quality=72, optimize=True, progressive=True)
+    if not os.path.isfile(dst):
+        return None
+    if Image:
+        with Image.open(dst) as im:
+            return rel, im.width, im.height
+    return rel, None, None
+
+
 def load(path):
     with open(os.path.join(ROOT, path), encoding='utf-8') as f:
         return json.load(f)
@@ -103,8 +140,10 @@ def main():
     for x in cat.get('pictures', []):
         where = 'picture ' + x['id']
         exists(x['file'], where)
+        th = thumbnail(x['file']) if os.path.isfile(os.path.join(ROOT, x['file'])) else None
         pictures.append({'id': x['id'], 'title': x['title'], 'alt': x.get('alt', ''),
                          'src': '../' + x['file'], 'w': x.get('w'), 'h': x.get('h'),
+                         **({'thumb': '../' + th[0], 'tw': th[1], 'th': th[2]} if th else {}),
                          'topics': check_topics(x.get('topics', []), where),
                          'chapters': [c for c in (chapter(r, where) for r in x.get('chapters', [])) if c],
                          'verses': x.get('verses', []),
