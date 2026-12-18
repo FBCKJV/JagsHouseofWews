@@ -7,7 +7,7 @@
 
   const KJV_APP = 'https://fbckjv.app/KJVBible/';
   // Shown on the About page. Started at v1.17 (after 17 merged updates); each merged update adds one.
-  const APP_VERSION = '2.72', APP_DATE = '2026-12-18';
+  const APP_VERSION = '2.73', APP_DATE = '2026-12-18';
   const view = document.getElementById('view');
   const crumbs = document.getElementById('crumbs');
   let INDEX = null;
@@ -614,7 +614,7 @@
 
   function pictureGrid(pics) {
     return `<div class="pic-grid">${pics.map(p => `<button type="button" class="pic" data-pic="${esc(p.id)}" title="${esc(p.title)}">
-      <img src="${esc(p.src)}" alt="${esc(p.alt || p.title)}" loading="lazy"${p.w ? ` width="${p.w}" height="${p.h}"` : ''}>
+      <img src="${esc(p.thumb || p.src)}" alt="${esc(p.alt || p.title)}" loading="lazy" decoding="async"${p.thumb ? (p.tw ? ` width="${p.tw}" height="${p.th}"` : '') : p.w ? ` width="${p.w}" height="${p.h}"` : ''}>
       <span>${esc(p.title)}</span></button>`).join('')}</div>`;
   }
 
@@ -1294,14 +1294,26 @@
   }
 
   // ---------- search: words anywhere, or a verse ("john 3:16") to see everywhere it is taught ----------
+  // data/search/index.json holds every entry's kind, link, title, date and label, and the verse index;
+  // the words of the entries come in parts (data/search/s1.json...), fetched in parallel when a word
+  // search needs them. Until its part arrives an entry is matched on its title.
+  // An entry: [kind, href, title, date, part, label, thumb]; .text and .lc are added when its part loads.
   let SEARCH = null;
+  const PARTS = {};
+  const fold = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
   function loadSearch() {
-    return SEARCH || (SEARCH = getJSON('data/search.json').then(d => {
-      d.items.forEach(it => { it.lc = (it[2] + ' ' + it[4]).toLowerCase(); });
+    return SEARCH || (SEARCH = getJSON('data/search/index.json').then(d => {
+      d.items.forEach(it => { it.lc = fold(it[2]); });
       return d;
     }).catch(e => { SEARCH = null; throw e; }));
   }
-  const KIND = { s: 'Study', t: 'Teaching', l: 'Lesson' };
+  function loadPart(d, n) {
+    return PARTS[n] || (PARTS[n] = getJSON('data/search/' + d.parts[n][0] + '.json').then(p => {
+      p.ids.forEach((id, k) => { const it = d.items[id]; it.text = p.text[k]; it.lc = fold(it[2] + ' ' + p.text[k]); });
+      PARTS[n] = true;
+    }).catch(e => { delete PARTS[n]; throw e; }));
+  }
+  const KIND = { s: 'Study', t: 'Teaching', d: 'Slides', l: 'Lesson', m: 'Meme' };
 
   // "rom 10:9", "1 John 5:11-13" -> { book, ch, from, to }
   function verseRef(q) {
@@ -1326,9 +1338,9 @@
   }
 
   function resultCard(it, words, at) {
-    const meta = [KIND[it[0]], it[0] === 's' ? it[5] : null, it[3] ? fmtDate(it[3]) : null].filter(Boolean).join(' · ');
-    return `<a class="lesson-card result" href="${esc(it[1])}"><span class="label">${esc(meta)}</span>
-      <strong>${esc(it[2])}</strong><span class="snip">${snippet(it[4], words, at)}</span></a>`;
+    const meta = [KIND[it[0]], it[0] === 's' || it[0] === 'm' ? it[5] : null, it[3] ? fmtDate(it[3]) : null].filter(Boolean).join(' · ');
+    return `<a class="lesson-card result${it[6] ? ' has-thumb' : ''}" href="${esc(it[1])}">${it[6] ? `<img class="rthumb" src="${esc(it[6])}" alt="" loading="lazy" width="64" height="64">` : ''}<span class="label">${esc(meta)}</span>
+      <strong>${esc(it[2])}</strong>${it.text ? `<span class="snip">${snippet(it.text, words, at)}</span>` : ''}</a>`;
   }
 
   let searchKind = '', searchShown = 30;
@@ -1338,7 +1350,7 @@
     view.classList.remove('wide');
     if (!document.getElementById('search-q')) {
       view.innerHTML = `
-        <div class="hero"><h1>Search</h1><p>Words or a verse, across every study, teaching and lesson.</p></div>
+        <div class="hero"><h1>Search</h1><p>Words or a verse, across every study, teaching, lesson, slide deck and meme.</p></div>
         <form class="jump" id="search-form" role="search">
           <label for="search-q" class="label">Search</label>
           <div class="jump-row">
@@ -1346,7 +1358,7 @@
             <button class="btn primary" type="submit">Search</button>
           </div>
         </form>
-        <nav class="theme-chips" id="search-kinds" aria-label="Show">${[['', 'All'], ['s', 'Studies'], ['t', 'Teachings'], ['l', 'Lessons']]
+        <nav class="theme-chips" id="search-kinds" aria-label="Show">${[['', 'All'], ['s', 'Studies'], ['t', 'Teachings'], ['d', 'Slides'], ['l', 'Lessons'], ['m', 'Memes']]
           .map(([k, n]) => `<a href="#search" data-kind="${k}"${k === searchKind ? ' class="on"' : ''}>${n}</a>`).join('')}</nav>
         <div id="search-results"><p class="loading">Loading the index…</p></div>`;
       const input = document.getElementById('search-q');
@@ -1365,6 +1377,9 @@
         showResults(input.value.trim());
       });
       if (!q) input.focus();
+    } else {
+      const input = document.getElementById('search-q');   // a new #search= link while the page is open
+      if (input.value.trim() !== q) { input.value = q; searchShown = 30; }
     }
     await showResults(q);
   }
@@ -1375,35 +1390,48 @@
     if (!q) { box.innerHTML = '<p class="fineprint">Type a word or two, or a reference like “john 3:16”. A verse lists everywhere it is taught.</p>'; return; }
     let data;
     try { data = await loadSearch(); } catch (e) { box.innerHTML = '<p class="error">Search couldn\'t be loaded. Check your connection and try again.</p>'; return; }
-    if (document.getElementById('search-q') && document.getElementById('search-q').value.trim() !== q) return;
+    const stale = () => document.getElementById('search-q') && document.getElementById('search-q').value.trim() !== q;
+    if (stale()) return;
     const pick = it => !searchKind || it[0] === searchKind;
     const vr = verseRef(q);
+    let kjvText = '';
     if (vr) {
-      const keys = []; for (let v = vr.from; v <= vr.to; v++) keys.push(`${vr.book.book} ${vr.ch}:${v}`);
-      const ids = [...new Set(keys.flatMap(k => data.verses[k] || []))];
-      const hits = ids.map(i => data.items[i]).filter(pick).sort((a, b) => (b[3] || '').localeCompare(a[3] || ''));
-      const label = `${chapterName(vr.book.book, vr.ch)}:${vr.from}${vr.to > vr.from ? '–' + vr.to : ''}`;
       const kjv = await loadKJV(vr.book.slug);
-      if (document.getElementById('search-q') && document.getElementById('search-q').value.trim() !== q) return;   // typed on meanwhile
+      if (stale()) return;   // typed on meanwhile
       const chap = kjv && kjv.chapters[vr.ch - 1];
-      const text = chap ? chap.verses.filter(v => +v.verse >= vr.from && +v.verse <= vr.to).map(v => esc(v.text)).join(' ') : '';
-      const needle = new RegExp(`${vr.book.book.replace(/^Psalms$/, 'Psalms?')}\\.?\\s+${vr.ch}:${vr.from}\\b`, 'i');
-      box.innerHTML = `${text ? `<blockquote class="quote"><cite>${esc(label)}</cite>${text}</blockquote>` : ''}
-        <div class="section-header"><h2>${esc(label)} is taught in</h2><span>${hits.length}</span></div>
-        <p class="actions"><a class="btn" href="#${vr.book.slug}-${vr.ch}">Go to the ${esc(chapterName(vr.book.book, vr.ch))} study →</a></p>
-        <div class="lesson-list">${hits.slice(0, searchShown).map(it => {
-          const m = it[4].match(needle); return resultCard(it, [], m ? m.index : 0);
-        }).join('') || '<p class="fineprint">No study, teaching or lesson cites this verse yet.</p>'}</div>
-        ${hits.length > searchShown ? '<p class="center"><button class="btn" id="more">Show more</button></p>' : ''}`;
-    } else {
+      kjvText = chap ? chap.verses.filter(v => +v.verse >= vr.from && +v.verse <= vr.to).map(v => esc(v.text)).join(' ') : '';
+    }
+
+    // Draw with whatever parts have arrived, then again as each of the rest comes in.
+    let failed = 0;
+    const draw = waiting => {
+      if (stale() || !document.getElementById('search-results')) return null;
+      const note = waiting ? `<p class="fineprint search-wait" role="status">Searching… ${waiting} part${waiting > 1 ? 's' : ''} still loading</p>`
+        : failed ? '<p class="error">Part of the search couldn\'t be loaded, so some results may be missing. Check your connection and try again.</p>' : '';
+      if (vr) {
+        const keys = []; for (let v = vr.from; v <= vr.to; v++) keys.push(`${vr.book.book} ${vr.ch}:${v}`);
+        const ids = [...new Set(keys.flatMap(k => data.verses[k] || []))];
+        const hits = ids.map(i => data.items[i]).filter(pick).sort((a, b) => (b[3] || '').localeCompare(a[3] || ''));
+        const label = `${chapterName(vr.book.book, vr.ch)}:${vr.from}${vr.to > vr.from ? '–' + vr.to : ''}`;
+        const needle = new RegExp(`${vr.book.book.replace(/^Psalms$/, 'Psalms?')}\\.?\\s+${vr.ch}:${vr.from}\\b`, 'i');
+        box.innerHTML = `${kjvText ? `<blockquote class="quote"><cite>${esc(label)}</cite>${kjvText}</blockquote>` : ''}
+          <div class="section-header"><h2>${esc(label)} is taught in</h2><span>${hits.length}</span></div>
+          <p class="actions"><a class="btn" href="#${vr.book.slug}-${vr.ch}">Go to the ${esc(chapterName(vr.book.book, vr.ch))} study →</a></p>
+          <div class="lesson-list">${hits.slice(0, searchShown).map(it => {
+            const m = it.text && it.text.match(needle); return resultCard(it, [], m ? m.index : 0);
+          }).join('') || '<p class="fineprint">No study, teaching, lesson or meme cites this verse yet.</p>'}</div>
+          ${hits.length > searchShown ? '<p class="center"><button class="btn" id="more">Show more</button></p>' : ''}`;
+        return hits.slice(0, searchShown);
+      }
       const phrase = q.match(/^"(.+)"$/);
-      const words = phrase ? [phrase[1].toLowerCase()] : q.toLowerCase().split(/\s+/).filter(w => w.length > 1);
+      const words = phrase ? [fold(phrase[1])] : fold(q).split(/\s+/).filter(w => w.length > 1);
       const scored = [];
       for (const it of data.items) {
         if (!pick(it) || !words.every(w => it.lc.includes(w))) continue;
         let score = 0;
+        const title = fold(it[2]);
         for (const w of words) {
-          if (it[2].toLowerCase().includes(w)) score += 20;
+          if (title.includes(w)) score += 20;
           let i = -1, n = 0; while ((i = it.lc.indexOf(w, i + 1)) >= 0 && n < 20) n++;
           score += n;
         }
@@ -1412,13 +1440,25 @@
       scored.sort((a, b) => b[0] - a[0] || (b[1][3] || '').localeCompare(a[1][3] || ''));
       const rc = parseRef(q);
       box.innerHTML = `${rc && rc.ch ? `<p class="actions"><a class="btn" href="#${rc.book.slug}-${rc.ch}">Go to the ${esc(chapterName(rc.book.book, rc.ch))} study →</a></p>` : ''}
-        <div class="section-header"><h2>Results</h2><span>${scored.length}</span></div>
+        <div class="section-header"><h2>Results</h2><span>${scored.length}${waiting ? '+' : ''}</span></div>${note}
         <div class="lesson-list">${scored.slice(0, searchShown).map(([, it]) => resultCard(it, words)).join('') ||
-          '<p class="fineprint">Nothing found. Try fewer words, or a different spelling.</p>'}</div>
+          (waiting ? '' : '<p class="fineprint">Nothing found. Try fewer words, or a different spelling.</p>')}</div>
         ${scored.length > searchShown ? '<p class="center"><button class="btn" id="more">Show more</button></p>' : ''}`;
-    }
-    const more = document.getElementById('more');
-    if (more) more.onclick = () => { searchShown += 30; showResults(q); };
+      return null;
+    };
+    const wire = () => { const more = document.getElementById('more'); if (more) more.onclick = () => { searchShown += 30; showResults(q); }; };
+
+    // Which parts to fetch: for a verse, only those holding the results on show (for their snippets);
+    // for words, every part of the kinds being searched.
+    const shown = draw(0); wire();
+    const need = vr ? [...new Set((shown || []).map(it => it[4]))]
+      : data.parts.map((p, n) => n).filter(n => !searchKind || data.parts[n][1] === searchKind);
+    let waiting = need.filter(n => PARTS[n] !== true).length;
+    if (!waiting) return;
+    if (!vr) { draw(waiting); wire(); }
+    await Promise.all(need.filter(n => PARTS[n] !== true).map(n => loadPart(data, n)
+      .catch(() => { failed++; })
+      .then(() => { waiting--; if (!vr || !waiting) { draw(waiting); wire(); } })));
   }
 
   function markTab(h) {
@@ -1479,6 +1519,16 @@
       if (h === 'doctrines') { await doctrinesView(); window.scrollTo(0, 0); return; }
       if (h === 'lessons') { await lessonsView(); window.scrollTo(0, 0); return; }
       if (h === 'pictures') { await picturesView(); window.scrollTo(0, 0); return; }
+      const pm = h.match(/^pic-(.+)$/);   // one meme (from search): the memes page with it open
+      if (pm) {
+        const lib = await loadLessons();
+        const p = lib.pictures.find(x => x.id === pm[1]);
+        history.replaceState(null, '', '#pictures');
+        markTab('pictures'); shareBtn.hidden = true;
+        await picturesView(); window.scrollTo(0, 0);
+        if (p) openPicture(p);
+        return;
+      }
       const lm = h.match(/^lesson-([a-z0-9-]+)$/);
       if (lm) { await lessonView(lm[1]); window.scrollTo(0, 0); return; }
       const dm = h.match(/^doctrine-([a-z0-9-]+?)(?:~(\d+))?(?:~(.+))?$/);
