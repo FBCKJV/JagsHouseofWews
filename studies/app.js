@@ -7,7 +7,7 @@
 
   const KJV_APP = 'https://fbckjv.app/KJVBible/';
   // Shown on the About page. Started at v1.17 (after 17 merged updates); each merged update adds one.
-  const APP_VERSION = '2.70', APP_DATE = '2026-12-17';
+  const APP_VERSION = '2.71', APP_DATE = '2026-12-18';
   const view = document.getElementById('view');
   const crumbs = document.getElementById('crumbs');
   let INDEX = null;
@@ -391,6 +391,18 @@
     wireInstall();
   }
 
+  // Keeps Tab and Shift+Tab inside an open dialog, so keyboard users can't wander onto the page behind it.
+  function trapTab(root, e) {
+    if (e.key !== 'Tab') return;
+    const f = [...root.querySelectorAll('a[href], button:not([disabled]), select, input, [tabindex]:not([tabindex="-1"])')]
+      .filter(x => x.getClientRects().length);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1], at = document.activeElement;
+    if (!root.contains(at)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && at === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+  }
+
   // First visit on this device: show the statement once. If the browser won't remember, don't nag.
   const welcome = document.createElement('div');
   welcome.className = 'sheet welcome';
@@ -408,7 +420,15 @@
     if (e.target.closest('[data-close]')) { e.preventDefault(); history.back(); }
     else if (e.target.closest('[data-tips]')) { e.preventDefault(); welcome.hidden = true; history.replaceState(null, '', '#about'); route(); }
   });
-  window.addEventListener('popstate', () => { welcome.hidden = true; });
+  welcome.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); history.back(); }
+    else trapTab(welcome, e);
+  });
+  window.addEventListener('popstate', () => {
+    if (welcome.hidden) return;
+    welcome.hidden = true;
+    view.focus({ preventScroll: true });
+  });
 
   async function maybeWelcome() {
     let seen;
@@ -614,7 +634,7 @@
     const a = e.target.closest('a[href^="#"]');
     if (a) { e.preventDefault(); viewer.hidden = true; history.replaceState(null, '', a.getAttribute('href')); route(); }
   });
-  viewer.addEventListener('keydown', e => { if (e.key === 'Escape') history.back(); });
+  viewer.addEventListener('keydown', e => { if (e.key === 'Escape') history.back(); else trapTab(viewer, e); });
   window.addEventListener('popstate', () => { viewer.hidden = true; });
 
   function openPicture(p) {
@@ -1120,7 +1140,9 @@
     }).join('');
   }
 
+  let sheetOpener = null;
   function openSheet(b, current) {
+    sheetOpener = document.activeElement;
     if (!sheetBook.options.length) {
       sheetBook.innerHTML = ['OT', 'NT'].map(t => `<optgroup label="${t === 'OT' ? 'Old Testament' : 'New Testament'}">` +
         INDEX.books.filter(x => x.testament === t).map(x => `<option value="${x.slug}">${esc(x.book)}</option>`).join('') +
@@ -1153,9 +1175,14 @@
     const a = e.target.closest('[data-go]');
     if (a) { e.preventDefault(); sheetGo(a.getAttribute('href')); }
   });
-  sheet.addEventListener('keydown', e => { if (e.key === 'Escape') history.back(); });
+  sheet.addEventListener('keydown', e => { if (e.key === 'Escape') history.back(); else trapTab(sheet, e); });
   wireJump(sheet, sheetGo);
-  window.addEventListener('popstate', () => { if (!sheet.hidden) hideSheet(); });
+  // Closed with Back, Escape or the ✕: focus goes back to the button that opened it.
+  window.addEventListener('popstate', () => {
+    if (sheet.hidden) return;
+    hideSheet();
+    if (sheetOpener && sheetOpener.isConnected) sheetOpener.focus({ preventScroll: true });
+  });
 
   // ---------- floating Prev / Next (press and hold: skip to the nearest studied chapter) ----------
   const fab = document.createElement('nav');
