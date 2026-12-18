@@ -89,3 +89,43 @@ in the repo, without publishing artifacts or building a separate page:
 - Fix the user's typos, but otherwise leave their wording. Do not change their historical claims, doctrine or tone.
   Correct only basic spelling and plain date or number slips.
 - Merge a PR only when the user says "merge".
+
+---
+
+## Map of the repo
+
+The site opens at `index.html`, which only redirects to `studies/`. Everything people use lives under `studies/` and `lessons/`.
+
+| Path | What it is |
+|---|---|
+| `studies/index.html`, `app.js`, `app.css` | The Chapter Studies app. `APP_VERSION` and `APP_DATE` at the top of `app.js`; `TELEGRAM_LINKS` switch |
+| `studies/sw.js` | `CACHE = 'wews-studies-vX.YY'`. Keep it equal to `APP_VERSION` |
+| `studies/data/books/*.json` | One file per book (66): the chapter studies. **Built by `tools/clean_studies.py`** |
+| `studies/data/lessons.json` | **Built by `tools/build_lessons.py`** from `review/lessons.json` |
+| `studies/data/search.json` | **Built by `tools/build_search.py`** |
+| `studies/data/notes/`, `topics/`, `topics.json`, `books.json` | Outlines, topic pages and indexes the app reads |
+| `studies/heaven.html`, `about.md` | Stand-alone pages |
+| `lessons/src/*.deck` | Deck **sources** (~196). The only place a deck is written |
+| `lessons/<series>/*.html` | Built decks by series: bible, doctrine, genesis, heresies, history, job, others, posts, prophecy, romans, sermons. **Never hand-edit** |
+| `lessons/deck-extras.js`, `tools/deck/template.html` | The one look and control set for every deck |
+| `review/` | The hand-edited catalogue and working lists: `lessons.json` (catalogue), `refile.json` (Drive studies and moves), `standalone.json`, `deck_migration.md`, `todo.md`, corrections and screening notes |
+| `telegram_chapter_studies/` | The Telegram export: `chapter_studies.json`, `by_book/NN Book.md`, `coverage.csv`, `extract_studies.py` |
+| `img/` | Logos, icons, and `pictures/` (the Memes tab) |
+
+## Build order
+Run what applies, in this order, then check:
+```
+python3 tools/clean_studies.py          # Telegram export + review/refile.json -> studies/data/books
+python3 tools/build_deck.py <src.deck>  # or with no argument for every deck
+python3 tools/build_lessons.py          # review/lessons.json -> studies/data/lessons.json
+python3 tools/build_search.py           # after the two above -> studies/data/search.json
+node tools/check_decks.js <built decks> # deck fit and style rules
+```
+Helpers: `tools/find_corrections.py` (likely mislabeled references and typos to review), `tools/sort_images.py` (sort channel images for the Memes tab), `tools/make_daniels_70th_week.py` (makes that deck's chart).
+
+## Things that break quietly
+- A study, lesson or deck edited in its **built** file is overwritten on the next build. Edit the source (`lessons/src`, `review/*.json`, the Telegram export) and rebuild.
+- Forgetting `build_search.py` after new studies or lessons leaves them missing from search.
+- `APP_VERSION` and the `sw.js` cache name must move together, or phones keep the old app.
+- Lesson ids appear in `[[lesson:id|label]]` links across studies and decks. Renaming a deck's id breaks those links; search for the old id first.
+- The Google Drive link or file id of a study must never land in the repo, a commit message or a PR (see the rule above).
