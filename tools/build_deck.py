@@ -55,6 +55,10 @@ Source format, one element per line (blank lines are ignored, # starts a comment
                                                xr: … references, else its [[verse]] buttons, else the slide before), with
                                                the slide's verses lit. The chapters named here are the deck's own: they
                                                are always a tab, and are shown on the title slides. "context: yes" names none.
+  rail: 63 BC | 63 BC | Pompey takes Jerusalem   (meta, one line per date, in order) a timeline across the foot of every
+                                               slide: a short label under the dot | the full date | its title
+  at: 63 BC                                    (on a slide) lights that date on the rail (its short label); later slides
+                                               keep it until the next at:
   say: melito | Melito of Sardis | Eusebius, Church History 4.26 (trans. McGiffert)     [| poem]
   > words of the quotation, one or more lines …   a quotation that opens like a verse pop-up, from [[say:melito|label]]
   >                                             a line of only ">" starts a new paragraph; "> ## heading" a heading;
@@ -195,6 +199,7 @@ def slide_context(items):
 
 USED = {}
 SAYS, SAID = {}, set()   # quotations that open as pop-ups (say:), and those the slides use
+RAIL = []   # the timeline across the foot of the deck (rail:), [short, full date, title] per date
 
 
 def say_html(q):
@@ -321,6 +326,8 @@ def build(src):
             t = line[4:].strip(); kind = 'title' if t.endswith('[title]') else 'page'
             slide = {'section': sections or '', 'title': t.replace('[title]', '').strip(), 'kind': kind, 'items': []}
             slides.append(slide); continue
+        if slide is None and line.startswith('rail:'):
+            RAIL.append([x.strip() for x in bars(line[5:])][:3]); continue
         if slide is None:
             k, _, v = line.partition(':'); meta[k.strip()] = v.strip(); continue
         if line.startswith('- '):
@@ -336,6 +343,7 @@ def build(src):
     home = [] if meta.get('context', '').lower() in ('', 'yes', 'on') else \
         [chapter_of(c) for c in meta['context'].split(';') if c.strip()]
     chapters, last_ctx = {}, []
+    rail_at, rail_keys = None, [r[0] for r in RAIL]
     for b, c in home:
         chapters[f'{b} {c}'] = chapter_text(b, c)
     for i, s in enumerate(slides, 1):
@@ -350,6 +358,13 @@ def build(src):
                 b, c, _, _ = parse_ref(k)
                 chapters.setdefault(f'{b} {c}', chapter_text(b, c))
             ctx_attr = f' data-ctx="{html.escape("|".join(ctx))}"'
+        for k, v in s['items']:
+            if k == 'at':
+                if v not in rail_keys:
+                    raise SystemExit(f'{src}: slide "{s["title"]}": at: {v} is not one of the rail: dates')
+                rail_at = rail_keys.index(v)
+        if rail_at is not None:
+            ctx_attr += f' data-at="{rail_at}"'
         parts, j, items = [], 0, s['items']
         heading = next((v for k, v in items if k == 'heading'), s['title'])
         if title_page:
@@ -367,7 +382,7 @@ def build(src):
             kinds = [k]
             while j + 1 < len(items) and same(items[j + 1][0], k) and k in ('-', 'panel', 'panel-warn', 'stat', 'step', 'tile', 'point', 'read', 'fig', 'lit', 'rev', 'row', 'xr', 'group'):
                 j += 1; group.append(items[j][1]); kinds.append(items[j][0])
-            if k in ('overline', 'heading', 'kicker'):
+            if k in ('overline', 'heading', 'kicker', 'at'):
                 pass
             elif k == 'sub':
                 parts.append(f'<p class="sub">{inline(v)}</p>')
@@ -523,6 +538,7 @@ def build(src):
               .replace('{{SLIDES}}', '\n'.join(body)).replace('{{VERSES}}', vmap)
               .replace('{{CONTEXT}}', json.dumps({'home': [f'{b} {c}' for b, c in home], 'ch': chapters}, ensure_ascii=False)
                        if ctx_on else 'null')
+              .replace('{{RAIL}}', json.dumps(RAIL, ensure_ascii=False) if RAIL else 'null')
               .replace('{{SAYINGS}}', json.dumps({q: {'t': SAYS[q]['title'], 'h': say_html(SAYS[q])} for q in sorted(SAID)},
                                                  ensure_ascii=False)))
     dest = os.path.join(ROOT, meta['output'])
@@ -531,7 +547,7 @@ def build(src):
     unused = sorted(set(SAYS) - SAID)
     print(f'{meta["output"]}: {len(slides)} slides, {len(USED)} verse pop-ups'
           + (f', {len(SAID)} quotation pop-ups' if SAID else '') + (f' (not used: {", ".join(unused)})' if unused else ''))
-    USED.clear(); SAYS.clear(); SAID.clear()
+    USED.clear(); SAYS.clear(); SAID.clear(); RAIL.clear()
 
 
 if __name__ == '__main__':

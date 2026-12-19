@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Till Shiloh Come</title>
+<script src="../deck-extras.js"></script>
+<meta name="description" content="The scepter of Judah from the fall of Jerusalem to the fall of the Temple (586 BC to AD 70): Genesis 49:10, the curse of Jeconiah and the two genealogies, the Hasmoneans, the Edomite Herods, Rome, and Shiloh come, in the King James Bible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --ink:#130f0a;
+  --ink-2:#1d1710;
+  --vellum:#ecdfc2;
+  --vellum-dim:#b9a985;
+  --gold:#c9a24b;
+  --gold-bright:#e6c676;
+  --crimson:#9b2226;
+  --lapis:#5b7fbf;
+  --lapis-text:#a9c1ea;
+  --rule:rgba(201,162,75,.38);
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --initial:"Cinzel Decorative", "Cinzel", Georgia, serif;
+  --body:"Cormorant Garamond", "Garamond", "Georgia", serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:radial-gradient(ellipse at 50% 35%, #2a1f13 0%, var(--ink) 62%, #0a0805 100%);
+  color:var(--vellum);
+  font-family:var(--body);
+  font-size:clamp(1.12rem, 1.55vw, 1.5rem);
+  line-height:1.5;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:2px}
+
+/* ---------- Slides ---------- */
+.deck{position:fixed;inset:0}
+.slide{
+  position:absolute;inset:0;
+  display:none;flex-direction:column;
+  overflow-y:auto;overflow-x:hidden;
+  padding:calc(env(safe-area-inset-top,0px) + 3vh) 4vw calc(env(safe-area-inset-bottom,0px) + 5.25rem);
+}
+.slide.active{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide.active{animation:none}}
+
+/* A centered, measured column keeps widescreen slides balanced */
+.page{
+  margin:auto;width:100%;max-width:980px;position:relative;
+  padding:clamp(1.4rem,3.2vw,3rem) clamp(1.2rem,3.6vw,3.4rem);
+  border:1px solid var(--rule);
+  outline:1px solid var(--rule);outline-offset:7px;
+  background:linear-gradient(180deg, rgba(39,30,20,.55), rgba(19,15,10,.35));
+}
+.page.wide{max-width:1240px}
+.page::before,.page::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--gold)}
+.page::before{top:-9px;left:-9px;border-right:none;border-bottom:none}
+.page::after{bottom:-9px;right:-9px;border-left:none;border-top:none}
+
+h1,h2,h3{font-family:var(--display);font-weight:600;color:var(--gold-bright);margin:0}
+h2{font-size:clamp(1.55rem,3vw,2.5rem);line-height:1.15;letter-spacing:.02em;margin-bottom:1.2rem;text-align:center}
+h2::after{content:"✦";display:block;font-size:.45em;color:var(--gold);margin-top:.45rem;letter-spacing:0}
+h3{font-size:clamp(1.02rem,1.55vw,1.3rem);letter-spacing:.03em;margin-bottom:.5rem}
+p{margin:0 0 .85rem}
+.sub{color:var(--vellum-dim);font-style:italic}
+.center{text-align:center}
+.rule{height:1px;background:var(--rule);border:0;margin:1.2rem 0}
+.fleuron{display:block;text-align:center;color:var(--gold);font-size:1.2rem;margin:.6rem 0;letter-spacing:.6em}
+
+.lead{display:flow-root}
+/* Illuminated initial */
+.lead::first-letter{
+  font-family:var(--initial);float:left;
+  font-size:3.4em;line-height:.85;
+  padding:.12em .14em .06em;margin:.06em .16em 0 0;
+  color:var(--gold-bright);background:var(--crimson);
+  border:2px solid var(--gold);
+}
+
+/* Scripture */
+blockquote{margin:0 0 1rem;padding:.2rem 0 .2rem 1.1rem;border-left:3px solid var(--crimson);font-style:italic}
+blockquote cite{display:block;font-style:normal;font-family:var(--display);font-size:.7em;color:var(--gold);margin-top:.35rem;letter-spacing:.06em}
+.big-verse{font-size:1.3em;line-height:1.4}
+.lord{font-variant:small-caps;letter-spacing:.04em}
+.scripture{font-size:.98em;line-height:1.75}
+.scripture sup{font-family:var(--display);font-size:.55em;color:var(--gold);margin:0 .2em 0 .35em}
+mark.w{border-bottom:0}
+.kicker{font-family:var(--display);font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:center;margin:0 0 .2rem}
+.vps{margin:.6rem 0 .4rem;clear:both}
+@media (min-width:980px){.vps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}.vps .vp{margin:0}}
+.vp{margin:0 0 .8rem;padding:.7rem 1.1rem;border:1px solid var(--rule);border-left:4px solid var(--gold);background:rgba(19,15,10,.55)}
+.vp h3{margin:0 0 .25rem}
+.vp blockquote{margin:.2rem 0 .5rem;padding-left:0;border-left:0}
+.vp p:last-child{margin-bottom:0}
+.vp.lit{border-left-color:var(--crimson)}
+.vp.rev{border-left:6px double var(--gold);background:rgba(201,162,75,.10)}
+.par{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:.8rem 0;border:1px solid var(--rule)}
+.par>div{padding:.55rem .8rem;border-bottom:1px solid var(--rule);line-height:1.45}
+.par>div:nth-child(odd){border-right:1px solid var(--rule)}
+.par .h{font-family:var(--display);color:var(--gold-bright);background:rgba(201,162,75,.10)}
+.par .h small{display:block;font-family:inherit;font-size:.7em;color:var(--vellum-dim);letter-spacing:.04em}
+.par .ref{margin-right:.6rem}
+.par .same{color:var(--vellum-dim)}
+.par .add{font-style:italic;color:var(--vellum-dim)}
+.xr{list-style:none;margin:.8rem 0;padding:0}
+.xr li{padding:.55rem 0;border-top:1px solid var(--rule)}
+.xr li:last-child{border-bottom:1px solid var(--rule)}
+.xr li .ref{display:inline-block;margin-right:.9rem}
+.grp{padding:.55rem 0;border-top:1px solid var(--rule)}
+.grp h3{margin:0;color:var(--gold-bright)}
+.grp span{display:block;color:var(--vellum-dim);font-style:italic;margin:.1rem 0 .3rem}
+.grp .chips .ref{margin-right:.7rem}
+.tbl{clear:both;overflow-x:auto;margin:.8rem 0}
+.tbl table{border-collapse:collapse;width:100%}
+.tbl th,.tbl td{border:1px solid var(--rule);padding:.5rem .7rem;text-align:left;vertical-align:top;line-height:1.45}
+.tbl th{font-family:var(--display);color:var(--gold-bright);background:rgba(201,162,75,.10);font-weight:400}
+@media (max-width:520px){.tbl th,.tbl td{padding:.4rem .45rem;font-size:.92em}}
+.pic{margin:1rem 0;text-align:center}
+.pic img{max-width:100%;height:auto;border:1px solid var(--rule)}
+.title-page .pic{margin:.6rem 0 0}.title-page .pic img{max-height:30vh;width:auto}
+/* On a computer, TV or projector a picture never runs past the screen; tap it to see it full size */
+@media (min-width:700px) and (min-height:480px){.pic img{max-height:calc(100vh - 19rem);width:auto}}
+.pic img{cursor:zoom-in}
+/* A chart with numbered dots: each dot opens its verses; the key below lists the same */
+.pw{position:relative;display:inline-block;max-width:100%;line-height:0}
+.pw .spot{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;min-width:16px;padding:0;margin:0;border:2px solid var(--gold-bright);border-radius:50%;
+  background:transparent;color:transparent;font-size:0;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.pw .spot:hover,.pw .spot:focus-visible{background:rgba(230,198,118,.35);box-shadow:0 0 0 4px var(--gold-bright)}
+.spotkey{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.1rem;margin:.2rem 0 .6rem}
+.spotkey .ref{white-space:normal;text-align:left}
+@media (min-width:900px) and (min-aspect-ratio:4/3){
+  .chartwrap.side{display:grid;grid-template-columns:auto minmax(14rem,34%);align-items:center;gap:1.4rem}
+  .chartwrap.side .pic{margin:0}
+  .chartwrap.side .spotkey{flex-direction:column;align-items:flex-start;gap:.55rem;margin:0}}
+.spotkey .ref b{display:inline-block;min-width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;background:var(--crimson);color:#fff;font-size:.85em;margin-right:.25em}
+#picDlg{width:auto;max-width:98vw;max-height:98vh;padding:0;background:#000;border:0;outline:0}
+#picDlg img{display:block;max-width:98vw;max-height:98vh;width:auto;height:auto;cursor:zoom-out}
+.pic figcaption{font-size:.85em;color:var(--vellum-dim);font-style:italic;margin-top:.3rem}
+.take{margin:1.1rem 0 0;padding-top:.8rem;border-top:3px double var(--rule);font-style:italic;text-align:center}
+mark{background:none;color:var(--gold-bright);font-weight:600;border-bottom:2px solid var(--crimson);padding:0 .05em}
+
+/* Reference chips */
+.ref{
+  background:none;border:none;padding:0 .05em;margin:0;cursor:pointer;
+  font-family:var(--display);font-size:.72em;letter-spacing:.05em;
+  color:var(--gold);border-bottom:1px dotted var(--gold);white-space:nowrap;font-style:normal;
+}
+.ref.lesson-link{text-decoration:none;font-size:.8em;white-space:normal;display:inline-block;max-width:100%;text-align:left}
+.ref:hover{color:var(--gold-bright);border-bottom-style:solid}
+.refs{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:.4rem 0 1rem}
+.refs.center{justify-content:center}
+
+/* Layout helpers */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.5vw,2rem)}
+.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+@media (max-width:820px){.cols,.cols-3{grid-template-columns:1fr}}
+
+.panel{padding:1rem 1.2rem;border:1px solid var(--rule);background:rgba(19,15,10,.55)}
+.panel.believers{border-left:4px solid var(--gold)}
+.panel.angels{border-left:4px solid var(--lapis)}
+.panel.angels h3{color:var(--lapis-text)}
+.panel.cain{border-left:4px solid var(--crimson)}
+.panel p:last-child,.panel ul:last-child{margin-bottom:0}
+
+ul.marks{list-style:none;padding:0;margin:0 0 1rem}
+ul.marks li{position:relative;padding-left:1.4rem;margin-bottom:.55rem}
+ul.marks li::before{content:"✦";position:absolute;left:0;top:.05em;color:var(--gold);font-size:.8em}
+.angels ul.marks li::before{color:var(--lapis)}
+
+.callout{margin-top:1rem;padding:.9rem 1.2rem;border:1px solid var(--gold);background:rgba(155,34,38,.16)}
+.callout p:last-child{margin-bottom:0}
+.callout.honest{border-color:var(--lapis);background:rgba(44,63,99,.25)}
+
+/* Two views, named */
+.view-name{font-family:var(--display);font-weight:600;letter-spacing:.03em}
+.view-name.b{color:var(--gold-bright)}
+.view-name.a{color:var(--lapis-text)}
+
+/* Title slide */
+.title-page{text-align:center;padding-top:clamp(2rem,6vh,4rem);padding-bottom:clamp(2rem,6vh,4rem)}
+.title-page .overline{font-family:var(--display);color:var(--gold);letter-spacing:.32em;font-size:.8em;margin-bottom:1rem}
+.title-page h1{font-family:var(--initial);font-size:clamp(2.4rem,min(8vw,10vh),6.2rem);line-height:1;color:var(--gold-bright);text-shadow:0 2px 0 #5a1013, 0 0 28px rgba(201,162,75,.25)}
+.title-page .sub{max-width:40ch;margin:1.2rem auto 1.4rem;font-size:1.15em}
+.hint{color:var(--vellum-dim);font-size:.8em;margin-top:1.6rem}
+
+/* Lineage */
+.lineage{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.35rem .3rem;margin:1rem 0 1.2rem;font-family:var(--display);font-size:.88em}
+.lineage span{padding:.25rem .55rem;border:1px solid var(--rule);background:rgba(19,15,10,.6)}
+.lineage span.key{border-color:var(--gold);color:var(--gold-bright)}
+.lineage i{color:var(--gold);font-style:normal}
+
+/* Two-line comparison table */
+.duo{width:100%;border-collapse:collapse;margin:.6rem 0 1rem}
+.duo th{font-family:var(--display);font-weight:600;font-size:.82em;letter-spacing:.06em;text-align:left;padding:.6rem .8rem;border-bottom:2px solid var(--rule)}
+.duo th.c{color:#e07a7d}.duo th.s{color:var(--gold-bright)}
+.duo td{vertical-align:top;padding:.75rem .8rem;border-bottom:1px solid var(--rule)}
+.duo td.name{font-family:var(--display);color:var(--gold);white-space:nowrap}
+
+/* Sequences */
+ol.order{list-style:none;counter-reset:step;padding:0;margin:.4rem 0 1rem;position:relative}
+ol.order::before{content:"";position:absolute;left:1.05rem;top:.6rem;bottom:.6rem;width:2px;background:linear-gradient(var(--gold),var(--crimson))}
+ol.order li{counter-increment:step;position:relative;padding:0 0 .95rem 3.2rem}
+ol.order li::before{
+  content:counter(step,upper-roman);position:absolute;left:0;top:0;
+  width:2.15rem;height:2.15rem;display:grid;place-items:center;
+  font-family:var(--display);font-size:.7em;font-weight:700;
+  background:var(--ink);border:2px solid var(--gold);color:var(--gold-bright);border-radius:50%;
+}
+ol.order li strong{font-family:var(--display);font-weight:600;color:var(--gold-bright);font-size:.86em;letter-spacing:.03em;display:block}
+ol.order li.verdict::before{background:var(--crimson)}
+ol.order li.focus{background:rgba(155,34,38,.16);border:1px solid var(--gold);padding:.7rem .9rem .7rem 3.6rem;margin:0 0 .95rem -.4rem}
+ol.order li.focus::before{left:.4rem;top:.7rem}
+
+/* Tally */
+.gen6{display:grid;grid-template-columns:1fr 210px;gap:2rem}
+.tally{display:grid;gap:.9rem;align-content:start}
+.tally div{padding:1rem 1.1rem;border:1px solid var(--gold);text-align:center;background:rgba(19,15,10,.6)}
+.tally .n{display:block;font-family:var(--initial);font-size:2.6em;line-height:1;color:var(--gold-bright)}
+.tally .none .n{color:var(--lapis)}
+.tally .lbl{font-family:var(--display);font-size:.72em;letter-spacing:.06em;color:var(--vellum-dim)}
+@media (max-width:820px){.gen6{grid-template-columns:1fr}.tally{grid-template-columns:1fr 1fr}}
+
+/* Proof-text chart */
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4rem;font-size:.8em;color:var(--vellum-dim);margin-bottom:.8rem}
+.legend b{display:inline-block;width:.9rem;height:.9rem;vertical-align:-.1rem;margin-right:.4rem}
+.chart{width:100%;border-collapse:collapse;font-size:.78em;line-height:1.42}
+.chart th{position:sticky;top:0;z-index:1;background:var(--ink-2);font-family:var(--display);font-weight:600;font-size:.86em;letter-spacing:.05em;text-align:left;padding:.65rem .75rem;border-bottom:2px solid var(--gold)}
+.chart th.t{color:var(--vellum)}
+.chart th.angels{color:var(--lapis-text);border-bottom-color:var(--lapis)}
+.chart th.believers{color:var(--gold-bright)}
+.chart td{vertical-align:top;padding:.7rem .75rem;border-bottom:1px solid var(--rule)}
+.chart td.t{width:15%}
+.chart td.angels{width:32%;background:rgba(44,63,99,.18)}
+.chart td.believers{background:rgba(201,162,75,.06)}
+.chart td.t .ref{font-size:.95em;display:inline-block;margin-bottom:.25rem}
+.chart .ref{font-size:.85em}
+.tag{display:inline-block;font-family:var(--display);font-size:.62em;letter-spacing:.06em;padding:.12rem .4rem;border:1px solid var(--lapis);color:var(--lapis-text);margin-top:.2rem}
+.chart tr.strong td.t{box-shadow:inset 3px 0 0 var(--lapis)}
+@media (max-width:760px){
+  .chart,.chart thead,.chart tbody,.chart tr,.chart td{display:block;width:auto!important}
+  .chart thead{display:none}
+  .chart tr{border:1px solid var(--rule);margin-bottom:1rem}
+  .chart td{border-bottom:none}
+  .chart td.angels::before,.chart td.believers::before{display:block;font-family:var(--display);font-size:.78em;letter-spacing:.05em;margin-bottom:.25rem}
+  .chart td.angels::before{content:"Sons are angels";color:var(--lapis-text)}
+  .chart td.believers::before{content:"Sons are believers";color:var(--gold-bright)}
+}
+
+/* Footer */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:5;
+  display:flex;align-items:center;gap:1rem;
+  padding:.55rem 4vw calc(env(safe-area-inset-bottom,0px) + .55rem);
+  background:linear-gradient(0deg, rgba(10,8,5,.97), rgba(10,8,5,.82));
+  border-top:1px solid var(--rule);
+  font-family:var(--display);font-size:.72rem;letter-spacing:.06em;color:var(--vellum-dim);
+}
+.bar .section{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--gold)}
+.bar .progress{flex:2;height:2px;background:rgba(201,162,75,.18);position:relative}
+.bar .progress span{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transition:width .3s}
+.bar .count{white-space:nowrap}
+.bar .nav{display:flex;gap:.4rem}
+.bar .nav button{background:var(--ink-2);border:1px solid var(--rule);cursor:pointer;padding:.4rem .75rem;font-family:var(--display);font-size:.72rem;letter-spacing:.06em;color:var(--vellum)}
+.bar .nav button:hover{border-color:var(--gold);color:var(--gold-bright)}
+@media (max-width:620px){.bar .progress{display:none}}
+
+/* Dialogs */
+dialog{border:1px solid var(--gold);outline:1px solid var(--rule);outline-offset:5px;background:var(--ink-2);color:var(--vellum);width:min(680px,92vw);max-height:84vh;padding:0}
+dialog::backdrop{background:rgba(5,4,2,.78)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.2rem;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--ink-2)}
+.dlg-head h3{margin:0}
+.dlg-close{background:none;border:1px solid var(--rule);cursor:pointer;padding:.2rem .6rem;font-family:var(--display);font-size:.75rem}
+.dlg-body{padding:1rem 1.3rem 1.3rem;overflow-y:auto;max-height:calc(84vh - 4rem)}
+.dlg-body h4{font-family:var(--display);font-weight:600;color:var(--gold);font-size:.95rem;letter-spacing:.05em;margin:1rem 0 .4rem}
+.dlg-body h4:first-child{margin-top:0}
+.dlg-body p{font-size:1.15rem;line-height:1.6}
+.dlg-body .say-cite{font-size:.85rem;font-style:italic;color:var(--vellum-dim);border-top:1px solid var(--rule);padding-top:.6rem;margin-top:1rem}
+.ref.say{border-bottom-style:dashed}
+.ref.say::before{content:"\201C";margin-right:.15em}
+.dlg-body sup{font-family:var(--display);font-size:.6em;color:var(--gold);margin-right:.25em}
+.toc-list{list-style:none;padding:0;margin:0}
+.toc-list li{border-bottom:1px solid rgba(201,162,75,.15)}
+.toc-list .sec{font-family:var(--display);font-size:.68rem;letter-spacing:.08em;color:#e07a7d;padding:.8rem 0 .2rem;border:none}
+.toc-list button{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:.5rem .2rem;font-size:1.08rem}
+.toc-list button:hover,.toc-list button[aria-current="true"]{color:var(--gold-bright)}
+.toc-list button span{font-family:var(--display);font-size:.7rem;color:var(--gold);display:inline-block;width:2.2rem}
+
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin:1rem 0}
+.dims div{padding:.9rem;border:1px solid var(--gold);text-align:center;background:rgba(19,15,10,.6)}
+.dims .n{display:block;font-family:var(--initial);font-size:2em;line-height:1.1;color:var(--gold-bright)}
+.dims .lbl{font-family:var(--display);font-size:.7em;letter-spacing:.06em;color:var(--vellum-dim)}
+.ifs .panel h3{font-size:1em}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1rem 0}
+.timeline div{padding:.8rem;border:1px solid var(--rule);background:rgba(19,15,10,.6);text-align:center}
+.timeline .n{display:block;font-family:var(--display);font-weight:700;font-size:1.25em;color:var(--gold-bright)}
+.timeline .lbl{font-size:.85em}
+@media (max-width:820px){.timeline{grid-template-columns:1fr 1fr}.dims{grid-template-columns:1fr}}
+/* steps: a vertical timeline for eras and longer entries (date on the left, text beside it) */
+.steps{clear:both;margin:1rem 0;border-left:2px solid var(--rule);padding-left:1.1rem}
+.steps .st{position:relative;display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;margin:0 0 1rem}
+.steps .st::before{content:"";position:absolute;left:-1.55rem;top:.45em;width:.7rem;height:.7rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--ink)}
+.steps .when{font-family:var(--display);font-weight:700;color:var(--gold-bright);line-height:1.3}
+@media (max-width:820px){.steps .st{grid-template-columns:1fr;gap:.2rem}}
+/* rail: a timeline across the foot of the whole deck, above the footer. The deck's "rail:" lines are its dates;
+   a slide's "at:" lights its place, and the line fills up to it. Tap a date to go to it. Off unless a deck has rail: lines. */
+.rail{display:none;position:fixed;left:0;right:0;bottom:var(--barh,2.9rem);z-index:5;height:var(--railh);
+  align-items:stretch;gap:1rem;padding:0 4vw;background:var(--ink);border-top:1px solid var(--rule);font-family:var(--display)}
+html.has-rail{--railh:3rem}
+html.has-rail .rail{display:flex}
+html.has-rail .slide{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 5.25rem + var(--railh))}
+html.ctx .rail{right:var(--ctxw)}
+.rail .cap{flex:0 0 clamp(8.5rem,19vw,16rem);align-self:center;font-size:.66rem;letter-spacing:.04em;line-height:1.25;color:var(--vellum-dim);
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rail .cap b{color:var(--gold-bright);font-weight:700;margin-right:.35em}
+.rail .track{flex:1;position:relative;margin:0 1.3rem}
+.rail .line,.rail .fill{position:absolute;left:0;top:40%;height:2px;margin-top:-1px}
+.rail .line{right:0;background:rgba(201,162,75,.22)}
+.rail .fill{width:0;background:var(--gold);transition:width .45s ease}
+.rail .dot{position:absolute;top:0;bottom:0;width:2.6rem;margin-left:-1.3rem;padding:0;background:none;border:none;cursor:pointer}
+.rail .dot i{position:absolute;left:50%;top:40%;width:.62rem;height:.62rem;border-radius:50%;transform:translate(-50%,-50%);
+  background:var(--ink);border:1px solid var(--gold);transition:transform .3s,background .3s}
+.rail .dot span{position:absolute;left:50%;bottom:.2rem;transform:translateX(-50%);white-space:nowrap;font-size:.56rem;letter-spacing:.03em;color:var(--vellum-dim);opacity:.6}
+.rail .dot.past i{background:var(--gold)}
+.rail .dot.past span{opacity:.9}
+.rail .dot.now i{background:var(--gold-bright);border-color:var(--gold-bright);transform:translate(-50%,-50%) scale(1.45);box-shadow:0 0 0 3px var(--ink),0 0 0 4px var(--gold-bright)}
+.rail .dot.now span{color:var(--gold-bright);opacity:1;font-weight:700}
+.rail .dot:hover span{opacity:1}
+html.proj.has-rail{--railh:3.6rem}
+html.proj .rail .cap{font-size:.8rem;font-weight:700}
+html.proj .rail .dot span{font-size:.66rem;font-weight:700}
+@media (max-width:620px){
+  html.has-rail{--railh:2.6rem}
+  .rail .cap{display:none}
+  .rail .track{margin:0 .6rem}
+  .rail .dot{width:1.4rem;margin-left:-.7rem}
+  .rail .dot span{display:none}
+  .rail .dot.now span{display:block;bottom:.1rem}
+  .rail .line,.rail .fill,.rail .dot i{top:34%}
+}
+/* title slides after the first carry a smaller heading */
+.title-page.later h1{font-size:clamp(2.1rem,5.2vw,4rem)}
+.title-page.long h1{font-size:clamp(2rem,min(5.4vw,7.5vh),4.4rem)}
+@media print{
+  body{overflow:visible;background:#fff;color:#000}
+  .bar,.rail{display:none}
+  .deck{position:static}
+  .slide{display:block!important;position:static;page-break-after:always;overflow:visible;padding:1cm}
+}
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide" data-section="Introduction" data-title="Till Shiloh Come">
+  <div class="page title-page">
+    <div class="overline">Prophecy &amp; History</div>
+    <h1>Till Shiloh Come</h1>
+    <p class="sub">The scepter of Judah • 586 BC to AD 70</p>
+    <div class="refs center"><button class="ref" data-v="Genesis 49:10">Genesis 49:10</button><button class="ref" data-v="Ezekiel 21:27">Ezekiel 21:27</button><button class="ref" data-v="John 18:31">John 18:31</button><button class="ref" data-v="Revelation 5:5">Revelation 5:5</button></div>
+    <span class="fleuron">✦ ✦ ✦</span>
+    <p class="hint">Use the arrow keys or swipe to move. Tap any reference to read the verse. The timeline at the foot follows the lesson; tap a date to go to it.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-section="I. The Prophecy of the Scepter" data-title="The foundational texts">
+  <div class="page">
+    <div class="kicker">I. The Prophecy of the Scepter ("Till Shiloh Come")</div>
+    <h2>The foundational texts</h2>
+    <blockquote class="big-verse"><mark>The sceptre shall not depart from Judah</mark>, nor a lawgiver from between his feet, <mark>until Shiloh come</mark>; and unto him shall the gathering of the people be.<cite>Genesis 49:10</cite></blockquote>
+    <blockquote class="big-verse">I will overturn, overturn, overturn, it: and it shall be no more, <mark>until he come whose right it is</mark>; and I will give it him.<cite>Ezekiel 21:27</cite></blockquote>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-section="I. The Prophecy of the Scepter" data-title="The meaning of &quot;Shiloh&quot;">
+  <div class="page">
+    <div class="kicker">I. Meaning of "Shiloh" (Hebrew: Shiloh — שִׁילֹה)</div>
+    <h2>The meaning of "Shiloh"</h2>
+    <p>A personal title for the coming Messianic King (recognized as such in early Jewish writings like the Targums), not the town in Ephraim.</p>
+    <div class="cols-3"><div class="panel believers"><h3>"Peace-Bringer" / "Rest-Giver"</h3><p>From the root <em>shalah</em> ("to be at rest, tranquil, or safe"; related to <em>shalom</em>), pointing to the Prince of Peace (<button class="ref" data-v="Isaiah 9:6">Isaiah 9:6</button>).</p></div><div class="panel believers"><h3>"He Whose Right It Is" / "To Whom It Belongs"</h3><p>Reading the consonants as <em>sheloh</em> (<em>she-lo</em>), directly echoed in <button class="ref" data-v="Ezekiel 21:27">Ezekiel 21:27</button>.</p></div><div class="panel believers"><h3>"The One Sent"</h3><p>From the root <em>shalach</em> ("to send"), rendered in the Latin Vulgate as <em>qui mittendus est</em> ("he who is to be sent").</p></div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-section="I. The Prophecy of the Scepter" data-title="Continuity of the scepter">
+  <div class="page">
+    <div class="kicker">I. The Prophecy of the Scepter</div>
+    <h2>Continuity of the scepter</h2>
+    <p>Even after the Babylonian exile removed an independent monarch, Judah retained its distinct tribal identity, genealogy, and internal judicial authority (the Sanhedrin's power to enforce Jewish law) until Shiloh arrived.</p>
+    <div class="vps"><div class="vp fig"><h3>The scepter</h3><blockquote class="scripture" style="font-style:italic">The sceptre shall not depart from Judah, nor a lawgiver from between his feet, until Shiloh come; and unto him shall the gathering of the people be.<cite>Genesis 49:10</cite></blockquote><p>Not to depart from Judah, nor a lawgiver from between his feet, until Shiloh come.</p></div></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-section="II. The Decline of the Davidic Line" data-title="Overturning of the Davidic crown" data-at="0">
+  <div class="page">
+    <div class="kicker">II. The Decline of the Davidic Line &amp; Prophecy of Lowly Origins</div>
+    <h2>Overturning of the Davidic crown</h2>
+    <p><strong>586 BC (Fall of Jerusalem):</strong> Nebuchadnezzar dethrones Zedekiah, ending the unbroken line of reigning Davidic kings in Jerusalem (<button class="ref" data-v="2 Kings 25:1-7">2 Kings 25:1-7</button>).</p>
+    <blockquote class="scripture" style="font-style:italic">So they took the king, and brought him up to the king of Babylon to Riblah; and they gave judgment upon him. And they slew the sons of Zedekiah before his eyes, and put out the eyes of Zedekiah, and bound him with fetters of brass, and carried him to Babylon.<cite>2 Kings 25:6-7</cite></blockquote>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-section="II. The Decline of the Davidic Line" data-title="The curse on Coniah (Jeconiah)" data-at="0">
+  <div class="page">
+    <div class="kicker">II. Overturning of the Davidic Crown</div>
+    <h2>The curse on Coniah (Jeconiah)</h2>
+    <p>Because of Judah's wickedness, God pronounced a severe judgment upon King Coniah (Jeconiah / Jechonias) (<button class="ref" data-v="Jeremiah 22:24-30">Jeremiah 22:24-30</button>):</p>
+    <blockquote class="big-verse">Thus saith the <span class="lord">Lord</span>, <mark>Write ye this man childless</mark>, a man that shall not prosper in his days: for <mark>no man of his seed shall prosper, sitting upon the throne of David</mark>, and ruling any more in Judah.<cite>Jeremiah 22:30</cite></blockquote>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-section="II. The Decline of the Davidic Line" data-title="Post-exilic provincial governors" data-at="2">
+  <div class="page">
+    <div class="kicker">II. Overturning of the Davidic Crown</div>
+    <h2>Post-exilic provincial governors</h2>
+    <p>Under Persian rule, Zerubbabel (Salathiel's son, of Jeconiah's line) serves only as a governor of Judah, never a crowned king.</p>
+    <blockquote class="big-verse">In the second year of Darius the king, in the sixth month, in the first day of the month, came the word of the <span class="lord">Lord</span> by Haggai the prophet unto Zerubbabel the son of Shealtiel, <mark>governor of Judah</mark>, and to Joshua the son of Josedech, the high priest, saying,<cite>Haggai 1:1</cite></blockquote>
+    <p>Over the following centuries, the royal house of David fades into obscurity and poverty in Nazareth and Bethlehem.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-section="II. The Decline of the Davidic Line" data-title="The legal / royal line through Joseph" data-at="2">
+  <div class="page">
+    <div class="kicker">II. The Dual Genealogies • Matthew 1:1–16</div>
+    <h2>The legal / royal line through Joseph</h2>
+    <p>Traces Jesus's legal ancestry from Abraham through David → Solomon → Jechonias (Jeconiah) → Salathiel → Zorobabel → Jacob → Joseph:</p>
+    <blockquote class="big-verse">And Jacob begat Joseph <mark>the husband of Mary, of whom was born Jesus</mark>, who is called Christ.<cite>Matthew 1:16</cite></blockquote>
+    <p>Notice the careful wording of the KJV: Matthew does not say Joseph begat Jesus, only that Joseph was the husband of Mary, <em>"of whom"</em> (feminine singular, referring strictly to Mary) Jesus was born.</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-section="II. The Decline of the Davidic Line" data-title="Joseph&#x27;s legal right, without his seed" data-at="2">
+  <div class="page">
+    <div class="kicker">II. The Dual Genealogies • Matthew 1:1–16</div>
+    <h2>Joseph's legal right, without his seed</h2>
+    <p>Through Joseph's legal adoption as His earthly father, Jesus inherited the legal right to the throne of David.</p>
+    <p>Yet had Jesus been Joseph's biological seed, He would have fallen under the curse of Jeconiah (<button class="ref" data-v="Jeremiah 22:30">Jeremiah 22:30</button>) and been disqualified from prospering on David's throne.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-section="II. The Decline of the Davidic Line" data-title="The blood / physical line through Mary" data-at="2">
+  <div class="page">
+    <div class="kicker">II. The Dual Genealogies • Luke 3:23–38</div>
+    <h2>The blood / physical line through Mary</h2>
+    <p>Traces Jesus's physical ancestry backward from Jesus all the way back to Adam and God.</p>
+    <blockquote class="big-verse">And Jesus himself began to be about thirty years of age, being (<mark>as was supposed</mark>) the son of Joseph, <mark>which was the son of Heli</mark>,<cite>Luke 3:23</cite></blockquote>
+    <p>Because <button class="ref" data-v="Matthew 1:16">Matthew 1:16</button> establishes that Joseph's biological father was Jacob, Heli in Luke 3:23 is Joseph's father-in-law (Mary's father), making Luke's record the biological genealogy of Mary (with Jesus standing in as Heli's male heir through His mother).</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-section="II. The Decline of the Davidic Line" data-title="Through Nathan, not Solomon" data-at="2">
+  <div class="page">
+    <div class="kicker">II. The Dual Genealogies • Luke 3:23–38</div>
+    <h2>Through Nathan, not Solomon</h2>
+    <p>This line runs from David → Nathan (Solomon's full brother by Bathsheba, <button class="ref" data-v="2 Samuel 5:14">2 Samuel 5:14</button>; <button class="ref" data-v="1 Chronicles 3:5">1 Chronicles 3:5</button>) → … → Rhesa → Joanna → Juda → Joseph → Semei → Mattathias → Maath → Nagge → Esli → Naum → Amos → Mattathias → Joseph → Janna → Melchi → Levi → Matthat → Heli → Mary → Jesus.</p>
+    <p>By descending physically from David through Nathan rather than Solomon, Jesus bypassed Jeconiah's cursed bloodline entirely while remaining the literal "seed of David according to the flesh" (<button class="ref" data-v="Romans 1:3">Romans 1:3</button>; <button class="ref" data-v="Acts 2:30">Acts 2:30</button>; <button class="ref" data-v="2 Timothy 2:8">2 Timothy 2:8</button>).</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-section="II. The Decline of the Davidic Line" data-title="The virgin birth as the key" data-at="2">
+  <div class="page">
+    <div class="kicker">II. The Dual Genealogies</div>
+    <h2>The virgin birth as the key</h2>
+    <p>Both genealogies require the virgin birth (<button class="ref" data-v="Isaiah 7:14">Isaiah 7:14</button>; <button class="ref" data-v="Matthew 1:23">Matthew 1:23</button>; <button class="ref" data-v="Luke 1:34-35">Luke 1:34-35</button>).</p>
+    <blockquote class="big-verse">Therefore the Lord himself shall give you a sign; Behold, <mark>a virgin shall conceive, and bear a son</mark>, and shall call his name Immanuel.<cite>Isaiah 7:14</cite></blockquote>
+    <div class="callout"><p>Only a virgin-born Son of Mary adopted by Joseph could simultaneously hold the royal title (via Solomon and Joseph) and the unbroken, uncursed bloodline (via Nathan and Mary).</p></div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-section="II. The Decline of the Davidic Line" data-title="The &quot;stump of Jesse&quot;" data-at="3">
+  <div class="page">
+    <div class="kicker">II. Prophetic Fulfillment of Obscurity and Bethlehem Birth</div>
+    <h2>The "stump of Jesse"</h2>
+    <p>Isaiah foretold that the royal dynasty of David would be cut down to a dead stump before a fresh branch would grow from its roots, and that the Messiah would grow up with no outward royal splendor.</p>
+    <div class="vps"><div class="vp fig"><h3>A rod out of the stem of Jesse</h3><blockquote class="scripture" style="font-style:italic">And there shall come forth a rod out of the stem of Jesse, and a Branch shall grow out of his roots:<cite>Isaiah 11:1</cite></blockquote></div><div class="vp fig"><h3>A root out of a dry ground</h3><blockquote class="scripture" style="font-style:italic">For he shall grow up before him as a tender plant, and as a root out of a dry ground: he hath no form nor comeliness; and when we shall see him, there is no beauty that we should desire him.<cite>Isaiah 53:2</cite></blockquote></div></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-section="II. The Decline of the Davidic Line" data-title="Bethlehem over Jerusalem" data-at="3">
+  <div class="page">
+    <div class="kicker">II. Prophetic Fulfillment of Obscurity and Bethlehem Birth</div>
+    <h2>Bethlehem over Jerusalem</h2>
+    <p>Because the Davidic dynasty had lost its palace in Jerusalem and stood barred from ruling Judah through Solomon's line until Shiloh came, the Messiah's birth returned to David's humble ancestral village, forcing Joseph and Mary—impoverished descendants of David (<button class="ref" data-v="Luke 2:24">Luke 2:24</button>; cf. <button class="ref" data-v="Leviticus 12:8">Leviticus 12:8</button>)—to travel from Galilee to Bethlehem.</p>
+    <blockquote class="big-verse">But thou, <mark>Bethlehem Ephratah</mark>, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting.<cite>Micah 5:2</cite></blockquote>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="The &quot;silence of prophecy&quot;" data-at="3">
+  <div class="page">
+    <div class="kicker">III. Handling of the Scepter Prophecy in the "No Prophets" Era</div>
+    <h2>The "silence of prophecy"</h2>
+    <p>Following Malachi (c. 430 BC), Second Temple Judaism recognized that direct prophetic revelation had ceased (cf. 1 Maccabees 4:46; 9:27; 14:41; <button class="ref" data-v="Psalms 74:9">Psalm 74:9</button>).</p>
+    <blockquote class="big-verse">We see not our signs: <mark>there is no more any prophet</mark>: neither is there among us any that knoweth how long.<cite>Psalm 74:9</cite></blockquote>
+    <p>Without a living prophet or a sitting Davidic king, scribes and sects had to interpret <button class="ref" data-v="Genesis 49:10">Genesis 49:10</button> while living under Persian, Greek, Hasmonean (Levitical), and Roman rule.</p>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="The Dead Sea Scrolls / Qumran sect" data-at="3">
+  <div class="page">
+    <div class="kicker">III. The Scepter Prophecy • 1st Century BC</div>
+    <h2>The Dead Sea Scrolls / Qumran sect</h2>
+    <p>Manuscript 4Q252 (<em>Commentary on Genesis A</em>) explicitly treats <button class="ref" data-v="Genesis 49:10">Genesis 49:10</button> as an unfulfilled Messianic prophecy, identifying "Shiloh" as the "Messiah of Righteousness, the Branch of David."</p>
+    <p>The Qumran community viewed the Hasmonean priest-kings (Levites) as illegitimate usurpers of David's throne, interpreting the "lawgiver" (<em>mechoqeq</em>) as the "Interpreter of the Law" (their own priestly teacher) preserving the covenant until the true Davidic Messiah arrived to reclaim the scepter.</p>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="The Aramaic Targums" data-at="3">
+  <div class="page">
+    <div class="kicker">III. The Scepter Prophecy • Synagogue Translations / Paraphrases</div>
+    <h2>The Aramaic Targums</h2>
+    <p>Because Judeans spoke Aramaic after the Babylonian exile, synagogues read Aramaic paraphrases (Targums) alongside the Hebrew text. <em>Targum Onkelos</em> (and <em>Targum Pseudo-Jonathan</em>) explicitly rendered "Shiloh" as:</p>
+    <blockquote>the Messiah, whose is the kingdom.<cite>Targum Onkelos, Genesis 49:10</cite></blockquote>
+    <p>To reconcile the absence of a reigning Davidic king during the Second Temple era, the Targums redefined "lawgiver from between his feet" as "the scribe/teacher from his children's children"—arguing that as long as Judah retained Torah scholars and internal legal courts (the Sanhedrin), the scepter had not yet fully departed.</p>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Hasmonean &amp; establishment justification" data-at="4">
+  <div class="page">
+    <div class="kicker">III. The Scepter Prophecy</div>
+    <h2>Hasmonean &amp; establishment justification</h2>
+    <p>The Hasmoneans (Levites) avoided claiming David's specific messianic title, instead framing their rule as a temporary, caretaker kingship "until there should arise a faithful prophet" (1 Maccabees 14:41).</p>
+    <p>Later rabbinic tradition (recorded in the Talmud, <em>Sanhedrin</em> 5a and <em>Horayot</em> 11b) continued this non-royal redefinition, claiming the "scepter" referred to the Exilarchs (Jewish community heads in Babylon) and the "lawgiver" referred to the Nasi (Sanhedrin presidents like Hillel in Judea).</p>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Hasmonean (Levitical) rule &amp; the forced conversion of Edom" data-at="4">
+  <div class="page">
+    <div class="kicker">III. 2nd Century BC</div>
+    <h2>Hasmonean (Levitical) rule &amp; the forced conversion of Edom</h2>
+    <ul class="marks"><li>John Hyrcanus—a <em>kohen</em> (priest) descended from Aaron, a Levite—self-anointed as High Priest and Prince.</li><li>He conquered Idumea (Edom) and incorporated its population into the Judean state through forced conversion and circumcision, bringing them into Jewish religious and civic life.</li><li>Territorial gains from a declining Seleucid Empire set the stage for his son, Aristobulus I, to declare himself "King of the Jews."</li></ul>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Acceptance of Edomites vs. rejection of Samaritans" data-at="4">
+  <div class="page">
+    <div class="kicker">III. 2nd Century BC</div>
+    <h2>Acceptance of Edomites vs. rejection of Samaritans</h2>
+    <div class="cols"><div class="panel cain"><h3>Samaritans</h3><p>Viewed by Judeans as foreign colonists settled by Assyria (<button class="ref" data-v="2 Kings 17:24-41">2 Kings 17:24-41</button>) practicing a corrupted, syncretistic worship.</p></div><div class="panel cain"><h3>Edomites</h3><p>Accepted as full Jews, which eventually allowed the Edomite Herodian dynasty to occupy the throne.</p></div></div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Queen Salome Alexandra" data-at="5">
+  <div class="page">
+    <div class="kicker">III. Queen Salome Alexandra &amp; the Empowerment of the Pharisees</div>
+    <h2>Queen Salome Alexandra</h2>
+    <p><strong>Names &amp; dates:</strong> Known in Hebrew/Aramaic as Shelamzion (or Shlomzion, meaning "Peace of Zion") and in Greek (via Josephus) as Salome Alexandra.</p>
+    <div class="dims"><div><span class="n">c. 141–139 BC</span><span class="lbl">born</span></div><div><span class="n">76–67 BC</span><span class="lbl">reigned as sole monarch of Judea</span></div></div>
+    <p>The only ruling queen in post-exilic Judean history.</p>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Her Hasmonean (Levitical) connection" data-at="5">
+  <div class="page">
+    <div class="kicker">III. Queen Salome Alexandra • Tribal &amp; Family Background</div>
+    <h2>Her Hasmonean (Levitical) connection</h2>
+    <p>Married into the Hasmonean priestly dynasty—marrying Aristobulus I first (c. 104–103 BC), and after his death, marrying his brother Alexander Jannaeus (c. 103–76 BC) via levirate marriage.</p>
+    <p>Historian Kenneth Atkinson notes Josephus treats her as a legitimate Hasmonean without calling her an outsider, suggesting she may have been born into an extended Hasmonean (Levitical) family branch.</p>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Her Pharisaic connection" data-at="5">
+  <div class="page">
+    <div class="kicker">III. Queen Salome Alexandra • Tribal &amp; Family Background</div>
+    <h2>Her Pharisaic connection</h2>
+    <p><strong>Likely Tribe of Judah / Pharisaic lineage.</strong> Rabbinic sources (Talmud, <em>Berakhot</em> 48a; <em>Sotah</em> 22b) identify her as the sister of Rabbi Simeon ben Shetach, the leading Pharisee and head (<em>Av Beit Din</em>) of the Sanhedrin.</p>
+    <p>Because Pharisees came from lay, non-priestly backgrounds (predominantly Judah and Benjamin), her family was deeply rooted in the Pharisaic movement.</p>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Separation of crown and priesthood" data-at="5">
+  <div class="page">
+    <div class="kicker">III. Queen Salome Alexandra</div>
+    <h2>Separation of crown and priesthood</h2>
+    <p>Because Mosaic Law barred women from serving as High Priest, her reign temporarily separated the throne from the altar.</p>
+    <p>She appointed her elder, compliant son Hyrcanus II as High Priest while she held royal political power.</p>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Empowerment of the Pharisees" data-at="5">
+  <div class="page">
+    <div class="kicker">III. Queen Salome Alexandra</div>
+    <h2>Empowerment of the Pharisees</h2>
+    <p>While Hasmonean Levites held political power and Sadducees controlled the Temple establishment, the Pharisees built a parallel power base.</p>
+    <p>Following the deathbed advice of her husband Alexander Jannaeus (who had previously persecuted and crucified 800 Pharisees), Salome Alexandra reversed Hasmonean policy, dismantled Sadducean control over the courts, placed her brother Simeon ben Shetach and the Pharisees in charge of the Sanhedrin, and made Pharisaic oral tradition the official state law of Judea.</p>
+  </div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Tradition over scripture" data-at="5">
+  <div class="page">
+    <div class="kicker">III. Queen Salome Alexandra</div>
+    <h2>Tradition over scripture</h2>
+    <p>Josephus notes roughly 6,000 Pharisees in Judea during Herod's era, operating as a grassroots movement alongside a mixed multitude carrying Babylonian mysticism and Chaldean traditions.</p>
+    <div class="callout"><p>By the time of Jesus's earthly ministry, Levitical priestly power had declined, non-Israelites were entrenched politically and religiously through the Pharisees, "tradition" trumped scripture, and a plurality were not of Israel.</p></div>
+    <div class="vps"><div class="vp fig"><h3>The tradition of men</h3><blockquote class="scripture" style="font-style:italic">For laying aside the commandment of God, ye hold the tradition of men, as the washing of pots and cups: and many other such like things ye do.<cite>Mark 7:8</cite></blockquote></div></div>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Antipater the Idumean: origins" data-at="5">
+  <div class="page">
+    <div class="kicker">III. Antipater the Idumean: Engineering the Edomite Takeover (67–47 BC)</div>
+    <h2>Antipater the Idumean: origins</h2>
+    <p><strong>Origins &amp; forced conversion.</strong> Antipater (died 43 BC) was the son of Antipas, a wealthy Idumean (Edomite) noble forcibly converted to Judaism under John Hyrcanus (c. 110 BC).</p>
+    <p>Antipas served as governor of Idumea under Alexander Jannaeus and Queen Salome Alexandra, a post Antipater inherited. Antipater married Cypros, a Nabatean Arab noblewoman, linking his family to the Nabatean royal house of Petra.</p>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Exploiting the Hasmonean civil war (67–63 BC)" data-at="5">
+  <div class="page">
+    <div class="kicker">III. Antipater the Idumean</div>
+    <h2>Exploiting the Hasmonean civil war (67–63 BC)</h2>
+    <p>When Queen Salome Alexandra died in 67 BC, her younger son Aristobulus II (backed by the Sadducees) seized the throne and high priesthood from his weak, compliant older brother Hyrcanus II (backed by the Pharisees).</p>
+    <p>Fearing Aristobulus II would strip him of power, Antipater attached himself to the passive Hyrcanus II as chief adviser, convincing him to flee to Nabatean King Aretas III and launch a civil war against his brother.</p>
+    <p>As Josephus records (<em>Antiquities</em> 14.1.3), Hyrcanus II became a puppet ruler while Antipater held the actual administrative and financial control of Judea.</p>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Pivoting to Rome &amp; Julius Caesar (48–47 BC)" data-at="6">
+  <div class="page">
+    <div class="kicker">III. Antipater the Idumean</div>
+    <h2>Pivoting to Rome &amp; Julius Caesar (48–47 BC)</h2>
+    <p>Antipater survived every shift in Roman civil wars by switching sides to the victor—backing Pompey first, then immediately pivoting to Julius Caesar after Pompey's defeat at Pharsalus.</p>
+    <p>In 48–47 BC, when Caesar was trapped in Alexandria, Egypt, Antipater marched with 3,000 Jewish troops to rescue him and persuaded Egyptian Jews to support Caesar.</p>
+    <p>In reward, Caesar granted Antipater Roman citizenship, exemption from taxes, and appointed him the first Roman Procurator (chief administrator/regent) of Judea, while reducing Hyrcanus II to the subordinate title of High Priest and ethnarch.</p>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Installing his sons (47 BC)" data-at="6">
+  <div class="page">
+    <div class="kicker">III. Antipater the Idumean</div>
+    <h2>Installing his sons (47 BC)</h2>
+    <p>Using his Roman authority, Antipater appointed his eldest son Phasael as governor of Jerusalem and his 25-year-old son Herod as governor of Galilee.</p>
+    <p>When Herod executed Galilean rebels without Sanhedrin approval and was summoned to stand trial before the Sanhedrin in Jerusalem, he appeared in purple royal robes with armed guards, intimidating the court before fleeing to Roman Syria—setting the stage for Rome to name Herod "King of the Jews" in 40 BC.</p>
+  </div>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Pompey&#x27;s siege of Jerusalem: Roman intervention" data-at="6">
+  <div class="page">
+    <div class="kicker">III. Pompey's 63 BC Siege of Jerusalem: End of Jewish Independence</div>
+    <h2>Pompey's siege of Jerusalem: Roman intervention</h2>
+    <p>While Hyrcanus II (with Antipater and Nabatean troops) besieged Aristobulus II in Jerusalem, the Roman general Pompey the Great arrived in Syria.</p>
+    <p>Both Hasmonean brothers sent delegations—alongside a third delegation of Jewish citizens asking Rome to abolish the Hasmonean monarchy altogether—appealing to Pompey to arbitrate.</p>
+  </div>
+</section>
+
+<!-- 32 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="The three-month siege (summer 63 BC)" data-at="6">
+  <div class="page">
+    <div class="kicker">III. Pompey's 63 BC Siege of Jerusalem</div>
+    <h2>The three-month siege (summer 63 BC)</h2>
+    <p>When Aristobulus II balked at Roman terms, Pompey marched on Jerusalem.</p>
+    <p>Hyrcanus II's faction opened the city gates to the Romans, while Aristobulus II's loyalists fortified themselves on the Temple Mount and destroyed the bridge connecting it to the upper city.</p>
+  </div>
+</section>
+
+<!-- 33 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Exploiting the Sabbath" data-at="6">
+  <div class="page">
+    <div class="kicker">III. Pompey's 63 BC Siege of Jerusalem</div>
+    <h2>Exploiting the Sabbath</h2>
+    <p>Josephus (<em>Antiquities</em> 14.4.2–3; <em>Wars</em> 1.7.3–4) records that Pompey noticed the Jews would only defend themselves from direct physical attack on the Sabbath, refusing to stop Roman soldiers from filling the protective northern moat and building siege ramps on Saturdays.</p>
+    <p>Pompey breached the Temple fortress on a Sabbath, slaughtering roughly 12,000 Jews—including priests who refused to leave the altar while offering sacrifices.</p>
+  </div>
+</section>
+
+<!-- 34 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Profanation of the Holy of Holies" data-at="6">
+  <div class="page">
+    <div class="kicker">III. Pompey's 63 BC Siege of Jerusalem</div>
+    <h2>Profanation of the Holy of Holies</h2>
+    <p>After capturing the Temple Mount, Pompey and his officers walked directly into the Holy of Holies—an act strictly forbidden under Mosaic Law to anyone except the High Priest on the Day of Atonement.</p>
+    <p>Roman historians (Tacitus, <em>Histories</em> 5.9; Cassius Dio 37.17) and Josephus (<em>Antiquities</em> 14.4.4) note that Pompey was astonished to find no statue or idol inside—only an empty chamber (as the Ark of the Covenant had been missing since the Babylonian exile).</p>
+    <p>Pompey did not loot the 2,000 talents of Temple gold and ordered the Temple cleansed the next day, yet Jews viewed the Gentile entry into the sanctuary as a catastrophic desecration.</p>
+  </div>
+</section>
+
+<!-- 35 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Reduction to a tributary state" data-at="6">
+  <div class="page">
+    <div class="kicker">III. Pompey's 63 BC Siege of Jerusalem</div>
+    <h2>Reduction to a tributary state</h2>
+    <p>Pompey dismantled Jerusalem's walls, stripped Judea of all coastal and Hellenistic cities conquered by the Hasmoneans, placed Judea under the oversight of the Roman governor of Syria, and imposed heavy Roman tribute.</p>
+    <p>He carried Aristobulus II and his family to Rome in chains for his triumph, restored Hyrcanus II solely as High Priest (stripping him of the title "King"), and ended 80 years of Hasmonean independence—bringing Judea permanently under the iron yoke of Rome (Daniel's fourth beast, <button class="ref" data-v="Daniel 2:40">Daniel 2:40</button>; <button class="ref" data-v="Daniel 7:7">Daniel 7:7</button>).</p>
+  </div>
+</section>
+
+<!-- 36 -->
+<section class="slide" data-section="III. The Second Temple Period" data-title="Daniel&#x27;s fourth beast" data-at="6">
+  <div class="page">
+    <div class="kicker">III. Pompey's 63 BC Siege of Jerusalem</div>
+    <h2>Daniel's fourth beast</h2>
+    <div class="vps"><div class="vp fig"><h3>Strong as iron</h3><blockquote class="scripture" style="font-style:italic">And the fourth kingdom shall be strong as iron: forasmuch as iron breaketh in pieces and subdueth all things: and as iron that breaketh all these, shall it break in pieces and bruise.<cite>Daniel 2:40</cite></blockquote></div><div class="vp fig"><h3>Great iron teeth</h3><blockquote class="scripture" style="font-style:italic">After this I saw in the night visions, and behold a fourth beast, dreadful and terrible, and strong exceedingly; and it had great iron teeth: it devoured and brake in pieces, and stamped the residue with the feet of it: and it was diverse from all the beasts that were before it; and it had ten horns.<cite>Daniel 7:7</cite></blockquote></div></div>
+  </div>
+</section>
+
+<!-- 37 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="Herod&#x27;s Temple expansion" data-at="8">
+  <div class="page">
+    <div class="kicker">IV. Herod's Temple Expansion &amp; the Western Retaining Wall (20–19 BC Start)</div>
+    <h2>Herod's Temple expansion</h2>
+    <p><strong>Political motive &amp; construction start.</strong> Herod the Great (an Idumean/Edomite lacking both Davidic and Levitical blood) began a massive reconstruction and expansion of Zerubbabel's modest Second Temple around 20–19 BC (the 18th year of his reign, per Josephus, <em>Antiquities</em> 15.380) to win favor with his Jewish subjects and display royal grandeur.</p>
+    <p>To satisfy Levitical purity laws, Herod trained 1,000 priests as masons and carpenters so that no non-priest would enter or touch the inner sanctuary (<em>naos</em>).</p>
+  </div>
+</section>
+
+<!-- 38 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="Engineering &amp; retaining walls" data-at="8">
+  <div class="page">
+    <div class="kicker">IV. Herod's Temple Expansion &amp; the Western Retaining Wall</div>
+    <h2>Engineering &amp; retaining walls</h2>
+    <p>Mount Moriah was a narrow, uneven rocky ridge too small for Herod's vision. His engineers constructed four massive, mortarless retaining walls around the mountain—some extending over 100 feet from the bedrock valley floor—and filled the space behind them with stone vaults and earth, doubling the Temple Mount platform to roughly 35 acres (the largest man-made temple platform in the ancient world).</p>
+    <p>Built of local <em>meleke</em> limestone with precision-carved recessed borders (including massive blocks like the "Western Stone," weighing ~570 tons), these outer retaining walls held up the esplanade.</p>
+  </div>
+</section>
+
+<!-- 39 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="The &quot;46 years&quot; timeline" data-at="8">
+  <div class="page">
+    <div class="kicker">IV. Herod's Temple Expansion &amp; the Western Retaining Wall</div>
+    <h2>The "46 years" timeline</h2>
+    <div class="dims"><div><span class="n">18 months</span><span class="lbl">the inner sanctuary (naos)</span></div><div><span class="n">46 years</span><span class="lbl">and still building (John 2:20)</span></div><div><span class="n">AD 63</span><span class="lbl">finished under Agrippa II</span></div></div>
+    <p>While priests completed the inner sanctuary building (<em>naos</em>) in 18 months, work on the surrounding courts, porticoes, retaining walls, and outer complex (<em>hieron</em>) continued for decades (not fully finished until 63 AD under Agrippa II, just seven years before Rome destroyed it).</p>
+  </div>
+</section>
+
+<!-- 40 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="Herod&#x27;s destruction of the Temple genealogical archives" data-at="7">
+  <div class="page">
+    <div class="kicker">IV. Herod's Destruction of the Temple Genealogical Archives</div>
+    <h2>Herod's destruction of the Temple genealogical archives</h2>
+    <p><strong>Historical source.</strong> Preserved by the early church historian Eusebius (<em>Ecclesiastical History</em> 1.7.13), quoting a letter by the 3rd-century Christian chronographer Sextus Julius Africanus (<em>Letter to Aristides</em>), who received the account directly from the <em>Desposyni</em> (surviving blood relatives of Jesus living in Nazareth and Cochaba).</p>
+  </div>
+</section>
+
+<!-- 41 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="Why Herod burned the records" data-at="7">
+  <div class="page">
+    <div class="kicker">IV. Herod's Destruction of the Temple Genealogical Archives</div>
+    <h2>Why Herod burned the records</h2>
+    <p>Up until Herod's reign, official genealogical registries of all twelve tribes—as well as proselytes who had married into Israel—were stored in the public Temple archives in Jerusalem.</p>
+    <p>Because Herod was an Idumean (Edomite) on his father's side and an Arab on his mother's side—possessing zero Israelite, Levitical, or Davidic blood—his lack of pedigree was a constant source of shame and political vulnerability before the Jewish people.</p>
+    <p>According to Julius Africanus, Herod burned all the public genealogical registers in Jerusalem so that no Jewish family could use official state archives to prove superior lineage over him, while simultaneously paying his court historian, Nicolaus of Damascus, to fabricate a false pedigree claiming Antipater descended from prominent Jews who returned from Babylon.</p>
+  </div>
+</section>
+
+<!-- 42 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="Providential significance for Christ&#x27;s lineage" data-at="7">
+  <div class="page">
+    <div class="kicker">IV. Herod's Destruction of the Temple Genealogical Archives</div>
+    <h2>Providential significance for Christ's lineage</h2>
+    <p>Private families—especially devout Davidic descendants like Joseph and Mary (<em>Desposyni</em>)—kept personal copies of their family records (<em>Book of Days</em>) at home.</p>
+    <p>Once Herod destroyed the public archives (and Rome later burned what remained in 70 AD), no human being after the first century could ever publicly verify a Davidic lineage to claim the Messiahship.</p>
+    <div class="callout"><p>Jesus's dual genealogies recorded in Matthew 1 and Luke 3—copied before the archives were destroyed and preserved in Scripture—stand as the final, unchallengeable legal and physical proof of Davidic descent.</p></div>
+  </div>
+</section>
+
+<!-- 43 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="The arrival of the Magi &amp; Psalm 72:10" data-at="9">
+  <div class="page">
+    <div class="kicker">IV. The Arrival of the Magi (c. 4 BC)</div>
+    <h2>The arrival of the Magi &amp; Psalm 72:10</h2>
+    <blockquote class="big-verse">The kings of Tarshish and of the isles shall bring presents: the kings of Sheba and Seba shall offer gifts.<cite>Psalm 72:10</cite></blockquote>
+    <p><strong>Clarifying the "three kings" tradition.</strong> Psalm 72:10 applied historically to Solomon and is often merged with <button class="ref" data-v="Matthew 2:1-10">Matthew 2:1-10</button>. However, Tarshish (west), Seba (south to Ethiopia/Cush), and Sheba (Arabia) represent foreign tributaries from all directions <em>except</em> the east.</p>
+  </div>
+</section>
+
+<!-- 44 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="The Euphrates as an internal covenant border" data-at="9">
+  <div class="page">
+    <div class="kicker">IV. The Arrival of the Magi</div>
+    <h2>The Euphrates as an internal covenant border</h2>
+    <p>From Jerusalem's perspective, the land east to the Euphrates (Babylon/Persia) was Israel's by covenant (<button class="ref" data-v="Genesis 15:18">Genesis 15:18</button>; <button class="ref" data-v="Deuteronomy 11:24">Deuteronomy 11:24</button>; <button class="ref" data-v="Joshua 1:4">Joshua 1:4</button>), so Psalm 72 treats it as an internal border rather than a foreign tributary.</p>
+    <blockquote class="big-verse">In the same day the <span class="lord">Lord</span> made a covenant with Abram, saying, Unto thy seed have I given this land, from the river of Egypt <mark>unto the great river, the river Euphrates</mark>:<cite>Genesis 15:18</cite></blockquote>
+  </div>
+</section>
+
+<!-- 45 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="Believers from the diaspora" data-at="9">
+  <div class="page">
+    <div class="kicker">IV. The Arrival of the Magi</div>
+    <h2>Believers from the diaspora</h2>
+    <p>The wise men from the east were not three kings from those lands, but believers out from the diaspora of the 70-year captivity that ended centuries earlier, shaped by believing Jews who converted many and by Daniel—made ruler over Babylon and "chief of the governors over all the wise men of Babylon" (<button class="ref" data-v="Daniel 2:48">Daniel 2:48</button>; <button class="ref" data-v="Daniel 4:9">Daniel 4:9</button>).</p>
+    <blockquote class="big-verse">Then the king made Daniel a great man, and gave him many great gifts, and made him ruler over the whole province of Babylon, and <mark>chief of the governors over all the wise men of Babylon</mark>.<cite>Daniel 2:48</cite></blockquote>
+  </div>
+</section>
+
+<!-- 46 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="The timing, the sign, and the scepter" data-at="9">
+  <div class="page">
+    <div class="kicker">IV. The Arrival of the Magi</div>
+    <h2>The timing, the sign, and the scepter</h2>
+    <p><strong>The when (<button class="ref" data-v="Daniel 9:24-26">Daniel 9:24-26</button>):</strong> Daniel left a prophetic calendar of 69 "weeks" (483 prophetic years) from the commandments to restore and rebuild Jerusalem (under Cyrus, Darius, and Artaxerxes I) unto Messiah the Prince.</p>
+    <blockquote class="big-verse">Know therefore and understand, that from the going forth of the commandment to restore and to build Jerusalem <mark>unto the Messiah the Prince shall be seven weeks, and threescore and two weeks</mark>: the street shall be built again, and the wall, even in troublous times.<cite>Daniel 9:25</cite></blockquote>
+  </div>
+</section>
+
+<!-- 47 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="The sign: a Star out of Jacob" data-at="9">
+  <div class="page">
+    <div class="kicker">IV. The Arrival of the Magi</div>
+    <h2>The sign: a Star out of Jacob</h2>
+    <p><strong>The sign (<button class="ref" data-v="Numbers 24:17">Numbers 24:17</button>):</strong> Balaam (from Mesopotamia near the Euphrates) foretold:</p>
+    <blockquote class="big-verse">I shall see him, but not now: I shall behold him, but not nigh: <mark>there shall come a Star out of Jacob, and a Sceptre shall rise out of Israel</mark>, and shall smite the corners of Moab, and destroy all the children of Sheth.<cite>Numbers 24:17</cite></blockquote>
+    <p><strong>The fulfillment:</strong> Knowing by the scepter they sought a King (echoing <button class="ref" data-v="Genesis 49:10">Genesis 49:10</button>), the Magi crossed the Euphrates bringing gold, frankincense, and myrrh—echoing the tribute of Sheba and Seba (<button class="ref" data-v="Psalms 72:10">Psalm 72:10</button>; <button class="ref" data-v="Isaiah 60:6">Isaiah 60:6</button>).</p>
+  </div>
+</section>
+
+<!-- 48 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="Herod&#x27;s court &amp; the massacre of the innocents" data-at="9">
+  <div class="page">
+    <div class="kicker">IV. Herod's Court &amp; the Massacre of the Innocents</div>
+    <h2>Herod's court &amp; the massacre of the innocents</h2>
+    <p>Angelic hosts announced Christ's kingship to shepherds (<button class="ref" data-v="Luke 2:11">Luke 2:11</button>), and the Magi arrived asking:</p>
+    <blockquote class="big-verse">Saying, <mark>Where is he that is born King of the Jews?</mark> for we have seen his star in the east, and are come to worship him.<cite>Matthew 2:2</cite></blockquote>
+    <p>The Edomite client king Herod the Great knew so little of scripture that he had to consult the chief priests and scribes to locate the birthplace in Bethlehem (<button class="ref" data-v="Micah 5:2">Micah 5:2</button>).</p>
+    <p>Herod's order to kill boys two years old and under in Bethlehem was among the final acts of his reign before his death.</p>
+  </div>
+</section>
+
+<!-- 49 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="Deposition of Archelaus &amp; direct Roman rule" data-at="10">
+  <div class="page">
+    <div class="kicker">IV. Deposition of Archelaus &amp; Direct Roman Rule (AD 6–7)</div>
+    <h2>Deposition of Archelaus &amp; direct Roman rule</h2>
+    <p>After Herod's death, his kingdom was divided and his son Herod Archelaus ruled Judea as an ethnarch.</p>
+    <p>Roughly ten years after Jesus's birth (around the time Jesus was a boy in Nazareth, <button class="ref" data-v="Luke 2:42">Luke 2:42</button>), Rome deposed and banished Archelaus for cruelty and incompetence.</p>
+    <p>Rome annexed Judea as a formal Roman province under a direct Roman prefect (such as Pontius Pilate).</p>
+  </div>
+</section>
+
+<!-- 50 -->
+<section class="slide" data-section="IV. The 1st-Century Timeline" data-title="Loss of the jus gladii (power of capital punishment)" data-at="10">
+  <div class="page">
+    <div class="kicker">IV. Loss of the Jus Gladii</div>
+    <h2>Loss of the jus gladii (power of capital punishment)</h2>
+    <p>The Jewish Sanhedrin was stripped of its sovereign right to execute capital sentences, acknowledged later in <button class="ref" data-v="John 18:31">John 18:31</button>.</p>
+    <p><strong>Talmudic record:</strong> In the Babylonian Talmud (<em>Sanhedrin</em> 41a, <em>Avodah Zarah</em> 8b), Jewish leaders wept in the streets upon losing the power of life and death, crying:</p>
+    <blockquote>Woe unto us, for the scepter has departed from Judah, and the Messiah has not come!<cite>Babylonian Talmud (Sanhedrin 41a, Avodah Zarah 8b)</cite></blockquote>
+  </div>
+</section>
+
+<!-- 51 -->
+<section class="slide" data-section="V. Crucifixion and Coronation" data-title="&quot;Three days&quot; vs. &quot;forty and six years&quot;" data-at="11">
+  <div class="page">
+    <div class="kicker">V. Setting the Legal Stage • c. 27–28 AD</div>
+    <h2>"Three days" vs. "forty and six years"</h2>
+    <p>Roughly 46 years after Herod broke ground on the Temple complex in 20/19 BC, Jesus cleared the Temple at Passover and said:</p>
+    <blockquote class="scripture" style="font-style:italic">Jesus answered and said unto them, Destroy this temple, and <mark>in three days I will raise it up</mark>. Then said the Jews, <mark>Forty and six years was this temple in building</mark>, and wilt thou rear it up in three days? But <mark>he spake of the temple of his body</mark>.<cite>John 2:19-21</cite></blockquote>
+    <p>They looked at Herod's massive stone complex—still under active construction after 46 years—while He foretold His death and resurrection in three days.</p>
+  </div>
+</section>
+
+<!-- 52 -->
+<section class="slide" data-section="V. Crucifixion and Coronation" data-title="Crucifixion over stoning" data-at="12">
+  <div class="page">
+    <div class="kicker">V. Setting the Legal Stage for Crucifixion</div>
+    <h2>Crucifixion over stoning</h2>
+    <p>Had the Sanhedrin retained capital authority under Mosaic Law, Jesus would have been stoned (as Stephen later was in an illegal mob execution, <button class="ref" data-v="Acts 7:58">Acts 7:58</button>).</p>
+    <p>Because Rome held the sole right of execution, Jewish leaders had to hand Him over to Pilate:</p>
+    <blockquote class="scripture" style="font-style:italic">Then said Pilate unto them, Take ye him, and judge him according to your law. The Jews therefore said unto him, <mark>It is not lawful for us to put any man to death</mark>: That the saying of Jesus might be fulfilled, which he spake, <mark>signifying what death he should die</mark>.<cite>John 18:31-32</cite></blockquote>
+  </div>
+</section>
+
+<!-- 53 -->
+<section class="slide" data-section="V. Crucifixion and Coronation" data-title="Fulfillment of pierced Messiah prophecies" data-at="12">
+  <div class="page">
+    <div class="kicker">V. Setting the Legal Stage for Crucifixion</div>
+    <h2>Fulfillment of pierced Messiah prophecies</h2>
+    <p>Roman execution fulfilled Old Testament prophecies of a pierced Messiah.</p>
+    <div class="vps"><div class="vp fig"><h3>They pierced my hands and my feet</h3><blockquote class="scripture" style="font-style:italic">For dogs have compassed me: the assembly of the wicked have inclosed me: they pierced my hands and my feet.<cite>Psalm 22:16</cite></blockquote></div><div class="vp fig"><h3>Whom they have pierced</h3><blockquote class="scripture" style="font-style:italic">And I will pour upon the house of David, and upon the inhabitants of Jerusalem, the spirit of grace and of supplications: and they shall look upon me whom they have pierced, and they shall mourn for him, as one mourneth for his only son, and shall be in bitterness for him, as one that is in bitterness for his firstborn.<cite>Zechariah 12:10</cite></blockquote></div></div>
+  </div>
+</section>
+
+<!-- 54 -->
+<section class="slide" data-section="V. Crucifixion and Coronation" data-title="Proclamation of the true King" data-at="12">
+  <div class="page">
+    <div class="kicker">V. Coronation</div>
+    <h2>Proclamation of the true King</h2>
+    <p>With the Edomite Herodian dynasty cleared from Judea's throne and a Roman governor in place, Jesus stood as the rightful heir to David's throne.</p>
+    <p>Pilate's inscription over the cross served as a formal Roman proclamation of Christ's kingship:</p>
+    <blockquote class="big-verse">And Pilate wrote a title, and put it on the cross. And the writing was, <mark>JESUS OF NAZARETH THE KING OF THE JEWS</mark>.<cite>John 19:19</cite></blockquote>
+  </div>
+</section>
+
+<!-- 55 -->
+<section class="slide" data-section="V. Crucifixion and Coronation" data-title="Permanent transfer of the scepter" data-at="12">
+  <div class="page">
+    <div class="kicker">V. Coronation</div>
+    <h2>Permanent transfer of the scepter</h2>
+    <p>The cross became the throne from which Christ conquered death, establishing Him as the Lion of the tribe of Judah and eternal Scepter to whom all nations are gathered.</p>
+    <blockquote class="big-verse">And one of the elders saith unto me, Weep not: behold, <mark>the Lion of the tribe of Juda</mark>, the Root of David, hath prevailed to open the book, and to loose the seven seals thereof.<cite>Revelation 5:5</cite></blockquote>
+    <div class="callout"><p>In the millennial Kingdom, all kings shall bow to Jesus, confess He is the Christ—Lord of lords and King of kings—and pay tribute to Him.</p></div>
+  </div>
+</section>
+
+<!-- 56 -->
+<section class="slide" data-section="VI. Aftermath: 70 AD and the Diaspora" data-title="Destruction of the Temple (70 AD)" data-at="14">
+  <div class="page">
+    <div class="kicker">VI. Aftermath: 70 AD and the Diaspora</div>
+    <h2>Destruction of the Temple (70 AD)</h2>
+    <p>Rome destroyed the Temple, eliminating the Sadducees' institutional foundation. The sanctuary and upper structures were completely leveled (fulfilling <button class="ref" data-v="Matthew 24:2">Matthew 24:2</button>), leaving only sections of the lower retaining walls standing.</p>
+    <blockquote class="big-verse">And Jesus said unto them, See ye not all these things? verily I say unto you, <mark>There shall not be left here one stone upon another</mark>, that shall not be thrown down.<cite>Matthew 24:2</cite></blockquote>
+    <p>Today's Western Wall (<em>Kotel</em>) is a surviving section of Herod's western retaining wall—not the Temple sanctuary itself.</p>
+  </div>
+</section>
+
+<!-- 57 -->
+<section class="slide" data-section="VI. Aftermath: 70 AD and the Diaspora" data-title="The end of the first century" data-at="14">
+  <div class="page">
+    <div class="kicker">VI. Aftermath: 70 AD and the Diaspora</div>
+    <h2>The end of the first century</h2>
+    <p>The Pharisees' synagogue model remained as the sole surviving religious and political framework.</p>
+    <p>A diaspora was sent back to Babylon and scattered throughout the Roman Empire, with no allegiance to the Old Testament religion given to Moses and no tribal affiliation.</p>
+  </div>
+</section>
+
+<!-- 58 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Chronological prophetic milestones" data-at="14">
+  <div class="page title-page later">
+    <div class="overline">VII. 586 BC to AD 70</div>
+    <h1>Chronological Prophetic Milestones</h1>
+    <p class="sub">Fifteen milestones • one at a time along the line</p>
+    <div class="refs center"><button class="ref" data-v="Genesis 49:10">Genesis 49:10</button><button class="ref" data-v="Ezekiel 21:27">Ezekiel 21:27</button></div>
+    <span class="fleuron">✦ ✦ ✦</span>
+  </div>
+</section>
+
+<!-- 59 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Fall of Jerusalem &amp; overturning of David&#x27;s throne" data-at="0">
+  <div class="page">
+    <div class="kicker">Milestone 1 of 15 • 597–586 BC</div>
+    <h2>Fall of Jerusalem &amp; overturning of David's throne</h2>
+    <p>Nebuchadnezzar deports Jeconiah (Coniah) and dethrones Zedekiah, ending the reigning Davidic monarchy.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="2 Kings 25:1-7">2 Kings 25:1-7</button> • <button class="ref" data-v="Jeremiah 22:24-30">Jeremiah 22:24-30</button> • <button class="ref" data-v="Ezekiel 21:25-27">Ezekiel 21:25-27</button></p>
+    <div class="callout"><p>Fulfills God's curse barring Jeconiah's biological seed from prospering on David's throne and begins the threefold overturning until Shiloh comes.</p></div>
+  </div>
+</section>
+
+<!-- 60 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Babylonian exile &amp; Daniel&#x27;s influence over eastern wise men" data-at="1">
+  <div class="page">
+    <div class="kicker">Milestone 2 of 15 • c. 586–539 BC</div>
+    <h2>Babylonian exile &amp; Daniel's influence over eastern wise men</h2>
+    <p>Believing Jews in Babylon teach the Scriptures; Daniel is appointed chief over all the wise men of Babylon.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="Daniel 2:48">Daniel 2:48</button> • <button class="ref" data-v="Daniel 4:9">Daniel 4:9</button> • <button class="ref" data-v="Genesis 15:18">Genesis 15:18</button></p>
+    <div class="callout"><p>Establishes a remnant of eastern diaspora believers beyond the Euphrates who preserve prophetic expectations of Israel's coming King.</p></div>
+  </div>
+</section>
+
+<!-- 61 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Persian decrees to rebuild Temple &amp; Jerusalem" data-at="2">
+  <div class="page">
+    <div class="kicker">Milestone 3 of 15 • 539–445 BC</div>
+    <h2>Persian decrees to rebuild Temple &amp; Jerusalem</h2>
+    <p>Decrees issued by Cyrus, Darius, and Artaxerxes I authorize the return, Temple rebuilding, and restoration of Jerusalem's wall; Zerubbabel serves only as governor.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="Daniel 9:24-26">Daniel 9:24-26</button> • <button class="ref" data-v="Ezra 1:1-4">Ezra 1:1-4</button> • <button class="ref" data-v="Nehemiah 2:1-8">Nehemiah 2:1-8</button> • <button class="ref" data-v="Haggai 1:1">Haggai 1:1</button></p>
+    <div class="callout"><p>Launches the 69 prophetic weeks (483 years) counting down to "Messiah the Prince," while leaving David's line without a crown.</p></div>
+  </div>
+</section>
+
+<!-- 62 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Intertestamental silence &amp; obscurity of David&#x27;s house" data-at="3">
+  <div class="page">
+    <div class="kicker">Milestone 4 of 15 • c. 430–167 BC</div>
+    <h2>Intertestamental silence &amp; obscurity of David's house</h2>
+    <p>Direct prophetic voice ceases after Malachi; David's royal tree is reduced to a humble stump in Nazareth and Bethlehem.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="Isaiah 11:1">Isaiah 11:1</button> • <button class="ref" data-v="Isaiah 53:2">Isaiah 53:2</button> • <button class="ref" data-v="Amos 8:11">Amos 8:11</button></p>
+    <div class="callout"><p>Prepares the Messiah to grow up "as a root out of a dry ground" without worldly royal splendor, while Judah retains internal tribal identity and law.</p></div>
+  </div>
+</section>
+
+<!-- 63 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Hasmonean (Levitical) rule &amp; forced conversion of Edom" data-at="4">
+  <div class="page">
+    <div class="kicker">Milestone 5 of 15 • 167–104 BC</div>
+    <h2>Hasmonean (Levitical) rule &amp; forced conversion of Edom</h2>
+    <p>Maccabean priests (Levites) take political power; John Hyrcanus conquers Idumea and forces Edomites to convert and circumcise; Aristobulus I declares himself "King of the Jews."</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="Genesis 49:10">Genesis 49:10</button> • <button class="ref" data-v="Numbers 3:10">Numbers 3:10</button> • <button class="ref" data-v="Ezekiel 21:27">Ezekiel 21:27</button></p>
+    <div class="callout"><p>Levites assume a caretaker throne rather than David's line, and Edomites are absorbed into Judea, setting the stage for an Edomite usurper.</p></div>
+  </div>
+</section>
+
+<!-- 64 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Reign of Queen Salome Alexandra &amp; empowerment of the Pharisees" data-at="5">
+  <div class="page">
+    <div class="kicker">Milestone 6 of 15 • 76–67 BC</div>
+    <h2>Reign of Queen Salome Alexandra &amp; empowerment of the Pharisees</h2>
+    <p>Salome Alexandra separates crown from priesthood and places her brother Simeon ben Shetach and the Pharisees in control of the Sanhedrin.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="Matthew 15:2-9">Matthew 15:2-9</button> • <button class="ref" data-v="Mark 7:7-9">Mark 7:7-9</button></p>
+    <div class="callout"><p>Elevates Pharisaic oral tradition to state law and triggers the civil war between her sons Hyrcanus II and Aristobulus II.</p></div>
+  </div>
+</section>
+
+<!-- 65 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Pompey&#x27;s siege of Jerusalem &amp; Roman subjugation" data-at="6">
+  <div class="page">
+    <div class="kicker">Milestone 7 of 15 • 63 BC</div>
+    <h2>Pompey's siege of Jerusalem &amp; Roman subjugation</h2>
+    <p>Roman general Pompey conquers Jerusalem, enters the Holy of Holies, abolishes the Hasmonean kingship, and makes Judea a Roman tributary under Antipater's administration.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="Daniel 2:40">Daniel 2:40</button> • <button class="ref" data-v="Daniel 7:7">Daniel 7:7</button></p>
+    <div class="callout"><p>Brings Judea permanently under the fourth beast (Rome), stripping sovereign national independence.</p></div>
+  </div>
+</section>
+
+<!-- 66 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Rome crowns Herod the Great (an Edomite) &quot;King of the Jews&quot;" data-at="7">
+  <div class="page">
+    <div class="kicker">Milestone 8 of 15 • 40–37 BC</div>
+    <h2>Rome crowns Herod the Great (an Edomite) "King of the Jews"</h2>
+    <p>Backed by Rome, Antipater's son Herod defeats the last Hasmoneans, occupies Jerusalem's throne, and burns the public Temple genealogical archives.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="Genesis 27:40">Genesis 27:40</button> • <button class="ref" data-v="Genesis 49:10">Genesis 49:10</button> • <button class="ref" data-v="Matthew 2:1-3">Matthew 2:1-3</button></p>
+    <div class="callout"><p>Places an Edomite usurper on Judah's throne just as Shiloh's arrival nears, while leaving private family records (Matthew 1; Luke 3) as the sole surviving proof of Davidic lineage.</p></div>
+  </div>
+</section>
+
+<!-- 67 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Herod begins massive expansion of the Second Temple" data-at="8">
+  <div class="page">
+    <div class="kicker">Milestone 9 of 15 • 20–19 BC</div>
+    <h2>Herod begins massive expansion of the Second Temple</h2>
+    <p>Herod breaks ground on rebuilding the Temple complex and massive Mount Moriah retaining walls.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="John 2:20">John 2:20</button> • <button class="ref" data-v="Haggai 2:9">Haggai 2:9</button></p>
+    <div class="callout"><p>Starts the 46-year construction clock cited by Jewish leaders during Jesus's Passover ministry.</p></div>
+  </div>
+</section>
+
+<!-- 68 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Virgin birth of Christ in Bethlehem &amp; arrival of the eastern Magi" data-at="9">
+  <div class="page">
+    <div class="kicker">Milestone 10 of 15 • c. 6–4 BC</div>
+    <h2>Virgin birth of Christ in Bethlehem &amp; arrival of the eastern Magi</h2>
+    <p>Jesus is born of the virgin Mary (David's line via Nathan) and legally adopted by Joseph (David's line via Solomon) in Bethlehem; eastern Magi follow the Star and bring tribute, exposing Herod's scriptural ignorance.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="Isaiah 7:14">Isaiah 7:14</button> • <button class="ref" data-v="Micah 5:2">Micah 5:2</button> • <button class="ref" data-v="Numbers 24:17">Numbers 24:17</button> • <button class="ref" data-v="Isaiah 60:6">Isaiah 60:6</button> • <button class="ref" data-v="Matthew 1:16-25">Matthew 1:16-25</button> • <button class="ref" data-v="Matthew 2:1-16">Matthew 2:1-16</button> • <button class="ref" data-v="Luke 2:1-24">Luke 2:1-24</button></p>
+    <div class="callout"><p>Fulfills the Bethlehem birth prophecy, bypasses Jeconiah's curse through the dual genealogies, and brings eastern believers across the Euphrates to worship the newborn King.</p></div>
+  </div>
+</section>
+
+<!-- 69 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Deposition of Archelaus &amp; loss of the jus gladii" data-at="10">
+  <div class="page">
+    <div class="kicker">Milestone 11 of 15 • AD 6–7</div>
+    <h2>Deposition of Archelaus &amp; loss of the jus gladii</h2>
+    <p>Rome banishes Herod Archelaus, annexes Judea as a Roman province under a prefect, and strips the Sanhedrin of the sovereign right of capital punishment.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="Genesis 49:10">Genesis 49:10</button> • <button class="ref" data-v="John 18:31">John 18:31</button></p>
+    <div class="callout"><p>Marks the exact moment Jewish leaders mourned that "the scepter has departed from Judah," unaware Shiloh was already growing up in Nazareth (<button class="ref" data-v="Luke 2:42">Luke 2:42</button>).</p></div>
+  </div>
+</section>
+
+<!-- 70 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Public ministry of Christ &amp; prophecy of the Temple&#x27;s destruction" data-at="11">
+  <div class="page">
+    <div class="kicker">Milestone 12 of 15 • c. AD 27–30</div>
+    <h2>Public ministry of Christ &amp; prophecy of the Temple's destruction</h2>
+    <p>Jesus clears the Temple at Passover (46 years into Herod's build), foretells His resurrection in three days, and warns disciples to flee Jerusalem when surrounded by armies.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="John 2:19-21">John 2:19-21</button> • <button class="ref" data-v="Luke 19:41-44">Luke 19:41-44</button> • <button class="ref" data-v="Luke 21:20-24">Luke 21:20-24</button> • <button class="ref" data-v="Matthew 24:1-2">Matthew 24:1-2</button></p>
+    <div class="callout"><p>Establishes Christ's body as the true Temple and gives Jewish believers the exact escape sign before judgment falls.</p></div>
+  </div>
+</section>
+
+<!-- 71 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Crucifixion, Roman inscription &amp; resurrection" data-at="12">
+  <div class="page">
+    <div class="kicker">Milestone 13 of 15 • c. AD 30–33</div>
+    <h2>Crucifixion, Roman inscription &amp; resurrection</h2>
+    <p>Denied capital authority, Jewish leaders hand Jesus to Pontius Pilate; Christ is crucified beneath the title "THE KING OF THE JEWS" and rises the third day.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="Psalms 22:16">Psalm 22:16</button> • <button class="ref" data-v="Zechariah 12:10">Zechariah 12:10</button> • <button class="ref" data-v="Daniel 9:26">Daniel 9:26</button> • <button class="ref" data-v="John 18:31-32">John 18:31-32</button> • <button class="ref" data-v="John 19:19">John 19:19</button> • <button class="ref" data-v="Revelation 5:5">Revelation 5:5</button></p>
+    <div class="callout"><p>Fulfills Roman crucifixion (piercing) rather than Jewish stoning, publicly proclaims Christ as King, and permanently transfers the eternal Scepter to the risen Lion of Judah.</p></div>
+  </div>
+</section>
+
+<!-- 72 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Cestius Gallus&#x27;s siege &amp; flight of the Jerusalem church to Pella" data-at="13">
+  <div class="page">
+    <div class="kicker">Milestone 14 of 15 • AD 66</div>
+    <h2>Cestius Gallus's siege &amp; flight of the Jerusalem church to Pella</h2>
+    <p>Roman forces surround Jerusalem and inexplicably withdraw; Jewish Christians heed Christ's warning and flee across the Jordan to Pella.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="Luke 21:20-21">Luke 21:20-21</button> • <button class="ref" data-v="Matthew 24:15-16">Matthew 24:15-16</button></p>
+    <div class="callout"><p>Preserves the entire believing Jewish remnant from destruction through obedience to Christ's prophetic word.</p></div>
+  </div>
+</section>
+
+<!-- 73 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Siege of Titus, destruction of the Temple &amp; end of the Old Covenant system" data-at="14">
+  <div class="page">
+    <div class="kicker">Milestone 15 of 15 • AD 70</div>
+    <h2>Siege of Titus, destruction of the Temple &amp; end of the Old Covenant system</h2>
+    <p>Rome levels Jerusalem and the Temple, ending daily sacrifices, eliminating the Sadducean priesthood, and scattering unbelieving Israel into the Diaspora.</p>
+    <p><strong>Scripture:</strong> <button class="ref" data-v="Daniel 9:26">Daniel 9:26</button> • <button class="ref" data-v="Hosea 3:4">Hosea 3:4</button> • <button class="ref" data-v="Matthew 24:2">Matthew 24:2</button> • <button class="ref" data-v="Luke 21:22-24">Luke 21:22-24</button></p>
+    <div class="callout"><p>Permanently closes the Mosaic sacrificial order, leaves rabbinic Pharisaism without Temple or tribal records, and confirms the gathering of all nations to Shiloh.</p></div>
+  </div>
+</section>
+
+<!-- 74 -->
+<section class="slide" data-section="VII. Chronological Prophetic Milestones" data-title="Unto him shall the gathering of the people be" data-at="14">
+  <div class="page">
+    <div class="kicker">Till Shiloh Come</div>
+    <h2>Unto him shall the gathering of the people be</h2>
+    <blockquote class="big-verse">The sceptre shall not depart from Judah, nor a lawgiver from between his feet, <mark>until Shiloh come</mark>; <mark>and unto him shall the gathering of the people be</mark>.<cite>Genesis 49:10</cite></blockquote>
+    <div class="refs center"><a class="ref lesson-link" href="../../studies/#lesson-revelation-daniels-70th-week-chart" target="_blank" rel="noopener">Daniel's 70th Week ↗</a><a class="ref lesson-link" href="../../studies/#lesson-psalms-72-73" target="_blank" rel="noopener">Psalms 72–73 ↗</a><a class="ref lesson-link" href="../../studies/#lesson-genesis-25-esau-and-jacob" target="_blank" rel="noopener">Genesis 25: Esau and Jacob ↗</a><a class="ref lesson-link" href="../../studies/#lesson-davids-flight-2-doeg-the-edomite" target="_blank" rel="noopener">Doeg the Edomite ↗</a></div>
+  </div>
+</section>
+
+</main>
+
+<div class="rail" id="rail" aria-label="Timeline"><div class="cap" id="railCap"></div><div class="track" id="railTrack"><div class="line"></div><div class="fill" id="railFill"></div></div></div>
+
+<nav class="bar" aria-label="Slide navigation">
+  <div class="section" id="barSection"></div>
+  <div class="progress"><span id="barProgress"></span></div>
+  <div class="count" id="barCount"></div>
+  <div class="nav">
+    <button id="prevBtn" aria-label="Previous slide">‹ Prev</button>
+    <button id="tocBtn">Contents</button>
+    <button id="nextBtn" aria-label="Next slide">Next ›</button>
+  </div>
+</nav>
+
+<dialog id="verseDlg" aria-labelledby="verseTitle">
+  <div class="dlg-head"><h3 id="verseTitle">Scripture</h3><button class="dlg-close" data-close>Close</button></div>
+  <div class="dlg-body" id="verseBody"></div>
+</dialog>
+
+<dialog id="picDlg" aria-label="Picture, full size"><img alt=""></dialog>
+
+<dialog id="tocDlg" aria-labelledby="tocTitle">
+  <div class="dlg-head"><h3 id="tocTitle">Contents</h3><button class="dlg-close" data-close>Close</button></div>
+  <div class="dlg-body"><ul class="toc-list" id="tocList"></ul></div>
+</dialog>
+
+<script>
+const BOOKS = {};
+
+const V = {
+  "1 Chronicles 3:5":[[5, "And these were born unto him in Jerusalem; Shimea, and Shobab, and Nathan, and Solomon, four, of Bathshua the daughter of Ammiel:"]],
+  "2 Kings 17:24-41":[[24, "And the king of Assyria brought men from Babylon, and from Cuthah, and from Ava, and from Hamath, and from Sepharvaim, and placed them in the cities of Samaria instead of the children of Israel: and they possessed Samaria, and dwelt in the cities thereof."], [25, "And so it was at the beginning of their dwelling there, that they feared not the LORD: therefore the LORD sent lions among them, which slew some of them."], [26, "Wherefore they spake to the king of Assyria, saying, The nations which thou hast removed, and placed in the cities of Samaria, know not the manner of the God of the land: therefore he hath sent lions among them, and, behold, they slay them, because they know not the manner of the God of the land."], [27, "Then the king of Assyria commanded, saying, Carry thither one of the priests whom ye brought from thence; and let them go and dwell there, and let him teach them the manner of the God of the land."], [28, "Then one of the priests whom they had carried away from Samaria came and dwelt in Bethel, and taught them how they should fear the LORD."], [29, "Howbeit every nation made gods of their own, and put them in the houses of the high places which the Samaritans had made, every nation in their cities wherein they dwelt."], [30, "And the men of Babylon made Succothbenoth, and the men of Cuth made Nergal, and the men of Hamath made Ashima,"], [31, "And the Avites made Nibhaz and Tartak, and the Sepharvites burnt their children in fire to Adrammelech and Anammelech, the gods of Sepharvaim."], [32, "So they feared the LORD, and made unto themselves of the lowest of them priests of the high places, which sacrificed for them in the houses of the high places."], [33, "They feared the LORD, and served their own gods, after the manner of the nations whom they carried away from thence."], [34, "Unto this day they do after the former manners: they fear not the LORD, neither do they after their statutes, or after their ordinances, or after the law and commandment which the LORD commanded the children of Jacob, whom he named Israel;"], [35, "With whom the LORD had made a covenant, and charged them, saying, Ye shall not fear other gods, nor bow yourselves to them, nor serve them, nor sacrifice to them:"], [36, "But the LORD, who brought you up out of the land of Egypt with great power and a stretched out arm, him shall ye fear, and him shall ye worship, and to him shall ye do sacrifice."], [37, "And the statutes, and the ordinances, and the law, and the commandment, which he wrote for you, ye shall observe to do for evermore; and ye shall not fear other gods."], [38, "And the covenant that I have made with you ye shall not forget; neither shall ye fear other gods."], [39, "But the LORD your God ye shall fear; and he shall deliver you out of the hand of all your enemies."], [40, "Howbeit they did not hearken, but they did after their former manner."], [41, "So these nations feared the LORD, and served their graven images, both their children, and their children’s children: as did their fathers, so do they unto this day."]],
+  "2 Kings 25:1-7":[[1, "And it came to pass in the ninth year of his reign, in the tenth month, in the tenth day of the month, that Nebuchadnezzar king of Babylon came, he, and all his host, against Jerusalem, and pitched against it; and they built forts against it round about."], [2, "And the city was besieged unto the eleventh year of king Zedekiah."], [3, "And on the ninth day of the fourth month the famine prevailed in the city, and there was no bread for the people of the land."], [4, "And the city was broken up, and all the men of war fled by night by the way of the gate between two walls, which is by the king’s garden: (now the Chaldees were against the city round about:) and the king went the way toward the plain."], [5, "And the army of the Chaldees pursued after the king, and overtook him in the plains of Jericho: and all his army were scattered from him."], [6, "So they took the king, and brought him up to the king of Babylon to Riblah; and they gave judgment upon him."], [7, "And they slew the sons of Zedekiah before his eyes, and put out the eyes of Zedekiah, and bound him with fetters of brass, and carried him to Babylon."]],
+  "2 Samuel 5:14":[[14, "And these be the names of those that were born unto him in Jerusalem; Shammua, and Shobab, and Nathan, and Solomon,"]],
+  "2 Timothy 2:8":[[8, "Remember that Jesus Christ of the seed of David was raised from the dead according to my gospel:"]],
+  "Acts 2:30":[[30, "Therefore being a prophet, and knowing that God had sworn with an oath to him, that of the fruit of his loins, according to the flesh, he would raise up Christ to sit on his throne;"]],
+  "Acts 7:58":[[58, "And cast him out of the city, and stoned him: and the witnesses laid down their clothes at a young man’s feet, whose name was Saul."]],
+  "Amos 8:11":[[11, "Behold, the days come, saith the Lord GOD, that I will send a famine in the land, not a famine of bread, nor a thirst for water, but of hearing the words of the LORD:"]],
+  "Daniel 2:40":[[40, "And the fourth kingdom shall be strong as iron: forasmuch as iron breaketh in pieces and subdueth all things: and as iron that breaketh all these, shall it break in pieces and bruise."]],
+  "Daniel 2:48":[[48, "Then the king made Daniel a great man, and gave him many great gifts, and made him ruler over the whole province of Babylon, and chief of the governors over all the wise men of Babylon."]],
+  "Daniel 4:9":[[9, "O Belteshazzar, master of the magicians, because I know that the spirit of the holy gods is in thee, and no secret troubleth thee, tell me the visions of my dream that I have seen, and the interpretation thereof."]],
+  "Daniel 7:7":[[7, "After this I saw in the night visions, and behold a fourth beast, dreadful and terrible, and strong exceedingly; and it had great iron teeth: it devoured and brake in pieces, and stamped the residue with the feet of it: and it was diverse from all the beasts that were before it; and it had ten horns."]],
+  "Daniel 9:24-26":[[24, "Seventy weeks are determined upon thy people and upon thy holy city, to finish the transgression, and to make an end of sins, and to make reconciliation for iniquity, and to bring in everlasting righteousness, and to seal up the vision and prophecy, and to anoint the most Holy."], [25, "Know therefore and understand, that from the going forth of the commandment to restore and to build Jerusalem unto the Messiah the Prince shall be seven weeks, and threescore and two weeks: the street shall be built again, and the wall, even in troublous times."], [26, "And after threescore and two weeks shall Messiah be cut off, but not for himself: and the people of the prince that shall come shall destroy the city and the sanctuary; and the end thereof shall be with a flood, and unto the end of the war desolations are determined."]],
+  "Daniel 9:26":[[26, "And after threescore and two weeks shall Messiah be cut off, but not for himself: and the people of the prince that shall come shall destroy the city and the sanctuary; and the end thereof shall be with a flood, and unto the end of the war desolations are determined."]],
+  "Deuteronomy 11:24":[[24, "Every place whereon the soles of your feet shall tread shall be yours: from the wilderness and Lebanon, from the river, the river Euphrates, even unto the uttermost sea shall your coast be."]],
+  "Ezekiel 21:25-27":[[25, "And thou, profane wicked prince of Israel, whose day is come, when iniquity shall have an end,"], [26, "Thus saith the Lord GOD; Remove the diadem, and take off the crown: this shall not be the same: exalt him that is low, and abase him that is high."], [27, "I will overturn, overturn, overturn, it: and it shall be no more, until he come whose right it is; and I will give it him."]],
+  "Ezekiel 21:27":[[27, "I will overturn, overturn, overturn, it: and it shall be no more, until he come whose right it is; and I will give it him."]],
+  "Ezra 1:1-4":[[1, "Now in the first year of Cyrus king of Persia, that the word of the LORD by the mouth of Jeremiah might be fulfilled, the LORD stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom, and put it also in writing, saying,"], [2, "Thus saith Cyrus king of Persia, The LORD God of heaven hath given me all the kingdoms of the earth; and he hath charged me to build him an house at Jerusalem, which is in Judah."], [3, "Who is there among you of all his people? his God be with him, and let him go up to Jerusalem, which is in Judah, and build the house of the LORD God of Israel, (he is the God,) which is in Jerusalem."], [4, "And whosoever remaineth in any place where he sojourneth, let the men of his place help him with silver, and with gold, and with goods, and with beasts, beside the freewill offering for the house of God that is in Jerusalem."]],
+  "Genesis 15:18":[[18, "In the same day the LORD made a covenant with Abram, saying, Unto thy seed have I given this land, from the river of Egypt unto the great river, the river Euphrates:"]],
+  "Genesis 27:40":[[40, "And by thy sword shalt thou live, and shalt serve thy brother; and it shall come to pass when thou shalt have the dominion, that thou shalt break his yoke from off thy neck."]],
+  "Genesis 49:10":[[10, "The sceptre shall not depart from Judah, nor a lawgiver from between his feet, until Shiloh come; and unto him shall the gathering of the people be."]],
+  "Haggai 1:1":[[1, "In the second year of Darius the king, in the sixth month, in the first day of the month, came the word of the LORD by Haggai the prophet unto Zerubbabel the son of Shealtiel, governor of Judah, and to Joshua the son of Josedech, the high priest, saying,"]],
+  "Haggai 2:9":[[9, "The glory of this latter house shall be greater than of the former, saith the LORD of hosts: and in this place will I give peace, saith the LORD of hosts."]],
+  "Hosea 3:4":[[4, "For the children of Israel shall abide many days without a king, and without a prince, and without a sacrifice, and without an image, and without an ephod, and without teraphim:"]],
+  "Isaiah 11:1":[[1, "And there shall come forth a rod out of the stem of Jesse, and a Branch shall grow out of his roots:"]],
+  "Isaiah 53:2":[[2, "For he shall grow up before him as a tender plant, and as a root out of a dry ground: he hath no form nor comeliness; and when we shall see him, there is no beauty that we should desire him."]],
+  "Isaiah 60:6":[[6, "The multitude of camels shall cover thee, the dromedaries of Midian and Ephah; all they from Sheba shall come: they shall bring gold and incense; and they shall shew forth the praises of the LORD."]],
+  "Isaiah 7:14":[[14, "Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel."]],
+  "Isaiah 9:6":[[6, "For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace."]],
+  "Jeremiah 22:24-30":[[24, "As I live, saith the LORD, though Coniah the son of Jehoiakim king of Judah were the signet upon my right hand, yet would I pluck thee thence;"], [25, "And I will give thee into the hand of them that seek thy life, and into the hand of them whose face thou fearest, even into the hand of Nebuchadrezzar king of Babylon, and into the hand of the Chaldeans."], [26, "And I will cast thee out, and thy mother that bare thee, into another country, where ye were not born; and there shall ye die."], [27, "But to the land whereunto they desire to return, thither shall they not return."], [28, "Is this man Coniah a despised broken idol? is he a vessel wherein is no pleasure? wherefore are they cast out, he and his seed, and are cast into a land which they know not?"], [29, "O earth, earth, earth, hear the word of the LORD."], [30, "Thus saith the LORD, Write ye this man childless, a man that shall not prosper in his days: for no man of his seed shall prosper, sitting upon the throne of David, and ruling any more in Judah."]],
+  "Jeremiah 22:30":[[30, "Thus saith the LORD, Write ye this man childless, a man that shall not prosper in his days: for no man of his seed shall prosper, sitting upon the throne of David, and ruling any more in Judah."]],
+  "John 18:31":[[31, "Then said Pilate unto them, Take ye him, and judge him according to your law. The Jews therefore said unto him, It is not lawful for us to put any man to death:"]],
+  "John 18:31-32":[[31, "Then said Pilate unto them, Take ye him, and judge him according to your law. The Jews therefore said unto him, It is not lawful for us to put any man to death:"], [32, "That the saying of Jesus might be fulfilled, which he spake, signifying what death he should die."]],
+  "John 19:19":[[19, "And Pilate wrote a title, and put it on the cross. And the writing was, JESUS OF NAZARETH THE KING OF THE JEWS."]],
+  "John 2:19-21":[[19, "Jesus answered and said unto them, Destroy this temple, and in three days I will raise it up."], [20, "Then said the Jews, Forty and six years was this temple in building, and wilt thou rear it up in three days?"], [21, "But he spake of the temple of his body."]],
+  "John 2:20":[[20, "Then said the Jews, Forty and six years was this temple in building, and wilt thou rear it up in three days?"]],
+  "Joshua 1:4":[[4, "From the wilderness and this Lebanon even unto the great river, the river Euphrates, all the land of the Hittites, and unto the great sea toward the going down of the sun, shall be your coast."]],
+  "Leviticus 12:8":[[8, "And if she be not able to bring a lamb, then she shall bring two turtles, or two young pigeons; the one for the burnt offering, and the other for a sin offering: and the priest shall make an atonement for her, and she shall be clean."]],
+  "Luke 19:41-44":[[41, "And when he was come near, he beheld the city, and wept over it,"], [42, "Saying, If thou hadst known, even thou, at least in this thy day, the things which belong unto thy peace! but now they are hid from thine eyes."], [43, "For the days shall come upon thee, that thine enemies shall cast a trench about thee, and compass thee round, and keep thee in on every side,"], [44, "And shall lay thee even with the ground, and thy children within thee; and they shall not leave in thee one stone upon another; because thou knewest not the time of thy visitation."]],
+  "Luke 1:34-35":[[34, "Then said Mary unto the angel, How shall this be, seeing I know not a man?"], [35, "And the angel answered and said unto her, The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God."]],
+  "Luke 21:20-21":[[20, "And when ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh."], [21, "Then let them which are in Judaea flee to the mountains; and let them which are in the midst of it depart out; and let not them that are in the countries enter thereinto."]],
+  "Luke 21:20-24":[[20, "And when ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh."], [21, "Then let them which are in Judaea flee to the mountains; and let them which are in the midst of it depart out; and let not them that are in the countries enter thereinto."], [22, "For these be the days of vengeance, that all things which are written may be fulfilled."], [23, "But woe unto them that are with child, and to them that give suck, in those days! for there shall be great distress in the land, and wrath upon this people."], [24, "And they shall fall by the edge of the sword, and shall be led away captive into all nations: and Jerusalem shall be trodden down of the Gentiles, until the times of the Gentiles be fulfilled."]],
+  "Luke 21:22-24":[[22, "For these be the days of vengeance, that all things which are written may be fulfilled."], [23, "But woe unto them that are with child, and to them that give suck, in those days! for there shall be great distress in the land, and wrath upon this people."], [24, "And they shall fall by the edge of the sword, and shall be led away captive into all nations: and Jerusalem shall be trodden down of the Gentiles, until the times of the Gentiles be fulfilled."]],
+  "Luke 2:1-24":[[1, "And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed."], [2, "(And this taxing was first made when Cyrenius was governor of Syria.)"], [3, "And all went to be taxed, every one into his own city."], [4, "And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:)"], [5, "To be taxed with Mary his espoused wife, being great with child."], [6, "And so it was, that, while they were there, the days were accomplished that she should be delivered."], [7, "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."], [8, "And there were in the same country shepherds abiding in the field, keeping watch over their flock by night."], [9, "And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid."], [10, "And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people."], [11, "For unto you is born this day in the city of David a Saviour, which is Christ the Lord."], [12, "And this shall be a sign unto you; Ye shall find the babe wrapped in swaddling clothes, lying in a manger."], [13, "And suddenly there was with the angel a multitude of the heavenly host praising God, and saying,"], [14, "Glory to God in the highest, and on earth peace, good will toward men."], [15, "And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us."], [16, "And they came with haste, and found Mary, and Joseph, and the babe lying in a manger."], [17, "And when they had seen it, they made known abroad the saying which was told them concerning this child."], [18, "And all they that heard it wondered at those things which were told them by the shepherds."], [19, "But Mary kept all these things, and pondered them in her heart."], [20, "And the shepherds returned, glorifying and praising God for all the things that they had heard and seen, as it was told unto them."], [21, "And when eight days were accomplished for the circumcising of the child, his name was called JESUS, which was so named of the angel before he was conceived in the womb."], [22, "And when the days of her purification according to the law of Moses were accomplished, they brought him to Jerusalem, to present him to the Lord;"], [23, "(As it is written in the law of the Lord, Every male that openeth the womb shall be called holy to the Lord;)"], [24, "And to offer a sacrifice according to that which is said in the law of the Lord, A pair of turtledoves, or two young pigeons."]],
+  "Luke 2:11":[[11, "For unto you is born this day in the city of David a Saviour, which is Christ the Lord."]],
+  "Luke 2:24":[[24, "And to offer a sacrifice according to that which is said in the law of the Lord, A pair of turtledoves, or two young pigeons."]],
+  "Luke 2:42":[[42, "And when he was twelve years old, they went up to Jerusalem after the custom of the feast."]],
+  "Mark 7:7-9":[[7, "Howbeit in vain do they worship me, teaching for doctrines the commandments of men."], [8, "For laying aside the commandment of God, ye hold the tradition of men, as the washing of pots and cups: and many other such like things ye do."], [9, "And he said unto them, Full well ye reject the commandment of God, that ye may keep your own tradition."]],
+  "Matthew 15:2-9":[[2, "Why do thy disciples transgress the tradition of the elders? for they wash not their hands when they eat bread."], [3, "But he answered and said unto them, Why do ye also transgress the commandment of God by your tradition?"], [4, "For God commanded, saying, Honour thy father and mother: and, He that curseth father or mother, let him die the death."], [5, "But ye say, Whosoever shall say to his father or his mother, It is a gift, by whatsoever thou mightest be profited by me;"], [6, "And honour not his father or his mother, he shall be free. Thus have ye made the commandment of God of none effect by your tradition."], [7, "Ye hypocrites, well did Esaias prophesy of you, saying,"], [8, "This people draweth nigh unto me with their mouth, and honoureth me with their lips; but their heart is far from me."], [9, "But in vain they do worship me, teaching for doctrines the commandments of men."]],
+  "Matthew 1:16":[[16, "And Jacob begat Joseph the husband of Mary, of whom was born Jesus, who is called Christ."]],
+  "Matthew 1:16-25":[[16, "And Jacob begat Joseph the husband of Mary, of whom was born Jesus, who is called Christ."], [17, "So all the generations from Abraham to David are fourteen generations; and from David until the carrying away into Babylon are fourteen generations; and from the carrying away into Babylon unto Christ are fourteen generations."], [18, "Now the birth of Jesus Christ was on this wise: When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost."], [19, "Then Joseph her husband, being a just man, and not willing to make her a publick example, was minded to put her away privily."], [20, "But while he thought on these things, behold, the angel of the Lord appeared unto him in a dream, saying, Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost."], [21, "And she shall bring forth a son, and thou shalt call his name JESUS: for he shall save his people from their sins."], [22, "Now all this was done, that it might be fulfilled which was spoken of the Lord by the prophet, saying,"], [23, "Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel, which being interpreted is, God with us."], [24, "Then Joseph being raised from sleep did as the angel of the Lord had bidden him, and took unto him his wife:"], [25, "And knew her not till she had brought forth her firstborn son: and he called his name JESUS."]],
+  "Matthew 1:23":[[23, "Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel, which being interpreted is, God with us."]],
+  "Matthew 24:1-2":[[1, "And Jesus went out, and departed from the temple: and his disciples came to him for to shew him the buildings of the temple."], [2, "And Jesus said unto them, See ye not all these things? verily I say unto you, There shall not be left here one stone upon another, that shall not be thrown down."]],
+  "Matthew 24:15-16":[[15, "When ye therefore shall see the abomination of desolation, spoken of by Daniel the prophet, stand in the holy place, (whoso readeth, let him understand:)"], [16, "Then let them which be in Judaea flee into the mountains:"]],
+  "Matthew 24:2":[[2, "And Jesus said unto them, See ye not all these things? verily I say unto you, There shall not be left here one stone upon another, that shall not be thrown down."]],
+  "Matthew 2:1-10":[[1, "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,"], [2, "Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him."], [3, "When Herod the king had heard these things, he was troubled, and all Jerusalem with him."], [4, "And when he had gathered all the chief priests and scribes of the people together, he demanded of them where Christ should be born."], [5, "And they said unto him, In Bethlehem of Judaea: for thus it is written by the prophet,"], [6, "And thou Bethlehem, in the land of Juda, art not the least among the princes of Juda: for out of thee shall come a Governor, that shall rule my people Israel."], [7, "Then Herod, when he had privily called the wise men, enquired of them diligently what time the star appeared."], [8, "And he sent them to Bethlehem, and said, Go and search diligently for the young child; and when ye have found him, bring me word again, that I may come and worship him also."], [9, "When they had heard the king, they departed; and, lo, the star, which they saw in the east, went before them, till it came and stood over where the young child was."], [10, "When they saw the star, they rejoiced with exceeding great joy."]],
+  "Matthew 2:1-16":[[1, "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,"], [2, "Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him."], [3, "When Herod the king had heard these things, he was troubled, and all Jerusalem with him."], [4, "And when he had gathered all the chief priests and scribes of the people together, he demanded of them where Christ should be born."], [5, "And they said unto him, In Bethlehem of Judaea: for thus it is written by the prophet,"], [6, "And thou Bethlehem, in the land of Juda, art not the least among the princes of Juda: for out of thee shall come a Governor, that shall rule my people Israel."], [7, "Then Herod, when he had privily called the wise men, enquired of them diligently what time the star appeared."], [8, "And he sent them to Bethlehem, and said, Go and search diligently for the young child; and when ye have found him, bring me word again, that I may come and worship him also."], [9, "When they had heard the king, they departed; and, lo, the star, which they saw in the east, went before them, till it came and stood over where the young child was."], [10, "When they saw the star, they rejoiced with exceeding great joy."], [11, "And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh."], [12, "And being warned of God in a dream that they should not return to Herod, they departed into their own country another way."], [13, "And when they were departed, behold, the angel of the Lord appeareth to Joseph in a dream, saying, Arise, and take the young child and his mother, and flee into Egypt, and be thou there until I bring thee word: for Herod will seek the young child to destroy him."], [14, "When he arose, he took the young child and his mother by night, and departed into Egypt:"], [15, "And was there until the death of Herod: that it might be fulfilled which was spoken of the Lord by the prophet, saying, Out of Egypt have I called my son."], [16, "Then Herod, when he saw that he was mocked of the wise men, was exceeding wroth, and sent forth, and slew all the children that were in Bethlehem, and in all the coasts thereof, from two years old and under, according to the time which he had diligently enquired of the wise men."]],
+  "Matthew 2:1-3":[[1, "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,"], [2, "Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him."], [3, "When Herod the king had heard these things, he was troubled, and all Jerusalem with him."]],
+  "Micah 5:2":[[2, "But thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting."]],
+  "Nehemiah 2:1-8":[[1, "And it came to pass in the month Nisan, in the twentieth year of Artaxerxes the king, that wine was before him: and I took up the wine, and gave it unto the king. Now I had not been beforetime sad in his presence."], [2, "Wherefore the king said unto me, Why is thy countenance sad, seeing thou art not sick? this is nothing else but sorrow of heart. Then I was very sore afraid,"], [3, "And said unto the king, Let the king live for ever: why should not my countenance be sad, when the city, the place of my fathers’ sepulchres, lieth waste, and the gates thereof are consumed with fire?"], [4, "Then the king said unto me, For what dost thou make request? So I prayed to the God of heaven."], [5, "And I said unto the king, If it please the king, and if thy servant have found favour in thy sight, that thou wouldest send me unto Judah, unto the city of my fathers’ sepulchres, that I may build it."], [6, "And the king said unto me, (the queen also sitting by him,) For how long shall thy journey be? and when wilt thou return? So it pleased the king to send me; and I set him a time."], [7, "Moreover I said unto the king, If it please the king, let letters be given me to the governors beyond the river, that they may convey me over till I come into Judah;"], [8, "And a letter unto Asaph the keeper of the king’s forest, that he may give me timber to make beams for the gates of the palace which appertained to the house, and for the wall of the city, and for the house that I shall enter into. And the king granted me, according to the good hand of my God upon me."]],
+  "Numbers 24:17":[[17, "I shall see him, but not now: I shall behold him, but not nigh: there shall come a Star out of Jacob, and a Sceptre shall rise out of Israel, and shall smite the corners of Moab, and destroy all the children of Sheth."]],
+  "Numbers 3:10":[[10, "And thou shalt appoint Aaron and his sons, and they shall wait on their priest’s office: and the stranger that cometh nigh shall be put to death."]],
+  "Psalms 22:16":[[16, "For dogs have compassed me: the assembly of the wicked have inclosed me: they pierced my hands and my feet."]],
+  "Psalms 72:10":[[10, "The kings of Tarshish and of the isles shall bring presents: the kings of Sheba and Seba shall offer gifts."]],
+  "Psalms 74:9":[[9, "We see not our signs: there is no more any prophet: neither is there among us any that knoweth how long."]],
+  "Revelation 5:5":[[5, "And one of the elders saith unto me, Weep not: behold, the Lion of the tribe of Juda, the Root of David, hath prevailed to open the book, and to loose the seven seals thereof."]],
+  "Romans 1:3":[[3, "Concerning his Son Jesus Christ our Lord, which was made of the seed of David according to the flesh;"]],
+  "Zechariah 12:10":[[10, "And I will pour upon the house of David, and upon the inhabitants of Jerusalem, the spirit of grace and of supplications: and they shall look upon me whom they have pierced, and they shall mourn for him, as one mourneth for his only son, and shall be in bitterness for him, as one that is in bitterness for his firstborn."]]
+};
+
+// The Chapter panel (key C): whole chapters, and each slide's verses in data-ctx. null when the deck has none.
+window.DECK_CTX = null;
+
+// The timeline across the foot of the deck (rail: in the deck): [short date, full date, title] for each place. null when none.
+const RAIL = [["597 BC", "597–586 BC", "Fall of Jerusalem & overturning of David's throne"], ["586 BC", "c. 586–539 BC", "Babylonian exile & Daniel over the wise men"], ["539 BC", "539–445 BC", "Persian decrees to rebuild the Temple & Jerusalem"], ["430 BC", "c. 430–167 BC", "Silence of prophecy & obscurity of David's house"], ["167 BC", "167–104 BC", "Hasmonean (Levitical) rule & forced conversion of Edom"], ["76 BC", "76–67 BC", "Queen Salome Alexandra & the Pharisees"], ["63 BC", "63 BC", "Pompey's siege & Roman subjugation"], ["40 BC", "40–37 BC", "Rome crowns Herod the Edomite \"King of the Jews\""], ["20 BC", "20–19 BC", "Herod begins the Temple expansion"], ["6 BC", "c. 6–4 BC", "Virgin birth in Bethlehem & the eastern Magi"], ["AD 6", "AD 6–7", "Archelaus deposed & the loss of the jus gladii"], ["AD 27", "c. AD 27–30", "Public ministry of Christ"], ["AD 30", "c. AD 30–33", "Crucifixion, Roman inscription & resurrection"], ["AD 66", "AD 66", "Siege of Cestius Gallus & flight to Pella"], ["AD 70", "AD 70", "Destruction of the Temple"]];
+
+// Quotations from other writings (say: in the deck): their words open like a verse.
+const Q = {};
+
+function refTitle(key){
+  const i = key.lastIndexOf(" ");
+  const book = key.slice(0, i), cv = key.slice(i + 1);
+  if (book === "Jude") return "Jude " + cv.replace(/^1:/, "");
+  return (BOOKS[book] || book) + " " + cv;
+}
+function smallCaps(t){
+  return t.replace(/\bLORD\b/g, '<span class="lord">Lord</span>').replace(/\bGOD\b/g, '<span class="lord">God</span>');
+}
+
+/* ---------- Slides ---------- */
+const slides = Array.from(document.querySelectorAll(".slide"));
+const barSection = document.getElementById("barSection");
+const barCount = document.getElementById("barCount");
+const barProgress = document.getElementById("barProgress");
+let cur = 0;
+
+/* ---------- Timeline rail ---------- */
+const railDots = [];
+function railBar(){ document.documentElement.style.setProperty("--barh", document.querySelector(".bar").offsetHeight + "px"); }
+if (RAIL) {
+  document.documentElement.classList.add("has-rail");
+  const track = document.getElementById("railTrack");
+  RAIL.forEach(([short, date, title], i) => {
+    const b = document.createElement("button");
+    b.className = "dot"; b.type = "button";
+    b.style.left = (RAIL.length > 1 ? i / (RAIL.length - 1) * 100 : 50) + "%";
+    b.title = date + " · " + title;
+    b.setAttribute("aria-label", date + ", " + title);
+    b.innerHTML = "<i></i><span></span>";
+    b.querySelector("span").textContent = short;
+    b.addEventListener("click", () => {
+      const to = slides.findIndex(s => Number(s.dataset.at) === i);
+      if (to >= 0) go(to);
+    });
+    track.appendChild(b); railDots.push(b);
+  });
+  addEventListener("resize", railBar);
+  addEventListener("load", railBar);
+}
+function railAt(s){
+  if (!RAIL) return;
+  railBar();
+  const at = s.dataset.at === undefined ? -1 : Number(s.dataset.at);
+  railDots.forEach((d, i) => { d.classList.toggle("past", i < at); d.classList.toggle("now", i === at); });
+  document.getElementById("railFill").style.width = at < 0 ? "0" : (RAIL.length > 1 ? at / (RAIL.length - 1) * 100 : 100) + "%";
+  const cap = document.getElementById("railCap");
+  cap.innerHTML = "";
+  const b = document.createElement("b"), t = document.createElement("span");
+  if (at < 0) { b.textContent = RAIL[0][0] + " – " + RAIL[RAIL.length - 1][0]; t.textContent = "Tap a date"; }
+  else { b.textContent = RAIL[at][1]; t.textContent = RAIL[at][2]; }
+  cap.append(b, t);
+}
+
+function go(n){
+  n = Math.max(0, Math.min(slides.length - 1, n));
+  slides[cur].classList.remove("active");
+  cur = n;
+  const s = slides[cur];
+  s.classList.add("active");
+  s.scrollTop = 0;
+  barSection.textContent = s.dataset.section || "";
+  barCount.textContent = (cur + 1) + " / " + slides.length;
+  barProgress.style.width = ((cur + 1) / slides.length * 100) + "%";
+  railAt(s);
+  try { history.replaceState(null, "", "#" + (cur + 1)); } catch(e) {}
+}
+
+document.getElementById("prevBtn").addEventListener("click", () => go(cur - 1));
+document.getElementById("nextBtn").addEventListener("click", () => go(cur + 1));
+
+const verseDlg = document.getElementById("verseDlg");
+const tocDlg = document.getElementById("tocDlg");
+const picDlg = document.getElementById("picDlg");
+function anyOpen(){ return verseDlg.open || tocDlg.open || picDlg.open; }
+document.addEventListener("click", e => {
+  const im = e.target.closest(".pic img");
+  if (!im) return;
+  const big = picDlg.querySelector("img");
+  big.src = im.currentSrc || im.src; big.alt = im.alt;
+  picDlg.showModal();
+});
+picDlg.addEventListener("click", () => picDlg.close());
+
+document.addEventListener("keydown", e => {
+  if (anyOpen()) return;
+  if (["ArrowRight","PageDown"," "].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === "Home") { go(0); }
+  else if (e.key === "End") { go(slides.length - 1); }
+});
+
+let tx = null, ty = null;
+const deck = document.getElementById("deck");
+deck.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+deck.addEventListener("touchend", e => {
+  if (tx === null || anyOpen()) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+  tx = ty = null;
+}, {passive:true});
+
+/* ---------- Verse dialog ---------- */
+const verseBody = document.getElementById("verseBody");
+const verseTitle = document.getElementById("verseTitle");
+
+function openVerse(keys, label){
+  const list = keys.split("|");
+  verseTitle.textContent = label;
+  let html = "";
+  list.forEach(k => {
+    const data = V[k];
+    if (list.length > 1) html += "<h4>" + refTitle(k) + "</h4>";
+    if (!data) { html += "<p>Passage not loaded.</p>"; return; }
+    html += "<p>" + data.map(([n, t]) => smallCaps(t)).join(" ") + "</p>";
+  });
+  verseBody.innerHTML = html;
+  verseDlg.showModal();
+  verseBody.scrollTop = 0;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".ref");
+  if (b && b.tagName === "A") return;   // a link to a lesson in the app, not a verse
+  if (b && b.dataset.q) {
+    const q = Q[b.dataset.q];
+    verseTitle.textContent = q ? q.t : b.textContent.trim();
+    verseBody.innerHTML = q ? q.h : "<p>Not loaded.</p>";
+    verseDlg.showModal();
+    verseBody.scrollTop = 0;
+    return;
+  }
+  if (b) {
+    const keys = b.dataset.v;
+    const label = b.dataset.label || (keys.includes("|") ? b.textContent.trim() : refTitle(keys));
+    openVerse(keys, label);
+    return;
+  }
+  if (e.target.matches("[data-close]")) e.target.closest("dialog").close();
+});
+[verseDlg, tocDlg].forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+
+/* ---------- Contents ---------- */
+const tocList = document.getElementById("tocList");
+(function buildToc(){
+  let html = "", lastSec = "";
+  slides.forEach((s, i) => {
+    if (s.dataset.section !== lastSec) {
+      lastSec = s.dataset.section;
+      html += '<li class="sec">' + lastSec + "</li>";
+    }
+    html += '<li><button data-go="' + i + '"><span>' + (i + 1) + "</span>" + s.dataset.title + "</button></li>";
+  });
+  tocList.innerHTML = html;
+})();
+document.getElementById("tocBtn").addEventListener("click", () => {
+  tocList.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(Number(b.dataset.go) === cur)));
+  tocDlg.showModal();
+});
+tocList.addEventListener("click", e => {
+  const b = e.target.closest("[data-go]");
+  if (b) { tocDlg.close(); go(Number(b.dataset.go)); }
+});
+
+/* ---------- Start ---------- */
+const start = parseInt((location.hash || "").replace("#", ""), 10);
+go(Number.isFinite(start) ? start - 1 : 0);
+</script>
+</body>
+</html>
