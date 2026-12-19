@@ -309,12 +309,48 @@ dialog::backdrop{background:rgba(5,4,2,.78)}
 .steps .st::before{content:"";position:absolute;left:-1.55rem;top:.45em;width:.7rem;height:.7rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--ink)}
 .steps .when{font-family:var(--display);font-weight:700;color:var(--gold-bright);line-height:1.3}
 @media (max-width:820px){.steps .st{grid-template-columns:1fr;gap:.2rem}}
+/* rail: a timeline across the foot of the whole deck, above the footer. The deck's "rail:" lines are its dates;
+   a slide's "at:" lights its place, and the line fills up to it. Tap a date to go to it. Off unless a deck has rail: lines. */
+.rail{display:none;position:fixed;left:0;right:0;bottom:var(--barh,2.9rem);z-index:5;height:var(--railh);
+  align-items:stretch;gap:1rem;padding:0 4vw;background:var(--ink);border-top:1px solid var(--rule);font-family:var(--display)}
+html.has-rail{--railh:3rem}
+html.has-rail .rail{display:flex}
+html.has-rail .slide{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 5.25rem + var(--railh))}
+html.ctx .rail{right:var(--ctxw)}
+.rail .cap{flex:0 0 clamp(8.5rem,19vw,16rem);align-self:center;font-size:.66rem;letter-spacing:.04em;line-height:1.25;color:var(--vellum-dim);
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rail .cap b{color:var(--gold-bright);font-weight:700;margin-right:.35em}
+.rail .track{flex:1;position:relative;margin:0 1.3rem}
+.rail .line,.rail .fill{position:absolute;left:0;top:40%;height:2px;margin-top:-1px}
+.rail .line{right:0;background:rgba(201,162,75,.22)}
+.rail .fill{width:0;background:var(--gold);transition:width .45s ease}
+.rail .dot{position:absolute;top:0;bottom:0;width:2.6rem;margin-left:-1.3rem;padding:0;background:none;border:none;cursor:pointer}
+.rail .dot i{position:absolute;left:50%;top:40%;width:.62rem;height:.62rem;border-radius:50%;transform:translate(-50%,-50%);
+  background:var(--ink);border:1px solid var(--gold);transition:transform .3s,background .3s}
+.rail .dot span{position:absolute;left:50%;bottom:.2rem;transform:translateX(-50%);white-space:nowrap;font-size:.56rem;letter-spacing:.03em;color:var(--vellum-dim);opacity:.6}
+.rail .dot.past i{background:var(--gold)}
+.rail .dot.past span{opacity:.9}
+.rail .dot.now i{background:var(--gold-bright);border-color:var(--gold-bright);transform:translate(-50%,-50%) scale(1.45);box-shadow:0 0 0 3px var(--ink),0 0 0 4px var(--gold-bright)}
+.rail .dot.now span{color:var(--gold-bright);opacity:1;font-weight:700}
+.rail .dot:hover span{opacity:1}
+html.proj.has-rail{--railh:3.6rem}
+html.proj .rail .cap{font-size:.8rem;font-weight:700}
+html.proj .rail .dot span{font-size:.66rem;font-weight:700}
+@media (max-width:620px){
+  html.has-rail{--railh:2.6rem}
+  .rail .cap{display:none}
+  .rail .track{margin:0 .6rem}
+  .rail .dot{width:1.4rem;margin-left:-.7rem}
+  .rail .dot span{display:none}
+  .rail .dot.now span{display:block;bottom:.1rem}
+  .rail .line,.rail .fill,.rail .dot i{top:34%}
+}
 /* title slides after the first carry a smaller heading */
 .title-page.later h1{font-size:clamp(2.1rem,5.2vw,4rem)}
 .title-page.long h1{font-size:clamp(2rem,min(5.4vw,7.5vh),4.4rem)}
 @media print{
   body{overflow:visible;background:#fff;color:#000}
-  .bar{display:none}
+  .bar,.rail{display:none}
   .deck{position:static}
   .slide{display:block!important;position:static;page-break-after:always;overflow:visible;padding:1cm}
 }
@@ -350,7 +386,7 @@ dialog::backdrop{background:rgba(5,4,2,.78)}
   <div class="page">
     <div class="kicker">Romans 11</div>
     <h2>Romans 11:7-10</h2>
-    <blockquote class="scripture" style="font-style:italic">What then? Israel hath not obtained that which he seeketh for; but the election hath obtained it, and <mark>the rest were blinded</mark>. (According as it is written, God hath given them the spirit of slumber, eyes that they should not see, and ears that they should not hear;) unto this day. And David saith, <mark>Let their table be made a snare, and a trap, and a stumblingblock, and a recompence unto them</mark>: Let their eyes be darkened, that they may not see, and bow down their back alway.<cite>Romans 11:7-10</cite></blockquote>
+    <blockquote class="scripture" style="font-style:italic">What then? Israel hath not obtained that which he seeketh for; but the election hath obtained it, and <mark>the rest were blinded</mark> (According as it is written, God hath given them the spirit of slumber, eyes that they should not see, and ears that they should not hear;) unto this day. And David saith, <mark>Let their table be made a snare, and a trap, and a stumblingblock, and a recompence unto them</mark>: Let their eyes be darkened, that they may not see, and bow down their back alway.<cite>Romans 11:7-10</cite></blockquote>
   </div>
 </section>
 
@@ -434,7 +470,7 @@ dialog::backdrop{background:rgba(5,4,2,.78)}
   <div class="page">
     <div class="kicker">Paul's Lament</div>
     <h2>Romans 11:1-7</h2>
-    <blockquote class="scripture" style="font-style:italic">I say then, Hath God cast away his people? <mark>God forbid</mark>. For I also am an Israelite, of the seed of Abraham, of the tribe of Benjamin. God hath not cast away his people which he foreknew. Wot ye not what the scripture saith of Elias? how he maketh intercession to God against Israel, saying, Lord, they have killed thy prophets, and digged down thine altars; and I am left alone, and they seek my life. But what saith the answer of God unto him? I have reserved to myself seven thousand men, who have not bowed the knee to the image of Baal. Even so then at this present time also there is <mark>a remnant according to the election of grace</mark>. And if by grace, then is it no more of works: otherwise grace is no more grace. But if it be of works, then is it no more grace: otherwise work is no more work. What then? Israel hath not obtained that which he seeketh for; but <mark>the election hath obtained it, and the rest were blinded</mark>.<cite>Romans 11:1-7</cite></blockquote>
+    <blockquote class="scripture" style="font-style:italic">I say then, Hath God cast away his people? <mark>God forbid</mark>. For I also am an Israelite, of the seed of Abraham, of the tribe of Benjamin. God hath not cast away his people which he foreknew. Wot ye not what the scripture saith of Elias? how he maketh intercession to God against Israel, saying, Lord, they have killed thy prophets, and digged down thine altars; and I am left alone, and they seek my life. But what saith the answer of God unto him? I have reserved to myself seven thousand men, who have not bowed the knee to the image of Baal. Even so then at this present time also there is <mark>a remnant according to the election of grace</mark>. And if by grace, then is it no more of works: otherwise grace is no more grace. But if it be of works, then is it no more grace: otherwise work is no more work. What then? Israel hath not obtained that which he seeketh for; but <mark>the election hath obtained it, and the rest were blinded</mark><cite>Romans 11:1-7</cite></blockquote>
   </div>
 </section>
 
@@ -1011,6 +1047,8 @@ dialog::backdrop{background:rgba(5,4,2,.78)}
 
 </main>
 
+<div class="rail" id="rail" aria-label="Timeline"><div class="cap" id="railCap"></div><div class="track" id="railTrack"><div class="line"></div><div class="fill" id="railFill"></div></div></div>
+
 <nav class="bar" aria-label="Slide navigation">
   <div class="section" id="barSection"></div>
   <div class="progress"><span id="barProgress"></span></div>
@@ -1076,10 +1114,10 @@ const V = {
   "Romans 10:13":[[13, "For whosoever shall call upon the name of the Lord shall be saved."]],
   "Romans 10:21":[[21, "But to Israel he saith, All day long I have stretched forth my hands unto a disobedient and gainsaying people."]],
   "Romans 10:3":[[3, "For they being ignorant of God’s righteousness, and going about to establish their own righteousness, have not submitted themselves unto the righteousness of God."]],
-  "Romans 11:1-10":[[1, "I say then, Hath God cast away his people? God forbid. For I also am an Israelite, of the seed of Abraham, of the tribe of Benjamin."], [2, "God hath not cast away his people which he foreknew. Wot ye not what the scripture saith of Elias? how he maketh intercession to God against Israel, saying,"], [3, "Lord, they have killed thy prophets, and digged down thine altars; and I am left alone, and they seek my life."], [4, "But what saith the answer of God unto him? I have reserved to myself seven thousand men, who have not bowed the knee to the image of Baal."], [5, "Even so then at this present time also there is a remnant according to the election of grace."], [6, "And if by grace, then is it no more of works: otherwise grace is no more grace. But if it be of works, then is it no more grace: otherwise work is no more work."], [7, "What then? Israel hath not obtained that which he seeketh for; but the election hath obtained it, and the rest were blinded."], [8, "(According as it is written, God hath given them the spirit of slumber, eyes that they should not see, and ears that they should not hear;) unto this day."], [9, "And David saith, Let their table be made a snare, and a trap, and a stumblingblock, and a recompence unto them:"], [10, "Let their eyes be darkened, that they may not see, and bow down their back alway."]],
+  "Romans 11:1-10":[[1, "I say then, Hath God cast away his people? God forbid. For I also am an Israelite, of the seed of Abraham, of the tribe of Benjamin."], [2, "God hath not cast away his people which he foreknew. Wot ye not what the scripture saith of Elias? how he maketh intercession to God against Israel, saying,"], [3, "Lord, they have killed thy prophets, and digged down thine altars; and I am left alone, and they seek my life."], [4, "But what saith the answer of God unto him? I have reserved to myself seven thousand men, who have not bowed the knee to the image of Baal."], [5, "Even so then at this present time also there is a remnant according to the election of grace."], [6, "And if by grace, then is it no more of works: otherwise grace is no more grace. But if it be of works, then is it no more grace: otherwise work is no more work."], [7, "What then? Israel hath not obtained that which he seeketh for; but the election hath obtained it, and the rest were blinded"], [8, "(According as it is written, God hath given them the spirit of slumber, eyes that they should not see, and ears that they should not hear;) unto this day."], [9, "And David saith, Let their table be made a snare, and a trap, and a stumblingblock, and a recompence unto them:"], [10, "Let their eyes be darkened, that they may not see, and bow down their back alway."]],
   "Romans 11:1-2":[[1, "I say then, Hath God cast away his people? God forbid. For I also am an Israelite, of the seed of Abraham, of the tribe of Benjamin."], [2, "God hath not cast away his people which he foreknew. Wot ye not what the scripture saith of Elias? how he maketh intercession to God against Israel, saying,"]],
   "Romans 11:1-5":[[1, "I say then, Hath God cast away his people? God forbid. For I also am an Israelite, of the seed of Abraham, of the tribe of Benjamin."], [2, "God hath not cast away his people which he foreknew. Wot ye not what the scripture saith of Elias? how he maketh intercession to God against Israel, saying,"], [3, "Lord, they have killed thy prophets, and digged down thine altars; and I am left alone, and they seek my life."], [4, "But what saith the answer of God unto him? I have reserved to myself seven thousand men, who have not bowed the knee to the image of Baal."], [5, "Even so then at this present time also there is a remnant according to the election of grace."]],
-  "Romans 11:1-7":[[1, "I say then, Hath God cast away his people? God forbid. For I also am an Israelite, of the seed of Abraham, of the tribe of Benjamin."], [2, "God hath not cast away his people which he foreknew. Wot ye not what the scripture saith of Elias? how he maketh intercession to God against Israel, saying,"], [3, "Lord, they have killed thy prophets, and digged down thine altars; and I am left alone, and they seek my life."], [4, "But what saith the answer of God unto him? I have reserved to myself seven thousand men, who have not bowed the knee to the image of Baal."], [5, "Even so then at this present time also there is a remnant according to the election of grace."], [6, "And if by grace, then is it no more of works: otherwise grace is no more grace. But if it be of works, then is it no more grace: otherwise work is no more work."], [7, "What then? Israel hath not obtained that which he seeketh for; but the election hath obtained it, and the rest were blinded."]],
+  "Romans 11:1-7":[[1, "I say then, Hath God cast away his people? God forbid. For I also am an Israelite, of the seed of Abraham, of the tribe of Benjamin."], [2, "God hath not cast away his people which he foreknew. Wot ye not what the scripture saith of Elias? how he maketh intercession to God against Israel, saying,"], [3, "Lord, they have killed thy prophets, and digged down thine altars; and I am left alone, and they seek my life."], [4, "But what saith the answer of God unto him? I have reserved to myself seven thousand men, who have not bowed the knee to the image of Baal."], [5, "Even so then at this present time also there is a remnant according to the election of grace."], [6, "And if by grace, then is it no more of works: otherwise grace is no more grace. But if it be of works, then is it no more grace: otherwise work is no more work."], [7, "What then? Israel hath not obtained that which he seeketh for; but the election hath obtained it, and the rest were blinded"]],
   "Romans 11:11-24":[[11, "I say then, Have they stumbled that they should fall? God forbid: but rather through their fall salvation is come unto the Gentiles, for to provoke them to jealousy."], [12, "Now if the fall of them be the riches of the world, and the diminishing of them the riches of the Gentiles; how much more their fulness?"], [13, "For I speak to you Gentiles, inasmuch as I am the apostle of the Gentiles, I magnify mine office:"], [14, "If by any means I may provoke to emulation them which are my flesh, and might save some of them."], [15, "For if the casting away of them be the reconciling of the world, what shall the receiving of them be, but life from the dead?"], [16, "For if the firstfruit be holy, the lump is also holy: and if the root be holy, so are the branches."], [17, "And if some of the branches be broken off, and thou, being a wild olive tree, wert graffed in among them, and with them partakest of the root and fatness of the olive tree;"], [18, "Boast not against the branches. But if thou boast, thou bearest not the root, but the root thee."], [19, "Thou wilt say then, The branches were broken off, that I might be graffed in."], [20, "Well; because of unbelief they were broken off, and thou standest by faith. Be not highminded, but fear:"], [21, "For if God spared not the natural branches, take heed lest he also spare not thee."], [22, "Behold therefore the goodness and severity of God: on them which fell, severity; but toward thee, goodness, if thou continue in his goodness: otherwise thou also shalt be cut off."], [23, "And they also, if they abide not still in unbelief, shall be graffed in: for God is able to graff them in again."], [24, "For if thou wert cut out of the olive tree which is wild by nature, and wert graffed contrary to nature into a good olive tree: how much more shall these, which be the natural branches, be graffed into their own olive tree?"]],
   "Romans 11:16-24":[[16, "For if the firstfruit be holy, the lump is also holy: and if the root be holy, so are the branches."], [17, "And if some of the branches be broken off, and thou, being a wild olive tree, wert graffed in among them, and with them partakest of the root and fatness of the olive tree;"], [18, "Boast not against the branches. But if thou boast, thou bearest not the root, but the root thee."], [19, "Thou wilt say then, The branches were broken off, that I might be graffed in."], [20, "Well; because of unbelief they were broken off, and thou standest by faith. Be not highminded, but fear:"], [21, "For if God spared not the natural branches, take heed lest he also spare not thee."], [22, "Behold therefore the goodness and severity of God: on them which fell, severity; but toward thee, goodness, if thou continue in his goodness: otherwise thou also shalt be cut off."], [23, "And they also, if they abide not still in unbelief, shall be graffed in: for God is able to graff them in again."], [24, "For if thou wert cut out of the olive tree which is wild by nature, and wert graffed contrary to nature into a good olive tree: how much more shall these, which be the natural branches, be graffed into their own olive tree?"]],
   "Romans 11:17-22":[[17, "And if some of the branches be broken off, and thou, being a wild olive tree, wert graffed in among them, and with them partakest of the root and fatness of the olive tree;"], [18, "Boast not against the branches. But if thou boast, thou bearest not the root, but the root thee."], [19, "Thou wilt say then, The branches were broken off, that I might be graffed in."], [20, "Well; because of unbelief they were broken off, and thou standest by faith. Be not highminded, but fear:"], [21, "For if God spared not the natural branches, take heed lest he also spare not thee."], [22, "Behold therefore the goodness and severity of God: on them which fell, severity; but toward thee, goodness, if thou continue in his goodness: otherwise thou also shalt be cut off."]],
@@ -1088,7 +1126,7 @@ const V = {
   "Romans 11:25":[[25, "For I would not, brethren, that ye should be ignorant of this mystery, lest ye should be wise in your own conceits; that blindness in part is happened to Israel, until the fulness of the Gentiles be come in."]],
   "Romans 11:25-36":[[25, "For I would not, brethren, that ye should be ignorant of this mystery, lest ye should be wise in your own conceits; that blindness in part is happened to Israel, until the fulness of the Gentiles be come in."], [26, "And so all Israel shall be saved: as it is written, There shall come out of Sion the Deliverer, and shall turn away ungodliness from Jacob:"], [27, "For this is my covenant unto them, when I shall take away their sins."], [28, "As concerning the gospel, they are enemies for your sakes: but as touching the election, they are beloved for the fathers’ sakes."], [29, "For the gifts and calling of God are without repentance."], [30, "For as ye in times past have not believed God, yet have now obtained mercy through their unbelief:"], [31, "Even so have these also now not believed, that through your mercy they also may obtain mercy."], [32, "For God hath concluded them all in unbelief, that he might have mercy upon all."], [33, "O the depth of the riches both of the wisdom and knowledge of God! how unsearchable are his judgments, and his ways past finding out!"], [34, "For who hath known the mind of the Lord? or who hath been his counsellor?"], [35, "Or who hath first given to him, and it shall be recompensed unto him again?"], [36, "For of him, and through him, and to him, are all things: to whom be glory for ever. Amen."]],
   "Romans 11:26":[[26, "And so all Israel shall be saved: as it is written, There shall come out of Sion the Deliverer, and shall turn away ungodliness from Jacob:"]],
-  "Romans 11:7-10":[[7, "What then? Israel hath not obtained that which he seeketh for; but the election hath obtained it, and the rest were blinded."], [8, "(According as it is written, God hath given them the spirit of slumber, eyes that they should not see, and ears that they should not hear;) unto this day."], [9, "And David saith, Let their table be made a snare, and a trap, and a stumblingblock, and a recompence unto them:"], [10, "Let their eyes be darkened, that they may not see, and bow down their back alway."]],
+  "Romans 11:7-10":[[7, "What then? Israel hath not obtained that which he seeketh for; but the election hath obtained it, and the rest were blinded"], [8, "(According as it is written, God hath given them the spirit of slumber, eyes that they should not see, and ears that they should not hear;) unto this day."], [9, "And David saith, Let their table be made a snare, and a trap, and a stumblingblock, and a recompence unto them:"], [10, "Let their eyes be darkened, that they may not see, and bow down their back alway."]],
   "Romans 2:28-29":[[28, "For he is not a Jew, which is one outwardly; neither is that circumcision, which is outward in the flesh:"], [29, "But he is a Jew, which is one inwardly; and circumcision is that of the heart, in the spirit, and not in the letter; whose praise is not of men, but of God."]],
   "Romans 3:20":[[20, "Therefore by the deeds of the law there shall no flesh be justified in his sight: for by the law is the knowledge of sin."]],
   "Romans 3:21-22":[[21, "But now the righteousness of God without the law is manifested, being witnessed by the law and the prophets;"], [22, "Even the righteousness of God which is by faith of Jesus Christ unto all and upon all them that believe: for there is no difference:"]],
@@ -1104,6 +1142,9 @@ const V = {
 
 // The Chapter panel (key C): whole chapters, and each slide's verses in data-ctx. null when the deck has none.
 window.DECK_CTX = null;
+
+// The timeline across the foot of the deck (rail: in the deck): [short date, full date, title] for each place. null when none.
+const RAIL = null;
 
 // Quotations from other writings (say: in the deck): their words open like a verse.
 const Q = {};
@@ -1125,6 +1166,43 @@ const barCount = document.getElementById("barCount");
 const barProgress = document.getElementById("barProgress");
 let cur = 0;
 
+/* ---------- Timeline rail ---------- */
+const railDots = [];
+function railBar(){ document.documentElement.style.setProperty("--barh", document.querySelector(".bar").offsetHeight + "px"); }
+if (RAIL) {
+  document.documentElement.classList.add("has-rail");
+  const track = document.getElementById("railTrack");
+  RAIL.forEach(([short, date, title], i) => {
+    const b = document.createElement("button");
+    b.className = "dot"; b.type = "button";
+    b.style.left = (RAIL.length > 1 ? i / (RAIL.length - 1) * 100 : 50) + "%";
+    b.title = date + " · " + title;
+    b.setAttribute("aria-label", date + ", " + title);
+    b.innerHTML = "<i></i><span></span>";
+    b.querySelector("span").textContent = short;
+    b.addEventListener("click", () => {
+      const to = slides.findIndex(s => Number(s.dataset.at) === i);
+      if (to >= 0) go(to);
+    });
+    track.appendChild(b); railDots.push(b);
+  });
+  addEventListener("resize", railBar);
+  addEventListener("load", railBar);
+}
+function railAt(s){
+  if (!RAIL) return;
+  railBar();
+  const at = s.dataset.at === undefined ? -1 : Number(s.dataset.at);
+  railDots.forEach((d, i) => { d.classList.toggle("past", i < at); d.classList.toggle("now", i === at); });
+  document.getElementById("railFill").style.width = at < 0 ? "0" : (RAIL.length > 1 ? at / (RAIL.length - 1) * 100 : 100) + "%";
+  const cap = document.getElementById("railCap");
+  cap.innerHTML = "";
+  const b = document.createElement("b"), t = document.createElement("span");
+  if (at < 0) { b.textContent = RAIL[0][0] + " – " + RAIL[RAIL.length - 1][0]; t.textContent = "Tap a date"; }
+  else { b.textContent = RAIL[at][1]; t.textContent = RAIL[at][2]; }
+  cap.append(b, t);
+}
+
 function go(n){
   n = Math.max(0, Math.min(slides.length - 1, n));
   slides[cur].classList.remove("active");
@@ -1135,6 +1213,7 @@ function go(n){
   barSection.textContent = s.dataset.section || "";
   barCount.textContent = (cur + 1) + " / " + slides.length;
   barProgress.style.width = ((cur + 1) / slides.length * 100) + "%";
+  railAt(s);
   try { history.replaceState(null, "", "#" + (cur + 1)); } catch(e) {}
 }
 

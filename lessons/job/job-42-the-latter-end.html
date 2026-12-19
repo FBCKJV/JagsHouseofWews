@@ -309,12 +309,48 @@ dialog::backdrop{background:rgba(5,4,2,.78)}
 .steps .st::before{content:"";position:absolute;left:-1.55rem;top:.45em;width:.7rem;height:.7rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--ink)}
 .steps .when{font-family:var(--display);font-weight:700;color:var(--gold-bright);line-height:1.3}
 @media (max-width:820px){.steps .st{grid-template-columns:1fr;gap:.2rem}}
+/* rail: a timeline across the foot of the whole deck, above the footer. The deck's "rail:" lines are its dates;
+   a slide's "at:" lights its place, and the line fills up to it. Tap a date to go to it. Off unless a deck has rail: lines. */
+.rail{display:none;position:fixed;left:0;right:0;bottom:var(--barh,2.9rem);z-index:5;height:var(--railh);
+  align-items:stretch;gap:1rem;padding:0 4vw;background:var(--ink);border-top:1px solid var(--rule);font-family:var(--display)}
+html.has-rail{--railh:3rem}
+html.has-rail .rail{display:flex}
+html.has-rail .slide{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 5.25rem + var(--railh))}
+html.ctx .rail{right:var(--ctxw)}
+.rail .cap{flex:0 0 clamp(8.5rem,19vw,16rem);align-self:center;font-size:.66rem;letter-spacing:.04em;line-height:1.25;color:var(--vellum-dim);
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rail .cap b{color:var(--gold-bright);font-weight:700;margin-right:.35em}
+.rail .track{flex:1;position:relative;margin:0 1.3rem}
+.rail .line,.rail .fill{position:absolute;left:0;top:40%;height:2px;margin-top:-1px}
+.rail .line{right:0;background:rgba(201,162,75,.22)}
+.rail .fill{width:0;background:var(--gold);transition:width .45s ease}
+.rail .dot{position:absolute;top:0;bottom:0;width:2.6rem;margin-left:-1.3rem;padding:0;background:none;border:none;cursor:pointer}
+.rail .dot i{position:absolute;left:50%;top:40%;width:.62rem;height:.62rem;border-radius:50%;transform:translate(-50%,-50%);
+  background:var(--ink);border:1px solid var(--gold);transition:transform .3s,background .3s}
+.rail .dot span{position:absolute;left:50%;bottom:.2rem;transform:translateX(-50%);white-space:nowrap;font-size:.56rem;letter-spacing:.03em;color:var(--vellum-dim);opacity:.6}
+.rail .dot.past i{background:var(--gold)}
+.rail .dot.past span{opacity:.9}
+.rail .dot.now i{background:var(--gold-bright);border-color:var(--gold-bright);transform:translate(-50%,-50%) scale(1.45);box-shadow:0 0 0 3px var(--ink),0 0 0 4px var(--gold-bright)}
+.rail .dot.now span{color:var(--gold-bright);opacity:1;font-weight:700}
+.rail .dot:hover span{opacity:1}
+html.proj.has-rail{--railh:3.6rem}
+html.proj .rail .cap{font-size:.8rem;font-weight:700}
+html.proj .rail .dot span{font-size:.66rem;font-weight:700}
+@media (max-width:620px){
+  html.has-rail{--railh:2.6rem}
+  .rail .cap{display:none}
+  .rail .track{margin:0 .6rem}
+  .rail .dot{width:1.4rem;margin-left:-.7rem}
+  .rail .dot span{display:none}
+  .rail .dot.now span{display:block;bottom:.1rem}
+  .rail .line,.rail .fill,.rail .dot i{top:34%}
+}
 /* title slides after the first carry a smaller heading */
 .title-page.later h1{font-size:clamp(2.1rem,5.2vw,4rem)}
 .title-page.long h1{font-size:clamp(2rem,min(5.4vw,7.5vh),4.4rem)}
 @media print{
   body{overflow:visible;background:#fff;color:#000}
-  .bar{display:none}
+  .bar,.rail{display:none}
   .deck{position:static}
   .slide{display:block!important;position:static;page-break-after:always;overflow:visible;padding:1cm}
 }
@@ -498,6 +534,8 @@ dialog::backdrop{background:rgba(5,4,2,.78)}
 
 </main>
 
+<div class="rail" id="rail" aria-label="Timeline"><div class="cap" id="railCap"></div><div class="track" id="railTrack"><div class="line"></div><div class="fill" id="railFill"></div></div></div>
+
 <nav class="bar" aria-label="Slide navigation">
   <div class="section" id="barSection"></div>
   <div class="progress"><span id="barProgress"></span></div>
@@ -535,6 +573,9 @@ const V = {
 // The Chapter panel (key C): whole chapters, and each slide's verses in data-ctx. null when the deck has none.
 window.DECK_CTX = {"home": ["Job 42"], "ch": {"Job 42": [[1, "Then Job answered the LORD, and said,"], [2, "I know that thou canst do every thing, and that no thought can be withholden from thee."], [3, "Who is he that hideth counsel without knowledge? therefore have I uttered that I understood not; things too wonderful for me, which I knew not."], [4, "Hear, I beseech thee, and I will speak: I will demand of thee, and declare thou unto me."], [5, "I have heard of thee by the hearing of the ear: but now mine eye seeth thee."], [6, "Wherefore I abhor myself, and repent in dust and ashes."], [7, "And it was so, that after the LORD had spoken these words unto Job, the LORD said to Eliphaz the Temanite, My wrath is kindled against thee, and against thy two friends: for ye have not spoken of me the thing that is right, as my servant Job hath."], [8, "Therefore take unto you now seven bullocks and seven rams, and go to my servant Job, and offer up for yourselves a burnt offering; and my servant Job shall pray for you: for him will I accept: lest I deal with you after your folly, in that ye have not spoken of me the thing which is right, like my servant Job."], [9, "So Eliphaz the Temanite and Bildad the Shuhite and Zophar the Naamathite went, and did according as the LORD commanded them: the LORD also accepted Job."], [10, "And the LORD turned the captivity of Job, when he prayed for his friends: also the LORD gave Job twice as much as he had before."], [11, "Then came there unto him all his brethren, and all his sisters, and all they that had been of his acquaintance before, and did eat bread with him in his house: and they bemoaned him, and comforted him over all the evil that the LORD had brought upon him: every man also gave him a piece of money, and every one an earring of gold."], [12, "So the LORD blessed the latter end of Job more than his beginning: for he had fourteen thousand sheep, and six thousand camels, and a thousand yoke of oxen, and a thousand she asses."], [13, "He had also seven sons and three daughters."], [14, "And he called the name of the first, Jemima; and the name of the second, Kezia; and the name of the third, Kerenhappuch."], [15, "And in all the land were no women found so fair as the daughters of Job: and their father gave them inheritance among their brethren."], [16, "After this lived Job an hundred and forty years, and saw his sons, and his sons’ sons, even four generations."], [17, "So Job died, being old and full of days."]], "Matthew 6": [[1, "Take heed that ye do not your alms before men, to be seen of them: otherwise ye have no reward of your Father which is in heaven."], [2, "Therefore when thou doest thine alms, do not sound a trumpet before thee, as the hypocrites do in the synagogues and in the streets, that they may have glory of men. Verily I say unto you, They have their reward."], [3, "But when thou doest alms, let not thy left hand know what thy right hand doeth:"], [4, "That thine alms may be in secret: and thy Father which seeth in secret himself shall reward thee openly."], [5, "And when thou prayest, thou shalt not be as the hypocrites are: for they love to pray standing in the synagogues and in the corners of the streets, that they may be seen of men. Verily I say unto you, They have their reward."], [6, "But thou, when thou prayest, enter into thy closet, and when thou hast shut thy door, pray to thy Father which is in secret; and thy Father which seeth in secret shall reward thee openly."], [7, "But when ye pray, use not vain repetitions, as the heathen do: for they think that they shall be heard for their much speaking."], [8, "Be not ye therefore like unto them: for your Father knoweth what things ye have need of, before ye ask him."], [9, "After this manner therefore pray ye: Our Father which art in heaven, Hallowed be thy name."], [10, "Thy kingdom come. Thy will be done in earth, as it is in heaven."], [11, "Give us this day our daily bread."], [12, "And forgive us our debts, as we forgive our debtors."], [13, "And lead us not into temptation, but deliver us from evil: For thine is the kingdom, and the power, and the glory, for ever. Amen."], [14, "For if ye forgive men their trespasses, your heavenly Father will also forgive you:"], [15, "But if ye forgive not men their trespasses, neither will your Father forgive your trespasses."], [16, "Moreover when ye fast, be not, as the hypocrites, of a sad countenance: for they disfigure their faces, that they may appear unto men to fast. Verily I say unto you, They have their reward."], [17, "But thou, when thou fastest, anoint thine head, and wash thy face;"], [18, "That thou appear not unto men to fast, but unto thy Father which is in secret: and thy Father, which seeth in secret, shall reward thee openly."], [19, "Lay not up for yourselves treasures upon earth, where moth and rust doth corrupt, and where thieves break through and steal:"], [20, "But lay up for yourselves treasures in heaven, where neither moth nor rust doth corrupt, and where thieves do not break through nor steal:"], [21, "For where your treasure is, there will your heart be also."], [22, "The light of the body is the eye: if therefore thine eye be single, thy whole body shall be full of light."], [23, "But if thine eye be evil, thy whole body shall be full of darkness. If therefore the light that is in thee be darkness, how great is that darkness!"], [24, "No man can serve two masters: for either he will hate the one, and love the other; or else he will hold to the one, and despise the other. Ye cannot serve God and mammon."], [25, "Therefore I say unto you, Take no thought for your life, what ye shall eat, or what ye shall drink; nor yet for your body, what ye shall put on. Is not the life more than meat, and the body than raiment?"], [26, "Behold the fowls of the air: for they sow not, neither do they reap, nor gather into barns; yet your heavenly Father feedeth them. Are ye not much better than they?"], [27, "Which of you by taking thought can add one cubit unto his stature?"], [28, "And why take ye thought for raiment? Consider the lilies of the field, how they grow; they toil not, neither do they spin:"], [29, "And yet I say unto you, That even Solomon in all his glory was not arrayed like one of these."], [30, "Wherefore, if God so clothe the grass of the field, which to day is, and to morrow is cast into the oven, shall he not much more clothe you, O ye of little faith?"], [31, "Therefore take no thought, saying, What shall we eat? or, What shall we drink? or, Wherewithal shall we be clothed?"], [32, "(For after all these things do the Gentiles seek:) for your heavenly Father knoweth that ye have need of all these things."], [33, "But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you."], [34, "Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof."]]}};
 
+// The timeline across the foot of the deck (rail: in the deck): [short date, full date, title] for each place. null when none.
+const RAIL = null;
+
 // Quotations from other writings (say: in the deck): their words open like a verse.
 const Q = {};
 
@@ -555,6 +596,43 @@ const barCount = document.getElementById("barCount");
 const barProgress = document.getElementById("barProgress");
 let cur = 0;
 
+/* ---------- Timeline rail ---------- */
+const railDots = [];
+function railBar(){ document.documentElement.style.setProperty("--barh", document.querySelector(".bar").offsetHeight + "px"); }
+if (RAIL) {
+  document.documentElement.classList.add("has-rail");
+  const track = document.getElementById("railTrack");
+  RAIL.forEach(([short, date, title], i) => {
+    const b = document.createElement("button");
+    b.className = "dot"; b.type = "button";
+    b.style.left = (RAIL.length > 1 ? i / (RAIL.length - 1) * 100 : 50) + "%";
+    b.title = date + " · " + title;
+    b.setAttribute("aria-label", date + ", " + title);
+    b.innerHTML = "<i></i><span></span>";
+    b.querySelector("span").textContent = short;
+    b.addEventListener("click", () => {
+      const to = slides.findIndex(s => Number(s.dataset.at) === i);
+      if (to >= 0) go(to);
+    });
+    track.appendChild(b); railDots.push(b);
+  });
+  addEventListener("resize", railBar);
+  addEventListener("load", railBar);
+}
+function railAt(s){
+  if (!RAIL) return;
+  railBar();
+  const at = s.dataset.at === undefined ? -1 : Number(s.dataset.at);
+  railDots.forEach((d, i) => { d.classList.toggle("past", i < at); d.classList.toggle("now", i === at); });
+  document.getElementById("railFill").style.width = at < 0 ? "0" : (RAIL.length > 1 ? at / (RAIL.length - 1) * 100 : 100) + "%";
+  const cap = document.getElementById("railCap");
+  cap.innerHTML = "";
+  const b = document.createElement("b"), t = document.createElement("span");
+  if (at < 0) { b.textContent = RAIL[0][0] + " – " + RAIL[RAIL.length - 1][0]; t.textContent = "Tap a date"; }
+  else { b.textContent = RAIL[at][1]; t.textContent = RAIL[at][2]; }
+  cap.append(b, t);
+}
+
 function go(n){
   n = Math.max(0, Math.min(slides.length - 1, n));
   slides[cur].classList.remove("active");
@@ -565,6 +643,7 @@ function go(n){
   barSection.textContent = s.dataset.section || "";
   barCount.textContent = (cur + 1) + " / " + slides.length;
   barProgress.style.width = ((cur + 1) / slides.length * 100) + "%";
+  railAt(s);
   try { history.replaceState(null, "", "#" + (cur + 1)); } catch(e) {}
 }
 

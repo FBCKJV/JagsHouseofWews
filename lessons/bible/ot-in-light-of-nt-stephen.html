@@ -309,12 +309,48 @@ dialog::backdrop{background:rgba(5,4,2,.78)}
 .steps .st::before{content:"";position:absolute;left:-1.55rem;top:.45em;width:.7rem;height:.7rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--ink)}
 .steps .when{font-family:var(--display);font-weight:700;color:var(--gold-bright);line-height:1.3}
 @media (max-width:820px){.steps .st{grid-template-columns:1fr;gap:.2rem}}
+/* rail: a timeline across the foot of the whole deck, above the footer. The deck's "rail:" lines are its dates;
+   a slide's "at:" lights its place, and the line fills up to it. Tap a date to go to it. Off unless a deck has rail: lines. */
+.rail{display:none;position:fixed;left:0;right:0;bottom:var(--barh,2.9rem);z-index:5;height:var(--railh);
+  align-items:stretch;gap:1rem;padding:0 4vw;background:var(--ink);border-top:1px solid var(--rule);font-family:var(--display)}
+html.has-rail{--railh:3rem}
+html.has-rail .rail{display:flex}
+html.has-rail .slide{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 5.25rem + var(--railh))}
+html.ctx .rail{right:var(--ctxw)}
+.rail .cap{flex:0 0 clamp(8.5rem,19vw,16rem);align-self:center;font-size:.66rem;letter-spacing:.04em;line-height:1.25;color:var(--vellum-dim);
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rail .cap b{color:var(--gold-bright);font-weight:700;margin-right:.35em}
+.rail .track{flex:1;position:relative;margin:0 1.3rem}
+.rail .line,.rail .fill{position:absolute;left:0;top:40%;height:2px;margin-top:-1px}
+.rail .line{right:0;background:rgba(201,162,75,.22)}
+.rail .fill{width:0;background:var(--gold);transition:width .45s ease}
+.rail .dot{position:absolute;top:0;bottom:0;width:2.6rem;margin-left:-1.3rem;padding:0;background:none;border:none;cursor:pointer}
+.rail .dot i{position:absolute;left:50%;top:40%;width:.62rem;height:.62rem;border-radius:50%;transform:translate(-50%,-50%);
+  background:var(--ink);border:1px solid var(--gold);transition:transform .3s,background .3s}
+.rail .dot span{position:absolute;left:50%;bottom:.2rem;transform:translateX(-50%);white-space:nowrap;font-size:.56rem;letter-spacing:.03em;color:var(--vellum-dim);opacity:.6}
+.rail .dot.past i{background:var(--gold)}
+.rail .dot.past span{opacity:.9}
+.rail .dot.now i{background:var(--gold-bright);border-color:var(--gold-bright);transform:translate(-50%,-50%) scale(1.45);box-shadow:0 0 0 3px var(--ink),0 0 0 4px var(--gold-bright)}
+.rail .dot.now span{color:var(--gold-bright);opacity:1;font-weight:700}
+.rail .dot:hover span{opacity:1}
+html.proj.has-rail{--railh:3.6rem}
+html.proj .rail .cap{font-size:.8rem;font-weight:700}
+html.proj .rail .dot span{font-size:.66rem;font-weight:700}
+@media (max-width:620px){
+  html.has-rail{--railh:2.6rem}
+  .rail .cap{display:none}
+  .rail .track{margin:0 .6rem}
+  .rail .dot{width:1.4rem;margin-left:-.7rem}
+  .rail .dot span{display:none}
+  .rail .dot.now span{display:block;bottom:.1rem}
+  .rail .line,.rail .fill,.rail .dot i{top:34%}
+}
 /* title slides after the first carry a smaller heading */
 .title-page.later h1{font-size:clamp(2.1rem,5.2vw,4rem)}
 .title-page.long h1{font-size:clamp(2rem,min(5.4vw,7.5vh),4.4rem)}
 @media print{
   body{overflow:visible;background:#fff;color:#000}
-  .bar{display:none}
+  .bar,.rail{display:none}
   .deck{position:static}
   .slide{display:block!important;position:static;page-break-after:always;overflow:visible;padding:1cm}
 }
@@ -525,6 +561,8 @@ dialog::backdrop{background:rgba(5,4,2,.78)}
 
 </main>
 
+<div class="rail" id="rail" aria-label="Timeline"><div class="cap" id="railCap"></div><div class="track" id="railTrack"><div class="line"></div><div class="fill" id="railFill"></div></div></div>
+
 <nav class="bar" aria-label="Slide navigation">
   <div class="section" id="barSection"></div>
   <div class="progress"><span id="barProgress"></span></div>
@@ -554,7 +592,7 @@ const BOOKS = {};
 const V = {
   "1 Chronicles 28:3":[[3, "But God said unto me, Thou shalt not build an house for my name, because thou hast been a man of war, and hast shed blood."]],
   "Acts 13:16-25":[[16, "Then Paul stood up, and beckoning with his hand said, Men of Israel, and ye that fear God, give audience."], [17, "The God of this people of Israel chose our fathers, and exalted the people when they dwelt as strangers in the land of Egypt, and with an high arm brought he them out of it."], [18, "And about the time of forty years suffered he their manners in the wilderness."], [19, "And when he had destroyed seven nations in the land of Chanaan, he divided their land to them by lot."], [20, "And after that he gave unto them judges about the space of four hundred and fifty years, until Samuel the prophet."], [21, "And afterward they desired a king: and God gave unto them Saul the son of Cis, a man of the tribe of Benjamin, by the space of forty years."], [22, "And when he had removed him, he raised up unto them David to be their king; to whom also he gave testimony, and said, I have found David the son of Jesse, a man after mine own heart, which shall fulfil all my will."], [23, "Of this man’s seed hath God according to his promise raised unto Israel a Saviour, Jesus:"], [24, "When John had first preached before his coming the baptism of repentance to all the people of Israel."], [25, "And as John fulfilled his course, he said, Whom think ye that I am? I am not he. But, behold, there cometh one after me, whose shoes of his feet I am not worthy to loose."]],
-  "Acts 7:17-34":[[17, "But when the time of the promise drew nigh, which God had sworn to Abraham, the people grew and multiplied in Egypt,"], [18, "Till another king arose, which knew not Joseph."], [19, "The same dealt subtilly with our kindred, and evil entreated our fathers, so that they cast out their young children, to the end they might not live."], [20, "In which time Moses was born, and was exceeding fair, and nourished up in his father’s house three months:"], [21, "And when he was cast out, Pharaoh’s daughter took him up, and nourished him for her own son."], [22, "And Moses was learned in all the wisdom of the Egyptians, and was mighty in words and in deeds."], [23, "And when he was full forty years old, it came into his heart to visit his brethren the children of Israel."], [24, "And seeing one of them suffer wrong, he defended him, and avenged him that was oppressed, and smote the Egyptian:"], [25, "For he supposed his brethren would have understood how that God by his hand would deliver them: but they understood not."], [26, "And the next day he shewed himself unto them as they strove, and would have set them at one again, saying, Sirs, ye are brethren; why do ye wrong one to another?"], [27, "But he that did his neighbour wrong thrust him away, saying, Who made thee a ruler and a judge over us?"], [28, "Wilt thou kill me, as thou diddest the Egyptian yesterday?"], [29, "Then fled Moses at this saying, and was a stranger in the land of Madian, where he begat two sons."], [30, "And when forty years were expired, there appeared to him in the wilderness of mount Sina an angel of the Lord in a flame of fire in a bush."], [31, "When Moses saw it, he wondered at the sight: and as he drew near to behold it, the voice of the LORD came unto him,"], [32, "Saying, I am the God of thy fathers, the God of Abraham, and the God of Isaac, and the God of Jacob. Then Moses trembled, and durst not behold."], [33, "Then said the Lord to him, Put off thy shoes from thy feet: for the place where thou standest is holy ground."], [34, "I have seen, I have seen the affliction of my people which is in Egypt, and I have heard their groaning, and am come down to deliver them. And now come, I will send thee into Egypt."]],
+  "Acts 7:17-34":[[17, "But when the time of the promise drew nigh, which God had sworn to Abraham, the people grew and multiplied in Egypt,"], [18, "Till another king arose, which knew not Joseph."], [19, "The same dealt subtilly with our kindred, and evil entreated our fathers, so that they cast out their young children, to the end they might not live."], [20, "In which time Moses was born, and was exceeding fair, and nourished up in his father’s house three months:"], [21, "And when he was cast out, Pharaoh’s daughter took him up, and nourished him for her own son."], [22, "And Moses was learned in all the wisdom of the Egyptians, and was mighty in words and in deeds."], [23, "And when he was full forty years old, it came into his heart to visit his brethren the children of Israel."], [24, "And seeing one of them suffer wrong, he defended him, and avenged him that was oppressed, and smote the Egyptian:"], [25, "For he supposed his brethren would have understood how that God by his hand would deliver them: but they understood not."], [26, "And the next day he shewed himself unto them as they strove, and would have set them at one again, saying, Sirs, ye are brethren; why do ye wrong one to another?"], [27, "But he that did his neighbour wrong thrust him away, saying, Who made thee a ruler and a judge over us?"], [28, "Wilt thou kill me, as thou diddest the Egyptian yesterday?"], [29, "Then fled Moses at this saying, and was a stranger in the land of Madian, where he begat two sons."], [30, "And when forty years were expired, there appeared to him in the wilderness of mount Sina an angel of the Lord in a flame of fire in a bush."], [31, "When Moses saw it, he wondered at the sight: and as he drew near to behold it, the voice of the Lord came unto him,"], [32, "Saying, I am the God of thy fathers, the God of Abraham, and the God of Isaac, and the God of Jacob. Then Moses trembled, and durst not behold."], [33, "Then said the Lord to him, Put off thy shoes from thy feet: for the place where thou standest is holy ground."], [34, "I have seen, I have seen the affliction of my people which is in Egypt, and I have heard their groaning, and am come down to deliver them. And now come, I will send thee into Egypt."]],
   "Acts 7:2-8":[[2, "And he said, Men, brethren, and fathers, hearken; The God of glory appeared unto our father Abraham, when he was in Mesopotamia, before he dwelt in Charran,"], [3, "And said unto him, Get thee out of thy country, and from thy kindred, and come into the land which I shall shew thee."], [4, "Then came he out of the land of the Chaldaeans, and dwelt in Charran: and from thence, when his father was dead, he removed him into this land, wherein ye now dwell."], [5, "And he gave him none inheritance in it, no, not so much as to set his foot on: yet he promised that he would give it to him for a possession, and to his seed after him, when as yet he had no child."], [6, "And God spake on this wise, That his seed should sojourn in a strange land; and that they should bring them into bondage, and entreat them evil four hundred years."], [7, "And the nation to whom they shall be in bondage will I judge, said God: and after that shall they come forth, and serve me in this place."], [8, "And he gave him the covenant of circumcision: and so Abraham begat Isaac, and circumcised him the eighth day; and Isaac begat Jacob; and Jacob begat the twelve patriarchs."]],
   "Acts 7:35-43":[[35, "This Moses whom they refused, saying, Who made thee a ruler and a judge? the same did God send to be a ruler and a deliverer by the hand of the angel which appeared to him in the bush."], [36, "He brought them out, after that he had shewed wonders and signs in the land of Egypt, and in the Red sea, and in the wilderness forty years."], [37, "This is that Moses, which said unto the children of Israel, A prophet shall the Lord your God raise up unto you of your brethren, like unto me; him shall ye hear."], [38, "This is he, that was in the church in the wilderness with the angel which spake to him in the mount Sina, and with our fathers: who received the lively oracles to give unto us:"], [39, "To whom our fathers would not obey, but thrust him from them, and in their hearts turned back again into Egypt,"], [40, "Saying unto Aaron, Make us gods to go before us: for as for this Moses, which brought us out of the land of Egypt, we wot not what is become of him."], [41, "And they made a calf in those days, and offered sacrifice unto the idol, and rejoiced in the works of their own hands."], [42, "Then God turned, and gave them up to worship the host of heaven; as it is written in the book of the prophets, O ye house of Israel, have ye offered to me slain beasts and sacrifices by the space of forty years in the wilderness?"], [43, "Yea, ye took up the tabernacle of Moloch, and the star of your god Remphan, figures which ye made to worship them: and I will carry you away beyond Babylon."]],
   "Acts 7:44-50":[[44, "Our fathers had the tabernacle of witness in the wilderness, as he had appointed, speaking unto Moses, that he should make it according to the fashion that he had seen."], [45, "Which also our fathers that came after brought in with Jesus into the possession of the Gentiles, whom God drave out before the face of our fathers, unto the days of David;"], [46, "Who found favour before God, and desired to find a tabernacle for the God of Jacob."], [47, "But Solomon built him an house."], [48, "Howbeit the most High dwelleth not in temples made with hands; as saith the prophet,"], [49, "Heaven is my throne, and earth is my footstool: what house will ye build me? saith the Lord: or what is the place of my rest?"], [50, "Hath not my hand made all these things?"]],
@@ -574,6 +612,9 @@ const V = {
 
 // The Chapter panel (key C): whole chapters, and each slide's verses in data-ctx. null when the deck has none.
 window.DECK_CTX = null;
+
+// The timeline across the foot of the deck (rail: in the deck): [short date, full date, title] for each place. null when none.
+const RAIL = null;
 
 // Quotations from other writings (say: in the deck): their words open like a verse.
 const Q = {};
@@ -595,6 +636,43 @@ const barCount = document.getElementById("barCount");
 const barProgress = document.getElementById("barProgress");
 let cur = 0;
 
+/* ---------- Timeline rail ---------- */
+const railDots = [];
+function railBar(){ document.documentElement.style.setProperty("--barh", document.querySelector(".bar").offsetHeight + "px"); }
+if (RAIL) {
+  document.documentElement.classList.add("has-rail");
+  const track = document.getElementById("railTrack");
+  RAIL.forEach(([short, date, title], i) => {
+    const b = document.createElement("button");
+    b.className = "dot"; b.type = "button";
+    b.style.left = (RAIL.length > 1 ? i / (RAIL.length - 1) * 100 : 50) + "%";
+    b.title = date + " · " + title;
+    b.setAttribute("aria-label", date + ", " + title);
+    b.innerHTML = "<i></i><span></span>";
+    b.querySelector("span").textContent = short;
+    b.addEventListener("click", () => {
+      const to = slides.findIndex(s => Number(s.dataset.at) === i);
+      if (to >= 0) go(to);
+    });
+    track.appendChild(b); railDots.push(b);
+  });
+  addEventListener("resize", railBar);
+  addEventListener("load", railBar);
+}
+function railAt(s){
+  if (!RAIL) return;
+  railBar();
+  const at = s.dataset.at === undefined ? -1 : Number(s.dataset.at);
+  railDots.forEach((d, i) => { d.classList.toggle("past", i < at); d.classList.toggle("now", i === at); });
+  document.getElementById("railFill").style.width = at < 0 ? "0" : (RAIL.length > 1 ? at / (RAIL.length - 1) * 100 : 100) + "%";
+  const cap = document.getElementById("railCap");
+  cap.innerHTML = "";
+  const b = document.createElement("b"), t = document.createElement("span");
+  if (at < 0) { b.textContent = RAIL[0][0] + " – " + RAIL[RAIL.length - 1][0]; t.textContent = "Tap a date"; }
+  else { b.textContent = RAIL[at][1]; t.textContent = RAIL[at][2]; }
+  cap.append(b, t);
+}
+
 function go(n){
   n = Math.max(0, Math.min(slides.length - 1, n));
   slides[cur].classList.remove("active");
@@ -605,6 +683,7 @@ function go(n){
   barSection.textContent = s.dataset.section || "";
   barCount.textContent = (cur + 1) + " / " + slides.length;
   barProgress.style.width = ((cur + 1) / slides.length * 100) + "%";
+  railAt(s);
   try { history.replaceState(null, "", "#" + (cur + 1)); } catch(e) {}
 }
 
