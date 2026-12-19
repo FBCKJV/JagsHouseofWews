@@ -81,3 +81,22 @@ Call it "the HyperFrames desktop app", never "Studio"; offer it as the better wa
 Decks: `/slideshow`. Remotion source: `/remotion-to-hyperframes`. Figma: `/figma`. Skills and the pinned CLI: `references/skill-lifecycle.md`.
 
 Community skills install on demand: `npx hyperframes skills check` lists them, `npx hyperframes skills update <name>` installs one.
+
+## Narration in Chris's videos (added in this repo; not from upstream)
+
+- **Voice:** free, local Kokoro through `npx hyperframes tts`, British "George": `--voice bm_george --speed 0.92`. It needs
+  `kokoro-onnx` and `soundfile` in a Python venv, with `HYPERFRAMES_PYTHON` pointing at that venv's python. Never use HeyGen,
+  ElevenLabs or any other paid voice (rule 4).
+- **Script:** Scripture is the KJV, word for word. Everything else is the author's own wording, shortened to read aloud.
+  Write the script to a file and show it.
+- **Text for the voice only** (what's on screen stays exactly as written):
+  - BC / AD with **no periods**. "B.C." makes the voice stop after each letter. Use "bee-see" / "ay-dee" if it still stumbles.
+  - Split compound words: lawgiver → "law giver". The voices stumble on long compounds.
+  - KJV spellings the voice misreads: Juda → "Judah"; sceptre → "scepter".
+  - Names: try the plain spelling first. Respell only the ones that come out wrong. Respellings ending in "-ah" came out
+    as "-yar" (Jeconiah, Zedekiah, Idumea were right only when spelled normally). Archelaus → "Ar-keh-lay-us".
+- **Check every clip:** transcribe it back (Whisper) and compare it with the script. Respell and regenerate any word that
+  comes out wrong (two or three tries), and report any that never come out clean.
+- **Pace the video to the voice:** each card shows about 0.8 s before its line and holds about 1.2 s after it. Normalize to
+  about -16 LUFS.
+- Finished videos are sent to Chris as MP4 files, not committed to the repo.
