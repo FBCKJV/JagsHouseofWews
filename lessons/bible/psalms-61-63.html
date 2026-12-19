@@ -309,12 +309,48 @@ dialog::backdrop{background:rgba(5,4,2,.78)}
 .steps .st::before{content:"";position:absolute;left:-1.55rem;top:.45em;width:.7rem;height:.7rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--ink)}
 .steps .when{font-family:var(--display);font-weight:700;color:var(--gold-bright);line-height:1.3}
 @media (max-width:820px){.steps .st{grid-template-columns:1fr;gap:.2rem}}
+/* rail: a timeline across the foot of the whole deck, above the footer. The deck's "rail:" lines are its dates;
+   a slide's "at:" lights its place, and the line fills up to it. Tap a date to go to it. Off unless a deck has rail: lines. */
+.rail{display:none;position:fixed;left:0;right:0;bottom:var(--barh,2.9rem);z-index:5;height:var(--railh);
+  align-items:stretch;gap:1rem;padding:0 4vw;background:var(--ink);border-top:1px solid var(--rule);font-family:var(--display)}
+html.has-rail{--railh:3rem}
+html.has-rail .rail{display:flex}
+html.has-rail .slide{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 5.25rem + var(--railh))}
+html.ctx .rail{right:var(--ctxw)}
+.rail .cap{flex:0 0 clamp(8.5rem,19vw,16rem);align-self:center;font-size:.66rem;letter-spacing:.04em;line-height:1.25;color:var(--vellum-dim);
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rail .cap b{color:var(--gold-bright);font-weight:700;margin-right:.35em}
+.rail .track{flex:1;position:relative;margin:0 1.3rem}
+.rail .line,.rail .fill{position:absolute;left:0;top:40%;height:2px;margin-top:-1px}
+.rail .line{right:0;background:rgba(201,162,75,.22)}
+.rail .fill{width:0;background:var(--gold);transition:width .45s ease}
+.rail .dot{position:absolute;top:0;bottom:0;width:2.6rem;margin-left:-1.3rem;padding:0;background:none;border:none;cursor:pointer}
+.rail .dot i{position:absolute;left:50%;top:40%;width:.62rem;height:.62rem;border-radius:50%;transform:translate(-50%,-50%);
+  background:var(--ink);border:1px solid var(--gold);transition:transform .3s,background .3s}
+.rail .dot span{position:absolute;left:50%;bottom:.2rem;transform:translateX(-50%);white-space:nowrap;font-size:.56rem;letter-spacing:.03em;color:var(--vellum-dim);opacity:.6}
+.rail .dot.past i{background:var(--gold)}
+.rail .dot.past span{opacity:.9}
+.rail .dot.now i{background:var(--gold-bright);border-color:var(--gold-bright);transform:translate(-50%,-50%) scale(1.45);box-shadow:0 0 0 3px var(--ink),0 0 0 4px var(--gold-bright)}
+.rail .dot.now span{color:var(--gold-bright);opacity:1;font-weight:700}
+.rail .dot:hover span{opacity:1}
+html.proj.has-rail{--railh:3.6rem}
+html.proj .rail .cap{font-size:.8rem;font-weight:700}
+html.proj .rail .dot span{font-size:.66rem;font-weight:700}
+@media (max-width:620px){
+  html.has-rail{--railh:2.6rem}
+  .rail .cap{display:none}
+  .rail .track{margin:0 .6rem}
+  .rail .dot{width:1.4rem;margin-left:-.7rem}
+  .rail .dot span{display:none}
+  .rail .dot.now span{display:block;bottom:.1rem}
+  .rail .line,.rail .fill,.rail .dot i{top:34%}
+}
 /* title slides after the first carry a smaller heading */
 .title-page.later h1{font-size:clamp(2.1rem,5.2vw,4rem)}
 .title-page.long h1{font-size:clamp(2rem,min(5.4vw,7.5vh),4.4rem)}
 @media print{
   body{overflow:visible;background:#fff;color:#000}
-  .bar{display:none}
+  .bar,.rail{display:none}
   .deck{position:static}
   .slide{display:block!important;position:static;page-break-after:always;overflow:visible;padding:1cm}
 }
@@ -645,6 +681,8 @@ dialog::backdrop{background:rgba(5,4,2,.78)}
 
 </main>
 
+<div class="rail" id="rail" aria-label="Timeline"><div class="cap" id="railCap"></div><div class="track" id="railTrack"><div class="line"></div><div class="fill" id="railFill"></div></div></div>
+
 <nav class="bar" aria-label="Slide navigation">
   <div class="section" id="barSection"></div>
   <div class="progress"><span id="barProgress"></span></div>
@@ -682,6 +720,9 @@ const V = {
 // The Chapter panel (key C): whole chapters, and each slide's verses in data-ctx. null when the deck has none.
 window.DECK_CTX = {"home": [], "ch": {"Psalms 61": [[1, "Hear my cry, O God; attend unto my prayer."], [2, "From the end of the earth will I cry unto thee, when my heart is overwhelmed: lead me to the rock that is higher than I."], [3, "For thou hast been a shelter for me, and a strong tower from the enemy."], [4, "I will abide in thy tabernacle for ever: I will trust in the covert of thy wings. Selah."], [5, "For thou, O God, hast heard my vows: thou hast given me the heritage of those that fear thy name."], [6, "Thou wilt prolong the king’s life: and his years as many generations."], [7, "He shall abide before God for ever: O prepare mercy and truth, which may preserve him."], [8, "So will I sing praise unto thy name for ever, that I may daily perform my vows."]], "Psalms 62": [[1, "Truly my soul waiteth upon God: from him cometh my salvation."], [2, "He only is my rock and my salvation; he is my defence; I shall not be greatly moved."], [3, "How long will ye imagine mischief against a man? ye shall be slain all of you: as a bowing wall shall ye be, and as a tottering fence."], [4, "They only consult to cast him down from his excellency: they delight in lies: they bless with their mouth, but they curse inwardly. Selah."], [5, "My soul, wait thou only upon God; for my expectation is from him."], [6, "He only is my rock and my salvation: he is my defence; I shall not be moved."], [7, "In God is my salvation and my glory: the rock of my strength, and my refuge, is in God."], [8, "Trust in him at all times; ye people, pour out your heart before him: God is a refuge for us. Selah."], [9, "Surely men of low degree are vanity, and men of high degree are a lie: to be laid in the balance, they are altogether lighter than vanity."], [10, "Trust not in oppression, and become not vain in robbery: if riches increase, set not your heart upon them."], [11, "God hath spoken once; twice have I heard this; that power belongeth unto God."], [12, "Also unto thee, O Lord, belongeth mercy: for thou renderest to every man according to his work."]], "Matthew 16": [[1, "The Pharisees also with the Sadducees came, and tempting desired him that he would shew them a sign from heaven."], [2, "He answered and said unto them, When it is evening, ye say, It will be fair weather: for the sky is red."], [3, "And in the morning, It will be foul weather to day: for the sky is red and lowring. O ye hypocrites, ye can discern the face of the sky; but can ye not discern the signs of the times?"], [4, "A wicked and adulterous generation seeketh after a sign; and there shall no sign be given unto it, but the sign of the prophet Jonas. And he left them, and departed."], [5, "And when his disciples were come to the other side, they had forgotten to take bread."], [6, "Then Jesus said unto them, Take heed and beware of the leaven of the Pharisees and of the Sadducees."], [7, "And they reasoned among themselves, saying, It is because we have taken no bread."], [8, "Which when Jesus perceived, he said unto them, O ye of little faith, why reason ye among yourselves, because ye have brought no bread?"], [9, "Do ye not yet understand, neither remember the five loaves of the five thousand, and how many baskets ye took up?"], [10, "Neither the seven loaves of the four thousand, and how many baskets ye took up?"], [11, "How is it that ye do not understand that I spake it not to you concerning bread, that ye should beware of the leaven of the Pharisees and of the Sadducees?"], [12, "Then understood they how that he bade them not beware of the leaven of bread, but of the doctrine of the Pharisees and of the Sadducees."], [13, "When Jesus came into the coasts of Caesarea Philippi, he asked his disciples, saying, Whom do men say that I the Son of man am?"], [14, "And they said, Some say that thou art John the Baptist: some, Elias; and others, Jeremias, or one of the prophets."], [15, "He saith unto them, But whom say ye that I am?"], [16, "And Simon Peter answered and said, Thou art the Christ, the Son of the living God."], [17, "And Jesus answered and said unto him, Blessed art thou, Simon Barjona: for flesh and blood hath not revealed it unto thee, but my Father which is in heaven."], [18, "And I say also unto thee, That thou art Peter, and upon this rock I will build my church; and the gates of hell shall not prevail against it."], [19, "And I will give unto thee the keys of the kingdom of heaven: and whatsoever thou shalt bind on earth shall be bound in heaven: and whatsoever thou shalt loose on earth shall be loosed in heaven."], [20, "Then charged he his disciples that they should tell no man that he was Jesus the Christ."], [21, "From that time forth began Jesus to shew unto his disciples, how that he must go unto Jerusalem, and suffer many things of the elders and chief priests and scribes, and be killed, and be raised again the third day."], [22, "Then Peter took him, and began to rebuke him, saying, Be it far from thee, Lord: this shall not be unto thee."], [23, "But he turned, and said unto Peter, Get thee behind me, Satan: thou art an offence unto me: for thou savourest not the things that be of God, but those that be of men."], [24, "Then said Jesus unto his disciples, If any man will come after me, let him deny himself, and take up his cross, and follow me."], [25, "For whosoever will save his life shall lose it: and whosoever will lose his life for my sake shall find it."], [26, "For what is a man profited, if he shall gain the whole world, and lose his own soul? or what shall a man give in exchange for his soul?"], [27, "For the Son of man shall come in the glory of his Father with his angels; and then he shall reward every man according to his works."], [28, "Verily I say unto you, There be some standing here, which shall not taste of death, till they see the Son of man coming in his kingdom."]], "2 Samuel 15": [[1, "And it came to pass after this, that Absalom prepared him chariots and horses, and fifty men to run before him."], [2, "And Absalom rose up early, and stood beside the way of the gate: and it was so, that when any man that had a controversy came to the king for judgment, then Absalom called unto him, and said, Of what city art thou? And he said, Thy servant is of one of the tribes of Israel."], [3, "And Absalom said unto him, See, thy matters are good and right; but there is no man deputed of the king to hear thee."], [4, "Absalom said moreover, Oh that I were made judge in the land, that every man which hath any suit or cause might come unto me, and I would do him justice!"], [5, "And it was so, that when any man came nigh to him to do him obeisance, he put forth his hand, and took him, and kissed him."], [6, "And on this manner did Absalom to all Israel that came to the king for judgment: so Absalom stole the hearts of the men of Israel."], [7, "And it came to pass after forty years, that Absalom said unto the king, I pray thee, let me go and pay my vow, which I have vowed unto the LORD, in Hebron."], [8, "For thy servant vowed a vow while I abode at Geshur in Syria, saying, If the LORD shall bring me again indeed to Jerusalem, then I will serve the LORD."], [9, "And the king said unto him, Go in peace. So he arose, and went to Hebron."], [10, "But Absalom sent spies throughout all the tribes of Israel, saying, As soon as ye hear the sound of the trumpet, then ye shall say, Absalom reigneth in Hebron."], [11, "And with Absalom went two hundred men out of Jerusalem, that were called; and they went in their simplicity, and they knew not any thing."], [12, "And Absalom sent for Ahithophel the Gilonite, David’s counsellor, from his city, even from Giloh, while he offered sacrifices. And the conspiracy was strong; for the people increased continually with Absalom."], [13, "And there came a messenger to David, saying, The hearts of the men of Israel are after Absalom."], [14, "And David said unto all his servants that were with him at Jerusalem, Arise, and let us flee; for we shall not else escape from Absalom: make speed to depart, lest he overtake us suddenly, and bring evil upon us, and smite the city with the edge of the sword."], [15, "And the king’s servants said unto the king, Behold, thy servants are ready to do whatsoever my lord the king shall appoint."], [16, "And the king went forth, and all his household after him. And the king left ten women, which were concubines, to keep the house."], [17, "And the king went forth, and all the people after him, and tarried in a place that was far off."], [18, "And all his servants passed on beside him; and all the Cherethites, and all the Pelethites, and all the Gittites, six hundred men which came after him from Gath, passed on before the king."], [19, "Then said the king to Ittai the Gittite, Wherefore goest thou also with us? return to thy place, and abide with the king: for thou art a stranger, and also an exile."], [20, "Whereas thou camest but yesterday, should I this day make thee go up and down with us? seeing I go whither I may, return thou, and take back thy brethren: mercy and truth be with thee."], [21, "And Ittai answered the king, and said, As the LORD liveth, and as my lord the king liveth, surely in what place my lord the king shall be, whether in death or life, even there also will thy servant be."], [22, "And David said to Ittai, Go and pass over. And Ittai the Gittite passed over, and all his men, and all the little ones that were with him."], [23, "And all the country wept with a loud voice, and all the people passed over: the king also himself passed over the brook Kidron, and all the people passed over, toward the way of the wilderness."], [24, "And lo Zadok also, and all the Levites were with him, bearing the ark of the covenant of God: and they set down the ark of God; and Abiathar went up, until all the people had done passing out of the city."], [25, "And the king said unto Zadok, Carry back the ark of God into the city: if I shall find favour in the eyes of the LORD, he will bring me again, and shew me both it, and his habitation:"], [26, "But if he thus say, I have no delight in thee; behold, here am I, let him do to me as seemeth good unto him."], [27, "The king said also unto Zadok the priest, Art not thou a seer? return into the city in peace, and your two sons with you, Ahimaaz thy son, and Jonathan the son of Abiathar."], [28, "See, I will tarry in the plain of the wilderness, until there come word from you to certify me."], [29, "Zadok therefore and Abiathar carried the ark of God again to Jerusalem: and they tarried there."], [30, "And David went up by the ascent of mount Olivet, and wept as he went up, and had his head covered, and he went barefoot: and all the people that was with him covered every man his head, and they went up, weeping as they went up."], [31, "And one told David, saying, Ahithophel is among the conspirators with Absalom. And David said, O LORD, I pray thee, turn the counsel of Ahithophel into foolishness."], [32, "And it came to pass, that when David was come to the top of the mount, where he worshipped God, behold, Hushai the Archite came to meet him with his coat rent, and earth upon his head:"], [33, "Unto whom David said, If thou passest on with me, then thou shalt be a burden unto me:"], [34, "But if thou return to the city, and say unto Absalom, I will be thy servant, O king; as I have been thy father’s servant hitherto, so will I now also be thy servant: then mayest thou for me defeat the counsel of Ahithophel."], [35, "And hast thou not there with thee Zadok and Abiathar the priests? therefore it shall be, that what thing soever thou shalt hear out of the king’s house, thou shalt tell it to Zadok and Abiathar the priests."], [36, "Behold, they have there with them their two sons, Ahimaaz Zadok’s son, and Jonathan Abiathar’s son; and by them ye shall send unto me every thing that ye can hear."], [37, "So Hushai David’s friend came into the city, and Absalom came into Jerusalem."]], "Psalms 63": [[1, "O God, thou art my God; early will I seek thee: my soul thirsteth for thee, my flesh longeth for thee in a dry and thirsty land, where no water is;"], [2, "To see thy power and thy glory, so as I have seen thee in the sanctuary."], [3, "Because thy lovingkindness is better than life, my lips shall praise thee."], [4, "Thus will I bless thee while I live: I will lift up my hands in thy name."], [5, "My soul shall be satisfied as with marrow and fatness; and my mouth shall praise thee with joyful lips:"], [6, "When I remember thee upon my bed, and meditate on thee in the night watches."], [7, "Because thou hast been my help, therefore in the shadow of thy wings will I rejoice."], [8, "My soul followeth hard after thee: thy right hand upholdeth me."], [9, "But those that seek my soul, to destroy it, shall go into the lower parts of the earth."], [10, "They shall fall by the sword: they shall be a portion for foxes."], [11, "But the king shall rejoice in God; every one that sweareth by him shall glory: but the mouth of them that speak lies shall be stopped."]]}};
 
+// The timeline across the foot of the deck (rail: in the deck): [short date, full date, title] for each place. null when none.
+const RAIL = null;
+
 // Quotations from other writings (say: in the deck): their words open like a verse.
 const Q = {};
 
@@ -702,6 +743,43 @@ const barCount = document.getElementById("barCount");
 const barProgress = document.getElementById("barProgress");
 let cur = 0;
 
+/* ---------- Timeline rail ---------- */
+const railDots = [];
+function railBar(){ document.documentElement.style.setProperty("--barh", document.querySelector(".bar").offsetHeight + "px"); }
+if (RAIL) {
+  document.documentElement.classList.add("has-rail");
+  const track = document.getElementById("railTrack");
+  RAIL.forEach(([short, date, title], i) => {
+    const b = document.createElement("button");
+    b.className = "dot"; b.type = "button";
+    b.style.left = (RAIL.length > 1 ? i / (RAIL.length - 1) * 100 : 50) + "%";
+    b.title = date + " · " + title;
+    b.setAttribute("aria-label", date + ", " + title);
+    b.innerHTML = "<i></i><span></span>";
+    b.querySelector("span").textContent = short;
+    b.addEventListener("click", () => {
+      const to = slides.findIndex(s => Number(s.dataset.at) === i);
+      if (to >= 0) go(to);
+    });
+    track.appendChild(b); railDots.push(b);
+  });
+  addEventListener("resize", railBar);
+  addEventListener("load", railBar);
+}
+function railAt(s){
+  if (!RAIL) return;
+  railBar();
+  const at = s.dataset.at === undefined ? -1 : Number(s.dataset.at);
+  railDots.forEach((d, i) => { d.classList.toggle("past", i < at); d.classList.toggle("now", i === at); });
+  document.getElementById("railFill").style.width = at < 0 ? "0" : (RAIL.length > 1 ? at / (RAIL.length - 1) * 100 : 100) + "%";
+  const cap = document.getElementById("railCap");
+  cap.innerHTML = "";
+  const b = document.createElement("b"), t = document.createElement("span");
+  if (at < 0) { b.textContent = RAIL[0][0] + " – " + RAIL[RAIL.length - 1][0]; t.textContent = "Tap a date"; }
+  else { b.textContent = RAIL[at][1]; t.textContent = RAIL[at][2]; }
+  cap.append(b, t);
+}
+
 function go(n){
   n = Math.max(0, Math.min(slides.length - 1, n));
   slides[cur].classList.remove("active");
@@ -712,6 +790,7 @@ function go(n){
   barSection.textContent = s.dataset.section || "";
   barCount.textContent = (cur + 1) + " / " + slides.length;
   barProgress.style.width = ((cur + 1) / slides.length * 100) + "%";
+  railAt(s);
   try { history.replaceState(null, "", "#" + (cur + 1)); } catch(e) {}
 }
 
