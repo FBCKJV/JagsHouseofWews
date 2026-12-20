@@ -83,7 +83,8 @@ in the repo, without publishing artifacts or building a separate page:
   later (a study to write, a chapter to redo), add it there; check items off when they are done.
 - **Narrated videos** (HyperFrames): the voice is the free, local Kokoro voice "George" (`bm_george`, speed 0.92). Follow
   "Narration in Chris's videos" at the end of `.claude/skills/hyperframes/SKILL.md`. In the text given to the voice, write
-  BC / AD without periods ("B.C." makes it stop after each letter) and split compounds like lawgiver into "law giver".
+  BC / AD without periods ("B.C." makes it stop after each letter), split compounds like lawgiver into "law giver",
+  and spell Pilate "Pih-let".
   Transcribe every clip back to check it. On-screen text and the KJV never change. Older videos are left as they are.
 - Whenever a file is changed, give the user the full file (SendUserFile), not fragments.
 - Links go one way only: nothing is ever added to fbckjv.app.

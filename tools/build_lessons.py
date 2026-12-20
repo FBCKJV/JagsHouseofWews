@@ -120,7 +120,8 @@ def main():
             if p.get('label') == 'asset':
                 continue
             kind = 'notes' if p['file'].startswith('studies/data/notes/') else \
-                   'pdf' if p['file'].endswith('.pdf') else 'page'
+                   'pdf' if p['file'].endswith('.pdf') else \
+                   'video' if p['file'].endswith('.mp4') else 'page'
             # the app lives in studies/, so notes load from data/… and pages open from ../
             href = p['file'][len('studies/'):] if kind == 'notes' else '../' + p['file']
             part = {'label': p['label'], 'kind': kind, 'href': href}

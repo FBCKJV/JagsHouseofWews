@@ -94,7 +94,8 @@ Community skills install on demand: `npx hyperframes skills check` lists them, `
   - Split compound words: lawgiver → "law giver". The voices stumble on long compounds.
   - KJV spellings the voice misreads: Juda → "Judah"; sceptre → "scepter".
   - Names: try the plain spelling first. Respell only the ones that come out wrong. Respellings ending in "-ah" came out
-    as "-yar" (Jeconiah, Zedekiah, Idumea were right only when spelled normally). Archelaus → "Ar-keh-lay-us".
+    as "-yar" (Jeconiah, Zedekiah, Idumea were right only when spelled normally). Archelaus → "Ar-keh-lay-us",
+    Pilate → "Pih-let" (the plain spelling reads as "pie-lot"; Chris checked this one himself).
 - **Check every clip:** transcribe it back (Whisper) and compare it with the script. Respell and regenerate any word that
   comes out wrong (two or three tries), and report any that never come out clean.
 - **Pace the video to the voice:** each card shows about 0.8 s before its line and holds about 1.2 s after it. Normalize to
