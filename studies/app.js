@@ -7,7 +7,7 @@
 
   const KJV_APP = 'https://fbckjv.app/KJVBible/';
   // Shown on the About page. Started at v1.17 (after 17 merged updates); each merged update adds one.
-  const APP_VERSION = '2.77', APP_DATE = '2026-12-19';
+  const APP_VERSION = '2.78', APP_DATE = '2026-12-20';
   const view = document.getElementById('view');
   const crumbs = document.getElementById('crumbs');
   let INDEX = null;
@@ -569,7 +569,7 @@
   }
 
   // ---------- lessons & classes, and the teaching pictures ----------
-  const PART_VERB = { page: 'Open', pdf: 'Open', notes: 'Read' };
+  const PART_VERB = { page: 'Open', pdf: 'Open', notes: 'Read', video: 'Watch' };
 
   // "Week 5: A Trail of Blood" is week 5 of the Doctrine class; anywhere else it is just "A Trail of Blood".
   const WEEK = /^Week (\d+):\s*/;
@@ -578,7 +578,7 @@
 
   // from: the shelf it comes from, named on the card (on a doctrine page or a chapter page)
   function lessonCard(l, from) {
-    const kinds = [...new Set(l.parts.map(p => p.label))].join(' · ');
+    const kinds = [...new Set(l.parts.map(p => p.kind === 'video' ? 'Videos' : p.label))].join(' · ');
     const week = weekOf(l.title);
     const where = from ? [from.name, week && 'week ' + week].filter(Boolean).join(', ') : week && 'Week ' + week;
     return `<a class="lesson-card" href="#lesson-${esc(l.id)}">
@@ -715,7 +715,8 @@
     const deck = l.parts.find(p => p.label === 'Slides' && p.kind === 'page');
     notePlace('#lesson-' + id, deck ? 'slides' : 'lesson', title, deck ? new URL(deck.href, location.href).pathname : '');
     view.classList.remove('wide');
-    const opens = l.parts.filter(p => p.kind !== 'notes');
+    const opens = l.parts.filter(p => p.kind !== 'notes' && p.kind !== 'video');
+    const videos = l.parts.filter(p => p.kind === 'video');
     const notes = l.parts.filter(p => p.kind === 'notes');
     const chapters = l.chapters.map(c => `<a class="btn" href="#${esc(c.slug)}-${c.ch}">${esc(chapterName(c.book, c.ch))} study →</a>`);
     view.innerHTML = `
@@ -726,6 +727,8 @@
         ${l.summary ? `<p class="teaching-sum">${esc(l.summary)}</p>` : ''}
         ${opens.length ? `<div class="actions">${opens.map((p, i) =>
           `<a class="btn${i ? '' : ' primary'}" href="${esc(p.href)}" target="_blank" rel="noopener">${PART_VERB[p.kind]} the ${esc(p.label.toLowerCase())} ↗</a>`).join('')}</div>` : ''}
+        ${videos.length ? `<div class="actions videos" aria-label="Videos">${videos.map(p =>
+          `<a class="btn" href="${esc(p.href)}" target="_blank" rel="noopener">▶ ${esc(p.label)}</a>`).join('')}</div>` : ''}
         ${l.verses.length ? `<div class="refs" aria-label="Scripture">${refChips(l.verses)}</div>` : ''}
         ${filedUnder(l.topics)}
       </div>
