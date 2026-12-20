@@ -199,6 +199,7 @@ def slide_context(items):
 
 USED = {}
 SAYS, SAID = {}, set()   # quotations that open as pop-ups (say:), and those the slides use
+POINTS = {}   # point: numbers given so far on a slide and its ", continued" slides
 RAIL = []   # the timeline across the foot of the deck (rail:), [short, full date, title] per date
 
 
@@ -421,8 +422,12 @@ def build(src):
                 parts.append('<div class="timeline">' + ''.join(
                     f'<div><span class="n">{inline(a.strip())}</span><span class="lbl">{inline(b.strip())}</span></div>'
                     for a, _, b in (bar_part(x) for x in group)) + '</div>')
-            elif k == 'point':
-                parts.append('<div style="text-align:left;max-width:640px;margin:0 auto"><ol class="order">' + ''.join(
+            elif k == 'point':   # on a ", continued" slide the numbers carry on from the slide before
+                base = re.sub(r'(, continued)+$', '', s['title'])
+                before = POINTS.get(base, 0) if s['title'] != base else 0
+                POINTS[base] = before + len(group)
+                start = f' style="counter-reset:step {before}"' if before else ''
+                parts.append(f'<div style="text-align:left;max-width:640px;margin:0 auto"><ol class="order"{start}>' + ''.join(
                     f'<li><strong>{inline(a.strip())}</strong>{inline(b.strip())}</li>'
                     for a, _, b in (bar_part(x) for x in group)) + '</ol></div>')
             elif k in ('fig', 'lit', 'rev'):   # fig: Title | John 3:3; John 3:4 | words   (a verse card; refs and words optional)
@@ -547,7 +552,7 @@ def build(src):
     unused = sorted(set(SAYS) - SAID)
     print(f'{meta["output"]}: {len(slides)} slides, {len(USED)} verse pop-ups'
           + (f', {len(SAID)} quotation pop-ups' if SAID else '') + (f' (not used: {", ".join(unused)})' if unused else ''))
-    USED.clear(); SAYS.clear(); SAID.clear(); RAIL.clear()
+    USED.clear(); SAYS.clear(); SAID.clear(); RAIL.clear(); POINTS.clear()
 
 
 if __name__ == '__main__':
