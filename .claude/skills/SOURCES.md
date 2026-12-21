@@ -10,6 +10,7 @@ popular skills carrying Windows malware were found on GitHub in Nov 2026, so the
 | fbckjv-pwa, manuscript-deck, apps-script-hub | Chris's claude-kit | — | Ours |
 | youtube-transcript | Written Dec 18, 2026 | — | Ours. Uses yt-dlp, free, one video at a time |
 | telegram-psalm-study | Written Dec 21, 2026 | — | Ours. Daily study from the public Telegram channel to the app and a Drive doc; `fetch_study.py` reads t.me/s/HouseOfWews2 only |
+| psalms-deck | Written Dec 21, 2026 | — | Ours. The Psalms series deck pattern, two chapters to a deck, from the studies in the app; no network |
 | find-skills | vercel-labs/skills (via claude-kit) | MIT | Its text says install with `-y`; rule 8 overrides that |
 | hallmark | Nutlope/hallmark @ 04977e1 | MIT | No hooks installed. Paid image step stays off without `TOGETHER_API_KEY` |
 | grill-me, grilling | mattpocock/skills @ 61703f8 | MIT | grill-me only hands off to grilling; keep both. Runs only when asked ("grill me") |
