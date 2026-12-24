@@ -1,140 +1,426 @@
-# Yet It Was: picture prompts for Gemini
+# Yet It Was: clip prompts for Gemini
+
+Built by `mkprompts.py`; edit that file, not this one. Scenes 1, 2 and 3 are done. **18 clips are left.**
 
 ## How to do it
 
-1. **Make the cast first**, with the prompt just below. Pick the version you like.
-2. **Attach that cast picture** to every scene prompt, so Herod looks like the same Herod each time.
-3. **Ask for one picture at a time**, not a storyboard sheet. Get the largest size it offers.
-4. **Keep words out of the art.** I add every label and verse, so the spelling and the KJV are right.
-5. **Name the files** 01, 02, 03 and so on, and send them here. A few at a time is fine.
+1. Paste one whole block at a time. Each makes one 10-second clip.
+2. Where a block says **ATTACHED**, attach that picture first.
+3. Where a scene has an A and a B, make A, save its last frame, then make B.
+4. Send the clips here in any order. Name them if you can (04A, 04B).
+5. Leave out words and music. The voice, verse cards and labels are added here.
 
-Start with **1, 9 and 16**. If those three look right together, the rest will follow.
+Good ones to do next: **9 and 16**, because they are the other two scenes with gold.
 
-## Cast sheet
+Verses now have their own silent-era cards, so the art only has to cover the sentences between them. That is why most scenes need just one clip.
 
-```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Character sheet on plain paper, full figures standing in a row: King Herod (stout, crown, black beard, fur-trimmed robe), a sad young king, a scribe with a long white beard, a priest in white linen wearing a rounded turban of wrapped white linen with a small plain metal plate tied across the forehead, a Roman soldier with a crested helmet, Mary in a veil, Joseph with a short beard. Give them all the same friendly style of face, with no exaggerated or mocking features.
-```
+## Before you send a clip, look for
 
-## The 16 scenes
+- **Doubles:** a second crown, throne or star.
+- **The wrong century:** crosses, minarets, domes.
+- **Gold on anything but the light.** (Send it anyway; that can be fixed here.)
+- **A face or a halo ring** on the Lord. This cannot be fixed here, so make it again.
 
-### 01. Herod burns the records
+If one thing is wrong, name only that thing: “Same shot, but there is only one crown from start to finish.”
 
-```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. King Herod, stout, crowned, scowling, black beard and fur-trimmed robe, throws scrolls from tall archive shelves into a roaring stone brazier. Loose scrolls are piled at his feet.
-```
-
-### 02. A crown and a mitre
+## 04A. The legal claim, first half
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. In a dark pillared hall, a plain royal crown comes out of shadow on the left first. Then, on the right, the headdress of Aaron the high priest comes out of shadow: a rounded turban of wrapped white linen with a small plain metal plate tied across the forehead. It is not a bishop's hat: no points and no hanging tails. Both are black and white. Between them a steady burst of light, the only color in the picture: warm gold. No people.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+PLACE: An open hillside at night, plain dark sky. One very large old tree stands in the middle and fills the frame, its trunk at the bottom center. One thick branch rises on the left side from the trunk to the top center. The right side of the tree is bare.
+
+WHO AND HOW MANY: Four men, each inside his own round wooden portrait hanging on the left branch, in this order from the bottom up: 1, an old bearded king with one crown and a small harp; 2, a rich king in his prime with one crown; 3, a sad young king with a bare head; 4, a humble carpenter with a short beard, bare head and plain robe. Exactly four portraits.
+
+WHAT HAPPENS:
+- 0 to 2 seconds: the tree stands with four empty portraits
+- 2 to 4 seconds: the old king appears in the lowest portrait
+- 4 to 6 seconds: the rich king appears in the second
+- 6 to 8 seconds: the sad young king appears in the third and hangs his head
+- 8 to 10 seconds: the carpenter appears in the fourth, at the top
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, any fifth portrait.
 ```
 
-### 03. The judgment on Jeconiah (two clips)
-
-Clip A:
+## 04B. The legal claim, second half
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. One sorrowful young king stands beside one empty throne on a palace terrace at night. There is only one throne and only one crown. He stands with his head bowed for the first half. Then a gust of wind lifts the crown off his head, and it falls and rolls across the floor. His head stays bare to the end. Black and white throughout.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+ATTACHED: the last frame of clip A. Start from exactly this picture.
+
+PLACE: The same tree and the same four portraits, unchanged.
+
+WHO AND HOW MANY: The same four men. Exactly one loose crown, which floats free of the portraits.
+
+WHAT HAPPENS:
+- 0 to 5 seconds: one small plain crown floats slowly up the branch, past each portrait in turn from the bottom to the top
+- 5 to 7 seconds: as it passes the sad young king, his portrait goes dark and stays dark
+- 7 to 10 seconds: the crown rises past the carpenter to the top center of the tree, where a soft round light opens and receives it
+
+COLOR: black, white and grey, except the light. The light is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, any person or face in the light, a halo ring.
 ```
 
-Clip B, starting from the last frame of clip A:
+## 05. The blood claim
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. Continue from the attached frame. The young king is bareheaded and never wears a crown again. The one crown lies still on the floor. He covers his face, then turns and walks slowly away into the dark, leaving the empty throne and the fallen crown. Black and white throughout.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+ATTACHED: the last frame of clip 04B. Keep the same tree and the same left branch.
+
+PLACE: The same tree. A second thick branch now rises on the right side from the trunk to the same light at the top center.
+
+WHO AND HOW MANY: Three people, each inside a round wooden portrait on the right branch, from the bottom up: 1, a young bearded prince in a headcloth, no crown; 2, an old man with a long white beard; 3, a gentle young woman in a plain veil. Exactly three portraits on the right.
+
+WHAT HAPPENS:
+- 0 to 3 seconds: the right branch grows from the trunk up to the light
+- 3 to 5 seconds: the prince appears in the lowest portrait
+- 5 to 7 seconds: the old man appears in the second
+- 7 to 9 seconds: the young woman appears in the highest and looks up
+- 9 to 10 seconds: the light at the top grows a little brighter
+
+COLOR: black, white and grey, except the light. The light is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, any person or face in the light, a halo ring, crowns on the right side.
 ```
 
-### 04. The legal claim
+## 06A. The archives in flames, first half
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. A large old tree with four round empty picture frames on one rising branch on the left side. In order from the trunk up: an old king with a crown and harp; a rich king with a crown; a sad king with no crown; a humble carpenter with a beard. The branch ends at a soft gold light at the top center. The right side of the tree is bare.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+PLACE: A stone records room at night: tall wooden shelves packed with rolled scrolls, one stone doorway, flat stone ceiling.
+
+WHO AND HOW MANY: No people.
+
+WHAT HAPPENS:
+- 0 to 3 seconds: a small fire starts at the bottom of the left shelf
+- 3 to 7 seconds: the flames climb and spread from shelf to shelf, and scrolls curl and blacken
+- 7 to 10 seconds: the shelves collapse and ash fills the room
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
 ```
 
-### 05. The blood claim
+## 06B. The archives in flames, second half
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. The same tree. Now the right side also has a rising branch with three round frames. From the trunk up: a bearded prince in a headcloth; an old white-bearded man; a gentle young woman in a veil. Both branches meet at the same gold light at the top center.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+PLACE: The Jerusalem temple of Bible times at night, seen from a hillside: one tall white stone building with a flat roof and four plain columns across the front, inside a wide walled court. A flat stone stands in the near foreground.
+
+WHO AND HOW MANY: No people. Exactly one open book lying on the flat stone.
+
+WHAT HAPPENS:
+- 0 to 4 seconds: the temple burns in the distance, with heavy smoke rising
+- 4 to 7 seconds: burning scraps of scroll blow across the picture from left to right and turn to ash
+- 7 to 10 seconds: the smoke clears around the book on the stone. It is whole and unburnt, and a soft white light rests on it. Its pages show only plain wavy lines
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
 ```
 
-### 06. The archives in flames
+## 07. Endless genealogies
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. The Jerusalem temple burning at night, heavy smoke, scrolls blowing away as ash. In front, on a stone, one open book stands untouched and glowing. Its pages show only wavy lines, no writing.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+PLACE: A small stone room with a table, one oil lamp and one little window.
+
+WHO AND HOW MANY: One comic, worried old scribe with a long white beard, round spectacles and a plain robe. One single endless scroll.
+
+WHAT HAPPENS:
+- 0 to 3 seconds: he unrolls the scroll, reading, and it spills off the table to the floor
+- 3 to 7 seconds: the scroll keeps coming, looping and coiling around the whole room
+- 7 to 10 seconds: he is buried to the chest in it, and he looks at us and blinks. The scroll shows only plain wavy lines
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
 ```
 
-### 07. Endless genealogies
+## 08. Not found in the register
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. A comic, worried old scribe is buried to the chest in one endless scroll that loops and coils around the whole room. The scroll shows only wavy lines, no writing.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+PLACE: A stone court with a square altar of plain stones in the background. At the left, one wooden desk with one long open scroll.
+
+WHO AND HOW MANY: Exactly two men. At the desk, a stern old scribe with a long white beard and a plain cap. Standing before him, a priest with a short dark beard in a long white linen robe, wearing a rounded turban of wrapped white linen with one small plain square metal plate across the forehead.
+
+WHAT HAPPENS:
+- 0 to 4 seconds: the scribe runs his finger slowly down the scroll while the priest waits with folded hands
+- 4 to 6 seconds: the scribe reaches the end, looks up and shakes his head
+- 6 to 8 seconds: he holds up one flat hand to stop the priest
+- 8 to 10 seconds: the priest lowers his head, turns and walks away from the altar. The scroll shows only plain wavy lines
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, a bishop's hat.
 ```
 
-### 08. Not found in the register
+## 09. After the order of Melchisedec
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. A stern old scribe at a desk with a long register shakes his head and holds up his hand. A priest in white linen, wearing a rounded turban of wrapped white linen with a small plain metal plate tied across the forehead, turns away, downcast. A stone altar stands behind them.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+PLACE: A low bare hill under a dark night sky.
+
+WHO AND HOW MANY: One figure standing on the hilltop, seen only as a plain dark soft-edged silhouette in a long robe, lit from behind. His face is never seen and he has no features at all. Below him, about ten small robed people, seen from behind.
+
+WHAT HAPPENS:
+- 0 to 3 seconds: the hill is dark, and a light begins to rise behind it
+- 3 to 6 seconds: the light grows into great soft beams, and the silhouette is standing in it with his arms at his sides
+- 6 to 8 seconds: he slowly opens his arms
+- 8 to 10 seconds: the people below kneel and lift their hands
+
+COLOR: black, white and grey, except the light. The light is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, a face, eyes, a beard, a halo or ring of any kind.
 ```
 
-### 09. After the order of Melchisedec
+## 10. The cold altar
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. The Lord stands on a low hill in great beams of light with His arms open. Show Him only as a plain soft silhouette with no face and no features, lit from behind. Small robed figures kneel and lift their hands below. The light is soft gold, the only color in the picture.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+PLACE: The empty stone court of scene 8, long abandoned. In the middle, one square altar of plain stones with a small raised horn at each of its four corners. No fire.
+
+WHO AND HOW MANY: No people. On the ground in front of the altar lie two things only: one blank unrolled scroll on the left, and on the right one priest's headdress, a rounded turban of wrapped white linen with one small plain square metal plate across the forehead.
+
+WHAT HAPPENS:
+- 0 to 4 seconds: dust drifts through the still court, and a cobweb moves between two horns of the altar
+- 4 to 7 seconds: wind rolls the blank scroll a little way across the ground
+- 7 to 10 seconds: one pale beam of light comes down from above and rests on the altar
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, a bishop's hat, fire.
 ```
 
-### 10. The cold altar
+## 11. Judah is a lion's whelp
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. An abandoned stone altar with four horns, cobwebs, no fire. On the floor lie a blank scroll and a priest's headdress: a rounded turban of wrapped white linen with a small plain metal plate tied across the forehead. One beam of light falls from above. No people.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+PLACE: A bare rocky hilltop at dawn, with plain hills far off.
+
+WHO AND HOW MANY: Exactly one large noble lion with a full mane, and exactly one small lion cub.
+
+WHAT HAPPENS:
+- 0 to 3 seconds: the lion walks up onto the hilltop and stands
+- 3 to 6 seconds: he stoops, then lies down with his head high
+- 6 to 8 seconds: the cub tumbles in and bats at his mane
+- 8 to 10 seconds: the cub settles between his paws, and the lion looks straight at us, calm and strong
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, clothes or crowns on the lions.
 ```
 
-### 11. Judah is a lion's whelp
+## 12. Until Shiloh come
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. A noble lion couches on a hilltop with a rising sun behind his mane. A playful lion cub sits beside him.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+PLACE: Wide plain stone steps on a hill at night, under one bright white star.
+
+WHO AND HOW MANY: Exactly one tall plain royal sceptre, standing upright by itself at the top of the steps. Crowds of robed men, women and children, old and young, on both sides.
+
+WHAT HAPPENS:
+- 0 to 3 seconds: the sceptre stands alone under the star
+- 3 to 8 seconds: people come in from the left and the right and walk toward it
+- 8 to 10 seconds: they stop at the foot of the steps and look up together at the star
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, anyone holding the sceptre.
 ```
 
-### 12. Until Shiloh come
+## 13A. An Edomite on the throne
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. A royal sceptre stands upright on stone steps in beams of light under a bright star. Crowds of robed people of every age gather toward it from both sides.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+ATTACHED: a clear frame of Herod from scene 1.
+
+PLACE: A stone throne room at night. One throne on the left. One square window behind it.
+
+WHO AND HOW MANY: Exactly one man: King Herod exactly as in the attached picture: stout, black beard, scowling, one crown, fur-trimmed robe.
+
+WHAT HAPPENS:
+- 0 to 4 seconds: he slouches on the throne, drumming his fingers on the arm
+- 4 to 7 seconds: a bright white star rises in the window behind him
+- 7 to 10 seconds: he notices the light, turns to look at it, and grips the arms of the throne in alarm
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
 ```
 
-### 13. An Edomite on the throne
+## 13B. The sceptre taken
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. The same King Herod as before slouches on a throne on the left, a bright star in the window behind him. On the right a Roman soldier in a crested helmet takes a sceptre out of the hands of two dismayed old Jewish elders, drawn with dignity.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+PLACE: A plain stone council room with one long bench.
+
+WHO AND HOW MANY: Exactly three men. On the right, two old Jewish elders with long white beards and plain robes and headcloths, drawn with dignity. On the left, one Roman soldier with a crested helmet and breastplate. Exactly one sceptre.
+
+WHAT HAPPENS:
+- 0 to 3 seconds: the two elders stand together, one holding the sceptre upright
+- 3 to 6 seconds: the soldier steps in and takes hold of it
+- 6 to 8 seconds: he pulls it out of the elder's hands
+- 8 to 10 seconds: he carries it out to the left, and the elders are left with empty hands
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, mocking or exaggerated faces.
 ```
 
-### 14. The shadow of Rome
+## 14A. The shadow of Rome, first half
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. The same King Herod and his older father stand on a hill. Roman eagle standards rise beside them and the shadow of a huge eagle crosses the land. Far away the little town of Bethlehem glows under a star.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+ATTACHED: a clear frame of Herod from scene 1.
+
+PLACE: A rocky hill above the open country of Judea at dusk.
+
+WHO AND HOW MANY: Exactly two men standing side by side: King Herod exactly as in the attached picture: stout, black beard, scowling, one crown, fur-trimmed robe; and his older father, taller and thinner, grey beard, headcloth, no crown.
+
+WHAT HAPPENS:
+- 0 to 3 seconds: the two men stand looking out over the land
+- 3 to 7 seconds: behind them, three Roman poles, each topped with a metal eagle, rise one after another
+- 7 to 10 seconds: the father puts his hand on Herod's shoulder, and both smile slyly
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
 ```
 
-### 15. The road to Bethlehem
+## 14B. The shadow of Rome, second half
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. A procession walks a road at night toward a bright star over Bethlehem: an old patriarch with a staff, a strong man with a sceptre, a king with a harp and crown, and several prophets with scrolls.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+PLACE: The same open country of Judea at night, seen from the hill. Far off, one very small town of flat-roofed stone houses.
+
+WHO AND HOW MANY: No people.
+
+WHAT HAPPENS:
+- 0 to 5 seconds: the shadow of one huge eagle with spread wings slides across the land from left to right, and the land goes dark beneath it
+- 5 to 8 seconds: one bright white star comes out above the little town
+- 8 to 10 seconds: the star's light comes down on the town, and the shadow stops short of it
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
 ```
 
-### 16. Yet it was
+## 15A. The road to Bethlehem, first half
 
 ```
-Black-and-white 1930s rubber-hose cartoon, hand-inked on aged paper. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs, biblical robes and sandals. One single wide 16:9 scene filling the whole frame. No panel borders and no paper edge showing. No words, letters, numbers, labels, signs or captions anywhere. Ancient Judah in Bible times: plain flat-roofed stone houses. No crosses, no churches, no minarets, no large domes, nothing medieval. Match the attached cast sheet. A stable at night. Mary and Joseph kneel beside a manger with two shepherds and a child. In the manger is only a warm golden glow in the straw, with no face, no features and no halo. A star shines through the window. Gold is the only color in the picture.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+PLACE: A long road winding over dark hills at night. One bright white star low in the sky at the far right.
+
+WHO AND HOW MANY: Exactly two men walking from left to right: first a very old man with a long white beard, leaning on a staff; behind him a strong bearded man in his prime, carrying one sceptre.
+
+WHAT HAPPENS:
+- 0 to 4 seconds: the old man walks in from the left with his staff
+- 4 to 8 seconds: the strong man follows him with the sceptre
+- 8 to 10 seconds: the old man stops and points his staff at the star
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
 ```
 
-## If a picture goes wrong
+## 15B. The road to Bethlehem, second half
 
-- **Words appear:** “Same picture, remove all writing.”
-- **It looks like a character from a cartoon or game:** “Make this an original design.”
-- **The Lord gets a face:** “Make Him a plain silhouette with no features.”
-- **Something appears twice** (a second crown, a second throne): “There is only one crown in the whole clip.”
-- **Herod changes:** attach the cast sheet again and say “use exactly this Herod.”
+```
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
-## Making them as moving clips
+PLACE: The same road, nearer its end. Far right, a very small town of flat-roofed stone houses under the same bright white star.
 
-Scene 1 came out best as a 10-second clip, so make the rest the same way.
+WHO AND HOW MANY: Exactly four men walking in single file from left to right: first a king with one crown and a small harp, then three bearded prophets in rough robes, each holding one rolled scroll.
 
-- **Attach a frame of the scene 1 Herod** for scenes 13 and 14, so he stays the same man.
-- **Scenes 3, 4, 5, 6, 8, 9, 10, 13, 14 and 15 run 16 to 21 seconds.** Make a second clip that continues from the last frame of the first.
-- **Add “black and white throughout”** to every scene except 2, 9 and 16, and the light at the top of 4 and 5. Gold is saved for Christ.
-- **Add “no words, no music.”** I handle the voice, captions and labels.
+WHAT HAPPENS:
+- 0 to 4 seconds: the king walks in from the left with his harp
+- 4 to 8 seconds: the three prophets follow him, each with his scroll
+- 8 to 10 seconds: all four stop and look toward the star over the little town
+
+COLOR: black, white and grey only, from the first frame to the last.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
+```
+
+## 16. Yet it was
+
+```
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+PLACE: Inside a rough wooden and stone stable at night. One wooden manger full of straw in the middle. One small square window with one star in it.
+
+WHO AND HOW MANY: Mary in a plain veil kneeling on the left, Joseph with a short beard kneeling on the right, and two shepherds with staffs standing behind. One sheep. Nobody lies in the manger that we can see: there is only a warm light in the straw.
+
+WHAT HAPPENS:
+- 0 to 3 seconds: the stable is dim, and a small glow begins in the straw of the manger
+- 3 to 7 seconds: the glow grows and lights every face around it
+- 7 to 10 seconds: all are still, looking at the light
+
+COLOR: black, white and grey, except the light. The light is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
+
+The camera stays perfectly still.
+
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, a baby, a face or any shape in the light, a halo or ring of any kind.
+```
+
+## Cast sheet (optional)
+
+If the faces start to drift, make this once and attach it.
+
+```
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture, wide 16:9. Character sheet on a plain light background, seven full figures standing in a row: King Herod (stout, crown, black beard, fur-trimmed robe); a sad young king with a bare head; an old scribe with a long white beard; a priest in white linen wearing a rounded turban of wrapped white linen with one small plain square metal plate across the forehead; a Roman soldier with a crested helmet; Mary in a plain veil; Joseph with a short beard. All in the same friendly style of face, with no exaggerated or mocking features. No writing.
+```

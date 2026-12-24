@@ -3,15 +3,15 @@ Gold stays in the centre light only. Crown and mitre are black and white, and co
 import sys,subprocess,pathlib,numpy as np
 from PIL import Image,ImageDraw,ImageFilter,ImageFont
 H=pathlib.Path(__file__).parent; clip,font,out=sys.argv[1:4]; W,HH=1280,720
-CROP='1198:674:41:26'          # trims the paper border Gemini drew
+CROP='1180:664:48:29'          # trims the paper border Gemini drew
 SLOW=1.07; START=.9            # voice starts here
 CROWN,MITRE=START+3.1,START+6.4 # "heir to David", "High Priest"
 CX,CY=640,357
 y,x=np.mgrid[0:HH,0:W].astype('float32')
 sm=lambda a,b,v:(lambda k:k*k*(3-2*k))(np.clip((v-a)/(b-a),0,1))
-keep=(1-sm(.72,1.0,np.sqrt(((x-CX)/262)**2+((y-CY)/380)**2)))[...,None]
+keep=(1-sm(.42,1.04,np.sqrt(((x-CX)/218)**2+((y-CY)/380)**2)))[...,None]
 side=lambda cx,cy:(1-sm(.55,1.0,np.sqrt(((x-cx)/235)**2+((y-cy)/265)**2)))[...,None]*(1-keep)
-L,R=side(255,350),side(1025,385)
+L,R=side(265,350),side(1015,360)
 tint=np.array([1.02,.997,.90],'float32')
 def label(t,cx,cy):
     f=ImageFont.truetype(font,40); im=Image.new('RGBA',(W,HH)); d=ImageDraw.Draw(im); w=d.textlength(t,font=f)

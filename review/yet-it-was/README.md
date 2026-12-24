@@ -4,7 +4,7 @@ Three acts from the author's essay: The King, The Priest, The Sceptre. 1930s bla
 author in Gemini; voice, KJV captions, timing and film finish made here. Videos are sent as MP4 files, not kept in the repo.
 
 - `script.md`: the script to read. Built by `mkscript.py` from `script.py`; edit `script.py`, not this file.
-- `gemini-prompts.md`: one art prompt per scene.
+- `gemini-prompts.md`: one art prompt per clip. Built by `mkprompts.py`; edit that file, not this one.
 - `script.py`: narration and verses. Verses are checked against the KJV as it loads.
 - `tts.py` (voice "George", with sound-by-sound fixes for misread names), `hear.py` (transcribe back), `timing.py`.
 - `scene.py`: sets one Gemini clip to its narration.
@@ -13,12 +13,13 @@ author in Gemini; voice, KJV captions, timing and film finish made here. Videos 
 ## Decisions
 Gold is saved for Christ; everything else is black and white. He is a plain silhouette with no face, and in the manger
 only a golden glow, no halo. Scene 13 stays as the author wrote it.
+Verses are silent-era title cards, white on black (`card.py`), one for every Scripture quotation.
 
 ## Status
 - [x] Scene 1, Herod (clip hit 6.75 s, word "destroyed" at 5.66 s)
-- [ ] Scene 2: color fixed with `scene02.py` (gold in the centre light only). Waiting on the author: the clip shows a bishop's mitre, not Aaron's linen headdress
-- [ ] Scene 3: first clip has a second crown on his head after the first falls, two thrones, crosses and minarets; new prompts written
-- [ ] Next: 9 and 16, then the rest
+- [x] Scene 2, crown and high priest's headdress (`scene02.py`): gold in the centre light only
+- [x] Scene 3, Jeconiah (`scene03.py`): crown lifts on "judgment", verse card, two tower tops and a small cross painted out
+- [ ] Next: 9 and 16, then the rest (18 clips in all)
 
 ## Rebuild
 Needs ffmpeg and, in a Python venv, `kokoro-onnx soundfile faster-whisper pillow`. Put `kokoro-v1.0.onnx` and
@@ -26,3 +27,7 @@ Needs ffmpeg and, in a Python venv, `kokoro-onnx soundfile faster-whisper pillow
 
     python tts.py && python hear.py && python timing.py && python mkscript.py
     python scene.py 01 clip.mp4 scene-01.mp4 6.75 5.66
+    python scene02.py clip.mp4 crimson-pro-700.ttf scene-02.mp4
+    python scene03.py clip.mp4 crimson-pro-600.ttf crimson-pro-700.ttf scene-03.mp4
+
+Scenes 2 and 3 need `audio/02.wav` and `audio/03.wav`: that scene's voice, all its pieces joined with their pauses.
