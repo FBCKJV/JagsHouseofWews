@@ -8,6 +8,7 @@ author in Gemini; voice, KJV captions, timing and film finish made here. Videos 
 - `sheets/`: pages for the style sheet and storyboard given to Gemini (PNG copies beside them).
 - `script.py`: narration and verses. Verses are checked against the KJV as it loads.
 - `tts.py` (voice "George", with sound-by-sound fixes for misread names), `hear.py` (transcribe back), `timing.py`.
+- `build.py`: sets a clip to its narration with its verse cards; one plan per scene. Use this for the scenes from 9 on.
 - `scene.py`: sets one Gemini clip to its narration.
 - `3d-mockup/`: the first 3D look. Set aside in favour of the Gemini art; kept for its captions and page camera.
 
@@ -22,7 +23,8 @@ The author approved scenes 2 and 3. Scene 3's wailing and wind are just right; s
 - [x] Scene 2, crown and high priest's headdress (`scene02.py`): gold in the centre light only
 - [x] Scene 3, Jeconiah (`scene03.py`): crown lifts on "judgment", verse card, two tower tops and a small cross painted out
 - [x] Title and three act cards (`titles.py`), and the opening joined through scene 3
-- [ ] Next: 9 and 16, then the rest (18 clips in all)
+- [x] Scene 9, after the order of Melchisedec (`build.py 09`): a halo ring painted out
+- [ ] Next: 16, then the rest (17 clips), made in Google Flow
 
 ## Rebuild
 Needs ffmpeg and, in a Python venv, `kokoro-onnx soundfile faster-whisper pillow`. Put `kokoro-v1.0.onnx` and

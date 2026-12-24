@@ -1,56 +1,31 @@
-# Yet It Was: clip prompts for Gemini
+# Yet It Was: clip prompts for Google Flow
 
-Built by `mkprompts.py`; edit that file, not this one. Scenes 1, 2 and 3 are done. **18 clips are left.**
+Built by `mkprompts.py`; edit that file, not this one. Scenes 1, 2, 3 and 9 are done. **17 clips are left**, about 510 credits.
 
-## How to do it
+## Settings, the same every time
 
-1. Paste one whole block at a time. Each makes one 10-second clip.
-2. Where a block says **ATTACHED**, attach that picture first.
-3. Where a scene has an A and a B, make A, save its last frame, then make B.
-4. Send the clips here in any order. Name them if you can (04A, 04B).
-5. Leave out words and music. The voice, verse cards and labels are added here.
+**Video, Omni Flash 1.2, 16:9, 720p, 10 seconds, one video.** It should show about 30 credits.
 
-## Starting a new Gemini chat
+Each scene says what to attach:
 
-Attach `style-sheet.png` and `storyboard.png` and paste this first:
+- **Ingredients:** add the picture named there. It sets the look.
+- **Frames:** add the picture as the start frame. Only 4B and 5 use this, because they carry on from the clip before.
 
-```
-You are the animator for a short black-and-white film called Yet It Was, in the style of a 1930s cartoon. I am the director. Two pictures are attached.
-
-1. STYLE SHEET. These are finished frames from the film. Match them exactly: the ink lines, the grey wash, the faces, the crown, the headdress, the stone buildings. King Herod must always be this same man.
-
-2. STORYBOARD. The finished frames show the look. The pencil sketches show only where things go and which way they move. Never copy the pencil look. Dashed arrows mean movement; never draw the arrows.
-
-Rules for every clip:
-- One continuous 10-second shot, wide 16:9, filling the whole frame. The camera does not move.
-- Black, white and grey only. Warm gold is saved for the light of Christ, in panels 4B, 5, 9 and 16. Nothing else is ever gold.
-- The Lord is never shown with a face or features. On the hill He is a plain dark silhouette. In the manger there is only a glow. No halo.
-- Count carefully. Draw exactly the number of people, crowns, thrones and stars I give you.
-- Bible times only: no crosses, churches, minarets or large domes.
-- No writing of any kind, no speech and no music. Natural sounds such as wind and fire are good.
-
-I will send one panel at a time. Do not make anything yet. Tell me in a few short lines what you understand, and then wait for the first panel.
-```
-
-If it asks for one picture instead of a sheet, attach `herod.png` or `jeconiah.png`.
-
-Good ones to do next: **9 and 16**, because they are the other two scenes with gold.
-
-Verses now have their own silent-era cards, so the art only has to cover the sentences between them. That is why most scenes need just one clip.
+Send the clips in any order. Name them if you can (04A, 04B).
 
 ## Before you send a clip, look for
 
 - **Doubles:** a second crown, throne or star.
 - **The wrong century:** crosses, minarets, large domes.
-- **Gold on anything but the light.** (Send it anyway; that can be fixed here.)
-- **A face or a halo ring** on the Lord. This cannot be fixed here, so make it again.
-
-If one thing is wrong, name only that thing: “Same shot, but there is only one crown from start to finish.”
+- **A face on the Lord.** Make that one again.
+- Gold in the wrong place, a halo ring or a small stray mark is fine. Send it; those can usually be fixed here.
 
 ## 04A. The legal claim, first half
 
+**Ingredients:** `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 4A on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -74,12 +49,12 @@ LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper border
 
 ## 04B. The legal claim, second half
 
+**Frames:** start frame is the last frame of 4A.
+
 ```
-Make one 10-second video clip of panel 4B on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Continue smoothly from the start frame, keeping everything in it exactly as it is.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-ATTACHED: the last frame of clip A. Start from exactly this picture.
 
 PLACE: The same tree and the same four portraits, unchanged.
 
@@ -90,21 +65,21 @@ WHAT HAPPENS:
 - 5 to 7 seconds: as it passes the sad young king, his portrait goes dark and stays dark
 - 7 to 10 seconds: the crown rises past the carpenter to the top center of the tree, where a soft round light opens and receives it
 
-COLOR: black, white and grey, except the light. The light is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
+COLOR: black, white and grey, except the light. The light is soft and shapeless, with no edge or outline. It is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, any person or face in the light, a halo ring.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, any person or face in the light.
 ```
 
 ## 05. The blood claim
 
+**Frames:** start frame is the last frame of 4B.
+
 ```
-Make one 10-second video clip of panel 5 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Continue smoothly from the start frame, keeping everything in it exactly as it is.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-ATTACHED: the last frame of clip 04B. Keep the same tree and the same left branch.
 
 PLACE: The same tree. A second thick branch now rises on the right side from the trunk to the same light at the top center.
 
@@ -117,17 +92,19 @@ WHAT HAPPENS:
 - 7 to 9 seconds: the young woman appears in the highest and looks up
 - 9 to 10 seconds: the light at the top grows a little brighter
 
-COLOR: black, white and grey, except the light. The light is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
+COLOR: black, white and grey, except the light. The light is soft and shapeless, with no edge or outline. It is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, any person or face in the light, a halo ring, crowns on the right side.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, any person or face in the light, crowns on the right side.
 ```
 
 ## 06A. The archives in flames, first half
 
+**Ingredients:** `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 6A on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -149,8 +126,10 @@ LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper border
 
 ## 06B. The archives in flames, second half
 
+**Ingredients:** `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 6B on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -172,8 +151,10 @@ LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper border
 
 ## 07. Endless genealogies
 
+**Ingredients:** `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 7 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -195,8 +176,10 @@ LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper border
 
 ## 08. Not found in the register
 
+**Ingredients:** `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 8 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -217,38 +200,16 @@ The camera stays perfectly still.
 LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, a bishop's hat.
 ```
 
-## 09. After the order of Melchisedec
-
-```
-Make one 10-second video clip of panel 9 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-PLACE: A low bare hill under a dark night sky.
-
-WHO AND HOW MANY: One figure standing on the hilltop, seen only as a plain dark soft-edged silhouette in a long robe, lit from behind. His face is never seen and He has no features at all. Below him, about ten small robed people, seen from behind.
-
-WHAT HAPPENS:
-- 0 to 3 seconds: the hill is dark, and a light begins to rise behind it
-- 3 to 6 seconds: the light grows into great soft beams, and the silhouette is standing in it with His arms at His sides
-- 6 to 8 seconds: He slowly opens His arms
-- 8 to 10 seconds: the people below kneel and lift their hands
-
-COLOR: black, white and grey, except the light. The light is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, a face, eyes, a beard, a halo or ring of any kind.
-```
-
 ## 10. The cold altar
 
+**Ingredients:** `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 10 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
-PLACE: The empty stone court of scene 8, long abandoned. In the middle, one square altar of plain stones with a small raised horn at each of its four corners. No fire.
+PLACE: An empty stone court open to the sky, long abandoned, with a low stone wall behind. In the middle, one square altar of plain stones with a small raised horn at each of its four corners. No fire.
 
 WHO AND HOW MANY: No people. On the ground in front of the altar lie two things only: one blank unrolled scroll on the left, and on the right one priest's headdress, a rounded turban of wrapped white linen with one small plain square metal plate across the forehead.
 
@@ -266,8 +227,10 @@ LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper border
 
 ## 11. Judah is a lion's whelp
 
+**Ingredients:** `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 11 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -290,8 +253,10 @@ LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper border
 
 ## 12. Until Shiloh come
 
+**Ingredients:** `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 12 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -313,12 +278,12 @@ LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper border
 
 ## 13A. An Edomite on the throne
 
+**Ingredients:** `herod.png` and `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 13A on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+King Herod is the crowned man in the attached picture: keep his face, beard, crown and robe exactly, but put him in the new place described below. Use the style sheet only for the drawing style. Do not show the sheet, its panels or its words.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-ATTACHED: a clear frame of Herod from scene 1.
 
 PLACE: A stone throne room at night. One throne on the left. One square window behind it.
 
@@ -338,8 +303,10 @@ LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper border
 
 ## 13B. The sceptre taken
 
+**Ingredients:** `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 13B on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -362,12 +329,12 @@ LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper border
 
 ## 14A. The shadow of Rome, first half
 
+**Ingredients:** `herod.png` and `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 14A on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+King Herod is the crowned man in the attached picture: keep his face, beard, crown and robe exactly, but put him in the new place described below. Use the style sheet only for the drawing style. Do not show the sheet, its panels or its words.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-ATTACHED: a clear frame of Herod from scene 1.
 
 PLACE: A rocky hill above the open country of Judea at dusk.
 
@@ -387,12 +354,14 @@ LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper border
 
 ## 14B. The shadow of Rome, second half
 
+**Ingredients:** `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 14B on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
-PLACE: The same open country of Judea at night, seen from the hill. Far off, one very small town of flat-roofed stone houses.
+PLACE: The open country of Judea at night, seen from the hill. Far off, one very small town of flat-roofed stone houses.
 
 WHO AND HOW MANY: No people.
 
@@ -410,8 +379,10 @@ LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper border
 
 ## 15A. The road to Bethlehem, first half
 
+**Ingredients:** `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 15A on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -433,12 +404,14 @@ LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper border
 
 ## 15B. The road to Bethlehem, second half
 
+**Ingredients:** `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 15B on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
-PLACE: The same road, nearer its end. Far right, a very small town of flat-roofed stone houses under the same bright white star.
+PLACE: A long road winding over dark hills at night. Far right, a very small town of flat-roofed stone houses under the same bright white star.
 
 WHO AND HOW MANY: Exactly four men walking in single file from left to right: first a king with one crown and a small harp, then three bearded prophets in rough robes, each holding one rolled scroll.
 
@@ -456,8 +429,10 @@ LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper border
 
 ## 16. Yet it was
 
+**Ingredients:** `style-sheet.png`.
+
 ```
-Make one 10-second video clip of panel 16 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -470,17 +445,10 @@ WHAT HAPPENS:
 - 3 to 7 seconds: the glow grows and lights every face around it
 - 7 to 10 seconds: all are still, looking at the light
 
-COLOR: black, white and grey, except the light. The light is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
+COLOR: black, white and grey, except the light. The light is soft and shapeless, with no edge or outline. It is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, a baby, a face or any shape in the light, a halo or ring of any kind.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, a baby, a face or any shape in the light.
 ```
 
-## Cast sheet (optional)
-
-If the faces start to drift, make this once and attach it.
-
-```
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture, wide 16:9. Character sheet on a plain light background, seven full figures standing in a row: King Herod (stout, crown, black beard, fur-trimmed robe); a sad young king with a bare head; an old scribe with a long white beard; a priest in white linen wearing a rounded turban of wrapped white linen with one small plain square metal plate across the forehead; a Roman soldier with a crested helmet; Mary in a plain veil; Joseph with a short beard. All in the same friendly style of face, with no exaggerated or mocking features. No writing.
-```
