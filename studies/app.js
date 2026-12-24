@@ -7,7 +7,7 @@
 
   const KJV_APP = 'https://fbckjv.app/KJVBible/';
   // Shown on the About page. Started at v1.17 (after 17 merged updates); each merged update adds one.
-  const APP_VERSION = '2.79', APP_DATE = '2026-12-21';
+  const APP_VERSION = '2.80', APP_DATE = '2026-12-24';
   const view = document.getElementById('view');
   const crumbs = document.getElementById('crumbs');
   let INDEX = null;
@@ -26,6 +26,10 @@
 
   // ---------- helpers ----------
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // The labelled Share button in the body of a page; it does what the header's Share icon does.
+  const SHARE_BTN = '<button class="btn share-page" type="button">Share</button>';
+  const SHARE_ROW = `<div class="actions">${SHARE_BTN}</div>`;
 
   function fmtDate(iso) {
     const d = new Date(iso.length <= 10 ? iso + 'T12:00:00' : iso);
@@ -226,6 +230,7 @@
         <h1>Jag’s House of Wews</h1>
         <p>Chapter-by-chapter studies of the King James Bible, with doctrine, lessons and classes.</p>
         <p class="hero-stats">${done.toLocaleString()} of ${total.toLocaleString()} chapters studied, Genesis to Revelation</p>
+        ${SHARE_ROW}
       </div>
       <a class="gospel-line" href="#heaven">How to know for sure you’re going to Heaven <span aria-hidden="true">→</span></a>
       ${jumpBox('home-jump', true)}
@@ -298,6 +303,7 @@
       <div class="hero">
         <h1>${esc(b.book)}</h1>
         <p>${n === b.chapters ? `All ${b.chapters} chapters studied` : `${n} of ${b.chapters} chapters studied`}</p>
+        ${SHARE_ROW}
       </div>
       <div class="section-header"><h2>Chapters</h2></div>
       <div class="legend">${legend}</div>
@@ -455,6 +461,7 @@
       <div class="hero">
         <h1>Doctrines &amp; Teachings</h1>
         <p>Each doctrine opens with its slides, then the other lessons on it, then the teachings from the chapter studies as further reading.</p>
+        ${SHARE_ROW}
       </div>
       <div class="topic-grid">${t.topics.filter(x => x.count).map(x => `
         <a class="topic" href="#doctrine-${esc(x.id)}">
@@ -514,6 +521,7 @@
       <div class="hero">
         <h1>${esc(topic.name)}</h1>
         <p>${esc(topic.about)}</p>
+        ${SHARE_ROW}
       </div>
       ${topic.timeline ? `<section class="timeline-card" aria-label="The order of events">
         <span class="label">The order of events</span>
@@ -683,6 +691,7 @@
       <div class="hero">
         <h1>Lessons &amp; Classes</h1>
         <p>The slides for each doctrine, the classes week by week, and the archive of sermons, history and other studies. Each one is filed under its doctrines and the chapters it teaches on.</p>
+        ${SHARE_ROW}
       </div>
       ${lib.failed ? `<p class="hero-note" role="status">The lessons could not be loaded just now. Check the connection, then
         <a class="btn" href="#lessons" onclick="location.reload(); return false">Try again</a></p>` : ''}
@@ -725,8 +734,8 @@
         <h1 class="page-title">${esc(title)}</h1>
         ${l.by ? `<p class="by">From ${esc(l.by)}</p>` : ''}
         ${l.summary ? `<p class="teaching-sum">${esc(l.summary)}</p>` : ''}
-        ${opens.length ? `<div class="actions">${opens.map((p, i) =>
-          `<a class="btn${i ? '' : ' primary'}" href="${esc(p.href)}" target="_blank" rel="noopener">${PART_VERB[p.kind]} the ${esc(p.label.toLowerCase())} ↗</a>`).join('')}</div>` : ''}
+        <div class="actions">${opens.map((p, i) =>
+          `<a class="btn${i ? '' : ' primary'}" href="${esc(p.href)}" target="_blank" rel="noopener">${PART_VERB[p.kind]} the ${esc(p.label.toLowerCase())} ↗</a>`).join('')}${SHARE_BTN}</div>
         ${videos.length ? `<div class="actions videos" aria-label="Videos">${videos.map(p =>
           `<a class="btn" href="${esc(p.href)}" target="_blank" rel="noopener">▶ ${esc(p.label)}</a>`).join('')}</div>` : ''}
         ${l.verses.length ? `<div class="refs" aria-label="Scripture">${refChips(l.verses)}</div>` : ''}
@@ -858,6 +867,7 @@
         <a class="btn primary" href="${esc(kjvHref)}" target="_blank" rel="noopener">Read in the KJV app ↗</a>
         ${slidesBtn}
         ${studies.length || shared ? '<a class="btn" href="#commentary" data-jump="commentary">Skip to commentary ↓</a>' : ''}
+        ${SHARE_BTN}
       </div>`;
 
     let body = '';
@@ -1292,7 +1302,7 @@
     HEAVEN = HEAVEN || await fetch('heaven.html', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '');
     if (location.hash !== '#heaven') return;
     view.innerHTML = `
-      <div class="hero"><span class="label">The gospel</span><h1>How to know for sure you’re going to Heaven</h1></div>
+      <div class="hero"><span class="label">The gospel</span><h1>How to know for sure you’re going to Heaven</h1>${SHARE_ROW}</div>
       <div class="post gospel">${HEAVEN || '<p class="error">This page couldn\'t be loaded. Check your connection and try again.</p>'}</div>`;
   }
 
@@ -1488,7 +1498,7 @@
     clearTimeout(shareTimer);
     shareTimer = setTimeout(() => { shareToast.hidden = true; }, 1800);
   }
-  shareBtn.addEventListener('click', () => {
+  function sharePage() {
     const url = location.href;
     if (navigator.share && matchMedia('(pointer:coarse)').matches) {
       navigator.share({ title: document.title, url }).catch(() => {});
@@ -1504,7 +1514,9 @@
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(() => shareSay('Link copied'), fallback);
     } else fallback();
-  });
+  }
+  shareBtn.addEventListener('click', sharePage);
+  view.addEventListener('click', e => { if (e.target.closest('.share-page')) sharePage(); });
 
   // ---------- router: (empty)  #Psalms  #Psalms-23  #doctrines  #doctrine-x  #lessons  #lesson-x  #pictures ----------
   async function route() {
