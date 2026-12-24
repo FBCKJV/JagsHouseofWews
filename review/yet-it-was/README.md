@@ -16,7 +16,9 @@ only a golden glow, no halo. Scene 13 stays as the author wrote it.
 
 ## Status
 - [x] Scene 1, Herod (clip hit 6.75 s, word "destroyed" at 5.66 s)
-- [ ] Next: 2, 9 and 16, then the rest
+- [ ] Scene 2: color fixed with `scene02.py` (gold in the centre light only). Waiting on the author: the clip shows a bishop's mitre, not Aaron's linen headdress
+- [ ] Scene 3: first clip has a second crown on his head after the first falls, two thrones, crosses and minarets; new prompts written
+- [ ] Next: 9 and 16, then the rest
 
 ## Rebuild
 Needs ffmpeg and, in a Python venv, `kokoro-onnx soundfile faster-whisper pillow`. Put `kokoro-v1.0.onnx` and
