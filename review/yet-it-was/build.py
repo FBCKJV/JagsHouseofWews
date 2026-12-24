@@ -13,6 +13,9 @@ Y,X=np.mgrid[0:HH,0:W]
 HALO=(((X-640)/36)**2+((Y-212)/12)**2<1)&(Y<221)   # everything above His head
 # pictures: clip seconds shown before, between and after the verse cards, in order
 PLAN={'09':dict(gold=True,pics=[(0,3.3),(3.3,8.5),(8.5,10.0)],tail=3.0,fix=lambda g:fill(g,HALO,(194,230,596,684))),
+ # all verse: the picture first, then the card, then the picture again
+ '11':dict(start=5.6,pics=[(.3,6.2),(7.4,10.0)],tail=3.2),
+ '12':dict(start=5.6,pics=[(1.4,7.2),(7.2,10.0)],tail=3.3),
  '08':dict(pics=[(0,7.7),(7.75,10.0)],tail=1.7),
  '10':dict(start=2.4,pics=[(0,2.0),(3.0,10.0)],tail=1.7),   # the altar first, then the verse; the beam lands on "leaving Jesus"
  '07':dict(pics=[(.2,6.2),(6.9,10.0)],tail=3.2),
