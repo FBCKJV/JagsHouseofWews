@@ -1,6 +1,6 @@
 # Yet It Was: clip prompts for Google Flow
 
-Built by `mkprompts.py`; edit that file, not this one. Scenes 1 to 12 and 16 are done. **6 clips are left**, about 180 credits.
+Built by `mkprompts.py`; edit that file, not this one. Scenes 1 to 13 and 16 are done. **4 clips are left**, about 120 credits.
 
 ## Settings, the same every time
 
@@ -21,57 +21,6 @@ Send the clips in any order. Name them if you can (04A, 04B).
 - **A face on the Lord.** Make that one again.
 - Gold in the wrong place, a halo ring or a small stray mark is fine. Send it; those can usually be fixed here.
 
-## 13A. An Edomite on the throne
-
-**Ingredients:** `herod.png` and `style-sheet.png`.
-
-```
-King Herod is the crowned man in the attached picture: keep his face, beard, crown and robe exactly, but put him in the new place described below. Use the style sheet only for the drawing style. Do not show the sheet, its panels or its words.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-PLACE: A stone throne room at night. One throne on the left. One square window behind it.
-
-WHO AND HOW MANY: Exactly one man: King Herod exactly as in the attached picture: stout, black beard, scowling, one crown, fur-trimmed robe.
-
-WHAT HAPPENS:
-- 0 to 4 seconds: he slouches on the throne, drumming his fingers on the arm
-- 4 to 7 seconds: a bright white star rises in the window behind him
-- 7 to 10 seconds: he notices the light, turns to look at it, and grips the arms of the throne in alarm
-
-COLOR: black, white and grey only, from the first frame to the last.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
-```
-
-## 13B. The sceptre taken
-
-**Ingredients:** `style-sheet.png`.
-
-```
-Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-PLACE: A plain stone council room with one long bench.
-
-WHO AND HOW MANY: Exactly three men. On the right, two old Jewish elders with long white beards and plain robes and headcloths, drawn with dignity. On the left, one Roman soldier with a crested helmet and breastplate. Exactly one sceptre.
-
-WHAT HAPPENS:
-- 0 to 3 seconds: the two elders stand together, one holding the sceptre upright
-- 3 to 6 seconds: the soldier steps in and takes hold of it
-- 6 to 8 seconds: he pulls it out of the elder's hands
-- 8 to 10 seconds: he carries it out to the left, and the elders are left with empty hands
-
-COLOR: black, white and grey only, from the first frame to the last.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, mocking or exaggerated faces.
-```
-
 ## 14A. The shadow of Rome, first half
 
 **Ingredients:** `herod.png` and `style-sheet.png`.
@@ -81,7 +30,7 @@ King Herod is the crowned man in the attached picture: keep his face, beard, cro
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
-PLACE: A rocky hill above the open country of Judea at dusk.
+PLACE: Outdoors, on a bare rocky hill above the open country of Judea at dusk, under a wide cloudy sky. Leave behind the room, shelves, scrolls, table and torch in the attached picture.
 
 WHO AND HOW MANY: Exactly two men standing side by side: King Herod exactly as in the attached picture: stout, black beard, scowling, one crown, fur-trimmed robe; and his older father, taller and thinner, grey beard, headcloth, no crown.
 
