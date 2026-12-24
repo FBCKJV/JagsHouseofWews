@@ -5,6 +5,7 @@ author in Gemini; voice, KJV captions, timing and film finish made here. Videos 
 
 - `script.md`: the script to read. Built by `mkscript.py` from `script.py`; edit `script.py`, not this file.
 - `gemini-prompts.md`: one art prompt per clip. Built by `mkprompts.py`; edit that file, not this one.
+- `sheets/`: pages for the style sheet and storyboard given to Gemini (PNG copies beside them).
 - `script.py`: narration and verses. Verses are checked against the KJV as it loads.
 - `tts.py` (voice "George", with sound-by-sound fixes for misread names), `hear.py` (transcribe back), `timing.py`.
 - `scene.py`: sets one Gemini clip to its narration.

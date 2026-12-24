@@ -10,6 +10,30 @@ Built by `mkprompts.py`; edit that file, not this one. Scenes 1, 2 and 3 are don
 4. Send the clips here in any order. Name them if you can (04A, 04B).
 5. Leave out words and music. The voice, verse cards and labels are added here.
 
+## Starting a new Gemini chat
+
+Attach `style-sheet.png` and `storyboard.png` and paste this first:
+
+```
+You are the animator for a short black-and-white film called Yet It Was, in the style of a 1930s cartoon. I am the director. Two pictures are attached.
+
+1. STYLE SHEET. These are finished frames from the film. Match them exactly: the ink lines, the grey wash, the faces, the crown, the headdress, the stone buildings. King Herod must always be this same man.
+
+2. STORYBOARD. The finished frames show the look. The pencil sketches show only where things go and which way they move. Never copy the pencil look. Dashed arrows mean movement; never draw the arrows.
+
+Rules for every clip:
+- One continuous 10-second shot, wide 16:9, filling the whole frame. The camera does not move.
+- Black, white and grey only. Warm gold is saved for the light of Christ, in panels 4B, 5, 9 and 16. Nothing else is ever gold.
+- The Lord is never shown with a face or features. On the hill He is a plain dark silhouette. In the manger there is only a glow. No halo.
+- Count carefully. Draw exactly the number of people, crowns, thrones and stars I give you.
+- Bible times only: no crosses, churches, minarets or large domes.
+- No writing of any kind, no speech and no music. Natural sounds such as wind and fire are good.
+
+I will send one panel at a time. Do not make anything yet. Tell me in a few short lines what you understand, and then wait for the first panel.
+```
+
+If it asks for one picture instead of a sheet, attach `herod.png` or `jeconiah.png`.
+
 Good ones to do next: **9 and 16**, because they are the other two scenes with gold.
 
 Verses now have their own silent-era cards, so the art only has to cover the sentences between them. That is why most scenes need just one clip.
@@ -17,7 +41,7 @@ Verses now have their own silent-era cards, so the art only has to cover the sen
 ## Before you send a clip, look for
 
 - **Doubles:** a second crown, throne or star.
-- **The wrong century:** crosses, minarets, domes.
+- **The wrong century:** crosses, minarets, large domes.
 - **Gold on anything but the light.** (Send it anyway; that can be fixed here.)
 - **A face or a halo ring** on the Lord. This cannot be fixed here, so make it again.
 
@@ -26,6 +50,8 @@ If one thing is wrong, name only that thing: “Same shot, but there is only one
 ## 04A. The legal claim, first half
 
 ```
+Make one 10-second video clip of panel 4A on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: An open hillside at night, plain dark sky. One very large old tree stands in the middle and fills the frame, its trunk at the bottom center. One thick branch rises on the left side from the trunk to the top center. The right side of the tree is bare.
@@ -43,12 +69,14 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, any fifth portrait.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, any fifth portrait.
 ```
 
 ## 04B. The legal claim, second half
 
 ```
+Make one 10-second video clip of panel 4B on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 ATTACHED: the last frame of clip A. Start from exactly this picture.
@@ -66,12 +94,14 @@ COLOR: black, white and grey, except the light. The light is warm gold and is th
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, any person or face in the light, a halo ring.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, any person or face in the light, a halo ring.
 ```
 
 ## 05. The blood claim
 
 ```
+Make one 10-second video clip of panel 5 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 ATTACHED: the last frame of clip 04B. Keep the same tree and the same left branch.
@@ -91,12 +121,14 @@ COLOR: black, white and grey, except the light. The light is warm gold and is th
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, any person or face in the light, a halo ring, crowns on the right side.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, any person or face in the light, a halo ring, crowns on the right side.
 ```
 
 ## 06A. The archives in flames, first half
 
 ```
+Make one 10-second video clip of panel 6A on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: A stone records room at night: tall wooden shelves packed with rolled scrolls, one stone doorway, flat stone ceiling.
@@ -112,12 +144,14 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
 ```
 
 ## 06B. The archives in flames, second half
 
 ```
+Make one 10-second video clip of panel 6B on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: The Jerusalem temple of Bible times at night, seen from a hillside: one tall white stone building with a flat roof and four plain columns across the front, inside a wide walled court. A flat stone stands in the near foreground.
@@ -133,12 +167,14 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
 ```
 
 ## 07. Endless genealogies
 
 ```
+Make one 10-second video clip of panel 7 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: A small stone room with a table, one oil lamp and one little window.
@@ -154,12 +190,14 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
 ```
 
 ## 08. Not found in the register
 
 ```
+Make one 10-second video clip of panel 8 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: A stone court with a square altar of plain stones in the background. At the left, one wooden desk with one long open scroll.
@@ -176,34 +214,38 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, a bishop's hat.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, a bishop's hat.
 ```
 
 ## 09. After the order of Melchisedec
 
 ```
+Make one 10-second video clip of panel 9 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: A low bare hill under a dark night sky.
 
-WHO AND HOW MANY: One figure standing on the hilltop, seen only as a plain dark soft-edged silhouette in a long robe, lit from behind. His face is never seen and he has no features at all. Below him, about ten small robed people, seen from behind.
+WHO AND HOW MANY: One figure standing on the hilltop, seen only as a plain dark soft-edged silhouette in a long robe, lit from behind. His face is never seen and He has no features at all. Below him, about ten small robed people, seen from behind.
 
 WHAT HAPPENS:
 - 0 to 3 seconds: the hill is dark, and a light begins to rise behind it
-- 3 to 6 seconds: the light grows into great soft beams, and the silhouette is standing in it with his arms at his sides
-- 6 to 8 seconds: he slowly opens his arms
+- 3 to 6 seconds: the light grows into great soft beams, and the silhouette is standing in it with His arms at His sides
+- 6 to 8 seconds: He slowly opens His arms
 - 8 to 10 seconds: the people below kneel and lift their hands
 
 COLOR: black, white and grey, except the light. The light is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, a face, eyes, a beard, a halo or ring of any kind.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, a face, eyes, a beard, a halo or ring of any kind.
 ```
 
 ## 10. The cold altar
 
 ```
+Make one 10-second video clip of panel 10 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: The empty stone court of scene 8, long abandoned. In the middle, one square altar of plain stones with a small raised horn at each of its four corners. No fire.
@@ -219,12 +261,14 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, a bishop's hat, fire.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, a bishop's hat, fire.
 ```
 
 ## 11. Judah is a lion's whelp
 
 ```
+Make one 10-second video clip of panel 11 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: A bare rocky hilltop at dawn, with plain hills far off.
@@ -241,12 +285,14 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, clothes or crowns on the lions.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, clothes or crowns on the lions.
 ```
 
 ## 12. Until Shiloh come
 
 ```
+Make one 10-second video clip of panel 12 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: Wide plain stone steps on a hill at night, under one bright white star.
@@ -262,12 +308,14 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, anyone holding the sceptre.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, anyone holding the sceptre.
 ```
 
 ## 13A. An Edomite on the throne
 
 ```
+Make one 10-second video clip of panel 13A on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 ATTACHED: a clear frame of Herod from scene 1.
@@ -285,12 +333,14 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
 ```
 
 ## 13B. The sceptre taken
 
 ```
+Make one 10-second video clip of panel 13B on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: A plain stone council room with one long bench.
@@ -307,12 +357,14 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, mocking or exaggerated faces.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, mocking or exaggerated faces.
 ```
 
 ## 14A. The shadow of Rome, first half
 
 ```
+Make one 10-second video clip of panel 14A on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 ATTACHED: a clear frame of Herod from scene 1.
@@ -330,12 +382,14 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
 ```
 
 ## 14B. The shadow of Rome, second half
 
 ```
+Make one 10-second video clip of panel 14B on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: The same open country of Judea at night, seen from the hill. Far off, one very small town of flat-roofed stone houses.
@@ -351,12 +405,14 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
 ```
 
 ## 15A. The road to Bethlehem, first half
 
 ```
+Make one 10-second video clip of panel 15A on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: A long road winding over dark hills at night. One bright white star low in the sky at the far right.
@@ -372,12 +428,14 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
 ```
 
 ## 15B. The road to Bethlehem, second half
 
 ```
+Make one 10-second video clip of panel 15B on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: The same road, nearer its end. Far right, a very small town of flat-roofed stone houses under the same bright white star.
@@ -393,12 +451,14 @@ COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
 ```
 
 ## 16. Yet it was
 
 ```
+Make one 10-second video clip of panel 16 on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.
+
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
 PLACE: Inside a rough wooden and stone stable at night. One wooden manger full of straw in the middle. One small square window with one star in it.
@@ -414,7 +474,7 @@ COLOR: black, white and grey, except the light. The light is warm gold and is th
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, domes, pointed arches, a baby, a face or any shape in the light, a halo or ring of any kind.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, a baby, a face or any shape in the light, a halo or ring of any kind.
 ```
 
 ## Cast sheet (optional)

@@ -1,0 +1,69 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:C;font-weight:600;src:url(crimson-pro-latin-600-normal.woff2)}@font-face{font-family:C;font-weight:700;src:url(crimson-pro-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1920px;background:#e9e2d0;color:#1a1410;font:600 23px/1.22 C;padding:40px 44px 44px}
+h1{font:700 58px/1 C}h1 span{font-size:29px;margin-left:18px}h2{font:700 36px/1 C;margin:28px 0 12px;border-bottom:3px solid #1a1410;padding-bottom:7px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 18px}.c b{display:block;font:700 25px/1.1 C;margin:6px 0 1px}
+.f{width:100%;aspect-ratio:16/9;border:4px solid #1a1410;display:block;background:#f6f2e7}img.f{object-fit:cover}
+</style><h1>Yet It Was <span>Storyboard: photos of finished scenes are the look; pencil sketches show only where things go</span></h1><div id=o></div>
+<svg width=0 height=0 style="position:absolute"><defs><filter id=w><feTurbulence type=fractalNoise baseFrequency=.035 numOctaves=2 seed=4 /><feDisplacementMap in=SourceGraphic scale=2.6 /></filter><marker id=a viewBox="0 0 10 10" refX=7 refY=5 markerWidth=5 markerHeight=5 orient=auto-start-reverse><path d="M0 0L10 5L0 10z"/></marker><radialGradient id=G><stop offset=0 stop-color=#fff3c4 /><stop offset=.35 stop-color=#f0b542 /><stop offset=1 stop-color=#f0b542 stop-opacity=0 /></radialGradient></defs></svg>
+<script>
+const K='#2a2622',L='fill=none stroke='+K+' stroke-width=2 stroke-linecap=round stroke-linejoin=round';
+const pa=(d,f='none',w=2,x='')=>`<path d="${d}" fill="${f}" stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const ci=(x,y,r,f='#fff',w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${K}" stroke-width="${w}"/>`;
+const crown=(x,y,s)=>pa(`M${x-s} ${y}L${x-s*1.15} ${y-s*1.1}L${x-s*.45} ${y-s*.5}L${x} ${y-s*1.35}L${x+s*.45} ${y-s*.5}L${x+s*1.15} ${y-s*1.1}L${x+s} ${y}z`,'#d8d2c2',1.6);
+const hat=(x,y,s)=>`<ellipse cx="${x}" cy="${y-s*.5}" rx="${s*1.35}" ry="${s*.85}" fill="#fff" stroke="${K}" stroke-width="1.8"/><rect x="${x-s*.4}" y="${y-s*.75}" width="${s*.8}" height="${s*.6}" fill="#aaa" stroke="${K}" stroke-width="1.4"/>`;
+const star=(x,y,r=9)=>pa(`M${x} ${y-r}L${x+r*.22} ${y-r*.22}L${x+r} ${y}L${x+r*.22} ${y+r*.22}L${x} ${y+r}L${x-r*.22} ${y+r*.22}L${x-r} ${y}L${x-r*.22} ${y-r*.22}z`,'#fff',1.3);
+const gold=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#G)"/>`;
+const ar=d=>`<path d="${d}" fill="none" stroke="#000" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#a)"/>`;
+const scroll=(x,y,s,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})">${pa(`M${-s} ${-s*.35}h${2*s}v${s*.7}h${-2*s}z`,'#fff',1.5)}${ci(-s,0,s*.38,'#ddd',1.4)}${ci(s,0,s*.38,'#ddd',1.4)}</g>`;
+const scep=(x,y,h,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})">${pa(`M0 0V${-h}`,'none',4)}${ci(0,-h-5,6,'#d8d2c2')}</g>`;
+// person: feet x,y, height h
+function man(x,y,h,o={}){const r=h*.15,hy=y-h+r,b=o.fill||'#ddd8cb',w=h*.2,sh=hy+r*.9;let s='';
+ if(o.sil){return `<g filter="url(#w)">${`<path d="M${x-w*1.1} ${y}Q${x-w*.7} ${sh+20} ${x-w*.6} ${sh}Q${x-r} ${hy-r} ${x} ${hy-r*1.2}Q${x+r} ${hy-r} ${x+w*.6} ${sh}Q${x+w*.7} ${sh+20} ${x+w*1.1} ${y}z" fill="#2d2823"/><path d="M${x-w*.4} ${sh+4}L${x-h*.42} ${sh+h*.16}M${x+w*.4} ${sh+4}L${x+h*.42} ${sh+h*.16}" stroke="#2d2823" stroke-width="${h*.09}" stroke-linecap="round"/>`}</g>`}
+ s+=pa(`M${x-w*.5} ${sh}L${x-w} ${y}H${x+w}L${x+w*.5} ${sh}z`,b);
+ if(o.arm)for(const[a,c]of o.arm)s+=pa(`M${x+Math.sign(a)*w*.45} ${sh+h*.1}L${x+a*h} ${sh+h*.1+c*h}`,'none',4)+ci(x+a*h,sh+h*.1+c*h,h*.04);
+ if(o.veil)s+=pa(`M${x-r*1.35} ${hy+r*2}Q${x-r*1.6} ${hy-r*1.5} ${x} ${hy-r*1.4}Q${x+r*1.6} ${hy-r*1.5} ${x+r*1.35} ${hy+r*2}z`,o.veil);
+ s+=ci(x,hy,r,o.back?'#8b867a':'#fff');
+ if(!o.back){const d=o.look||0;s+=`<circle cx="${x-r*.35+d*r*.25}" cy="${hy-r*.1}" r="${r*.13}" fill="${K}"/><circle cx="${x+r*.35+d*r*.25}" cy="${hy-r*.1}" r="${r*.13}" fill="${K}"/>`;}
+ if(o.beard)s+=pa(`M${x-r*.8} ${hy+r*.35}Q${x} ${hy+r*(o.long||1.6)*1.5} ${x+r*.8} ${hy+r*.35}Q${x} ${hy+r*.75} ${x-r*.8} ${hy+r*.35}z`,o.beard,1.4);
+ if(o.crown)s+=crown(x,hy-r*.75,r*.8);if(o.hat)s+=hat(x,hy-r*.6,r*.95);
+ if(o.helm)s+=pa(`M${x-r} ${hy-r*.2}A${r} ${r} 0 0 1 ${x+r} ${hy-r*.2}z`,'#aaa')+pa(`M${x-r*.9} ${hy-r*1.1}Q${x} ${hy-r*2.4} ${x+r*1.1} ${hy-r*.9}`,'none',5);
+ if(o.staff)s+=pa(`M${x+w*1.5} ${y}V${y-h*.95}q0 -8 -7 -7`,'none',3);return s}
+const W='#fff',B='#3a3530',hill=(y=140)=>pa(`M0 ${y}Q90 ${y-22} 170 ${y-6}T320 ${y-10}V180H0z`,'#cfc9ba'),fl=(y=140)=>pa(`M0 ${y}H320V180H0z`,'#d6d0c1');
+const night=`<rect width="320" height="180" fill="#8d887c"/>`,room=`<rect width="320" height="180" fill="#b8b2a4"/>`;
+const town=(x,y,s=1)=>[[0,18,14],[16,26,18],[36,16,16],[54,22,14]].map(([a,h,w])=>pa(`M${x+a*s} ${y}v${-h*s}h${w*s}v${h*s}z`,'#eee8d8',1.3)).join('');
+const altar=(x,y,s=1)=>pa(`M${x-34*s} ${y}v${-34*s}l${3*s} ${-9*s}l${6*s} ${9*s}H${x+25*s}l${6*s} ${-9*s}l${3*s} ${9*s}v${34*s}z`,'#e4decd')+pa(`M${x-34*s} ${y-17*s}h${68*s}M${x-10*s} ${y-34*s}v${17*s}M${x+10*s} ${y-17*s}v${17*s}`,'none',1.2);
+const throne=(x,y)=>pa(`M${x-26} ${y}v-40h6v-48l20 -14l20 14v48h6v40z`,'#e4decd')+pa(`M${x-26} ${y-34}h52`,'none',2);
+const port=(x,y,o)=>ci(x,y,19,'#efe9d9',3)+(o?`<g transform="translate(${x} ${y})">${ci(0,1,9)}<circle cx="-3" cy="0" r="1.3"/><circle cx="3" cy="0" r="1.3"/>${o.beard?pa('M-7 4Q0 '+(o.long?21:14)+' 7 4Q0 8 -7 4z',o.beard,1.2):''}${o.crown?crown(0,-6,7):''}${o.veil?pa('M-11 14Q-14 -12 0 -12T11 14Q8 -4 0 -5T-11 14z','#bbb',1.4):''}</g>`:'');
+const trunk=pa('M146 180Q154 160 150 142H170Q166 160 174 180z','#777'),lb='M156 146Q70 140 62 95Q66 45 156 22',rb='M164 146Q250 140 258 95Q254 45 164 22',br=d=>pa(d,'none',7);
+const LP=[[104,136],[63,102],[76,59],[119,33]],LO=[{crown:1,beard:W},{crown:1,beard:B},{},{beard:B}],RP=[[222,134],[256,86],[208,38]],RO=[{beard:B},{beard:W,long:1},{veil:1}];
+const LEFT=LP.map((p,i)=>port(...p,LO[i])).join('');
+const fire=(x,y,s)=>pa(`M${x-12*s} ${y}Q${x-18*s} ${y-18*s} ${x-6*s} ${y-26*s}Q${x-6*s} ${y-16*s} ${x} ${y-40*s}Q${x+4*s} ${y-20*s} ${x+9*s} ${y-26*s}Q${x+18*s} ${y-12*s} ${x+11*s} ${y}z`,'#fff',1.8);
+const book=(x,y)=>pa(`M${x-24} ${y}Q${x-12} ${y-7} ${x} ${y}Q${x+12} ${y-7} ${x+24} ${y}V${y-20}Q${x+12} ${y-27} ${x} ${y-20}Q${x-12} ${y-27} ${x-24} ${y-20}zM${x} ${y}V${y-20}`,'#fff');
+const lion=pa('M92 142Q86 108 130 106H190Q214 110 208 142z','#d8d2c2')+ci(208,92,31,'#8d877a')+ci(210,94,18,'#efe9d9')+`<circle cx="204" cy="90" r="2.2"/><circle cx="217" cy="90" r="2.2"/>`+pa('M206 101h10l-5 5z',K)+pa('M92 136Q66 132 64 108','none',4)+pa('M190 142h48M100 142h60','none',7);
+const S=[
+['Opening'],['1. Herod burns the records','Done','img:herod5.25.png'],['2. Crown and headdress','Done. Gold only in the light','img:s2.png'],
+['Act I: The King'],['3. Jeconiah','Done. The crown falls','img:jec9f.png'],
+['4A. The legal claim','Four portraits appear, bottom to top: old king with harp, rich king, sad king, carpenter',hill()+trunk+br(lb)+LEFT+ar('M22 140Q12 80 48 40')],
+['4B. The legal claim','One crown floats up the branch to the gold light. The sad king’s portrait goes dark',hill()+gold(160,20,42)+trunk+br(lb)+LEFT.replace(/$/,'')+`<circle cx="76" cy="59" r="19" fill="#222" opacity=".6"/>`+crown(150,62,9)+ar('M128 112Q92 84 144 68')+ar('M154 48L158 32')],
+['5. The blood claim','The right branch grows: young prince, old man, young woman in a veil. Same light',hill()+gold(160,20,46)+trunk+br(lb)+br(rb)+LEFT+RP.map((p,i)=>port(...p,RO[i])).join('')+ar('M298 140Q310 80 272 40')],
+['6A. The archives burn','Fire climbs the shelves; they fall',room+fl(150)+[40,75,110].map(y=>pa(`M20 ${y}H300`,'none',4)+[40,75,110,145,180,215,250,280].map(x=>scroll(x,y-9,11)).join('')).join('')+pa('M20 14V150M300 14V150','none',5)+fire(70,150,1.7)+fire(130,150,1.2)+ar('M100 70Q170 40 235 60')],
+['6B. The archives burn','Temple burns far off. One open book in front, unburnt',night+hill(118)+pa('M52 112V52H150V112z','#e4decd')+[66,86,116,136].map(x=>pa(`M${x} 112V60`,'none',4)).join('')+fire(72,52,.8)+fire(102,52,1.1)+fire(132,52,.7)+pa('M190 165l8 -18h72l10 18z','#e4decd')+book(234,144)+ar('M160 84Q200 66 262 74')],
+['7. Endless genealogies','One endless scroll buries the scribe',room+fl(120)+man(160,150,105,{beard:W,long:2,arm:[[-.42,-.2],[.42,-.2]]})+[0,1,2,3].map(i=>`<ellipse cx="160" cy="${158-i*17}" rx="${120-i*20}" ry="16" fill="#fff" stroke="${K}" stroke-width="2"/>`).join('')+pa('M56 158h208M80 141h160M100 124h120','none',1,'stroke-dasharray="4 3"')],
+['Act II: The Priest'],
+['8. Not in the register','Scribe shakes his head and holds up his hand; the priest walks away',room+fl(125)+altar(170,122,.9)+man(62,152,98,{beard:W,long:1.6,look:1,arm:[[.36,-.18]]})+pa('M28 160v-30h78v30','#a59e8e')+scroll(66,127,24)+man(236,166,108,{hat:1,beard:B,fill:'#fff'})+ar('M264 130H304')],
+['9. Order of Melchisedec','Faceless silhouette opens His arms in gold light. People kneel, backs to us',`<rect width="320" height="180" fill="#4b463e"/>`+gold(160,78,118)+pa('M0 158Q160 88 320 158V180H0z','#6b655a')+man(160,122,84,{sil:1})+[26,62,98,222,258,294].map(x=>man(x,184,48,{back:1,fill:'#b9b3a5',arm:[[-.2,-.28],[.2,-.28]]})).join('')],
+['10. The cold altar','No fire, no people. A beam falls. Blank scroll left, headdress right',night+fl(118)+pa('M140 0H180L222 136H98z','#e9e3d3',.1)+altar(160,136,1.5)+pa('M116 74l20 14M116 90q12 0 20 -2M112 80q6 10 14 18','none',1)+pa('M44 158l52 -8l6 12l-54 8z','#fff')+hat(250,160,15)+ar('M108 158H132')],
+['Act III: The Sceptre'],
+['11. A lion’s whelp','Lion walks up, stoops and lies down. The cub plays, then settles',`<circle cx="238" cy="70" r="46" fill="#efe9d9" stroke="${K}"/>`+hill(142)+lion+`<g transform="translate(50 101) scale(.34)">${lion.replace('r="31"','r="24"')}</g>`+ar('M22 118Q40 104 60 122')],
+['12. Until Shiloh come','One sceptre stands alone. People gather from both sides, under one star',night+star(160,20,14)+pa('M96 150h128v12h16v18H80v-18h16z','#e4decd')+pa('M80 162h160','none')+scep(160,150,88)+[[20,96],[48,84],[74,72]].flatMap(([x,h],i)=>[man(x,176,h,{beard:i%2?0:W,look:1,veil:i==1?'#bbb':0}),man(320-x,176,h,{beard:i%2?B:0,look:-1,veil:i==2?'#bbb':0})]).join('')+ar('M26 66H86')+ar('M294 66H234')],
+['13A. An Edomite enthroned','Herod slouches; one star rises in the window; he grips the arms, alarmed',room+fl(140)+pa('M206 24h70v66h-70z','#5c564b')+star(241,54,13)+throne(108,156)+man(108,158,92,{crown:1,beard:B,fill:'#77716480'.slice(0,7),look:1,arm:[[-.28,.12],[.28,.12]]})+ar('M241 84V72')],
+['13B. The sceptre taken','Roman takes the sceptre from two elders and leaves to the left',room+fl(140)+man(112,164,116,{helm:1,fill:'#a59e8e',look:1,arm:[[.4,-.02]]})+scep(166,126,62,-12)+man(216,164,104,{beard:W,long:1.7,look:-1,arm:[[-.4,.02]]})+man(270,164,100,{beard:W,long:1.7,look:-1})+ar('M76 60H22')],
+['14A. The shadow of Rome','Herod and his older father. Three eagle poles rise behind them',night+hill(140)+[176,220,264].map(x=>pa(`M${x} 142V42`,'none',4)+pa(`M${x} 44Q${x-10} 26 ${x-24} 28Q${x-12} 34 ${x} 46Q${x+12} 34 ${x+24} 28Q${x+10} 26 ${x} 44z`,'#d8d2c2')).join('')+man(66,172,118,{beard:W,long:1.3,veil:'#bbb',look:1})+man(122,174,104,{crown:1,beard:B,fill:'#777164',look:1})+ar('M294 118V56')],
+['14B. The shadow of Rome','Eagle’s shadow slides right, then stops short of the little town under one star',`<rect width="320" height="180" fill="#a8a294"/>`+hill(96)+`<path d="M112 118Q84 86 20 96Q62 110 92 134L84 154L112 146L140 154L132 134Q162 110 204 96Q140 86 112 118z" fill="#2d2823" opacity=".75"/>`+star(276,30,14)+town(246,112,.8)+ar('M92 168H206')],
+['15A. The road','Old man with staff, then strong man with sceptre, walk right toward the star',night+star(292,32,14)+hill(140)+pa('M0 172Q160 140 320 118','none',2)+man(190,164,96,{beard:W,long:2,staff:1,look:1})+man(94,170,104,{beard:B,look:1})+scep(124,150,60)+ar('M222 128H274')],
+['15B. The road','King with harp, then three prophets with scrolls, near the little town',night+star(286,24,14)+hill(140)+town(256,124,.85)+[[206,1],[154,0],[104,0],[54,0]].map(([x,k])=>man(x,172,94,k?{crown:1,beard:B,look:1}:{beard:W,long:1.5,look:1,fill:'#a59e8e'})+(k?pa(`M${x+14} 142q-4 -26 14 -26q-6 12 6 26z`,'#fff')+pa(`M${x+20} 140v-18M${x+25} 140v-16`,'none',1):scroll(x+14,134,10,-50))).join('')+ar('M222 66H262')],
+['16. Yet it was','Only a gold glow in the straw. Mary left, Joseph right, two shepherds behind',room+pa('M10 0V150M310 0V150M0 22L160 -14L320 22','none',7)+pa('M142 12h36v32h-36z','#4b463e')+star(160,28,9)+fl(142)+man(112,142,90,{beard:B,staff:0,look:1})+man(208,142,90,{beard:B,look:-1})+pa('M88 142V54M232 142V54','none',3)+gold(160,124,64)+pa('M126 128h68l-8 24h-52zM138 152l-8 18M182 152l8 18','#a59e8e')+pa('M128 128l10 -8l8 7l10 -9l9 8l10 -8l8 7l9 -6','none',2)+man(72,174,76,{veil:'#ccc',look:1})+man(248,174,80,{beard:B,look:-1})+pa('M282 170q-6 -20 14 -20q18 0 14 20z','#fff')+ci(282,152,6)]];
+let h='',o=0;for(const s of S){if(s.length==1){h+=(o?'</div>':'')+`<h2>${s[0]}</h2><div class=g>`;o=1;continue}h+=`<div class=c>${s[2].startsWith('img:')?`<img class=f src="${s[2].slice(4)}">`:`<svg class=f viewBox="0 0 320 180"><g filter="url(#w)">${s[2]}</g></svg>`}<b>${s[0]}</b>${s[1]}</div>`}
+document.getElementById('o').innerHTML=h+'</div>';
+</script>

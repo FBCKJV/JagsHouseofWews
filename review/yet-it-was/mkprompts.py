@@ -1,7 +1,7 @@
 """Builds gemini-prompts.md. Every prompt follows one pattern: look, place, who and how many, timed beats, color, leave out."""
 LOOK="Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge."
 OUT="writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves"
-OLD="crosses, churches, minarets, domes, pointed arches"
+OLD="crosses, churches, minarets, large domes, pointed arches"
 BW="COLOR: black, white and grey only, from the first frame to the last."
 GOLD="COLOR: black, white and grey, except the light. The light is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey."
 HAT="a rounded turban of wrapped white linen with one small plain square metal plate across the forehead"
@@ -21,7 +21,7 @@ S=[
 ("06B. The archives in flames, second half",p("","The Jerusalem temple of Bible times at night, seen from a hillside: one tall white stone building with a flat roof and four plain columns across the front, inside a wide walled court. A flat stone stands in the near foreground.","No people. Exactly one open book lying on the flat stone.",[("0 to 4","the temple burns in the distance, with heavy smoke rising"),("4 to 7","burning scraps of scroll blow across the picture from left to right and turn to ash"),("7 to 10","the smoke clears around the book on the stone. It is whole and unburnt, and a soft white light rests on it. Its pages show only plain wavy lines")])),
 ("07. Endless genealogies",p("","A small stone room with a table, one oil lamp and one little window.","One comic, worried old scribe with a long white beard, round spectacles and a plain robe. One single endless scroll.",[("0 to 3","he unrolls the scroll, reading, and it spills off the table to the floor"),("3 to 7","the scroll keeps coming, looping and coiling around the whole room"),("7 to 10","he is buried to the chest in it, and he looks at us and blinks. The scroll shows only plain wavy lines")])),
 ("08. Not found in the register",p("","A stone court with a square altar of plain stones in the background. At the left, one wooden desk with one long open scroll.","Exactly two men. At the desk, a stern old scribe with a long white beard and a plain cap. Standing before him, a priest with a short dark beard in a long white linen robe, wearing "+HAT+".",[("0 to 4","the scribe runs his finger slowly down the scroll while the priest waits with folded hands"),("4 to 6","the scribe reaches the end, looks up and shakes his head"),("6 to 8","he holds up one flat hand to stop the priest"),("8 to 10","the priest lowers his head, turns and walks away from the altar. The scroll shows only plain wavy lines")],BW,"a bishop's hat")),
-("09. After the order of Melchisedec",p("","A low bare hill under a dark night sky.","One figure standing on the hilltop, seen only as a plain dark soft-edged silhouette in a long robe, lit from behind. His face is never seen and he has no features at all. Below him, about ten small robed people, seen from behind.",[("0 to 3","the hill is dark, and a light begins to rise behind it"),("3 to 6","the light grows into great soft beams, and the silhouette is standing in it with his arms at his sides"),("6 to 8","he slowly opens his arms"),("8 to 10","the people below kneel and lift their hands")],GOLD,"a face, eyes, a beard, a halo or ring of any kind")),
+("09. After the order of Melchisedec",p("","A low bare hill under a dark night sky.","One figure standing on the hilltop, seen only as a plain dark soft-edged silhouette in a long robe, lit from behind. His face is never seen and He has no features at all. Below him, about ten small robed people, seen from behind.",[("0 to 3","the hill is dark, and a light begins to rise behind it"),("3 to 6","the light grows into great soft beams, and the silhouette is standing in it with His arms at His sides"),("6 to 8","He slowly opens His arms"),("8 to 10","the people below kneel and lift their hands")],GOLD,"a face, eyes, a beard, a halo or ring of any kind")),
 ("10. The cold altar",p("","The empty stone court of scene 8, long abandoned. In the middle, one square altar of plain stones with a small raised horn at each of its four corners. No fire.","No people. On the ground in front of the altar lie two things only: one blank unrolled scroll on the left, and on the right one priest's headdress, "+HAT+".",[("0 to 4","dust drifts through the still court, and a cobweb moves between two horns of the altar"),("4 to 7","wind rolls the blank scroll a little way across the ground"),("7 to 10","one pale beam of light comes down from above and rests on the altar")],BW,"a bishop's hat, fire")),
 ("11. Judah is a lion's whelp",p("","A bare rocky hilltop at dawn, with plain hills far off.","Exactly one large noble lion with a full mane, and exactly one small lion cub.",[("0 to 3","the lion walks up onto the hilltop and stands"),("3 to 6","he stoops, then lies down with his head high"),("6 to 8","the cub tumbles in and bats at his mane"),("8 to 10","the cub settles between his paws, and the lion looks straight at us, calm and strong")],BW,"clothes or crowns on the lions")),
 ("12. Until Shiloh come",p("","Wide plain stone steps on a hill at night, under one bright white star.","Exactly one tall plain royal sceptre, standing upright by itself at the top of the steps. Crowds of robed men, women and children, old and young, on both sides.",[("0 to 3","the sceptre stands alone under the star"),("3 to 8","people come in from the left and the right and walk toward it"),("8 to 10","they stop at the foot of the steps and look up together at the star")],BW,"anyone holding the sceptre")),
@@ -34,6 +34,21 @@ S=[
 ("16. Yet it was",p("","Inside a rough wooden and stone stable at night. One wooden manger full of straw in the middle. One small square window with one star in it.","Mary in a plain veil kneeling on the left, Joseph with a short beard kneeling on the right, and two shepherds with staffs standing behind. One sheep. Nobody lies in the manger that we can see: there is only a warm light in the straw.",[("0 to 3","the stable is dim, and a small glow begins in the straw of the manger"),("3 to 7","the glow grows and lights every face around it"),("7 to 10","all are still, looking at the light")],GOLD,"a baby, a face or any shape in the light, a halo or ring of any kind")),
 ]
 CAST=LOOK.replace("One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.","One still picture, wide 16:9.")+f" Character sheet on a plain light background, seven full figures standing in a row: King Herod (stout, crown, black beard, fur-trimmed robe); a sad young king with a bare head; an old scribe with a long white beard; a priest in white linen wearing {HAT}; a Roman soldier with a crested helmet; Mary in a plain veil; Joseph with a short beard. All in the same friendly style of face, with no exaggerated or mocking features. No writing."
+BRIEF="""You are the animator for a short black-and-white film called Yet It Was, in the style of a 1930s cartoon. I am the director. Two pictures are attached.
+
+1. STYLE SHEET. These are finished frames from the film. Match them exactly: the ink lines, the grey wash, the faces, the crown, the headdress, the stone buildings. King Herod must always be this same man.
+
+2. STORYBOARD. The finished frames show the look. The pencil sketches show only where things go and which way they move. Never copy the pencil look. Dashed arrows mean movement; never draw the arrows.
+
+Rules for every clip:
+- One continuous 10-second shot, wide 16:9, filling the whole frame. The camera does not move.
+- Black, white and grey only. Warm gold is saved for the light of Christ, in panels 4B, 5, 9 and 16. Nothing else is ever gold.
+- The Lord is never shown with a face or features. On the hill He is a plain dark silhouette. In the manger there is only a glow. No halo.
+- Count carefully. Draw exactly the number of people, crowns, thrones and stars I give you.
+- Bible times only: no crosses, churches, minarets or large domes.
+- No writing of any kind, no speech and no music. Natural sounds such as wind and fire are good.
+
+I will send one panel at a time. Do not make anything yet. Tell me in a few short lines what you understand, and then wait for the first panel."""
 D=f"""# Yet It Was: clip prompts for Gemini
 
 Built by `mkprompts.py`; edit that file, not this one. Scenes 1, 2 and 3 are done. **{len(S)} clips are left.**
@@ -46,6 +61,16 @@ Built by `mkprompts.py`; edit that file, not this one. Scenes 1, 2 and 3 are don
 4. Send the clips here in any order. Name them if you can (04A, 04B).
 5. Leave out words and music. The voice, verse cards and labels are added here.
 
+## Starting a new Gemini chat
+
+Attach `style-sheet.png` and `storyboard.png` and paste this first:
+
+```
+{BRIEF}
+```
+
+If it asks for one picture instead of a sheet, attach `herod.png` or `jeconiah.png`.
+
 Good ones to do next: **9 and 16**, because they are the other two scenes with gold.
 
 Verses now have their own silent-era cards, so the art only has to cover the sentences between them. That is why most scenes need just one clip.
@@ -53,13 +78,15 @@ Verses now have their own silent-era cards, so the art only has to cover the sen
 ## Before you send a clip, look for
 
 - **Doubles:** a second crown, throne or star.
-- **The wrong century:** crosses, minarets, domes.
+- **The wrong century:** crosses, minarets, large domes.
 - **Gold on anything but the light.** (Send it anyway; that can be fixed here.)
 - **A face or a halo ring** on the Lord. This cannot be fixed here, so make it again.
 
 If one thing is wrong, name only that thing: “Same shot, but there is only one crown from start to finish.”
 
 """
-for t,b in S: D+=f"## {t}\n\n```\n{b}\n```\n\n"
+for t,b in S:
+    n=t.split('.')[0].lstrip('0')
+    D+=f"## {t}\n\n```\nMake one 10-second video clip of panel {n} on the storyboard, in the exact look of the style sheet. Make only this one shot, never a page of panels.\n\n{b}\n```\n\n"
 D+=f"## Cast sheet (optional)\n\nIf the faces start to drift, make this once and attach it.\n\n```\n{CAST}\n```\n"
 open(__import__('pathlib').Path(__file__).parent/'gemini-prompts.md','w').write(D); print(len(S))
