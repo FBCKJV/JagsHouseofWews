@@ -19,6 +19,8 @@ PLAN={'09':dict(gold=True,pics=[(0,3.3),(3.3,8.5),(8.5,10.0)],tail=3.0,fix=lambd
  '08':dict(pics=[(0,7.7),(7.75,10.0)],tail=1.7),
  '10':dict(start=2.4,pics=[(0,2.0),(3.0,10.0)],tail=1.7),   # the altar first, then the verse; the beam lands on "leaving Jesus"
  '07':dict(pics=[(.2,6.2),(6.9,10.0)],tail=3.2),
+ # clips: 15A, 15B, 13B, 8. "political" goes back to the sceptre taken, "priestly" to the priest put out, then Jacob points to the star
+ '15':dict(cuts=[(0,4.65,0,2.5,7.0,False),(4.65,11.9,1,.6,9.6,False),(11.9,13.6,2,5.7,7.4,False),(13.6,15.1,3,8.4,9.95,False),(15.1,20.5,0,7.0,10.0,False)],labels=[('Jacob',590,672,2.75,4.35,745),('Judah',240,672,3.4,4.35,315),('David',150,672,5.2,7.2,520),('The Prophets',185,672,7.6,10.6,360),('Bethlehem',1060,530,9.05,11.6)]),
  '14':dict(cuts=[(0,3.9,0,.2,3.2,False),(3.9,8.7,0,3.2,9.7,True),(8.7,12.7,1,1.3,5.1,False),(12.7,15.0,1,5.1,8.2,True),(15.0,17.5,1,8.2,10.0,True)],labels=[('Antipater',773,655,1.6,5.2),('Herod',430,655,2.45,5.2),('Bethlehem',935,596,15.0,17.5)]),
  '13':dict(cuts=[(0,9.35,0,.2,9.5,False),(9.35,12.65,1,2.6,5.9,False),(12.65,19.1,1,5.9,10.0,True)],labels=[('Herod the Edomite',430,655,1.0,4.3),('The Sanhedrin',905,672,10.3,13.2)]),
  # no verse: film seconds, which clip, clip seconds. True = carries straight on from the cut before
@@ -57,15 +59,15 @@ if __name__=='__main__':
     fc.append(f'{names}concat=n={len(T)}:v=0:a=1,volume=0.5[bg]')
     fc.append(f'[{len(clips)+1}:a]atrim={v0}:{v0+vd},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,adelay={int(START*1000)}:all=1,volume=1.9,apad=whole_dur={END},asplit[w][k];[bg][k]sidechaincompress=threshold=0.03:ratio=7:attack=60:release=450[d];[d][w]amix=inputs=2:duration=shortest:normalize=0,loudnorm=I=-16:TP=-1.5[a]')
     wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{HH}','-r',str(F),'-i','-',*[z for c in clips for z in ('-i',c)],'-i',voice,'-filter_complex',';'.join(fc),'-map','0:v','-map','[a]','-t',f'{END}','-pix_fmt','yuv420p','-c:v','libx264','-crf','19','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',out],stdin=subprocess.PIPE)
-    LAB=[(label(q[0],f7,q[1],q[2]),q[3],q[4]) for q in p.get('labels',())]
+    LAB=[(label(q[0],f7,q[1],q[2]),q[3],q[4],q[5]-q[1] if len(q)>5 else 0) for q in p.get('labels',())]      # a sixth number: the label walks along to there
     for i in range(int(END*F)):
         t=i/F; z=next(k for k,q in enumerate(T) if q[1]>t or k==len(T)-1); a,b,c,x,y,n,j=T[z]; last=b==END; nj=not last and T[z+1][6]
         if c is not None: im=np.roll(c+rng.normal(0,3,(HH,W,1))+4*np.sin(i*1.7),int(rng.integers(0,2)),0)
         else:
             im=RAW[n][min(len(RAW[n])-1,int((x+(t-a)/(b-a)*(y-x))*F))].astype('float32'); p.get('fix',lambda g:0)(im)
             if not p.get('gold'): im=(im@np.array([.31,.6,.09],'float32'))[...,None]*np.array([1.02,.997,.90],'float32')
-            for g,u,v in LAB:
-                if u<t<v+.3: q=g[...,3:]/255*min(1,(t-u)/.3,(v+.3-t)/.3); im=im*(1-q)+g[...,:3]*q
+            for g,u,v,dx in LAB:
+                if u<t<v+.3: g=np.roll(g,int(dx*(t-u)/(v+.3-u)),1) if dx else g; q=g[...,3:]/255*min(1,(t-u)/.3,(v+.3-t)/.3); im=im*(1-q)+g[...,:3]*q
             im=im*(1-gate)+np.array([14,11,7],'float32')*gate
         im=im*min(1,1 if j else (t-a)/(.5 if a==0 else .25)+.02,1 if nj else (b-t)/(.45 if last else .25)); wr.stdin.write(np.clip(im,0,255).astype('uint8').tobytes())
     wr.stdin.close(); wr.wait(); print(out,round(END,2))

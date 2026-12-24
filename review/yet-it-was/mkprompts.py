@@ -35,11 +35,11 @@ S=[
 ]
 START={"04B":"the last frame of 4A","05":"the last frame of 4B"}
 HER={"13A","14A"}
-SKIP={"04A","04B","05","06A","06B","07","08","09","10","11","12","13A","13B","14A","14B","16"}   # done
+SKIP=set()   # every scene is made; all prompts are kept here for reference
 LEFT=len(S)-len(SKIP)
 D=f"""# Yet It Was: clip prompts for Google Flow
 
-Built by `mkprompts.py`; edit that file, not this one. Scenes 1 to 14 and 16 are done. **{LEFT} clips are left**, about {LEFT*30} credits.
+Built by `mkprompts.py`; edit that file, not this one. All 16 scenes are done. These prompts are kept for reference.
 
 ## Settings, the same every time
 
