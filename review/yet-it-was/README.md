@@ -34,6 +34,7 @@ The author approved scenes 2 and 3. Scene 3's wailing and wind are just right; s
 - [x] Scene 14 (`build.py 14 clipA.mp4,clipB.mp4`)
 - [x] Scene 15 (`build.py 15 15A.mp4,15B.mp4,13B.mp4,8.mp4`), with short looks back at scenes 13 and 8
 - [x] Whole film joined, 4:57: 1, 2, title, Act I, 3 to 7, Act II, 8 to 10, Act III, 11 to 16
+- [x] In the app (v2.81): `lessons/prophecy/video/yet-it-was.mp4`, lesson `yet-it-was`
 
 ## Rebuild
 Needs ffmpeg and, in a Python venv, `kokoro-onnx soundfile faster-whisper pillow`. Put `kokoro-v1.0.onnx` and
