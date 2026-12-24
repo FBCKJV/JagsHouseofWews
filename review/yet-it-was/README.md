@@ -24,7 +24,9 @@ The author approved scenes 2 and 3. Scene 3's wailing and wind are just right; s
 - [x] Scene 3, Jeconiah (`scene03.py`): crown lifts on "judgment", verse card, two tower tops and a small cross painted out
 - [x] Title and three act cards (`titles.py`), and the opening joined through scene 3
 - [x] Scene 9, after the order of Melchisedec (`build.py 09`): a halo ring painted out
-- [ ] Next: 16, then the rest (17 clips), made in Google Flow
+- [x] Scene 16, the manger (`scene16.py`): the clip's flames replaced with a soft glow; closes with a cartoon circle
+- [ ] Scenes 4 and 5: animated here from `sheets/tree.png` and still portraits. David, Jeconiah and Joseph come from the author's tree clip, Mary from scene 16; Solomon, Nathan and Heli still needed
+- [ ] Then 13 clips, made in Google Flow
 
 ## Rebuild
 Needs ffmpeg and, in a Python venv, `kokoro-onnx soundfile faster-whisper pillow`. Put `kokoro-v1.0.onnx` and

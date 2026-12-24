@@ -1,6 +1,6 @@
 # Yet It Was: clip prompts for Google Flow
 
-Built by `mkprompts.py`; edit that file, not this one. Scenes 1, 2, 3 and 9 are done. **17 clips are left**, about 510 credits.
+Built by `mkprompts.py`; edit that file, not this one. Scenes 1, 2, 3, 9 and 16 are done. **One still picture and 13 clips are left**, about 390 credits for the clips.
 
 ## Settings, the same every time
 
@@ -9,7 +9,8 @@ Built by `mkprompts.py`; edit that file, not this one. Scenes 1, 2, 3 and 9 are 
 Each scene says what to attach:
 
 - **Ingredients:** add the picture named there. It sets the look.
-- **Frames:** add the picture as the start frame. Only 4B and 5 use this, because they carry on from the clip before.
+
+If a clip is close but not right, send it before paying to change it.
 
 Send the clips in any order. Name them if you can (04A, 04B).
 
@@ -20,83 +21,22 @@ Send the clips in any order. Name them if you can (04A, 04B).
 - **A face on the Lord.** Make that one again.
 - Gold in the wrong place, a halo ring or a small stray mark is fine. Send it; those can usually be fixed here.
 
-## 04A. The legal claim, first half
+## Portraits for the family tree (one still picture)
 
-**Ingredients:** `style-sheet.png`.
-
-```
-Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-PLACE: An open hillside at night, plain dark sky. One very large old tree stands in the middle and fills the frame, its trunk at the bottom center. One thick branch rises on the left side from the trunk to the top center. The right side of the tree is bare.
-
-WHO AND HOW MANY: Four men, each inside his own round wooden portrait hanging on the left branch, in this order from the bottom up: 1, an old bearded king with one crown and a small harp; 2, a rich king in his prime with one crown; 3, a sad young king with a bare head; 4, a humble carpenter with a short beard, bare head and plain robe. Exactly four portraits.
-
-WHAT HAPPENS:
-- 0 to 2 seconds: the tree stands with four empty portraits
-- 2 to 4 seconds: the old king appears in the lowest portrait
-- 4 to 6 seconds: the rich king appears in the second
-- 6 to 8 seconds: the sad young king appears in the third and hangs his head
-- 8 to 10 seconds: the carpenter appears in the fourth, at the top
-
-COLOR: black, white and grey only, from the first frame to the last.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, any fifth portrait.
-```
-
-## 04B. The legal claim, second half
-
-**Frames:** start frame is the last frame of 4A.
+**Image, not video.** Ingredients: `style-sheet.png`.
 
 ```
-Continue smoothly from the start frame, keeping everything in it exactly as it is.
+One still picture, wide 16:9. Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not use its kings.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading.
 
-PLACE: The same tree and the same four portraits, unchanged.
+Exactly three round wooden portraits of the same size, side by side in one row on a plain flat dark grey background, with clear space between them. Each shows one man from the chest up, fully inside his round frame, from Bible times, in a robe:
 
-WHO AND HOW MANY: The same four men. Exactly one loose crown, which floats free of the portraits.
+1. LEFT: King Solomon. A handsome king in his thirties, calm and kind, with a short neat dark beard and long wavy dark hair, one plain crown and a rich patterned robe. He is slim and smiling gently.
+2. MIDDLE: Prince Nathan. A young man with a short light beard, a plain striped headcloth and no crown.
+3. RIGHT: Heli. An old man with a long white beard, bushy white eyebrows, a plain headcloth and no crown.
 
-WHAT HAPPENS:
-- 0 to 5 seconds: one small plain crown floats slowly up the branch, past each portrait in turn from the bottom to the top
-- 5 to 7 seconds: as it passes the sad young king, his portrait goes dark and stays dark
-- 7 to 10 seconds: the crown rises past the carpenter to the top center of the tree, where a soft round light opens and receives it
-
-COLOR: black, white and grey, except the light. The light is soft and shapeless, with no edge or outline. It is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, any person or face in the light.
-```
-
-## 05. The blood claim
-
-**Frames:** start frame is the last frame of 4B.
-
-```
-Continue smoothly from the start frame, keeping everything in it exactly as it is.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-PLACE: The same tree. A second thick branch now rises on the right side from the trunk to the same light at the top center.
-
-WHO AND HOW MANY: Three people, each inside a round wooden portrait on the right branch, from the bottom up: 1, a young bearded prince in a headcloth, no crown; 2, an old man with a long white beard; 3, a gentle young woman in a plain veil. Exactly three portraits on the right.
-
-WHAT HAPPENS:
-- 0 to 3 seconds: the right branch grows from the trunk up to the light
-- 3 to 5 seconds: the prince appears in the lowest portrait
-- 5 to 7 seconds: the old man appears in the second
-- 7 to 9 seconds: the young woman appears in the highest and looks up
-- 9 to 10 seconds: the light at the top grows a little brighter
-
-COLOR: black, white and grey, except the light. The light is soft and shapeless, with no edge or outline. It is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, any person or face in the light, crowns on the right side.
+Black, white and grey only. No writing, letters, numbers or labels.
 ```
 
 ## 06A. The archives in flames, first half
@@ -425,30 +365,5 @@ COLOR: black, white and grey only, from the first frame to the last.
 The camera stays perfectly still.
 
 LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
-```
-
-## 16. Yet it was
-
-**Ingredients:** `style-sheet.png`.
-
-```
-Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-PLACE: Inside a rough wooden and stone stable at night. One wooden manger full of straw in the middle. One small square window with one star in it.
-
-WHO AND HOW MANY: Mary in a plain veil kneeling on the left, Joseph with a short beard kneeling on the right, and two shepherds with staffs standing behind. One sheep. Nobody lies in the manger that we can see: there is only a warm light in the straw.
-
-WHAT HAPPENS:
-- 0 to 3 seconds: the stable is dim, and a small glow begins in the straw of the manger
-- 3 to 7 seconds: the glow grows and lights every face around it
-- 7 to 10 seconds: all are still, looking at the light
-
-COLOR: black, white and grey, except the light. The light is soft and shapeless, with no edge or outline. It is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, a baby, a face or any shape in the light.
 ```
 
