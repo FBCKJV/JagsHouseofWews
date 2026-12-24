@@ -1,0 +1,9 @@
+// node page.js still <scale> id@t ... | node shoot.js film <scale> <fps> <worker> <workers>
+const{chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
+(async()=>{const[mode,sc,...a]=process.argv.slice(2);const srv=http.createServer((q,r)=>{const f=path.join(__dirname,decodeURIComponent(q.url.split('?')[0]==='/'?'/index.html':q.url));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':f.endsWith('html')?'text/html':f.endsWith('js')?'text/javascript':f.endsWith('json')?'application/json':'font/woff2'});r.end(d)})}).listen(0);
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log('CON',m.text().slice(0,300)));await p.goto('http://localhost:'+srv.address().port);const TM=await p.evaluate(s=>initPage(s),+sc);
+const CUT=[];let at=0;for(const[id,lead]of[['01',3],['02',1.2],['06',1.4],['07',.9],['09',1.4],['16',1.4]]){const S=TM.shots.find(s=>s.id===id);at+=lead;CUT.push({id,at,lead});at+=S.dur}const END=at+.4;fs.writeFileSync('cut.json',JSON.stringify({CUT,END}));await p.evaluate(([c,e])=>{window.CUT=c;c.end=e},[CUT,END]);
+const save=async(T,f,q)=>fs.writeFileSync(f,Buffer.from((await p.evaluate(([T,q])=>{const C=CUT;return pageFrame(C,T,q)},[T,q])).split(',')[1],'base64'));
+if(mode==='still'){fs.mkdirSync('stills',{recursive:true});for(const x of a){const[id,t]=x.split('@'),S=CUT.find(s=>s.id===id);try{await save(S.at+(+t),`stills/p_${id}_${t}.jpg`,.92)}catch(e){console.log(id,e.message.slice(0,300))}}}
+else{const[fps,w,n]=a.map(Number);fs.mkdirSync('pframes',{recursive:true});const N=Math.floor(END*fps);for(let i=w;i<N;i+=n)await save(i/fps,`pframes/${String(i).padStart(5,'0')}.jpg`,.93)}
+await b.close();srv.close()})();
