@@ -34,7 +34,7 @@ SHOTS=[
 ('15','Act III','Scarlet and hyssop',[S("Everything in the law was a picture of Him to come. The cedar, the wood of the cross. The scarlet of the blood. And the hyssop, the same used to give Jesus the vinegar to drink.")]),
 ('16','Act III','The only begotten Son',[V('John 19:17','John',19,[17],"And he bearing his cross went forth"),S("The wood, carried up the mount. The thorns. The only begotten Son."),V('John 1:29','John',1,[29],"Behold the Lamb of God, which taketh away the sin of the world.")]),
 ('17','Act III','He rose again',[M("And on the third day, He rose again.")]),
-('18','Act III','He shall return',[S("And here Christ will return, to rule and reign."),V('Revelation 14:1','Revelation',14,[1],"And I looked, and, lo, a Lamb stood on the mount Sion")]),
+('18','Act III','He shall return',[S("And here Christ will return, to rule and reign."),V('Zechariah 14:4','Zechariah',14,[4],"And his feet shall stand in that day upon the mount of Olives, which is before Jerusalem on the east"),V('Revelation 14:1','Revelation',14,[1],"And I looked, and, lo, a Lamb stood on the mount Sion")]),
 ('19','Act III','All nations',[S("All nations are blessed by Abraham’s seed, that is Christ."),V('Galatians 3:29','Galatians',3,[29]),S("We only need faith.")]),
 ('20','Act III','Jehovahjireh',[V('Genesis 22:14','Genesis',22,[14],"In the mount of the LORD it shall be seen."),S("Jehovahjireh.")]),
 ]
