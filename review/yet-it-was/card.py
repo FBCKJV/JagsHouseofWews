@@ -2,7 +2,8 @@
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter,ImageFont
 W,HH=1280,720; IV=(236,229,208)
-def card(text,ref,f6,f7):
+def blank():
+    """The black card with its ivory border, shared by verse, title and act cards."""
     im=Image.new('RGB',(W,HH),(15,13,11)); d=ImageDraw.Draw(im)
     a,b,c,e=92,62,W-92,HH-62; n=34
     def notched(i,w):
@@ -10,6 +11,9 @@ def card(text,ref,f6,f7):
         d.line([(x0+k,y0),(x1-k,y0),(x1-k,y0+k),(x1,y0+k),(x1,y1-k),(x1-k,y1-k),(x1-k,y1),(x0+k,y1),(x0+k,y1-k),(x0,y1-k),(x0,y0+k),(x0+k,y0+k),(x0+k,y0)],fill=IV,width=w)
     notched(0,4); notched(12,1)
     for px,py in ((a+17,b+17),(c-17,b+17),(a+17,e-17),(c-17,e-17)): d.polygon([(px,py-9),(px+9,py),(px,py+9),(px-9,py)],fill=IV)
+    return im,d
+def card(text,ref,f6,f7):
+    im,d=blank()
     for size in range(60,33,-2):
         f=ImageFont.truetype(f6,size); L=['']
         for w in text.split():

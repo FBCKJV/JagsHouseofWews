@@ -1,0 +1,43 @@
+"""Title card and three act cards: python3 titles.py <crimson-pro-600.ttf> <crimson-pro-700.ttf> <out folder> [--still]"""
+import sys,subprocess,pathlib,numpy as np
+from PIL import Image,ImageDraw,ImageFilter,ImageFont
+from card import blank,IV,W,HH
+f6,f7,out=sys.argv[1:4]; out=pathlib.Path(out); F=24; BK=(15,13,11); X=W/2
+def rule(d,y,w=170):
+    d.line([(X-w,y),(X-16,y)],fill=IV,width=2); d.line([(X+16,y),(X+w,y)],fill=IV,width=2); d.polygon([(X,y-8),(X+8,y),(X,y+8),(X-8,y)],fill=IV)
+def crown(d,y):
+    d.polygon([(X-62,y+34),(X-74,y-22),(X-36,y+4),(X,y-40),(X+36,y+4),(X+74,y-22),(X+62,y+34)],fill=IV)
+    for px,py in ((-74,-28),(0,-48),(74,-28)): d.ellipse((X+px-8,y+py-8,X+px+8,y+py+8),fill=IV)
+    d.line([(X-60,y+20),(X+60,y+20)],fill=BK,width=3)
+def headdress(d,y):   # wrapped linen, cloth behind, and the plate on the front (Exodus 28:36-39)
+    k=4; im=Image.new('L',(260*k,200*k)); q=ImageDraw.Draw(im); P=lambda *v:[c*k for c in v]
+    def curve(a,b,c,w=3): q.line([tuple(k*((1-u)**2*a[m]+2*u*(1-u)*b[m]+u*u*c[m]) for m in (0,1)) for u in np.linspace(0,1,40)],fill=0,width=w*k)
+    q.polygon(P(66,96,58,172,82,180,92,110,168,110,178,186,206,176,194,96),fill=255); q.ellipse(P(62,14,198,134),fill=255); q.ellipse(P(46,56,214,122),fill=255)
+    q.ellipse(P(80,100,180,138),fill=0)
+    curve((48,84),(92,40),(150,17)); curve((212,84),(168,40),(112,16)); curve((47,96),(84,66),(106,60)); curve((213,96),(176,66),(154,60)); curve((60,110),(86,90),(106,84)); curve((200,110),(174,90),(154,84))
+    q.rounded_rectangle(P(103,48,157,98),4*k,fill=0); q.rounded_rectangle(P(107,52,153,94),3*k,fill=255)
+    m=im.resize((195,150),1); d.bitmap((X-97,y-78),m,fill=IV)
+def sceptre(d,y):
+    d.rounded_rectangle((X-92,y-5,X+56,y+5),5,fill=IV); d.ellipse((X-104,y-11,X-82,y+11),fill=IV)
+    for k in (-50,20): d.rounded_rectangle((X+k-5,y-10,X+k+5,y+10),3,fill=IV)
+    d.ellipse((X+52,y-22,X+96,y+22),fill=IV); d.ellipse((X+64,y-10,X+84,y+10),fill=BK); d.polygon([(X+94,y-9),(X+114,y),(X+94,y+9)],fill=IV)
+def make(name,act,title,icon,dur,no):
+    im,d=blank(); T=lambda s,y,f,z: d.text((X,y),s,font=ImageFont.truetype(f,z),fill=IV,anchor='mm')
+    if act: icon(d,225); T(act,338,f7,46); T(title,432,f6,104); rule(d,526)
+    else: rule(d,232,230); T(title,356,f6,150); rule(d,482,230)
+    a=np.asarray(im.filter(ImageFilter.GaussianBlur(.6))).astype('float32')
+    if '--still' in sys.argv: Image.fromarray(a.astype('uint8')).save(out/f'{name}.png'); return
+    rng=np.random.default_rng(no); sr=48000; n=int(dur*sr); t=np.arange(n)/sr   # soft projector sound
+    hiss=np.convolve(rng.normal(0,1,n),np.ones(24)/24,'same')*.010; tick=np.zeros(n)
+    for k in range(int(dur*F)): i=int(k/F*sr); m=min(300,n-i); tick[i:i+m]+=rng.normal(0,.010,m)*np.exp(-np.arange(m)/60)
+    for i in rng.integers(0,n-200,int(dur*7)): tick[i:i+90]+=rng.normal(0,rng.uniform(.02,.06),90)*np.exp(-np.arange(90)/18)
+    s=(hiss+tick)*np.clip(np.minimum(t/.3,(dur-t)/.3),0,1); wav=out/f'{name}.raw'; (np.repeat(s[:,None],2,1)*32767).astype('int16').tofile(wav)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{HH}','-r',str(F),'-i','-','-f','s16le','-ar','48000','-ac','2','-i',str(wav),'-pix_fmt','yuv420p','-c:v','libx264','-crf','18','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',str(out/f'{name}.mp4')],stdin=subprocess.PIPE)
+    y,x=np.mgrid[0:HH,0:W]; r=np.hypot(x-X,y-HH/2)[...,None]
+    for i in range(round(dur*F)):
+        q=i/F; z=a+rng.normal(0,3,(HH,W,1))+4*np.sin(i*1.7); z=np.roll(z,int(rng.integers(0,2)),0)
+        if q<.7: z=z*np.clip((760*(q/.7)**1.4-r)/14,0,1)      # iris opens
+        if rng.random()<.25: k=int(rng.integers(120,W-120)); z[:,k]+=22   # film scratch
+        z*=min(1,max(0,(dur-q)/.35)); p.stdin.write(np.clip(z,0,255).astype('uint8').tobytes())
+    p.stdin.close(); p.wait(); wav.unlink()
+for no,c in enumerate((('title-yet-it-was','','Yet It Was',None,4.),('act-1-the-king','Act I','The King',crown,3.),('act-2-the-priest','Act II','The Priest',headdress,3.),('act-3-the-sceptre','Act III','The Sceptre',sceptre,3.))): make(*c,no)

@@ -14,11 +14,13 @@ author in Gemini; voice, KJV captions, timing and film finish made here. Videos 
 Gold is saved for Christ; everything else is black and white. He is a plain silhouette with no face, and in the manger
 only a golden glow, no halo. Scene 13 stays as the author wrote it.
 Verses are silent-era title cards, white on black (`card.py`), one for every Scripture quotation.
+The author approved scenes 2 and 3. Scene 3's wailing and wind are just right; scene 2's clip has faint music in it.
 
 ## Status
 - [x] Scene 1, Herod (clip hit 6.75 s, word "destroyed" at 5.66 s)
 - [x] Scene 2, crown and high priest's headdress (`scene02.py`): gold in the centre light only
 - [x] Scene 3, Jeconiah (`scene03.py`): crown lifts on "judgment", verse card, two tower tops and a small cross painted out
+- [x] Title and three act cards (`titles.py`), and the opening joined through scene 3
 - [ ] Next: 9 and 16, then the rest (18 clips in all)
 
 ## Rebuild
@@ -29,5 +31,6 @@ Needs ffmpeg and, in a Python venv, `kokoro-onnx soundfile faster-whisper pillow
     python scene.py 01 clip.mp4 scene-01.mp4 6.75 5.66
     python scene02.py clip.mp4 crimson-pro-700.ttf scene-02.mp4
     python scene03.py clip.mp4 crimson-pro-600.ttf crimson-pro-700.ttf scene-03.mp4
+    python titles.py crimson-pro-600.ttf crimson-pro-700.ttf out-folder
 
 Scenes 2 and 3 need `audio/02.wav` and `audio/03.wav`: that scene's voice, all its pieces joined with their pauses.
