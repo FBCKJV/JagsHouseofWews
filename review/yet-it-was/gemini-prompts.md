@@ -28,23 +28,23 @@ Send the clips in any order. Name them if you can (04A, 04B).
 ```
 Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
-PLACE: A bare rocky hilltop at dawn, with plain hills far off.
+PLACE: A narrow stony ravine in the wilderness of Judaea at night, with the dark mouth of a small stone den in the limestone wall. Dry thorn bushes and one old olive tree beside it.
 
-WHO AND HOW MANY: Exactly one large noble lion with a full mane, and exactly one small lion cub.
+WHO AND HOW MANY: Exactly one animal: an old, powerful lion with a thick dark-grey mane, on four natural paws, drawn like an antique engraving in an old Bible.
 
 WHAT HAPPENS:
-- 0 to 3 seconds: the lion walks up onto the hilltop and stands
-- 3 to 6 seconds: he stoops, then lies down with his head high
-- 6 to 8 seconds: the cub tumbles in and bats at his mane
-- 8 to 10 seconds: the cub settles between his paws, and the lion looks straight at us, calm and strong
+- 0 to 3 seconds: he walks slowly out of the den
+- 3 to 6 seconds: he stoops down and lies across the mouth of the den with his head high
+- 6 to 8 seconds: wind stirs his mane, and he is perfectly still
+- 8 to 10 seconds: he turns his head and looks straight at us, calm and strong
 
 COLOR: black, white and grey only, from the first frame to the last.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, clothes or crowns on the lions.
+LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, people, other animals, clothes or crowns on the lion.
 ```
 
 ## 12. Until Shiloh come
