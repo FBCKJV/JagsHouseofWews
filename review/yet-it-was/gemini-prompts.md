@@ -1,6 +1,6 @@
 # Yet It Was: clip prompts for Google Flow
 
-Built by `mkprompts.py`; edit that file, not this one. Scenes 1 to 7, 9 and 16 are done. **10 clips are left**, about 300 credits.
+Built by `mkprompts.py`; edit that file, not this one. Scenes 1 to 10 and 16 are done. **8 clips are left**, about 240 credits.
 
 ## Settings, the same every time
 
@@ -20,57 +20,6 @@ Send the clips in any order. Name them if you can (04A, 04B).
 - **The wrong century:** crosses, minarets, large domes.
 - **A face on the Lord.** Make that one again.
 - Gold in the wrong place, a halo ring or a small stray mark is fine. Send it; those can usually be fixed here.
-
-## 08. Not found in the register
-
-**Ingredients:** `style-sheet.png`.
-
-```
-Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-PLACE: A stone court with a square altar of plain stones in the background. At the left, one wooden desk with one long open scroll.
-
-WHO AND HOW MANY: Exactly two men. At the desk, a stern old scribe with a long white beard and a plain cap. Standing before him, a priest with a short dark beard in a long white linen robe, wearing a rounded turban of wrapped white linen with one small plain square metal plate across the forehead.
-
-WHAT HAPPENS:
-- 0 to 4 seconds: the scribe runs his finger slowly down the scroll while the priest waits with folded hands
-- 4 to 6 seconds: the scribe reaches the end, looks up and shakes his head
-- 6 to 8 seconds: he holds up one flat hand to stop the priest
-- 8 to 10 seconds: the priest lowers his head, turns and walks away from the altar. The scroll shows only plain wavy lines
-
-COLOR: black, white and grey only, from the first frame to the last.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, a bishop's hat.
-```
-
-## 10. The cold altar
-
-**Ingredients:** `style-sheet.png`.
-
-```
-Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-PLACE: An empty stone court open to the sky, long abandoned, with a low stone wall behind. In the middle, one square altar of plain stones with a small raised horn at each of its four corners. No fire.
-
-WHO AND HOW MANY: No people. On the ground in front of the altar lie two things only: one blank unrolled scroll on the left, and on the right one priest's headdress, a rounded turban of wrapped white linen with one small plain square metal plate across the forehead.
-
-WHAT HAPPENS:
-- 0 to 4 seconds: dust drifts through the still court, and a cobweb moves between two horns of the altar
-- 4 to 7 seconds: wind rolls the blank scroll a little way across the ground
-- 7 to 10 seconds: one pale beam of light comes down from above and rests on the altar
-
-COLOR: black, white and grey only, from the first frame to the last.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches, a bishop's hat, fire.
-```
 
 ## 11. Judah is a lion's whelp
 

@@ -13,6 +13,8 @@ Y,X=np.mgrid[0:HH,0:W]
 HALO=(((X-640)/36)**2+((Y-212)/12)**2<1)&(Y<221)   # everything above His head
 # pictures: clip seconds shown before, between and after the verse cards, in order
 PLAN={'09':dict(gold=True,pics=[(0,3.3),(3.3,8.5),(8.5,10.0)],tail=3.0,fix=lambda g:fill(g,HALO,(194,230,596,684))),
+ '08':dict(pics=[(0,7.7),(7.75,10.0)],tail=1.7),
+ '10':dict(start=2.4,pics=[(0,2.0),(3.0,10.0)],tail=1.7),   # the altar first, then the verse; the beam lands on "leaving Jesus"
  '07':dict(pics=[(.2,6.2),(6.9,10.0)],tail=3.2),
  # no verse: film seconds, which clip, clip seconds. True = carries straight on from the cut before
  '06':dict(cuts=[(0,6.15,0,.8,9.0,False),(6.15,14.0,1,0,7.5,False),(14.0,18.95,1,7.5,10.0,True)],labels=[('AD 70',640,640,8.25,11.3),('The Gospel Records',905,662,14.15,18.95)])}
@@ -20,7 +22,7 @@ def label(t,f7,cx,cy):
     f=ImageFont.truetype(f7,38); im=Image.new('RGBA',(W,HH)); d=ImageDraw.Draw(im); w=f.getlength(t)/2+20
     d.rounded_rectangle((cx-w,cy-29,cx+w,cy+29),10,fill=(240,230,205,255),outline=(26,20,16,255),width=4); d.text((cx,cy-1),t,font=f,fill=(26,20,16,255),anchor='mm'); return np.asarray(im).astype('float32')
 if __name__=='__main__':
-    sid,clip,voice,f6,f7,out=sys.argv[1:7]; p=PLAN[sid]
+    sid,clip,voice,f6,f7,out=sys.argv[1:7]; p=PLAN[sid]; START=p.get('start',START)
     S=next(s for s in json.load(open(H/'timing.json'))['shots'] if s['id']==sid); segs=S['segs']; A0=segs[0]['a']
     clips=clip.split(','); RAW=[np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',c,'-vf',f'scale={W}:{HH}','-f','rawvideo','-pix_fmt','rgb24','-']),'uint8').reshape(-1,HH,W,3) for c in clips]; raw=RAW[0]; N=len(raw)
     if out.endswith('.png'):
