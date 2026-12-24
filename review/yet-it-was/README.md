@@ -29,6 +29,7 @@ The author approved scenes 2 and 3. Scene 3's wailing and wind are just right; s
 - [x] Scenes 6 and 7 (`build.py 06 clipA.mp4,clipB.mp4`, `build.py 07`), and everything joined through Act I
 - [x] Scenes 8 and 10 (`build.py`), Act II joined, and Acts I and II joined
 - [x] Scenes 11 and 12 (`build.py`); the lion prompt had to drop the cub and hilltop (Flow refused it)
+- [x] Scene 12: the crowned man in the crowd looked like Herod, so `scene12_fix.py` gives him a headcloth and grey collar; run it before `build.py 12`
 - [ ] 6 clips left, made in Google Flow
 
 ## Rebuild
