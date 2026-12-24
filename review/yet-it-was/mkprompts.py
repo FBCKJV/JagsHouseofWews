@@ -39,7 +39,7 @@ SKIP={"04A","04B","05","09","16"}   # 9 and 16 are done; 4 and 5 are animated he
 LEFT=len(S)-len(SKIP)
 D=f"""# Yet It Was: clip prompts for Google Flow
 
-Built by `mkprompts.py`; edit that file, not this one. Scenes 1, 2, 3, 9 and 16 are done. **One still picture and {LEFT} clips are left**, about {LEFT*30} credits for the clips.
+Built by `mkprompts.py`; edit that file, not this one. Scenes 1 to 5, 9 and 16 are done. **{LEFT} clips are left**, about {LEFT*30} credits.
 
 ## Settings, the same every time
 
@@ -61,18 +61,6 @@ Send the clips in any order. Name them if you can (04A, 04B).
 - Gold in the wrong place, a halo ring or a small stray mark is fine. Send it; those can usually be fixed here.
 
 """
-PORTRAITS="""One still picture, wide 16:9. Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not use its kings.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading.
-
-Exactly three round wooden portraits of the same size, side by side in one row on a plain flat dark grey background, with clear space between them. Each shows one man from the chest up, fully inside his round frame, from Bible times, in a robe:
-
-1. LEFT: King Solomon. A handsome king in his thirties, calm and kind, with a short neat dark beard and long wavy dark hair, one plain crown and a rich patterned robe. He is slim and smiling gently.
-2. MIDDLE: Prince Nathan. A young man with a short light beard, a plain striped headcloth and no crown.
-3. RIGHT: Heli. An old man with a long white beard, bushy white eyebrows, a plain headcloth and no crown.
-
-Black, white and grey only. No writing, letters, numbers or labels."""
-D+=f"## Portraits for the family tree (one still picture)\n\n**Image, not video.** Ingredients: `style-sheet.png`.\n\n```\n{PORTRAITS}\n```\n\n"
 for t,b in S:
     n=t.split('.')[0]
     if n in SKIP: continue
@@ -90,7 +78,7 @@ C="".join(f'<section id="s{i}"><h2>{html.escape(t)}</h2><p>{html.escape(h).repla
 *{box-sizing:border-box}body{margin:0;background:#12100e;color:#ece5d0;font:18px/1.45 Georgia,serif;padding:20px 16px 60px}main{max-width:640px;margin:auto}h1{font-size:30px;margin:0 0 8px}h2{font-size:21px;margin:0 0 4px}p{margin:0 0 12px}
 section{border:2px solid #ece5d0;border-radius:8px;padding:16px;margin:18px 0}button{width:100%;min-height:52px;border:0;border-radius:6px;background:#ece5d0;color:#12100e;font:700 19px Georgia,serif;cursor:pointer}button.ok{background:#f0b542}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f0b542;outline-offset:3px}
 summary{padding:12px 0;cursor:pointer}textarea{width:100%;background:#1f1c18;color:#ece5d0;border:1px solid #77736a;border-radius:6px;padding:10px;font:16px/1.4 Georgia,serif}label{display:flex;gap:10px;align-items:center;min-height:44px}input{width:24px;height:24px;accent-color:#f0b542}.done h2{text-decoration:line-through}.done{border-color:#77736a}
-</style><main><h1>Yet It Was</h1><p>Start with the portraits picture. After that, one prompt makes one clip. In Flow: Video, Omni Flash 1.2, 16:9, 720p, 10 seconds, one video. Add the picture named, then copy and paste.</p>'''+C+'''</main><script>
+</style><main><h1>Yet It Was</h1><p>One prompt makes one clip. In Flow: Video, Omni Flash 1.2, 16:9, 720p, 10 seconds, one video. Add the picture named, then copy and paste.</p>'''+C+'''</main><script>
 const S=k=>{try{return localStorage.getItem(k)}catch(e){}},W=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 document.querySelectorAll('section').forEach(s=>{const b=s.querySelector('button'),t=s.querySelector('textarea'),d=s.querySelector('details'),c=s.querySelector('input'),k='yiw-'+s.querySelector('h2').textContent.split('.')[0];
 b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){d.open=true;t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch(e){}}

@@ -1,6 +1,6 @@
 # Yet It Was: clip prompts for Google Flow
 
-Built by `mkprompts.py`; edit that file, not this one. Scenes 1, 2, 3, 9 and 16 are done. **One still picture and 13 clips are left**, about 390 credits for the clips.
+Built by `mkprompts.py`; edit that file, not this one. Scenes 1 to 5, 9 and 16 are done. **13 clips are left**, about 390 credits.
 
 ## Settings, the same every time
 
@@ -20,24 +20,6 @@ Send the clips in any order. Name them if you can (04A, 04B).
 - **The wrong century:** crosses, minarets, large domes.
 - **A face on the Lord.** Make that one again.
 - Gold in the wrong place, a halo ring or a small stray mark is fine. Send it; those can usually be fixed here.
-
-## Portraits for the family tree (one still picture)
-
-**Image, not video.** Ingredients: `style-sheet.png`.
-
-```
-One still picture, wide 16:9. Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not use its kings.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading.
-
-Exactly three round wooden portraits of the same size, side by side in one row on a plain flat dark grey background, with clear space between them. Each shows one man from the chest up, fully inside his round frame, from Bible times, in a robe:
-
-1. LEFT: King Solomon. A handsome king in his thirties, calm and kind, with a short neat dark beard and long wavy dark hair, one plain crown and a rich patterned robe. He is slim and smiling gently.
-2. MIDDLE: Prince Nathan. A young man with a short light beard, a plain striped headcloth and no crown.
-3. RIGHT: Heli. An old man with a long white beard, bushy white eyebrows, a plain headcloth and no crown.
-
-Black, white and grey only. No writing, letters, numbers or labels.
-```
 
 ## 06A. The archives in flames, first half
 
