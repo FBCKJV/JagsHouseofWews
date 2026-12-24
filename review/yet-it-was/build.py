@@ -19,6 +19,7 @@ PLAN={'09':dict(gold=True,pics=[(0,3.3),(3.3,8.5),(8.5,10.0)],tail=3.0,fix=lambd
  '08':dict(pics=[(0,7.7),(7.75,10.0)],tail=1.7),
  '10':dict(start=2.4,pics=[(0,2.0),(3.0,10.0)],tail=1.7),   # the altar first, then the verse; the beam lands on "leaving Jesus"
  '07':dict(pics=[(.2,6.2),(6.9,10.0)],tail=3.2),
+ '14':dict(cuts=[(0,3.9,0,.2,3.2,False),(3.9,8.7,0,3.2,9.7,True),(8.7,12.7,1,1.3,5.1,False),(12.7,15.0,1,5.1,8.2,True),(15.0,17.5,1,8.2,10.0,True)],labels=[('Antipater',773,655,1.6,5.2),('Herod',430,655,2.45,5.2),('Bethlehem',935,596,15.0,17.5)]),
  '13':dict(cuts=[(0,9.35,0,.2,9.5,False),(9.35,12.65,1,2.6,5.9,False),(12.65,19.1,1,5.9,10.0,True)],labels=[('Herod the Edomite',430,655,1.0,4.3),('The Sanhedrin',905,672,10.3,13.2)]),
  # no verse: film seconds, which clip, clip seconds. True = carries straight on from the cut before
  '06':dict(cuts=[(0,6.15,0,.8,9.0,False),(6.15,14.0,1,0,7.5,False),(14.0,18.95,1,7.5,10.0,True)],labels=[('AD 70',640,640,8.25,11.3),('The Gospel Records',905,662,14.15,18.95)])}

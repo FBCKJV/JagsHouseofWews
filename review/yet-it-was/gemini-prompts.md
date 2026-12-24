@@ -1,6 +1,6 @@
 # Yet It Was: clip prompts for Google Flow
 
-Built by `mkprompts.py`; edit that file, not this one. Scenes 1 to 13 and 16 are done. **4 clips are left**, about 120 credits.
+Built by `mkprompts.py`; edit that file, not this one. Scenes 1 to 14 and 16 are done. **2 clips are left**, about 60 credits.
 
 ## Settings, the same every time
 
@@ -21,56 +21,6 @@ Send the clips in any order. Name them if you can (04A, 04B).
 - **A face on the Lord.** Make that one again.
 - Gold in the wrong place, a halo ring or a small stray mark is fine. Send it; those can usually be fixed here.
 
-## 14A. The shadow of Rome, first half
-
-**Ingredients:** `herod.png` and `style-sheet.png`.
-
-```
-King Herod is the crowned man in the attached picture: keep his face, beard, crown and robe exactly, but put him in the new place described below. Use the style sheet only for the drawing style. Do not show the sheet, its panels or its words.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-PLACE: Outdoors, on a bare rocky hill above the open country of Judea at dusk, under a wide cloudy sky. Leave behind the room, shelves, scrolls, table and torch in the attached picture.
-
-WHO AND HOW MANY: Exactly two men standing side by side: King Herod exactly as in the attached picture: stout, black beard, scowling, one crown, fur-trimmed robe; and his older father, taller and thinner, grey beard, headcloth, no crown.
-
-WHAT HAPPENS:
-- 0 to 3 seconds: the two men stand looking out over the land
-- 3 to 7 seconds: behind them, three Roman poles, each topped with a metal eagle, rise one after another
-- 7 to 10 seconds: the father puts his hand on Herod's shoulder, and both smile slyly
-
-COLOR: black, white and grey only, from the first frame to the last.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
-```
-
-## 14B. The shadow of Rome, second half
-
-**Ingredients:** `style-sheet.png`.
-
-```
-Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-PLACE: The open country of Judea at night, seen from the hill. Far off, one very small town of flat-roofed stone houses.
-
-WHO AND HOW MANY: No people.
-
-WHAT HAPPENS:
-- 0 to 5 seconds: the shadow of one huge eagle with spread wings slides across the land from left to right, and the land goes dark beneath it
-- 5 to 8 seconds: one bright white star comes out above the little town
-- 8 to 10 seconds: the star's light comes down on the town, and the shadow stops short of it
-
-COLOR: black, white and grey only, from the first frame to the last.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
-```
-
 ## 15A. The road to Bethlehem, first half
 
 **Ingredients:** `style-sheet.png`.
@@ -82,7 +32,7 @@ Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outline
 
 PLACE: A long road winding over dark hills at night. One bright white star low in the sky at the far right.
 
-WHO AND HOW MANY: Exactly two men walking from left to right: first a very old man with a long white beard, leaning on a staff; behind him a strong bearded man in his prime, carrying one sceptre.
+WHO AND HOW MANY: Exactly two men walking from left to right: first a very old man with a long white beard, leaning on a staff; behind him a strong bearded man in his prime, carrying one sceptre, with a plain headcloth and no crown.
 
 WHAT HAPPENS:
 - 0 to 4 seconds: the old man walks in from the left with his staff
@@ -107,7 +57,7 @@ Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outline
 
 PLACE: A long road winding over dark hills at night. Far right, a very small town of flat-roofed stone houses under the same bright white star.
 
-WHO AND HOW MANY: Exactly four men walking in single file from left to right: first a king with one crown and a small harp, then three bearded prophets in rough robes, each holding one rolled scroll.
+WHO AND HOW MANY: Exactly four men walking in single file from left to right: first an old king with a kind face, long white hair, a long white beard, one crown and a plain robe with no fur, carrying a small harp; then three bearded prophets in rough robes, each holding one rolled scroll.
 
 WHAT HAPPENS:
 - 0 to 4 seconds: the king walks in from the left with his harp
