@@ -1,6 +1,6 @@
 # Yet It Was: clip prompts for Google Flow
 
-Built by `mkprompts.py`; edit that file, not this one. Scenes 1 to 5, 9 and 16 are done. **13 clips are left**, about 390 credits.
+Built by `mkprompts.py`; edit that file, not this one. Scenes 1 to 7, 9 and 16 are done. **10 clips are left**, about 300 credits.
 
 ## Settings, the same every time
 
@@ -20,81 +20,6 @@ Send the clips in any order. Name them if you can (04A, 04B).
 - **The wrong century:** crosses, minarets, large domes.
 - **A face on the Lord.** Make that one again.
 - Gold in the wrong place, a halo ring or a small stray mark is fine. Send it; those can usually be fixed here.
-
-## 06A. The archives in flames, first half
-
-**Ingredients:** `style-sheet.png`.
-
-```
-Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-PLACE: A stone records room at night: tall wooden shelves packed with rolled scrolls, one stone doorway, flat stone ceiling.
-
-WHO AND HOW MANY: No people.
-
-WHAT HAPPENS:
-- 0 to 3 seconds: a small fire starts at the bottom of the left shelf
-- 3 to 7 seconds: the flames climb and spread from shelf to shelf, and scrolls curl and blacken
-- 7 to 10 seconds: the shelves collapse and ash fills the room
-
-COLOR: black, white and grey only, from the first frame to the last.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
-```
-
-## 06B. The archives in flames, second half
-
-**Ingredients:** `style-sheet.png`.
-
-```
-Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-PLACE: The Jerusalem temple of Bible times at night, seen from a hillside: one tall white stone building with a flat roof and four plain columns across the front, inside a wide walled court. A flat stone stands in the near foreground.
-
-WHO AND HOW MANY: No people. Exactly one open book lying on the flat stone.
-
-WHAT HAPPENS:
-- 0 to 4 seconds: the temple burns in the distance, with heavy smoke rising
-- 4 to 7 seconds: burning scraps of scroll blow across the picture from left to right and turn to ash
-- 7 to 10 seconds: the smoke clears around the book on the stone. It is whole and unburnt, and a soft white light rests on it. Its pages show only plain wavy lines
-
-COLOR: black, white and grey only, from the first frame to the last.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
-```
-
-## 07. Endless genealogies
-
-**Ingredients:** `style-sheet.png`.
-
-```
-Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
-
-PLACE: A small stone room with a table, one oil lamp and one little window.
-
-WHO AND HOW MANY: One comic, worried old scribe with a long white beard, round spectacles and a plain robe. One single endless scroll.
-
-WHAT HAPPENS:
-- 0 to 3 seconds: he unrolls the scroll, reading, and it spills off the table to the floor
-- 3 to 7 seconds: the scroll keeps coming, looping and coiling around the whole room
-- 7 to 10 seconds: he is buried to the chest in it, and he looks at us and blinks. The scroll shows only plain wavy lines
-
-COLOR: black, white and grey only, from the first frame to the last.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves, crosses, churches, minarets, large domes, pointed arches.
-```
 
 ## 08. Not found in the register
 
