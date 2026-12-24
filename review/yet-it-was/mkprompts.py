@@ -67,3 +67,18 @@ for t,b in S:
     b="\n\n".join(x for x in b.split("\n\n") if not x.startswith("ATTACHED:"))
     D+=f"## {t}\n\n{how}\n\n```\n{lead}\n\n{b}\n```\n\n"
 open(__import__('pathlib').Path(__file__).parent/'gemini-prompts.md','w').write(D); print(len(S)-1)
+# The same prompts as a phone page with a Copy button for each: sheets/copy-prompts.html
+import re,html,pathlib
+P=re.findall(r"## (.+?)\n\n\*\*(.+?)\n\n```\n(.+?)\n```",D,re.S); P.sort(key=lambda q:q[0][:2]!="16")
+C="".join(f'<section id="s{i}"><h2>{html.escape(t)}</h2><p>{html.escape(h).replace("**","").replace("`","")}</p><button type=button>Copy this prompt</button><details><summary>Read it</summary><textarea readonly rows=14>{html.escape(b)}</textarea></details><label><input type=checkbox> Clip made</label></section>' for i,(t,h,b) in enumerate(P))
+(pathlib.Path(__file__).parent/'sheets'/'copy-prompts.html').write_text('''<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Yet It Was: copy a prompt</title><style>
+*{box-sizing:border-box}body{margin:0;background:#12100e;color:#ece5d0;font:18px/1.45 Georgia,serif;padding:20px 16px 60px}main{max-width:640px;margin:auto}h1{font-size:30px;margin:0 0 8px}h2{font-size:21px;margin:0 0 4px}p{margin:0 0 12px}
+section{border:2px solid #ece5d0;border-radius:8px;padding:16px;margin:18px 0}button{width:100%;min-height:52px;border:0;border-radius:6px;background:#ece5d0;color:#12100e;font:700 19px Georgia,serif;cursor:pointer}button.ok{background:#f0b542}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f0b542;outline-offset:3px}
+summary{padding:12px 0;cursor:pointer}textarea{width:100%;background:#1f1c18;color:#ece5d0;border:1px solid #77736a;border-radius:6px;padding:10px;font:16px/1.4 Georgia,serif}label{display:flex;gap:10px;align-items:center;min-height:44px}input{width:24px;height:24px;accent-color:#f0b542}.done h2{text-decoration:line-through}.done{border-color:#77736a}
+</style><main><h1>Yet It Was</h1><p>One prompt makes one clip. In Flow: Video, Omni Flash 1.2, 16:9, 720p, 10 seconds, one video. Add the picture named, then copy and paste.</p>'''+C+'''</main><script>
+const S=k=>{try{return localStorage.getItem(k)}catch(e){}},W=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+document.querySelectorAll('section').forEach(s=>{const b=s.querySelector('button'),t=s.querySelector('textarea'),d=s.querySelector('details'),c=s.querySelector('input'),k='yiw-'+s.querySelector('h2').textContent.split('.')[0];
+b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){d.open=true;t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch(e){}}
+b.textContent=ok?'Copied. Paste it into Flow':'Selected below. Tap Copy on your phone';b.className=ok?'ok':'';setTimeout(()=>{b.textContent='Copy this prompt';b.className=''},4000)};
+const m=()=>s.classList.toggle('done',c.checked);c.checked=S(k)=='1';m();c.onchange=()=>{W(k,c.checked?'1':'0');m()}})
+</script></html>'''); print('copy page',len(P),'longest',max(len(b) for _,_,b in P))
