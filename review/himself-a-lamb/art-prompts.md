@@ -302,380 +302,523 @@ COLOR: black, white and grey only.
 LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, flags, crowns, palm branches, any figure or face in the light.
 ```
 
-## Flow clips
-
-Omni Flash, 16:9, 720p, 10 seconds, one video, about 30 credits each. The most important come first; make the last one only if there are credits left.
-
-### 10. The wood
-
-Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png, mountain.png
-
-```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. The attached mountain picture shows the same mountain from far away. Now we are up close, standing on its path: match its rock, its dry grass and its pale winding path.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
-
-PLACE: On the path up the side of the mountain, now in soft morning daylight, plain pale sky. The path climbs from the lower left up to the right.
-
-WHO AND HOW MANY: exactly two men: the grown young man Isaac from the attached portrait and the old man Abraham from the attached portrait.
-
-WHAT HAPPENS:
-- 0 to 7 seconds: Isaac climbs slowly up the path from left to right, bent forward under a large bundle of cut wood tied across his shoulders; Abraham follows a few steps behind him with a small covered fire pot in one hand and his staff in the other
-- 7 to 10 seconds: Isaac stops in the middle of the picture, breathing hard, still carrying the wood
-
-COLOR: black, white and grey only.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, a third person, animals, weapons, a second bundle of wood.
-```
-
-### 11A. Where is the lamb? Isaac asks
-
-Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png
-
-```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
-
-PLACE: A bare rocky slope near the top of a mountain, plain light sky.
-
-WHO AND HOW MANY: exactly two men, seen from the knees up: the grown young man Isaac from the attached portrait on the right with a bundle of cut wood on his back, and the old man Abraham from the attached portrait on the left holding a small fire pot.
-
-WHAT HAPPENS:
-- 0 to 3 seconds: they walk side by side
-- 3 to 7 seconds: Isaac stops, looks at the fire, looks back at the wood on his shoulder, and turns to his father with a puzzled face, one hand open, asking
-- 7 to 10 seconds: Abraham stops and looks at him tenderly
-
-COLOR: black, white and grey only.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, a third person, animals, weapons, moving mouths.
-```
-
-### 11B. Where is the lamb? Abraham answers
-
-Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png
-
-```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
-
-PLACE: A bare rocky slope near the top of a mountain, plain light sky.
-
-WHO AND HOW MANY: exactly two men, close to us, seen from the chest up: the old man Abraham from the attached portrait on the left and the grown young man Isaac from the attached portrait on the right with a bundle of cut wood on his back.
-
-WHAT HAPPENS:
-- 0 to 4 seconds: Abraham puts one hand on Isaac's shoulder, his eyes wet
-- 4 to 7 seconds: Abraham lifts his face and looks up to the sky, sure and at peace
-- 7 to 10 seconds: Isaac nods slowly and looks up too; a soft white light falls on both faces
-
-COLOR: black, white and grey only.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, a third person, animals, weapons, moving mouths.
-```
-
-### 13A. The ram in the thicket
-
-Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png
-
-```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
-
-PLACE: The top of a mountain in daylight. On the right, one large thicket of bare thorn branches with long sharp thorns. On the left, one low altar of rough stones with cut wood on it.
-
-WHO AND HOW MANY: exactly two men and one ram: the old man Abraham from the attached portrait, the grown young man Isaac from the attached portrait, and one pure white ram with two curled horns.
-
-WHAT HAPPENS:
-- 0 to 3 seconds: Abraham and Isaac stand together by the altar and hear something behind them
-- 3 to 6 seconds: they turn and look to the right
-- 6 to 10 seconds: the white ram stands in the thicket, its horns caught fast in the thorn branches, pulling gently but held
-
-COLOR: black, white and grey only.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, a second ram, blood, weapons, a fire.
-```
-
-### 16A. Bearing His cross
-
-Attach: lamb-style-sheet.png, mountain.png
-
-```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-The attached mountain picture shows the same mountain from far away. Now we are up close, standing on its path: match its rock, its dry grass and its pale winding path.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
-
-PLACE: On the path up the side of the mountain, dark sky. The path climbs from the lower left up to the right. A soft gold light glows behind the top of the mountain.
-
-WHO AND HOW MANY: exactly one person: a tall figure in a long robe, completely black like a shadow, no face and no features at all, seen against the light, carrying one large plain wooden cross on his shoulder.
-
-WHAT HAPPENS:
-- 0 to 7 seconds: he climbs slowly up the path from left to right, bent forward under the cross, its long end dragging behind him
-- 7 to 10 seconds: he stops in the middle of the picture, still carrying the cross, and the gold light behind him grows a little
-
-COLOR: black, white and grey, except the light. The light is soft and shapeless, with no edge or outline. It is warm gold and is the only color anywhere. The people, clothes, animals and objects stay grey.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, churches, minarets, domes, modern buildings, any second person, a face, a halo, a ring, a crown, blood.
-```
-
 ### 16B. Three crosses
 
 Attach: lamb-style-sheet.png, mountain.png
 
 ```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
 Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One continuous 10-second shot. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture. The picture fills the whole frame to every edge.
 
-PLACE: The same mountain, far away, under a dark stormy sky. A soft gold light glows low behind its top.
+PLACE: The same mountain, under a dark stormy sky with heavy clouds. A soft white light glows low behind its top.
 
-WHO AND HOW MANY: nobody. Exactly three plain wooden crosses, very small and far away, completely black, standing on the top of the mountain, the middle one a little taller.
+WHO AND HOW MANY: nobody. Exactly three plain wooden crosses, small, completely black, close together on the very top of the mountain, the middle one a little taller.
 
-WHAT HAPPENS:
-- 0 to 4 seconds: dark clouds move slowly over the mountain
-- 4 to 10 seconds: the clouds part a little and the gold light behind the middle cross slowly grows until the three crosses stand out black against it
+WHAT WE SEE: the three black crosses stand out against the white light.
 
-COLOR: black, white and grey, except the light. The light is soft and shapeless, with no edge or outline. It is warm gold and is the only color anywhere. The people, clothes, animals and objects stay grey.
+COLOR: black, white and grey only.
 
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, churches, minarets, domes, modern buildings, any person or body, a fourth cross, a halo, lightning, buildings.
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, churches, minarets, domes, modern buildings, any person or body, a fourth cross, a halo, lightning, buildings.
 ```
 
-### 12. The angel of the LORD calls
+## Clips: picture first, then movement
 
-Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png
+Two steps each. Step 1 in Gemini, free. Send the picture to be checked. Step 2 in Flow: put that picture in as the start frame, landscape 16:9, 8 seconds, one video. The most important come first; make the last one only if there are credits left.
+
+### 10-1. The wood: the picture (Gemini)
+
+Attach: abraham-wide.png, isaac-wide.png, mountain.png
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. The attached mountain picture shows the same mountain from far away. Now we are up close, standing on its path: match its rock, its dry grass and its pale winding path.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
+
+PLACE: On the path up the side of the mountain in soft morning daylight, plain pale sky. The path climbs from the lower left up to the right.
+
+WHO AND HOW MANY: exactly two men, full length: the grown young man Isaac from the attached portrait and the old man Abraham from the attached portrait.
+
+WHAT WE SEE: both walk to the right, up the path. Isaac is in front, near the middle, bent forward under a large bundle of cut wood tied across his shoulders. Abraham is a few steps behind him on the left, with a small covered fire pot in one hand and his staff in the other. There is open path ahead of Isaac on the right.
+
+COLOR: black, white and grey only.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, trousers, boots, a third person, animals, weapons, a second bundle of wood.
+```
+
+### 10-2. The wood: make it move (Flow)
+
+Attach: your 10 picture as the START FRAME
 
 ```
 Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+Isaac climbs slowly up the path to the right, bent forward under the heavy wood. Abraham follows a few steps behind with his staff and the fire pot. Near the end Isaac stops, breathing hard, still carrying the wood.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech.
+```
+
+### 11A-1. Where is the lamb? Isaac asks: the picture (Gemini)
+
+Attach: abraham-wide.png, isaac-wide.png, wood-picture.png
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. The attached wood picture shows the two men a moment earlier: match its fire pot, its bundle of wood, its staff and its rocky ground, but show them from closer.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
+
+PLACE: High on a mountain path in soft daylight, plain pale sky, low rocky slope behind.
+
+WHO AND HOW MANY: exactly two men, seen from the knees up: the old man Abraham from the attached portrait on the left and the grown young man Isaac from the attached portrait on the right.
+
+WHAT WE SEE: they have just stopped on the path. Isaac has the bundle of cut wood tied on his back. Abraham holds the small covered fire pot in one hand and his staff in the other. Isaac looks at the fire pot.
+
+COLOR: black, white and grey only.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, trousers, boots, a third person, animals, weapons, a second bundle of wood.
+```
+
+### 11A-2. Where is the lamb? Isaac asks: make it move (Flow)
+
+Attach: your 11A picture as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+Isaac looks down at the fire pot, then back over his shoulder at the wood. Then he turns to his father with a puzzled face and slowly opens one hand, asking. Abraham looks at him tenderly. Their mouths stay closed.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths.
+```
+
+### 11B-1. Where is the lamb? Abraham answers: the picture (Gemini)
+
+Attach: abraham-wide.png, isaac-wide.png, wood-picture.png
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. The attached wood picture shows the two men a moment earlier: match its fire pot, its bundle of wood, its staff and its rocky ground, but show them from closer.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
+
+PLACE: High on a mountain path in soft daylight, plain pale sky, low rocky slope behind.
+
+WHO AND HOW MANY: exactly two men, close to us, seen from the chest up: the old man Abraham from the attached portrait on the left and the grown young man Isaac from the attached portrait on the right with a bundle of cut wood on his back.
+
+WHAT WE SEE: the two face each other. Abraham has one hand on Isaac's shoulder. His eyes are wet and his face is kind. Isaac looks at him, waiting. There is empty sky above them.
+
+COLOR: black, white and grey only.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, trousers, boots, a third person, animals, weapons.
+```
+
+### 11B-2. Where is the lamb? Abraham answers: make it move (Flow)
+
+Attach: your 11B picture as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+Abraham slowly lifts his face and looks up to the sky, sure and at peace. Then Isaac looks up too, and a soft white light from above falls gently on both faces. Their mouths stay closed.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths.
+```
+
+### 13A-1. The ram in the thicket: the picture (Gemini)
+
+Attach: abraham-wide.png, isaac-wide.png
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
+
+PLACE: The top of a mountain in daylight, plain pale sky. On the right, one large thicket of bare thorn branches with long sharp thorns. On the far left, one low altar of rough stones with cut wood on it.
+
+WHO AND HOW MANY: exactly two men and one ram: the old man Abraham from the attached portrait, the grown young man Isaac from the attached portrait, and one pure white ram with two curled horns.
+
+WHAT WE SEE: the two men stand together beside the altar, looking at each other. On the right the white ram stands in the thicket, its two horns caught fast in the thorn branches. The men have not seen it yet.
+
+COLOR: black, white and grey only.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, trousers, boots, a second ram, blood, weapons, a fire.
+```
+
+### 13A-2. The ram in the thicket: make it move (Flow)
+
+Attach: your 13A picture as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+The ram pulls gently and shakes the thorn branches, but its horns stay caught fast. Abraham and Isaac hear it, turn their heads, and look at the ram in wonder. Abraham slowly lifts one hand toward it.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, blood, weapons, a second ram.
+```
+
+### 16A-1. Bearing His cross: the picture (Gemini)
+
+Attach: wood-picture.png
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+The attached wood picture shows the same path and the same mountain. Keep the path, the rocks, the bushes, the far hills and the camera exactly where they are. Take out both men and the bundle of wood.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
+
+PLACE: The same path up the same mountain, now under a dark sky. A great soft white light glows behind the slope on the right.
+
+WHO AND HOW MANY: exactly one person, full length: a tall figure in a long robe, completely black like a shadow, no face and no features at all, seen against the light.
+
+WHAT WE SEE: he stands exactly where the man with the wood stood, in the same bent walk to the right, up the path. He carries one large plain wooden cross on his shoulder, its long end dragging on the path behind him.
+
+COLOR: black, white and grey only.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, churches, minarets, domes, modern buildings, any second person, a face, a halo, a ring, a crown, blood, a second cross.
+```
+
+### 16A-2. Bearing His cross: make it move (Flow)
+
+Attach: your 16A picture as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the dark figure, the cross, the place and the drawing style exactly as they are.
+
+The dark figure climbs slowly up the path to the right, bent forward under the cross, its long end dragging behind him. Near the end he stops, still carrying the cross, and the white light behind the mountain grows a little brighter. He stays completely black, with no face.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, a face, a halo, a ring, blood.
+```
+
+### 12-1. The angel of the LORD calls: the picture (Gemini)
+
+Attach: abraham-wide.png, isaac-wide.png
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: The top of a mountain under heavy grey clouds. One low altar of rough stones with cut wood on it stands in the middle.
 
-WHO AND HOW MANY: exactly two men: the grown young man Isaac from the attached portrait, who kneels quietly beside the altar with his head bowed and his back to us, and the old man Abraham from the attached portrait, who stands behind him. Abraham's hands are empty.
+WHO AND HOW MANY: exactly two men: the grown young man Isaac from the attached portrait and the old man Abraham from the attached portrait.
 
-WHAT HAPPENS:
-- 0 to 3 seconds: Abraham stands with his head bowed in grief and slowly lifts one empty hand toward heaven
-- 3 to 6 seconds: the clouds open and one broad beam of soft white light comes down on them both; Abraham stops and looks up in wonder
-- 6 to 10 seconds: Abraham lowers his hand gently onto Isaac's shoulder; Isaac looks up; both are full of relief
+WHAT WE SEE: Isaac kneels quietly beside the altar, seen from the side, his head bowed and his hands folded. Abraham stands behind him with his head bowed in grief, one empty hand lifted toward heaven, the other resting at his side. Both of his hands are empty.
 
 COLOR: black, white and grey only.
 
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, weapons, knives, ropes, blood, fire, any person or face in the light, wings.
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, trousers, boots, weapons, knives, ropes, blood, fire, any person or face in the sky.
 ```
 
-### 3. The King of Salem
+### 12-2. The angel of the LORD calls: make it move (Flow)
 
-Attach: lamb-style-sheet.png, abraham-wide.png
+Attach: your 12 picture as the START FRAME
 
 ```
 Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
+The clouds open and one broad beam of soft white light comes down on both men. Abraham looks up in wonder. Then he lowers his hand gently onto Isaac's shoulder, and Isaac looks up. Both are full of relief.
 
-PLACE: A green valley with one low hill behind, evening. A soft gold light fills the sky behind the hill.
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
 
-WHO AND HOW MANY: exactly two people: a tall figure in a long robe, completely black like a shadow, no face and no features at all, seen against the light, wearing one plain crown that is also completely black, on the right; and the old man Abraham from the attached portrait on the left.
-
-WHAT HAPPENS:
-- 0 to 4 seconds: the dark crowned figure stands still, holding out one round loaf of bread and one plain cup
-- 4 to 8 seconds: Abraham lays down his staff, kneels and bows his head low before him
-- 8 to 10 seconds: the dark figure lifts one hand over Abraham to bless him, and the gold light grows a little
-
-COLOR: black, white and grey, except the light. The light is soft and shapeless, with no edge or outline. It is warm gold and is the only color anywhere. The people, clothes, animals and objects stay grey.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, any third person, a face on the dark figure, a halo, a ring, a second crown, soldiers.
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, weapons, fire, wings, any person or face in the light.
 ```
 
-### 8. God calls Abraham
+### 3-1. The King of Salem: the picture (Gemini)
 
-Attach: lamb-style-sheet.png, abraham-wide.png
+Attach: abraham-wide.png
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
+
+PLACE: A green valley with one low hill behind, evening. A great soft white light fills the sky behind the hill.
+
+WHO AND HOW MANY: exactly two people, full length: a tall figure in a long robe, completely black like a shadow, no face and no features at all, seen against the light, wearing one plain crown that is also completely black, on the right; and the old man Abraham from the attached portrait on the left.
+
+WHAT WE SEE: the dark crowned figure stands against the light, holding out one round loaf of bread and one plain cup. Abraham stands facing him with his staff, looking up at him in awe.
+
+COLOR: black, white and grey only.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, any third person, a face on the dark figure, a halo, a ring, a second crown, soldiers.
+```
+
+### 3-2. The King of Salem: make it move (Flow)
+
+Attach: your 3 picture as the START FRAME
 
 ```
 Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+Abraham slowly kneels and bows his head low before the dark crowned figure. The dark figure lifts one hand over Abraham to bless him, and the white light behind him grows a little brighter. The dark figure stays completely black, with no face.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, a face on the dark figure, a halo, a ring.
+```
+
+### 8-1. God calls Abraham: the picture (Gemini)
+
+Attach: abraham-wide.png
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: A quiet desert camp at night, plain dark sky, one low tent on the right with its door closed.
 
-WHO AND HOW MANY: exactly one man: the old man Abraham from the attached portrait.
+WHO AND HOW MANY: exactly one man, full length: the old man Abraham from the attached portrait.
 
-WHAT HAPPENS:
-- 0 to 3 seconds: Abraham stands outside the tent, leaning on his staff
-- 3 to 6 seconds: one broad beam of soft white light comes down from the sky onto him; he looks up
-- 6 to 8 seconds: he opens his arms wide, answering, ready
-- 8 to 10 seconds: slowly he turns his head toward the tent and lays one hand on his heart, his face full of love and sorrow
+WHAT WE SEE: he stands left of the middle, leaning on his staff, looking down in thought. The top half of the picture is empty dark sky.
 
 COLOR: black, white and grey only.
 
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, any second person, any figure or face in the light, stars, a moon.
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, any second person, stars, a moon.
 ```
 
-### 6. Sarah laughed
+### 8-2. God calls Abraham: make it move (Flow)
 
-Attach: lamb-style-sheet.png, abraham-wide.png, sarah-wide.png
+Attach: your 8 picture as the START FRAME
 
 ```
 Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
+One broad beam of soft white light comes slowly down from the sky onto Abraham. He looks up and opens one arm wide, answering, ready. Then he turns his head toward the tent and lays his hand on his heart, his face full of love and sorrow.
 
-PLACE: A desert camp in the heat of the day. One large tent with an open door on the right, one big shady tree on the left. A soft gold light glows under the tree.
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
 
-WHO AND HOW MANY: exactly three people: a tall figure in a long robe, completely black like a shadow, no face and no features at all, seen against the light, standing under the tree; the old man Abraham from the attached portrait, standing in front of him; and the old woman Sarah from the attached portrait, hidden just inside the tent door.
-
-WHAT HAPPENS:
-- 0 to 4 seconds: the dark figure lifts one hand, speaking to Abraham, who listens closely; Sarah leans out to hear
-- 4 to 8 seconds: Sarah covers her mouth with one hand and laughs quietly, her shoulders shaking
-- 8 to 10 seconds: the dark figure turns his head toward the tent; Sarah stops, caught, her eyes wide
-
-COLOR: black, white and grey, except the light. The light is soft and shapeless, with no edge or outline. It is warm gold and is the only color anywhere. The people, clothes, animals and objects stay grey.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, a fourth person, a face on the dark figure, a halo, a ring, a crown.
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, stars, a moon, any person or face in the light.
 ```
 
-### 7. Isaac is born
+### 6-1. Sarah laughed: the picture (Gemini)
 
-Attach: lamb-style-sheet.png, abraham-wide.png, sarah-wide.png
+Attach: abraham-wide.png, sarah-wide.png
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
+
+PLACE: A desert camp in the heat of the day. One large tent with an open door on the right, one big shady tree on the left. A great soft white light glows under the tree.
+
+WHO AND HOW MANY: exactly three people: a tall figure in a long robe, completely black like a shadow, no face and no features at all, seen against the light; the old man Abraham from the attached portrait; and the old woman Sarah from the attached portrait.
+
+WHAT WE SEE: the dark figure stands under the tree on the left against the light, one hand lifted, speaking to Abraham. Abraham stands in the middle, facing him, listening. Sarah peeks out from just inside the tent door on the right, listening.
+
+COLOR: black, white and grey only.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, a fourth person, a face on the dark figure, a halo, a ring, a crown.
+```
+
+### 6-2. Sarah laughed: make it move (Flow)
+
+Attach: your 6 picture as the START FRAME
 
 ```
 Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+Sarah leans out a little to hear, then covers her mouth with one hand and laughs quietly, her shoulders shaking. Abraham keeps listening. At the end the dark figure turns his head toward the tent, and Sarah stops, caught, her eyes wide. The dark figure stays completely black, with no face.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, a face on the dark figure, a halo, a ring.
+```
+
+### 7-1. Isaac is born: the picture (Gemini)
+
+Attach: abraham-wide.png, sarah-wide.png
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: In front of a large desert tent on a bright morning. Behind, empty desert reaching far away to low hills.
 
-WHO AND HOW MANY: exactly two grown people and one baby close to us: the old woman Sarah from the attached portrait, the old man Abraham from the attached portrait, and one tiny baby wrapped in white cloth in Sarah's arms. Far away behind them, very small, a servant woman and a boy.
+WHO AND HOW MANY: exactly two grown people and one baby: the old woman Sarah from the attached portrait, the old man Abraham from the attached portrait, and one tiny baby wrapped in white cloth.
 
-WHAT HAPPENS:
-- 0 to 6 seconds: Sarah rocks the baby and laughs out loud for joy; Abraham leans over them, beaming, one arm around her
-- 6 to 10 seconds: Abraham laughs too; far behind them the small servant woman and the boy walk slowly away into the desert
+WHAT WE SEE: close to us, seen from the knees up, Sarah holds the baby in her arms and smiles down at him. Abraham stands beside her, one arm around her, looking at the baby with great joy.
 
 COLOR: black, white and grey only.
 
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, a second baby, any other person.
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, a second baby, any other person.
 ```
 
-### 2. Out of his country
+### 7-2. Isaac is born: make it move (Flow)
 
-Attach: lamb-style-sheet.png, abraham-wide.png, sarah-wide.png
+Attach: your 7 picture as the START FRAME
 
 ```
 Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+Sarah gently rocks the baby, then lifts her head and laughs out loud for joy. Abraham laughs with her and wipes a happy tear from his cheek.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, a second baby.
+```
+
+### 2-1. Out of his country: the picture (Gemini)
+
+Attach: abraham-wide.png, sarah-wide.png
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: Early morning outside an old walled city of mud brick with flat roofs and one stepped tower, on the left. Open empty country on the right.
 
-WHO AND HOW MANY: exactly two people: the old man Abraham from the attached portrait and the old woman Sarah from the attached portrait. One donkey with bags on its back.
+WHO AND HOW MANY: exactly two people and one donkey: the old man Abraham from the attached portrait and the old woman Sarah from the attached portrait, and one donkey with bags on its back.
 
-WHAT HAPPENS:
-- 0 to 2 seconds: they stand at the city gate; Abraham looks up to the sky, then out to the open country
-- 2 to 10 seconds: they walk slowly away from the city from left to right, Abraham first with his staff, then Sarah leading the donkey; near the end Abraham looks straight ahead, sure of the way
+WHAT WE SEE: full length, they have just come out of the city gate, walking to the right. Abraham is in front with his staff, Sarah behind him leading the donkey. There is wide open country ahead of them on the right.
 
 COLOR: black, white and grey only.
 
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, any third person, a second donkey, a crown, camels.
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, any third person, a second donkey, a crown, camels.
 ```
 
-### 18A. His feet on the mount of Olives
+### 2-2. Out of his country: make it move (Flow)
+
+Attach: your 2 picture as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+Abraham, Sarah and the donkey walk slowly to the right, away from the city. Abraham looks up to the sky for a moment, then straight ahead, sure of the way.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, a second donkey.
+```
+
+### 18A-1. His feet on the mount of Olives: the picture (Gemini)
 
 Attach: lamb-style-sheet.png
 
 ```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
 
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
-PLACE: One wide, low hill covered with old olive trees, seen from the front, under a dark sky. A great soft gold light fills the sky above the middle of the hill.
+PLACE: One wide, low hill covered with old olive trees, seen from the front, filling the width of the picture, under a dark sky. A great soft white light fills the sky above the middle of the hill.
 
-WHO AND HOW MANY: exactly one person: a tall figure in a long robe, completely black like a shadow, no face and no features at all, seen against the light, standing in the gold light at the top of the hill.
+WHO AND HOW MANY: exactly one person: a tall figure in a long robe, completely black like a shadow, no face and no features at all, seen against the light.
 
-WHAT HAPPENS:
-- 0 to 3 seconds: he stands still, very tall against the light
-- 3 to 8 seconds: the hill below him splits down the middle from top to bottom; its two halves slide slowly apart, one to the left and one to the right, with dust rising
-- 8 to 10 seconds: a very great valley lies open between the two halves, and the gold light shines down through it
-
-COLOR: black, white and grey, except the light. The light is soft and shapeless, with no edge or outline. It is warm gold and is the only color anywhere. The people, clothes, animals and objects stay grey.
-
-The camera stays perfectly still.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, any second person, a face, a halo, a ring, wings, fire, lava, lightning, buildings.
-```
-
-### 13B. Father and son
-
-Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png
-
-```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
-
-PLACE: The top of a mountain in daylight, plain light sky, one low altar of rough stones behind.
-
-WHO AND HOW MANY: exactly two men, seen from the waist up: the old man Abraham from the attached portrait and the grown young man Isaac from the attached portrait.
-
-WHAT HAPPENS:
-- 0 to 4 seconds: Abraham looks at Isaac, tears on his cheeks, and pulls him close
-- 4 to 10 seconds: they hold each other tightly; Abraham lifts his face to the sky and smiles, giving thanks
+WHAT WE SEE: the dark figure stands at the top of the hill in the middle, tall against the light. The hill is whole.
 
 COLOR: black, white and grey only.
 
-The camera stays perfectly still.
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, any second person, a face, a halo, a ring, wings, fire, lightning, buildings.
+```
 
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, a third person, animals, weapons.
+### 18A-2. His feet on the mount of Olives: make it move (Flow)
+
+Attach: your 18A picture as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the dark figure, the trees, the place and the drawing style exactly as they are.
+
+The dark figure stands still. The hill splits down the middle from top to bottom, and its two halves slide slowly apart, one to the left and one to the right, with dust rising, until a very great valley lies open between them. The white light shines down through the valley. The dark figure stays in the light above, completely black, with no face.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, a face, a halo, a ring, wings, fire, lava, lightning.
+```
+
+### 13B-1. Father and son: the picture (Gemini)
+
+Attach: abraham-wide.png, isaac-wide.png
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
+
+PLACE: The top of a mountain in daylight, plain pale sky, one low altar of rough stones behind.
+
+WHO AND HOW MANY: exactly two men, seen from the waist up: the old man Abraham from the attached portrait and the grown young man Isaac from the attached portrait.
+
+WHAT WE SEE: they stand face to face, Abraham's two hands on Isaac's shoulders, tears of joy on his cheeks. Isaac smiles at him.
+
+COLOR: black, white and grey only.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, trousers, boots, a third person, animals, weapons.
+```
+
+### 13B-2. Father and son: make it move (Flow)
+
+Attach: your 13B picture as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+Abraham pulls Isaac close and they hold each other tightly. Then Abraham lifts his face to the sky and smiles, giving thanks.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, weapons.
 ```
 

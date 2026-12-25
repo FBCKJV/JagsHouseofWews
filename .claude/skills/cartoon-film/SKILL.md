@@ -62,6 +62,9 @@ Stop for Chris at the steps marked **(Chris)**.
 - **Save credits with still pictures.** Scenes without acting are made free in Gemini (same prompts, "one still picture", white light and an empty
   sky) and brought to life here: `review/himself-a-lamb/stills.py` adds slow camera moves, stars, gold light, blinks, things rising or flying.
   Ask for scenes on the same place as edits of one attached picture; Gemini keeps it exactly the same.
+- **Make every clip in two steps.** Flow ignores attached portraits, but it keeps a start frame exactly. First a wide start picture in Gemini
+  (free, portraits attached, checked here), then Flow with that picture as the start frame and a short prompt that only says what moves.
+  Ask for wide 16:9 in the first line and check Flow's own shape setting. Clips may come back 8 seconds long; that is enough.
 - **Never pay Flow to change a clip.** It charged 60 credits for the same video again. He sends the flawed clip here.
 - "Interests of third-party content providers": the scene looks like a famous film. (An old lion and cub on a hilltop was
   refused; an old lion by a stone den was not.) Change the setting, not only the words.

@@ -15,8 +15,7 @@ def fill(g,mask,box):
 #  no verses:   dict(cuts=[(film from,to, clip number, clip from,to, carries straight on from the cut before?),...])
 #  either:      labels=[(text, x, y, from, to[, x it walks to])], gold=True (keep the clip's gold), fix=function(frame) to paint something out
 PLAN={
- '01':dict(cuts=[(0,4,0,0,8,False)]),
- '02':dict(pics=[(0,4),(4,8)],tail=2),
+ '10':dict(start=2.9,pics=[(0,2.6),(2.6,6.5)],tail=2.0),
 }
 def label(t,f7,cx,cy):
     f=ImageFont.truetype(f7,38); im=Image.new('RGBA',(W,HH)); d=ImageDraw.Draw(im); w=f.getlength(t)/2+20
