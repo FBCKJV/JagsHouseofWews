@@ -19,10 +19,11 @@ ISA="the grown young man Isaac from the attached portrait"
 def look(who): return LOOK if not who.startswith(("nobody","exactly three things","exactly one small white bird")) else LOOK.replace(" pie-cut eyes, white gloves,","").replace(" Original character designs.","")
 def names(at): return any(a in at for a in ("abraham","isaac","sarah","hagar"))
 def lead(at,close=False): return " ".join(x for x in (STYLE if "style-sheet" in at else "",KEEP if names(at) else "",(CLOSE if close else SAME) if "mountain" in at else "") if x)
+WIDE="Wide landscape %s, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square."
 def pic(at,place,who,happen,no="",cr=CR):
-    return "\n\n".join([lead(at),look(who)+" One still picture, wide 16:9. "+FULL,"PLACE: "+place,"WHO AND HOW MANY: "+who,"WHAT WE SEE: "+happen,BW,"LEAVE OUT: "+OUT+", "+cr+OLD+(", "+no if no else "")+"."])
+    return "\n\n".join([WIDE%"picture",lead(at),look(who)+" One still picture. "+FULL,"PLACE: "+place,"WHO AND HOW MANY: "+who,"WHAT WE SEE: "+happen,BW,"LEAVE OUT: "+OUT+", "+cr+OLD+(", "+no if no else "")+"."])
 def clip(at,place,who,beats,color=BW,no="",cr=CR,close=False):
-    return "\n\n".join([lead(at,close),look(who)+" One continuous 10-second shot, wide 16:9. "+FULL,"PLACE: "+place,"WHO AND HOW MANY: "+who,"WHAT HAPPENS:\n"+"\n".join(f"- {t} seconds: {b}" for t,b in beats),color,"The camera stays perfectly still.","LEAVE OUT: "+OUT+", music, speech, cuts, camera moves, "+cr+OLD+(", "+no if no else "")+"."])
+    return "\n\n".join([WIDE%"video",lead(at,close),look(who)+" One continuous 10-second shot. "+FULL,"PLACE: "+place,"WHO AND HOW MANY: "+who,"WHAT HAPPENS:\n"+"\n".join(f"- {t} seconds: {b}" for t,b in beats),color,"The camera stays perfectly still.","LEAVE OUT: "+OUT+", music, speech, cuts, camera moves, "+cr+OLD+(", "+no if no else "")+"."])
 S="lamb-style-sheet"
 PORTRAITS=[
 ("P1","Abraham",[S],"""Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
@@ -102,7 +103,7 @@ PAGE="""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport con
 #top{position:sticky;top:0;background:#12100e;border-bottom:2px solid #ece5d0;padding:12px 0;font-weight:700}section{border:2px solid #ece5d0;border-radius:8px;padding:12px 16px;margin:14px 0}section.done{border-color:#6d675c}section.done b{text-decoration:line-through}
 label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:21px;cursor:pointer}input{width:26px;height:26px;flex:none;accent-color:#f0b542}.at{color:#c3bba6;font-size:16px;overflow-wrap:anywhere}
 button{width:100%;min-height:50px;border:0;border-radius:6px;background:#ece5d0;color:#12100e;font:700 18px Georgia,serif;cursor:pointer}button.ok{background:#f0b542}summary{padding:12px 0 4px;cursor:pointer}textarea{width:100%;background:#000;color:#ece5d0;border:1px solid #6d675c;font:15px/1.4 monospace;padding:10px}
-button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f0b542;outline-offset:3px}</style><main><h1>God Will Provide Himself a Lamb: prompt checklist</h1><p>Save the faces and the mountain you choose as abraham, isaac, sarah, hagar and mountain, so you know which to attach.</p><div id=top aria-live=polite></div>@@</main><script>
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f0b542;outline-offset:3px}</style><main><h1>God Will Provide Himself a Lamb: prompt checklist</h1><p>Attach the wide copies of the faces (abraham-wide and so on), not the tall ones. In Flow, check that the shape is set to landscape 16:9 before every clip.</p><div id=top aria-live=polite></div>@@</main><script>
 const K='himself-a-lamb-prompts';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 const B=[...document.querySelectorAll('input')];function show(){B.forEach(b=>b.closest('section').classList.toggle('done',b.checked));document.getElementById('top').textContent=B.filter(b=>b.checked).length+' of ## made'}
 B.forEach(b=>{if(b.id in S)b.checked=S[b.id]||b.defaultChecked;b.onchange=()=>{S[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}show()}});show();
@@ -110,7 +111,7 @@ document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const d=b.par
 b.textContent=ok?'Copied':'Press and hold the words below to copy';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='Copy this prompt';b.classList.remove('ok')},2500)})</script></html>"""
 DONE={"P1","P2","P3","P4","1","4","5","9","14","15A","15B","17","18B","19"}
 GROUPS=[("Portraits","Gemini. New chat for each one. No Flow credits.",PORTRAITS),("Still pictures","Gemini, wide 16:9. No Flow credits. Start with the mountain. I add the movement, the stars and the gold light.",PICTURES),("Flow clips","Omni Flash, 16:9, 720p, 10 seconds, one video, about 30 credits each. The most important come first; make the last one only if there are credits left.",CLIPS)]
-fn=lambda at:", ".join(a+".png" for a in at)
+fn=lambda at:", ".join(a+("-wide" if names([a]) else "")+".png" for a in at)
 if __name__=="__main__":
     n=[len(g[2]) for g in GROUPS]; big=max((len(p),i) for g in GROUPS for i,_,_,p in g[2]); print(n,"longest",big,"flow credits",n[2]*30)
     (H/"art-prompts.md").write_text("# Art prompts: God Will Provide Himself a Lamb\n\nBuilt by `mkprompts.py`; edit that file, not this one.\n\n"+"".join(f"## {t}\n\n{d}\n\n"+"".join(f"### {i}. {m}\n\nAttach: {fn(at)}\n\n```\n{p}\n```\n\n" for i,m,at,p in L) for t,d,L in GROUPS))

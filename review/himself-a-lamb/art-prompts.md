@@ -87,9 +87,11 @@ Gemini, wide 16:9. No Flow credits. Start with the mountain. I add the movement,
 Attach: lamb-style-sheet.png
 
 ```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture, wide 16:9. The picture fills the whole frame to every edge.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: Open country at night. One broad mountain stands alone in the middle, filling most of the width, with a single rounded top that reaches about a third of the way down from the top edge. Bare rock, dry grass and a few small bushes. One narrow path winds from the lower left corner up to the top. Low dark hills far behind.
 
@@ -104,12 +106,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 4. The stars
 
-Attach: lamb-style-sheet.png, abraham.png
+Attach: lamb-style-sheet.png, abraham-wide.png
 
 ```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: Open flat country at night, one low plain tent small on the right. The sky takes up the top two thirds of the picture and is plain, smooth and dark.
 
@@ -124,12 +128,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 5. Hagar and Ishmael
 
-Attach: lamb-style-sheet.png, abraham.png, sarah.png, hagar.png
+Attach: lamb-style-sheet.png, abraham-wide.png, sarah-wide.png, hagar-wide.png
 
 ```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: A desert camp in daylight, one large plain tent on the left.
 
@@ -144,12 +150,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 9. The third day
 
-Attach: lamb-style-sheet.png, abraham.png, isaac.png, mountain.png
+Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png, mountain.png
 
 ```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: Open dry country in early morning. The mountain from the attached picture is far away on the right, small and pale.
 
@@ -167,9 +175,11 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 Attach: lamb-style-sheet.png, mountain.png
 
 ```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: The same mountain at night, the same plain dark sky.
 
@@ -187,9 +197,11 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 Attach: lamb-style-sheet.png
 
 ```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture, wide 16:9. The picture fills the whole frame to every edge.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: Inside a plain stone room, dim, with a blank wall behind. One long stone table fills the width of the picture, seen from the front.
 
@@ -207,9 +219,11 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 Attach: lamb-style-sheet.png
 
 ```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture, wide 16:9. The picture fills the whole frame to every edge.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: A completely plain, flat, dark grey background with nothing on it.
 
@@ -227,9 +241,11 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 Attach: lamb-style-sheet.png
 
 ```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture, wide 16:9. The picture fills the whole frame to every edge.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: A rocky garden hillside just before sunrise, a few small bushes.
 
@@ -247,9 +263,11 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 Attach: lamb-style-sheet.png, mountain.png
 
 ```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: The same mountain, with a great soft white light filling the sky behind its top.
 
@@ -267,9 +285,11 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 Attach: lamb-style-sheet.png
 
 ```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture, wide 16:9. The picture fills the whole frame to every edge.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: An open plain under a very large, soft, white light that fills the upper half of the sky.
 
@@ -288,12 +308,14 @@ Omni Flash, 16:9, 720p, 10 seconds, one video, about 30 credits each. The most i
 
 ### 10. The wood
 
-Attach: lamb-style-sheet.png, abraham.png, isaac.png, mountain.png
+Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png, mountain.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. The attached mountain picture shows the same mountain from far away. Now we are up close, standing on its path: match its rock, its dry grass and its pale winding path.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: On the path up the side of the mountain, now in soft morning daylight, plain pale sky. The path climbs from the lower left up to the right.
 
@@ -312,12 +334,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 11A. Where is the lamb? Isaac asks
 
-Attach: lamb-style-sheet.png, abraham.png, isaac.png
+Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: A bare rocky slope near the top of a mountain, plain light sky.
 
@@ -337,12 +361,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 11B. Where is the lamb? Abraham answers
 
-Attach: lamb-style-sheet.png, abraham.png, isaac.png
+Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: A bare rocky slope near the top of a mountain, plain light sky.
 
@@ -362,12 +388,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 13A. The ram in the thicket
 
-Attach: lamb-style-sheet.png, abraham.png, isaac.png
+Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: The top of a mountain in daylight. On the right, one large thicket of bare thorn branches with long sharp thorns. On the left, one low altar of rough stones with cut wood on it.
 
@@ -390,9 +418,11 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 Attach: lamb-style-sheet.png, mountain.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 The attached mountain picture shows the same mountain from far away. Now we are up close, standing on its path: match its rock, its dry grass and its pale winding path.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: On the path up the side of the mountain, dark sky. The path climbs from the lower left up to the right. A soft gold light glows behind the top of the mountain.
 
@@ -414,9 +444,11 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 Attach: lamb-style-sheet.png, mountain.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: The same mountain, far away, under a dark stormy sky. A soft gold light glows low behind its top.
 
@@ -435,12 +467,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 12. The angel of the LORD calls
 
-Attach: lamb-style-sheet.png, abraham.png, isaac.png
+Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: The top of a mountain under heavy grey clouds. One low altar of rough stones with cut wood on it stands in the middle.
 
@@ -460,12 +494,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 3. The King of Salem
 
-Attach: lamb-style-sheet.png, abraham.png
+Attach: lamb-style-sheet.png, abraham-wide.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: A green valley with one low hill behind, evening. A soft gold light fills the sky behind the hill.
 
@@ -485,12 +521,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 8. God calls Abraham
 
-Attach: lamb-style-sheet.png, abraham.png
+Attach: lamb-style-sheet.png, abraham-wide.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: A quiet desert camp at night, plain dark sky, one low tent on the right with its door closed.
 
@@ -511,12 +549,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 6. Sarah laughed
 
-Attach: lamb-style-sheet.png, abraham.png, sarah.png
+Attach: lamb-style-sheet.png, abraham-wide.png, sarah-wide.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: A desert camp in the heat of the day. One large tent with an open door on the right, one big shady tree on the left. A soft gold light glows under the tree.
 
@@ -536,12 +576,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 7. Isaac is born
 
-Attach: lamb-style-sheet.png, abraham.png, sarah.png
+Attach: lamb-style-sheet.png, abraham-wide.png, sarah-wide.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: In front of a large desert tent on a bright morning. Behind, empty desert reaching far away to low hills.
 
@@ -560,12 +602,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 2. Out of his country
 
-Attach: lamb-style-sheet.png, abraham.png, sarah.png
+Attach: lamb-style-sheet.png, abraham-wide.png, sarah-wide.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: Early morning outside an old walled city of mud brick with flat roofs and one stepped tower, on the left. Open empty country on the right.
 
@@ -587,9 +631,11 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 Attach: lamb-style-sheet.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: One wide, low hill covered with old olive trees, seen from the front, under a dark sky. A great soft gold light fills the sky above the middle of the hill.
 
@@ -609,12 +655,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 13B. Father and son
 
-Attach: lamb-style-sheet.png, abraham.png, isaac.png
+Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png
 
 ```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
 Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot. The picture fills the whole frame to every edge.
 
 PLACE: The top of a mountain in daylight, plain light sky, one low altar of rough stones behind.
 
