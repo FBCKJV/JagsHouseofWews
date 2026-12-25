@@ -10,6 +10,7 @@ for id,act,name,segs in SHOTS:
         p=k.tokenizer.phonemize(voice(s['t']),'en-gb')
         for a_,b_ in FIX:
             if a_ in p: hit.add(a_); p=p.replace(a_,b_)
+        if s['t'].endswith('upon the lad'): p+=' —'          # without it he says "lads"
         a,sr=k.create(p,is_phonemes=True,voice='bm_george',speed=.92,lang='en-gb'); sf.write(f'audio/{id}_{i}.wav',a,sr); n+=len(a)/sr
 print('speech seconds',round(n,1))
 print('sounds fixed',len(hit),'of',len(FIX))

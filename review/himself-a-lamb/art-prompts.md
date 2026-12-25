@@ -326,7 +326,7 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ## Clips: picture first, then movement
 
-Two steps each. Step 1 in Gemini, free. Send the picture to be checked. Step 2 in Flow: put that picture in as the start frame, landscape 16:9, 8 seconds, one video. The most important come first; make the last one only if there are credits left.
+Two steps each. Step 1 in Gemini, free. Send the picture to be checked. Step 2 in Flow: put that picture in as the start frame, landscape 16:9, 8 seconds, one video.
 
 ### 10-1. The wood: the picture (Gemini)
 
@@ -762,7 +762,7 @@ Black-and-white 1930s hand-inked cartoon, black, white and grey only. One contin
 LEAVE OUT: cuts, camera moves, new people, writing, music, speech, a face, a halo, a ring, wings, fire, lava, lightning.
 ```
 
-### 13B-1. Father and son: the picture (Gemini)
+### 13B-1. Father and son (Hebrews 11): the picture (Gemini)
 
 Attach: abraham-wide.png, isaac-wide.png
 
@@ -784,7 +784,7 @@ COLOR: black, white and grey only.
 LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, trousers, boots, a third person, animals, weapons.
 ```
 
-### 13B-2. Father and son: make it move (Flow)
+### 13B-2. Father and son (Hebrews 11): make it move (Flow)
 
 Attach: your 13B picture as the START FRAME
 

@@ -47,6 +47,7 @@ V={ # scene: (sketch, what we see, who comes back, clips)
 '20':(stars()+hill(top=58)+glow(160,46,64),'The first picture again, the one mountain at night, but now the gold light fills the sky above it. The circle closes.',1)}
 mm=lambda t:f'{int(t//60)}:{int(t%60):02d}'; out=[]; n=0
 for id,act,name,segs in SHOTS:
+    if id in ('13H','13I'): continue          # Hebrews 11:17-19, added after the storyboard was reviewed
     s=T[id]
     if not segs: out.append(f'<h2><small>{act}</small>{html.escape(name)}</h2>'); continue
     v=V[id]; n+=v[2]

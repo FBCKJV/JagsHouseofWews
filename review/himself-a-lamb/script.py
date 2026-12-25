@@ -9,7 +9,7 @@ def V(ref,b,c,vs,frag=None):
     return dict(k='v',ref=ref,t=t,mid=mid)
 def S(t): return dict(k='s',t=t)
 # Verses on screen that are only part of the verse get "…" unless the reference is listed here.
-NAME="God Will Provide Himself a Lamb"; WHOLE=set(); TITLE_AFTER=1   # the title card comes after this many scenes
+NAME="God Will Provide Himself a Lamb"; WHOLE={'Hebrews 11:17','Hebrews 11:18'}; TITLE_AFTER=1   # the title card comes after this many scenes
 # Built from the author's posts: Genesis 22 (7116, 7117), Genesis 14 (6814), Luke 23 (9803), 1 Kings 6 (14421), 2 Chronicles 3 (15082),
 # Leviticus 14 (11252), Galatians 3 (4437), the Genesis 12, 15, 16, 18, 21 and 22 decks, Isaiah 62 (15965), Psalm 8 (17685), Psalm 48 (17969). M(...) marks a joining sentence that isn't his.
 def M(t): return dict(k='s',t=t,mine=True)
@@ -29,6 +29,8 @@ SHOTS=[
 ('11','Act II','Where is the lamb?',[V('Genesis 22:7','Genesis',22,[7],"Behold the fire and the wood: but where is the lamb for a burnt offering?"),V('Genesis 22:8','Genesis',22,[8],"My son, God will provide himself a lamb for a burnt offering"),S("God literally is providing himself as the lamb. That’s carefully phrased. Don’t miss it!")]),
 ('12','Act II','Lay not thine hand upon the lad',[M("And Abraham built an altar there, and stretched forth his hand. And the angel of the LORD called unto him out of heaven."),V('Genesis 22:12','Genesis',22,[12],"Lay not thine hand upon the lad")]),
 ('13','Act II','The ram in the thicket',[S("A ram without blemish, caught in a thicket of thorns, offered in place of the son by God."),V('Genesis 22:14','Genesis',22,[14])]),
+('13H','Act II','By faith Abraham',[V('Hebrews 11:17','Hebrews',11,[17]),V('Hebrews 11:18','Hebrews',11,[18])]),
+('13I','Act II','Received him in a figure',[V('Hebrews 11:19','Hebrews',11,[19])]),
 ('T3','Act III','The Lamb',[]),
 ('14','Act III','The house of the LORD',[S("On that same mount, the LORD appeared to David."),V('2 Chronicles 3:1','2 Chronicles',3,[1],"Then Solomon began to build the house of the LORD at Jerusalem in mount Moriah")]),
 ('15','Act III','Scarlet and hyssop',[S("Everything in the law was a picture of Him to come. The cedar, the wood of the cross. The scarlet of the blood. And the hyssop, the same used to give Jesus the vinegar to drink.")]),
