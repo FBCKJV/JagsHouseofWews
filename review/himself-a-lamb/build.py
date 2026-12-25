@@ -15,6 +15,7 @@ def fill(g,mask,box):
 #  no verses:   dict(cuts=[(film from,to, clip number, clip from,to, carries straight on from the cut before?),...])
 #  either:      labels=[(text, x, y, from, to[, x it walks to])], gold=True (keep the clip's gold), fix=function(frame) to paint something out
 PLAN={
+ '16':dict(start=3.6,pics=[(0,3.3),(3.7,8.3),(8.3,14.5)],tail=6.2,gold=True),   # 16A gold to 6.5, then the crosses
  '11':dict(start=5.5,pics=[(1.2,6.4),(9.8,16)],tail=2.4),   # clip 11A, then 11B
  '13':dict(start=1.3,pics=[(0,6.7),(6.7,8)],tail=2.6),
  '10':dict(start=2.9,pics=[(0,2.6),(2.6,6.5)],tail=2.0),
@@ -60,6 +61,7 @@ if __name__=='__main__':
         else:
             im=RAW[n][min(len(RAW[n])-1,int((x+(t-a)/(b-a)*(y-x))*F))].astype('float32'); p.get('fix',lambda g:0)(im)
             if not p.get('gold'): im=(im@np.array([.31,.6,.09],'float32'))[...,None]*np.array([1.02,.997,.90],'float32')
+            else: im=im*np.array([1.02,.997,.90],'float32')
             for g,u,v,dx in LAB:
                 if u<t<v+.3: g=np.roll(g,int(dx*(t-u)/(v+.3-u)),1) if dx else g; q=g[...,3:]/255*min(1,(t-u)/.3,(v+.3-t)/.3); im=im*(1-q)+g[...,:3]*q
             im=im*(1-gate)+np.array([14,11,7],'float32')*gate

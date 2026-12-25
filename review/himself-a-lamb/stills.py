@@ -12,7 +12,7 @@ ramp=lambda t,a,b:ease((t-a)/(b-a))
 def sky(im):
     """1 above the skyline, 0 below: in each column, down to the first hard edge."""
     g=cv2.GaussianBlur(cv2.medianBlur(im[...,0].astype('uint8'),7),(1,5),0).astype('float32'); d=np.abs(g[8:]-g[:-8])>13; d[:12]=False
-    top=np.where(d.any(0),d.argmax(0)+2,SH).astype('float32'); return cv2.GaussianBlur((YY<top[None]-3).astype('float32'),(5,5),0)[...,None]
+    top=np.where(d.any(0),d.argmax(0)+2,SH).astype('float32'); top=cv2.morphologyEx(top[None],cv2.MORPH_OPEN,np.ones((1,13),'uint8'))[0]; return cv2.GaussianBlur((YY<top[None]-3).astype('float32'),(5,5),0)[...,None]
 def cam(im,x,y,z):
     """Show the picture around source point x,y at zoom z (1 = all of it)."""
     s=W/SW*z; hw,hh=SW/2/z,SH/2/z; x=min(SW-hw,max(hw,x)); y=min(SH-hh,max(hh,y))
