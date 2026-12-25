@@ -15,6 +15,7 @@ def fill(g,mask,box):
 #  no verses:   dict(cuts=[(film from,to, clip number, clip from,to, carries straight on from the cut before?),...])
 #  either:      labels=[(text, x, y, from, to[, x it walks to])], gold=True (keep the clip's gold), fix=function(frame) to paint something out
 PLAN={
+ '13':dict(start=1.3,pics=[(0,6.7),(6.7,8)],tail=2.6),
  '10':dict(start=2.9,pics=[(0,2.6),(2.6,6.5)],tail=2.0),
 }
 def label(t,f7,cx,cy):
