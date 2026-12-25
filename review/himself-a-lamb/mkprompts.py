@@ -1,73 +1,117 @@
-"""Builds gemini-prompts.md. Every prompt follows one pattern: look, place, who and how many, timed beats, color, leave out."""
-LOOK="Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge."
-OUT="writing, letters, numbers, signs, labels, music, speech, paper borders, picture frames around the shot, cuts, camera moves"
-OLD="crosses, churches, minarets, large domes, pointed arches"
-BW="COLOR: black, white and grey only, from the first frame to the last."
-GOLD="COLOR: black, white and grey, except the light. The light is soft and shapeless, with no edge or outline. It is warm gold and is the only color anywhere in the picture. The people, clothes, animals and objects stay grey."
-HAT="a rounded turban of wrapped white linen with one small plain square metal plate across the forehead"
-# A person who comes back in several scenes gets one fixed description here, the same words every time, and a portrait picture to attach.
-ABRAHAM="Abraham exactly as in the attached picture: an old man with a long white beard, striped headcloth, plain long robe, wooden staff"
-def p(attach,place,who,beats,color=BW,no=""):
-    r=[LOOK]
-    if attach: r.append("ATTACHED: "+attach)
-    r+=["PLACE: "+place,"WHO AND HOW MANY: "+who,"WHAT HAPPENS:\n"+"\n".join(f"- {t} seconds: {b}" for t,b in beats),color,"The camera stays perfectly still.","LEAVE OUT: "+", ".join(x for x in (OUT,OLD,no) if x)+"."]
-    return "\n\n".join(r)
-from script import NAME
-LAST="the last frame of clip A. Start from exactly this picture."
-# Number first, the same number as the scene in script.py; A and B when a scene needs more than 10 seconds.
-S=[
-("01. Example picture",p("","A bare rocky hilltop at dawn, plain sky, low hills behind.",ABRAHAM+". Exactly one man.",[("0 to 5","he walks up the path from the left, leaning on his staff"),("5 to 10","he stops at the top and looks up")],BW,"any second person")),
+"""Every art prompt for this film: python3 mkprompts.py -> art-prompts.md and sheets/copy-prompts.html (Copy buttons and check-off boxes).
+Three groups: portraits and still pictures made free in Gemini, then the Flow clips in order of importance."""
+import html,pathlib
+H=pathlib.Path(__file__).parent
+LOOK="Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs."
+FULL="The picture fills the whole frame to every edge."
+STYLE="Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words."
+KEEP="Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below."
+SAME="Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands."
+OUT="writing, letters, numbers, labels, picture frames, borders, paper edges"
+OLD="churches, minarets, domes, modern buildings"
+CR="crosses, "
+BW="COLOR: black, white and grey only."
+GOLD="COLOR: black, white and grey, except the light. The light is soft and shapeless, with no edge or outline. It is warm gold and is the only color anywhere. The people, clothes, animals and objects stay grey."
+CHRIST="a tall figure in a long robe, completely black like a shadow, no face and no features at all, seen against the light"
+ABE="the old man Abraham from the attached portrait"
+ISA="the grown young man Isaac from the attached portrait"
+def look(who): return LOOK if not who.startswith(("nobody","exactly three things","exactly one small white bird")) else LOOK.replace(" pie-cut eyes, white gloves,","").replace(" Original character designs.","")
+def names(at): return any(a in at for a in ("abraham","isaac","sarah","hagar"))
+def lead(at): return " ".join(x for x in (STYLE if "style-sheet" in at else "",KEEP if names(at) else "",SAME if "mountain" in at else "") if x)
+def pic(at,place,who,happen,no="",cr=CR):
+    return "\n\n".join([lead(at),look(who)+" One still picture, wide 16:9. "+FULL,"PLACE: "+place,"WHO AND HOW MANY: "+who,"WHAT WE SEE: "+happen,BW,"LEAVE OUT: "+OUT+", "+cr+OLD+(", "+no if no else "")+"."])
+def clip(at,place,who,beats,color=BW,no="",cr=CR):
+    return "\n\n".join([lead(at),look(who)+" One continuous 10-second shot, wide 16:9. "+FULL,"PLACE: "+place,"WHO AND HOW MANY: "+who,"WHAT HAPPENS:\n"+"\n".join(f"- {t} seconds: {b}" for t,b in beats),color,"The camera stays perfectly still.","LEAVE OUT: "+OUT+", music, speech, cuts, camera moves, "+cr+OLD+(", "+no if no else "")+"."])
+S="style-sheet"
+PORTRAITS=[
+("P1","Abraham",[S],"""Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading. Original character design.
+
+One full-body portrait of one person, head to feet, standing and facing us, turned slightly to the right. Plain light grey background with nothing else in it.
+
+WHO: a kind, strong old man, upright and dignified. Long white beard, thick white eyebrows, deep laugh lines. A headcloth with wide dark and light stripes, held by a plain dark band. A long plain medium-grey robe with a rope belt, sandals. He holds one tall wooden shepherd's staff, curved at the top.
+
+COLOR: black, white and grey only.
+
+LEAVE OUT: any second person, writing, letters, labels, picture frames, crowns, halos, crosses, weapons, scenery."""),
+("P2","Isaac",[S],"""Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading. Original character design.
+
+One full-body portrait of one person, head to feet, standing and facing us, turned slightly to the right. Plain light grey background with nothing else in it.
+
+WHO: a grown young man of about thirty, tall and strong, with a gentle, trusting face. A short, neat black beard and black hair to the neck, head uncovered. A long plain robe, very light grey, almost white, with a plain dark sash and sandals. His hands are empty. He has a family likeness to an old man with thick eyebrows and a kind face.
+
+COLOR: black, white and grey only.
+
+LEAVE OUT: any second person, writing, letters, labels, picture frames, crowns, halos, crosses, weapons, scenery."""),
+("P3","Sarah",[S],"""Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading. Original character design.
+
+One full-body portrait of one person, head to feet, standing and facing us, turned slightly to the right. Plain light grey background with nothing else in it.
+
+WHO: a beautiful, lively old woman of ninety. Silver-white hair showing under a long white veil that falls to her elbows, bright eyes, laugh lines, a mouth about to laugh. A long, modest dark-grey robe with one plain light stripe along the hem. Her hands are folded.
+
+COLOR: black, white and grey only.
+
+LEAVE OUT: any second person, writing, letters, labels, picture frames, crowns, halos, crosses, weapons, scenery."""),
+("P4","Hagar",[S],"""Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading. Original character design.
+
+One full-body portrait of one person, head to feet, standing and facing us, turned slightly to the right. Plain light grey background with nothing else in it.
+
+WHO: an Egyptian servant woman of about thirty, dignified and sad. Straight black hair to the shoulders with straight bangs, a plain narrow headband, no veil. A long, modest plain light-grey robe with a dark sash, sandals. She carries one small clay water jar in both hands.
+
+COLOR: black, white and grey only.
+
+LEAVE OUT: any second person, writing, letters, labels, picture frames, crowns, halos, crosses, weapons, scenery."""),
 ]
-FACE={"01":"abraham.png"}   # scenes that also attach a portrait -> its file name(s)
-START={}                    # second halves: scene -> "the last frame of 04A"
-SKIP=set()                  # scenes already made
-LEFT=len(S)-len(SKIP)
-D=f"""# {NAME}: clip prompts for Google Flow
-
-Built by `mkprompts.py`; edit that file, not this one. {LEFT} clips are left, about {LEFT*30} credits.
-
-## Settings, the same every time
-
-**Video, Omni Flash 1.2, 16:9, 720p, 10 seconds, one video.** It should show about 30 credits.
-
-Each scene says what to attach:
-
-- **Ingredients:** add the picture named there. It sets the look.
-
-If a clip is close but not right, send it before paying to change it.
-
-Send the clips in any order. Name them if you can (04A, 04B).
-
-## Before you send a clip, look for
-
-- **Doubles:** a second crown, throne or star.
-- **The wrong century:** crosses, minarets, large domes.
-- **A face on the Lord.** Make that one again.
-- Gold in the wrong place, a halo ring or a small stray mark is fine. Send it; those can usually be fixed here.
-
-"""
-for t,b in S:
-    n=t.split('.')[0]
-    if n in SKIP: continue
-    if n in START: how=f"**Frames:** start frame is {START[n]}."; lead="Continue smoothly from the start frame, keeping everything in it exactly as it is."
-    elif n in FACE: how=f"**Ingredients:** `{FACE[n]}` and `style-sheet.png`."; lead="The people in the attached portraits are described below: keep their faces, beards, clothes and hats exactly, but put them in the place described below. Use the style sheet only for the drawing style. Do not show the sheets, their panels or their words."
-    else: how="**Ingredients:** `style-sheet.png`."; lead="Use the attached style sheet only for the drawing style. Do not show the sheet, its panels or its words, and do not add its kings, crown, headdress or gold light unless they are described below."
-    b="\n\n".join(x for x in b.split("\n\n") if not x.startswith("ATTACHED:"))
-    D+=f"## {t}\n\n{how}\n\n```\n{lead}\n\n{b}\n```\n\n"
-open(__import__('pathlib').Path(__file__).parent/'gemini-prompts.md','w').write(D); print(LEFT)
-__import__('os').makedirs(__import__('pathlib').Path(__file__).parent/'sheets',exist_ok=True)
-# The same prompts as a phone page with a Copy button for each: sheets/copy-prompts.html
-import re,html,pathlib
-P=re.findall(r"## (.+?)\n\n\*\*(.+?)\n\n```\n(.+?)\n```",D,re.S); 
-C="".join(f'<section id="s{i}"><h2>{html.escape(t)}</h2><p>{html.escape(h).replace("**","").replace("`","")}</p><button type=button>Copy this prompt</button><details><summary>Read it</summary><textarea readonly rows=14>{html.escape(b)}</textarea></details><label><input type=checkbox> Made</label></section>' for i,(t,h,b) in enumerate(P))
-(pathlib.Path(__file__).parent/'sheets'/'copy-prompts.html').write_text('''<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Film: copy a prompt</title><style>
-*{box-sizing:border-box}body{margin:0;background:#12100e;color:#ece5d0;font:18px/1.45 Georgia,serif;padding:20px 16px 60px}main{max-width:640px;margin:auto}h1{font-size:30px;margin:0 0 8px}h2{font-size:21px;margin:0 0 4px}p{margin:0 0 12px}
-section{border:2px solid #ece5d0;border-radius:8px;padding:16px;margin:18px 0}button{width:100%;min-height:52px;border:0;border-radius:6px;background:#ece5d0;color:#12100e;font:700 19px Georgia,serif;cursor:pointer}button.ok{background:#f0b542}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f0b542;outline-offset:3px}
-summary{padding:12px 0;cursor:pointer}textarea{width:100%;background:#1f1c18;color:#ece5d0;border:1px solid #77736a;border-radius:6px;padding:10px;font:16px/1.4 Georgia,serif}label{display:flex;gap:10px;align-items:center;min-height:44px}input{width:24px;height:24px;accent-color:#f0b542}.done h2{text-decoration:line-through}.done{border-color:#77736a}
-</style><main><h1>Yet It Was</h1><p>One prompt makes one clip. In Flow: Video, Omni Flash 1.2, 16:9, 720p, 10 seconds, one video. Add the picture named, then copy and paste.</p>'''+C+'''</main><script>
-const S=k=>{try{return localStorage.getItem(k)}catch(e){}},W=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-document.querySelectorAll('section').forEach(s=>{const b=s.querySelector('button'),t=s.querySelector('textarea'),d=s.querySelector('details'),c=s.querySelector('input'),k='yiw-'+s.querySelector('h2').textContent.split('.')[0];
-b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){d.open=true;t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch(e){}}
-b.textContent=ok?'Copied. Paste it into Flow':'Selected below. Tap Copy on your phone';b.className=ok?'ok':'';setTimeout(()=>{b.textContent='Copy this prompt';b.className=''},4000)};
-const m=()=>s.classList.toggle('done',c.checked);c.checked=S(k)=='1';m();c.onchange=()=>{W(k,c.checked?'1':'0');m()}})
-</script></html>'''); print('copy page',len(P),'longest',max(len(b) for _,_,b in P))
+def add(L,id,name,at,f,*a,**k): L.append((id,name,at,f(at,*a,**k)))
+PICTURES=[]; A=lambda *a,**k:add(PICTURES,*a[:3],pic,*a[3:],**k)
+A("1","The mountain",[S],"Open country at night. One broad mountain stands alone in the middle, filling most of the width, with a single rounded top that reaches about a third of the way down from the top edge. Bare rock, dry grass and a few small bushes. One narrow path winds from the lower left corner up to the top. Low dark hills far behind.","nobody. No people and no animals.","the empty mountain under a plain, smooth, dark night sky. The ground is a little lighter than the sky, so the shape of the mountain is very clear.","stars, moon, clouds, trees on the top, buildings, light rays, a second mountain of the same size")
+A("4","The stars",[S,"abraham"],"Open flat country at night, one low plain tent small on the right. The sky takes up the top two thirds of the picture and is plain, smooth and dark.",ABE+", alone. Exactly one man.","he stands left of the middle, seen from the side, his head tipped back, looking up in wonder at the sky, one hand on his staff.","stars, moon, clouds")
+A("5","Hagar and Ishmael",[S,"abraham","sarah","hagar"],"A desert camp in daylight, one large plain tent on the left.","exactly three grown people and one child: "+ABE+", the old woman Sarah and the servant woman Hagar from the attached portraits, and one small boy about four years old.","Hagar stands on the right, holding the boy's hand. Sarah stands by the tent with her arms folded, turned away from them. Abraham stands between them, looking down, troubled.","any fifth person, a crown")
+A("9","The third day",[S,"abraham","isaac","mountain"],"Open dry country in early morning. The mountain from the attached picture is far away on the right, small and pale.","exactly four men and one donkey: "+ABE+", "+ISA+", and two plain young servants with short hair and no beards.","Abraham stands in front on the left, one hand shading his eyes, looking at the far mountain. Isaac stands beside him. Behind them the two servants hold the donkey, which carries a bundle of cut wood.","any second donkey, buildings")
+A("14","The Temple",[S,"mountain"],"The same mountain at night, the same plain dark sky.","nobody.","on the top of the mountain stands one temple of pale cut stone: a tall flat-roofed front porch, a long lower building behind it, one tall dark doorway, and exactly two great free-standing pillars, one on each side of the door. Nothing else in the picture has changed.","stars, moon, statues, pointed roofs, triangles")
+A("15A","The table",[S],"Inside a plain stone room, dim, with a blank wall behind. One long stone table fills the width of the picture, seen from the front.","nobody. No people.","exactly three things lie on the table, far apart, each in its own space: on the left a short thick stick of cedar wood; in the middle a folded woven cloth, dark grey; on the right a leafy sprig of hyssop tied with thread. The top half of the picture is empty wall.","birds, bowls, knives, candles, lamps")
+A("15B","The bird",[S],"A completely plain, flat, dark grey background with nothing on it.","exactly one small white bird, like a dove.","the bird flies toward the upper right, seen from the side, both wings lifted high and spread. It is in the middle of the picture, well away from every edge.","branches, leaves, rays of light, a second bird, any scenery")
+A("17","The empty tomb",[S],"A rocky garden hillside just before sunrise, a few small bushes.","nobody. The tomb is empty.","one low square doorway is cut into the rock, a little left of the middle. One very large round stone has been rolled aside and rests to the right of the doorway. Soft white light shines out of the doorway and across the ground.","any person, angel or body, a second doorway")
+A("18B","The Lamb on mount Sion",[S,"mountain"],"The same mountain, with a great soft white light filling the sky behind its top.","one "+CHRIST[2:]+". Below, a great crowd, all seen from behind, very small.","the dark figure stands alone on the very top of the mountain, arms a little open. The crowd fills the bottom edge of the picture, looking up at him.","a halo, a ring, a crown, a face, wings, animals")
+A("19","All nations",[S],"An open plain under a very large, soft, white light that fills the upper half of the sky.","a great crowd, too many to count, reaching back to the horizon: men, women and children, old and young, of every nation, with different faces, hair and plain robes.","all of them look up toward the light, glad, many with their hands lifted.","flags, crowns, palm branches, any figure or face in the light")
+CLIPS=[]; C=lambda *a,**k:add(CLIPS,*a[:3],clip,*a[3:],**k)
+C("10","The wood",[S,"abraham","isaac","mountain"],"On the side of the mountain in daylight. The path climbs from the lower left up to the right.","exactly two men: "+ISA+" and "+ABE+".",[("0 to 7","Isaac climbs slowly up the path from left to right, bent forward under a large bundle of cut wood tied across his shoulders; Abraham follows a few steps behind him with a small covered fire pot in one hand and his staff in the other"),("7 to 10","Isaac stops in the middle of the picture, breathing hard, still carrying the wood")],BW,"a third person, animals, weapons")
+C("11A","Where is the lamb? Isaac asks",[S,"abraham","isaac"],"A bare rocky slope near the top of a mountain, plain light sky.","exactly two men, seen from the knees up: "+ISA+" on the right with a bundle of cut wood on his back, and "+ABE+" on the left holding a small fire pot.",[("0 to 3","they walk side by side"),("3 to 7","Isaac stops, looks at the fire, looks back at the wood on his shoulder, and turns to his father with a puzzled face, one hand open, asking"),("7 to 10","Abraham stops and looks at him tenderly")],BW,"a third person, animals, weapons, moving mouths")
+C("11B","Where is the lamb? Abraham answers",[S,"abraham","isaac"],"A bare rocky slope near the top of a mountain, plain light sky.","exactly two men, close to us, seen from the chest up: "+ABE+" on the left and "+ISA+" on the right with a bundle of cut wood on his back.",[("0 to 4","Abraham puts one hand on Isaac's shoulder, his eyes wet"),("4 to 7","Abraham lifts his face and looks up to the sky, sure and at peace"),("7 to 10","Isaac nods slowly and looks up too; a soft white light falls on both faces")],BW,"a third person, animals, weapons, moving mouths")
+C("13A","The ram in the thicket",[S,"abraham","isaac"],"The top of a mountain in daylight. On the right, one large thicket of bare thorn branches with long sharp thorns. On the left, one low altar of rough stones with cut wood on it.","exactly two men and one ram: "+ABE+", "+ISA+", and one pure white ram with two curled horns.",[("0 to 3","Abraham and Isaac stand together by the altar and hear something behind them"),("3 to 6","they turn and look to the right"),("6 to 10","the white ram stands in the thicket, its horns caught fast in the thorn branches, pulling gently but held")],BW,"a second ram, blood, weapons, a fire")
+C("16A","Bearing His cross",[S,"mountain"],"On the side of the mountain. The path climbs from the lower left up to the right. A soft gold light glows behind the top of the mountain.","exactly one person: "+CHRIST+", carrying one large plain wooden cross on his shoulder.",[("0 to 7","he climbs slowly up the path from left to right, bent forward under the cross, its long end dragging behind him"),("7 to 10","he stops in the middle of the picture, still carrying the cross, and the gold light behind him grows a little")],GOLD,"any second person, a face, a halo, a ring, a crown, blood",cr="")
+C("16B","Three crosses",[S,"mountain"],"The same mountain, far away, under a dark stormy sky. A soft gold light glows low behind its top.","nobody. Exactly three plain wooden crosses, very small and far away, completely black, standing on the top of the mountain, the middle one a little taller.",[("0 to 4","dark clouds move slowly over the mountain"),("4 to 10","the clouds part a little and the gold light behind the middle cross slowly grows until the three crosses stand out black against it")],GOLD,"any person or body, a fourth cross, a halo, lightning, buildings",cr="")
+C("12","The angel of the LORD calls",[S,"abraham","isaac"],"The top of a mountain under heavy grey clouds. One low altar of rough stones with cut wood on it stands in the middle.","exactly two men: "+ISA+", who kneels quietly beside the altar with his head bowed and his back to us, and "+ABE+", who stands behind him. Abraham's hands are empty.",[("0 to 3","Abraham stands with his head bowed in grief and slowly lifts one empty hand toward heaven"),("3 to 6","the clouds open and one broad beam of soft white light comes down on them both; Abraham stops and looks up in wonder"),("6 to 10","Abraham lowers his hand gently onto Isaac's shoulder; Isaac looks up; both are full of relief")],BW,"weapons, knives, ropes, blood, fire, any person or face in the light, wings")
+C("3","The King of Salem",[S,"abraham"],"A green valley with one low hill behind, evening. A soft gold light fills the sky behind the hill.","exactly two people: "+CHRIST+", wearing one plain crown that is also completely black, on the right; and "+ABE+" on the left.",[("0 to 4","the dark crowned figure stands still, holding out one round loaf of bread and one plain cup"),("4 to 8","Abraham lays down his staff, kneels and bows his head low before him"),("8 to 10","the dark figure lifts one hand over Abraham to bless him, and the gold light grows a little")],GOLD,"any third person, a face on the dark figure, a halo, a ring, a second crown, soldiers")
+C("8","God calls Abraham",[S,"abraham"],"A quiet desert camp at night, plain dark sky, one low tent on the right with its door closed.","exactly one man: "+ABE+".",[("0 to 3","Abraham stands outside the tent, leaning on his staff"),("3 to 6","one broad beam of soft white light comes down from the sky onto him; he looks up"),("6 to 8","he opens his arms wide, answering, ready"),("8 to 10","slowly he turns his head toward the tent and lays one hand on his heart, his face full of love and sorrow")],BW,"any second person, any figure or face in the light, stars, a moon")
+C("6","Sarah laughed",[S,"abraham","sarah"],"A desert camp in the heat of the day. One large tent with an open door on the right, one big shady tree on the left. A soft gold light glows under the tree.","exactly three people: "+CHRIST+", standing under the tree; "+ABE+", standing in front of him; and the old woman Sarah from the attached portrait, hidden just inside the tent door.",[("0 to 4","the dark figure lifts one hand, speaking to Abraham, who listens closely; Sarah leans out to hear"),("4 to 8","Sarah covers her mouth with one hand and laughs quietly, her shoulders shaking"),("8 to 10","the dark figure turns his head toward the tent; Sarah stops, caught, her eyes wide")],GOLD,"a fourth person, a face on the dark figure, a halo, a ring, a crown")
+C("7","Isaac is born",[S,"abraham","sarah"],"In front of a large desert tent on a bright morning. Behind, empty desert reaching far away to low hills.","exactly two grown people and one baby close to us: the old woman Sarah from the attached portrait, "+ABE+", and one tiny baby wrapped in white cloth in Sarah's arms. Far away behind them, very small, a servant woman and a boy.",[("0 to 6","Sarah rocks the baby and laughs out loud for joy; Abraham leans over them, beaming, one arm around her"),("6 to 10","Abraham laughs too; far behind them the small servant woman and the boy walk slowly away into the desert")],BW,"a second baby, any other person")
+C("2","Out of his country",[S,"abraham","sarah"],"Early morning outside an old walled city of mud brick with flat roofs and one stepped tower, on the left. Open empty country on the right.","exactly two people: "+ABE+" and the old woman Sarah from the attached portrait. One donkey with bags on its back.",[("0 to 2","they stand at the city gate; Abraham looks up to the sky, then out to the open country"),("2 to 10","they walk slowly away from the city from left to right, Abraham first with his staff, then Sarah leading the donkey; near the end Abraham looks straight ahead, sure of the way")],BW,"any third person, a second donkey, a crown, camels")
+C("18A","His feet on the mount of Olives",[S],"One wide, low hill covered with old olive trees, seen from the front, under a dark sky. A great soft gold light fills the sky above the middle of the hill.","exactly one person: "+CHRIST+", standing in the gold light at the top of the hill.",[("0 to 3","he stands still, very tall against the light"),("3 to 8","the hill below him splits down the middle from top to bottom; its two halves slide slowly apart, one to the left and one to the right, with dust rising"),("8 to 10","a very great valley lies open between the two halves, and the gold light shines down through it")],GOLD,"any second person, a face, a halo, a ring, wings, fire, lava, lightning, buildings")
+C("13B","Father and son",[S,"abraham","isaac"],"The top of a mountain in daylight, plain light sky, one low altar of rough stones behind.","exactly two men, seen from the waist up: "+ABE+" and "+ISA+".",[("0 to 4","Abraham looks at Isaac, tears on his cheeks, and pulls him close"),("4 to 10","they hold each other tightly; Abraham lifts his face to the sky and smiles, giving thanks")],BW,"a third person, animals, weapons")
+PAGE="""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Himself a Lamb: prompt checklist</title><style>
+*{box-sizing:border-box}body{margin:0;background:#12100e;color:#ece5d0;font:18px/1.45 Georgia,serif;padding:0 16px 60px}main{max-width:640px;margin:auto}h1{font-size:29px;line-height:1.15;margin:22px 0 8px}h2{font-size:27px;margin:38px 0 6px}p{margin:0 0 12px}
+#top{position:sticky;top:0;background:#12100e;border-bottom:2px solid #ece5d0;padding:12px 0;font-weight:700}section{border:2px solid #ece5d0;border-radius:8px;padding:12px 16px;margin:14px 0}section.done{border-color:#6d675c}section.done b{text-decoration:line-through}
+label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:21px;cursor:pointer}input{width:26px;height:26px;flex:none;accent-color:#f0b542}.at{color:#c3bba6;font-size:16px;overflow-wrap:anywhere}
+button{width:100%;min-height:50px;border:0;border-radius:6px;background:#ece5d0;color:#12100e;font:700 18px Georgia,serif;cursor:pointer}button.ok{background:#f0b542}summary{padding:12px 0 4px;cursor:pointer}textarea{width:100%;background:#000;color:#ece5d0;border:1px solid #6d675c;font:15px/1.4 monospace;padding:10px}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f0b542;outline-offset:3px}</style><main><h1>God Will Provide Himself a Lamb: prompt checklist</h1><p>Save the faces and the mountain you choose as abraham, isaac, sarah, hagar and mountain, so you know which to attach.</p><div id=top aria-live=polite></div>@@</main><script>
+const K='himself-a-lamb-prompts';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const B=[...document.querySelectorAll('input')];function show(){B.forEach(b=>b.closest('section').classList.toggle('done',b.checked));document.getElementById('top').textContent=B.filter(b=>b.checked).length+' of ## made'}
+B.forEach(b=>{b.checked=!!S[b.id];b.onchange=()=>{S[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}show()}});show();
+document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const d=b.parentNode.querySelector('details'),t=d.querySelector('textarea');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){d.open=true;t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch(e){}}
+b.textContent=ok?'Copied':'Press and hold the words below to copy';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='Copy this prompt';b.classList.remove('ok')},2500)})</script></html>"""
+GROUPS=[("Portraits","Gemini. New chat for each one. No Flow credits.",PORTRAITS),("Still pictures","Gemini, wide 16:9. No Flow credits. Start with the mountain. I add the movement, the stars and the gold light.",PICTURES),("Flow clips","Omni Flash, 16:9, 720p, 10 seconds, one video, about 30 credits each. The most important come first; make the last one only if there are credits left.",CLIPS)]
+fn=lambda at:", ".join(a+".png" for a in at)
+if __name__=="__main__":
+    n=[len(g[2]) for g in GROUPS]; big=max((len(p),i) for g in GROUPS for i,_,_,p in g[2]); print(n,"longest",big,"flow credits",n[2]*30)
+    (H/"art-prompts.md").write_text("# Art prompts: God Will Provide Himself a Lamb\n\nBuilt by `mkprompts.py`; edit that file, not this one.\n\n"+"".join(f"## {t}\n\n{d}\n\n"+"".join(f"### {i}. {m}\n\nAttach: {fn(at)}\n\n```\n{p}\n```\n\n" for i,m,at,p in L) for t,d,L in GROUPS))
+    e=html.escape
+    C_="".join(f"<h2>{t}</h2><p>{e(d)}</p>"+"".join(f'<section><label><input type=checkbox id="k{i}"><b>{i}. {e(m)}</b></label><p class=at>Attach: {fn(at)}</p><button type=button>Copy this prompt</button><details><summary>Read it</summary><textarea readonly rows=14 aria-label="Prompt {i}">{e(p)}</textarea></details></section>' for i,m,at,p in L) for t,d,L in GROUPS)
+    (H/"sheets"/"copy-prompts.html").write_text(PAGE.replace("@@",C_).replace("##",str(sum(n))))
