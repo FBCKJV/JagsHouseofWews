@@ -118,7 +118,7 @@ const B=[...document.querySelectorAll('input')];function show(){B.forEach(b=>b.c
 B.forEach(b=>{if(b.id in S)b.checked=S[b.id]||b.defaultChecked;b.onchange=()=>{S[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}show()}});show();
 document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const d=b.parentNode.querySelector('details'),t=d.querySelector('textarea');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){d.open=true;t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch(e){}}
 b.textContent=ok?'Copied':'Press and hold the words below to copy';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='Copy this prompt';b.classList.remove('ok')},2500)})</script></html>"""
-DONE={"P1","P2","P3","P4","1","4","5","9","14","15A","15B","17","18B","19","16B","10-1","10-2","11A-1","11A-2","13A-1","13A-2","11B-2","16A-1","16A-2","12-1","12-2"}
+DONE={"P1","P2","P3","P4","1","4","5","9","14","15A","15B","17","18B","19","16B","10-1","10-2","11A-1","11A-2","13A-1","13A-2","11B-2","16A-1","16A-2","12-1","12-2","13B-1","13B-2"}
 GROUPS=[("Portraits","Gemini. New chat for each one. No Flow credits.",PORTRAITS),("Still pictures","Gemini, wide 16:9. No Flow credits. Start with the mountain. I add the movement, the stars and the gold light.",PICTURES),("Clips: picture first, then movement","Two steps each. Step 1 in Gemini, free. Send the picture to be checked. Step 2 in Flow: put that picture in as the start frame, landscape 16:9, 8 seconds, one video.",CLIPS)]
 fn=lambda at:", ".join(a+("-wide" if names([a]) else "")+(".png" if " " not in a else "") for a in at)
 if __name__=="__main__":

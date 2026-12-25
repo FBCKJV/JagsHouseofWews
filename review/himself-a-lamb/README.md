@@ -12,6 +12,6 @@ Lamb (the temple, hyssop and scarlet, the cross, the third day, the return, Gala
 - [x] Portraits and mountain, made by the author in Gemini (`sheets/art/`)
 - [x] 10 still pictures in Gemini, brought to life by `stills.py`: scenes 1, 4, 5, 9, 14, 15, 17, 19, 20. Scene 16's crosses are `crosses.py`. Scene 18's second half (`s18`) waits for clip 18A
 - [x] Scenes 10, 11, 12, 13 and 16 built. Scene 12 is a still, then `knife.py`, then clip 12
-- [ ] Scenes 13H and 13I: Hebrews 11:17-19, asked for by the author, after the ram, with clip 13B (the hug)
-- [ ] 7 clips in Google Flow: 13B, 3, 8, 6, 7, 2, 18A (10, 11A, 11B, 12, 13A and 16A are done; 16A is turned gold by `gild.py`, spot 940,190,330; 13A was moved with 11B's prompt and suits scene 13; turn 11A grey, its fire pot is orange; 11B starts from 11A's last frame). Two steps each: a start picture in Gemini, then Flow moves it as the start frame.
+- [x] Scenes 13H and 13I built: Hebrews 11:17-19, asked for by the author, after the ram, with clip 13B (the hug)
+- [ ] 6 clips in Google Flow: 3, 8, 6, 7, 2, 18A (10, 11A, 11B, 12, 13A, 13B and 16A are done; 16A is turned gold by `gild.py`, spot 940,190,330; 13A was moved with 11B's prompt and suits scene 13; turn 11A grey, its fire pot is orange; 11B starts from 11A's last frame). Two steps each: a start picture in Gemini, then Flow moves it as the start frame.
   Flow ignored attached portraits; the start frame keeps the faces. Clips are 8 seconds, asked for in white light, gold added here
