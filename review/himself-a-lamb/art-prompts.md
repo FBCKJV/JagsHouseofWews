@@ -8,7 +8,7 @@ Gemini. New chat for each one. No Flow credits.
 
 ### P1. Abraham
 
-Attach: style-sheet.png
+Attach: lamb-style-sheet.png
 
 ```
 Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
@@ -26,7 +26,7 @@ LEAVE OUT: any second person, writing, letters, labels, picture frames, crowns, 
 
 ### P2. Isaac
 
-Attach: style-sheet.png
+Attach: lamb-style-sheet.png
 
 ```
 Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
@@ -44,7 +44,7 @@ LEAVE OUT: any second person, writing, letters, labels, picture frames, crowns, 
 
 ### P3. Sarah
 
-Attach: style-sheet.png
+Attach: lamb-style-sheet.png
 
 ```
 Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
@@ -62,7 +62,7 @@ LEAVE OUT: any second person, writing, letters, labels, picture frames, crowns, 
 
 ### P4. Hagar
 
-Attach: style-sheet.png
+Attach: lamb-style-sheet.png
 
 ```
 Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
@@ -84,10 +84,10 @@ Gemini, wide 16:9. No Flow credits. Start with the mountain. I add the movement,
 
 ### 1. The mountain
 
-Attach: style-sheet.png
+Attach: lamb-style-sheet.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
+
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -104,10 +104,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 4. The stars
 
-Attach: style-sheet.png, abraham.png
+Attach: lamb-style-sheet.png, abraham.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -124,10 +124,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 5. Hagar and Ishmael
 
-Attach: style-sheet.png, abraham.png, sarah.png, hagar.png
+Attach: lamb-style-sheet.png, abraham.png, sarah.png, hagar.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -144,10 +144,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 9. The third day
 
-Attach: style-sheet.png, abraham.png, isaac.png, mountain.png
+Attach: lamb-style-sheet.png, abraham.png, isaac.png, mountain.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -164,10 +164,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 14. The Temple
 
-Attach: style-sheet.png, mountain.png
+Attach: lamb-style-sheet.png, mountain.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
+Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -184,10 +184,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 15A. The table
 
-Attach: style-sheet.png
+Attach: lamb-style-sheet.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
+
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -204,10 +204,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 15B. The bird
 
-Attach: style-sheet.png
+Attach: lamb-style-sheet.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
+
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -224,10 +224,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 17. The empty tomb
 
-Attach: style-sheet.png
+Attach: lamb-style-sheet.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
+
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -244,10 +244,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 18B. The Lamb on mount Sion
 
-Attach: style-sheet.png, mountain.png
+Attach: lamb-style-sheet.png, mountain.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
+Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -264,10 +264,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 19. All nations
 
-Attach: style-sheet.png
+Attach: lamb-style-sheet.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
+
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -288,14 +288,14 @@ Omni Flash, 16:9, 720p, 10 seconds, one video, about 30 credits each. The most i
 
 ### 10. The wood
 
-Attach: style-sheet.png, abraham.png, isaac.png, mountain.png
+Attach: lamb-style-sheet.png, abraham.png, isaac.png, mountain.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. The attached mountain picture shows the same mountain from far away. Now we are up close, standing on its path: match its rock, its dry grass and its pale winding path.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
-PLACE: On the side of the mountain in daylight. The path climbs from the lower left up to the right.
+PLACE: On the path up the side of the mountain, now in soft morning daylight, plain pale sky. The path climbs from the lower left up to the right.
 
 WHO AND HOW MANY: exactly two men: the grown young man Isaac from the attached portrait and the old man Abraham from the attached portrait.
 
@@ -307,15 +307,15 @@ COLOR: black, white and grey only.
 
 The camera stays perfectly still.
 
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, a third person, animals, weapons.
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, music, speech, cuts, camera moves, crosses, churches, minarets, domes, modern buildings, a third person, animals, weapons, a second bundle of wood.
 ```
 
 ### 11A. Where is the lamb? Isaac asks
 
-Attach: style-sheet.png, abraham.png, isaac.png
+Attach: lamb-style-sheet.png, abraham.png, isaac.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -337,10 +337,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 11B. Where is the lamb? Abraham answers
 
-Attach: style-sheet.png, abraham.png, isaac.png
+Attach: lamb-style-sheet.png, abraham.png, isaac.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -362,10 +362,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 13A. The ram in the thicket
 
-Attach: style-sheet.png, abraham.png, isaac.png
+Attach: lamb-style-sheet.png, abraham.png, isaac.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -387,14 +387,14 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 16A. Bearing His cross
 
-Attach: style-sheet.png, mountain.png
+Attach: lamb-style-sheet.png, mountain.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
+The attached mountain picture shows the same mountain from far away. Now we are up close, standing on its path: match its rock, its dry grass and its pale winding path.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
-PLACE: On the side of the mountain. The path climbs from the lower left up to the right. A soft gold light glows behind the top of the mountain.
+PLACE: On the path up the side of the mountain, dark sky. The path climbs from the lower left up to the right. A soft gold light glows behind the top of the mountain.
 
 WHO AND HOW MANY: exactly one person: a tall figure in a long robe, completely black like a shadow, no face and no features at all, seen against the light, carrying one large plain wooden cross on his shoulder.
 
@@ -411,10 +411,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 16B. Three crosses
 
-Attach: style-sheet.png, mountain.png
+Attach: lamb-style-sheet.png, mountain.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
+Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -435,10 +435,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 12. The angel of the LORD calls
 
-Attach: style-sheet.png, abraham.png, isaac.png
+Attach: lamb-style-sheet.png, abraham.png, isaac.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -460,10 +460,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 3. The King of Salem
 
-Attach: style-sheet.png, abraham.png
+Attach: lamb-style-sheet.png, abraham.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -485,10 +485,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 8. God calls Abraham
 
-Attach: style-sheet.png, abraham.png
+Attach: lamb-style-sheet.png, abraham.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -511,10 +511,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 6. Sarah laughed
 
-Attach: style-sheet.png, abraham.png, sarah.png
+Attach: lamb-style-sheet.png, abraham.png, sarah.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -536,10 +536,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 7. Isaac is born
 
-Attach: style-sheet.png, abraham.png, sarah.png
+Attach: lamb-style-sheet.png, abraham.png, sarah.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -560,10 +560,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 2. Out of his country
 
-Attach: style-sheet.png, abraham.png, sarah.png
+Attach: lamb-style-sheet.png, abraham.png, sarah.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -584,10 +584,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 18A. His feet on the mount of Olives
 
-Attach: style-sheet.png
+Attach: lamb-style-sheet.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
+
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
@@ -609,10 +609,10 @@ LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edg
 
 ### 13B. Father and son
 
-Attach: style-sheet.png, abraham.png, isaac.png
+Attach: lamb-style-sheet.png, abraham.png, isaac.png
 
 ```
-Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words. Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One continuous 10-second shot, wide 16:9. The picture fills the whole frame to every edge.
 
