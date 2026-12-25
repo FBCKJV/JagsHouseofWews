@@ -621,15 +621,15 @@ Keep the people in the attached portraits exactly the same: face, beard, hair, c
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
-PLACE: A desert camp in the heat of the day. One large tent with an open door on the right, one big shady tree on the left. A great soft white light glows under the tree.
+PLACE: A peaceful desert camp on a bright day. One big shady tree on the left, one large tent with an open door on the right, soft hills behind. A wide, soft, white morning light fills the sky behind the tree, with no hard rays.
 
-WHO AND HOW MANY: exactly three people: a tall figure in a long robe, completely black like a shadow, no face and no features at all, seen against the light; the old man Abraham from the attached portrait; and the old woman Sarah from the attached portrait.
+WHO AND HOW MANY: exactly three people. ON THE LEFT, under the tree: one kind man, seen only as a soft dark silhouette against the light, with no face. He is a normal man's size, slim, in a simple robe that stops at his ankles, with sandals and short hair, and a bare head. IN THE MIDDLE: the old man Abraham from the attached portrait. ON THE RIGHT: the old woman Sarah from the attached portrait.
 
-WHAT WE SEE: the dark figure stands under the tree on the left against the light, one hand lifted, speaking to Abraham. Abraham stands in the middle, facing him, listening. Sarah peeks out from just inside the tent door on the right, listening.
+WHAT WE SEE: the kind man holds out one open hand to Abraham, gently telling him good news. Abraham stands facing him, leaning on his staff, listening with wonder. Sarah peeks out from just inside the tent door, listening, one hand on the tent cloth. The mood is peace, kindness and joy.
 
 COLOR: black, white and grey only.
 
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, a fourth person, a face on the dark figure, a halo, a ring, a crown.
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, a fourth person, a face on the dark man, a halo, a ring, a crown, a hood, a cape, long hair, a trailing robe, anything scary.
 ```
 
 ### 6-2. Sarah laughed: make it move (Flow)
@@ -641,11 +641,11 @@ Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not po
 
 Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
 
-Sarah leans out a little to hear, then covers her mouth with one hand and laughs quietly, her shoulders shaking. Abraham keeps listening. At the end the dark figure turns his head toward the tent, and Sarah stops, caught, her eyes wide. The dark figure stays completely black, with no face.
+Sarah leans out a little to hear, then covers her mouth with one hand and laughs quietly, her shoulders shaking. Abraham keeps listening. At the end the kind man gently turns his head toward the tent, and Sarah stops, caught, her eyes wide. The kind man stays a soft dark silhouette with no face, and stays the same size.
 
 Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
 
-LEAVE OUT: cuts, camera moves, new people, writing, music, speech, a face on the dark figure, a halo, a ring.
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, a face on the dark man, a halo, a ring, anything scary.
 ```
 
 ### 7-1. Isaac is born: the picture (Gemini)

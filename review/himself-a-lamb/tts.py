@@ -2,7 +2,7 @@ import json,os,sys,re,numpy as np,soundfile as sf
 from script import *; from kokoro_onnx import Kokoro
 k=Kokoro('voice-model/kokoro-v1.0.onnx','voice-model/voices-v1.0.bin'); os.makedirs('audio',exist_ok=True)
 only=set(sys.argv[1:]); n=0
-FIX=[('dʒˈɛhəvˌɑːdʒaɪə','dʒəhˈəʊvə dʒˈaɪɹə'),('mˈɛltʃaɪzdˌɛk','mɛlkˈɪzədˌɛk'),('sɪˈɒn','sˈaɪən'),('hˈaɡə','hˈeɪɡɑː'),('sˈaɹaɪ','sˈɛəɹaɪ'),('ˈaɪdˈiː sˈɛvənti','ˈeɪdˈiː sˈɛvənti'),('ɹˈaɪt jiː ðɪs','ɹˈaɪt jˈiː, ðɪs'),('mˈɛltʃaɪsdˌɛk','mɛlkˈɪzədˌɛk'),('ˈɛsaʊ','ˈiːsɔː'),('ˌantɪpˈeɪtə','antˈɪpətə'),('lˈɛvaɪt','lˈiːvaɪt'),('ˈɑːɹˈɒnɪk','eəɹˈɒnɪk'),('ɐn ˈɛdəmˌaɪt','ˈan ˈiːdəmˌaɪt'),('ˈɛdəmˌaɪt','ˈiːdəmˌaɪt')]
+FIX=[('ˌɪzənt','ˈɪzənt'),('dʒˈɛhəvˌɑːdʒaɪə','dʒəhˈəʊvə dʒˈaɪɹə'),('mˈɛltʃaɪzdˌɛk','mɛlkˈɪzədˌɛk'),('sɪˈɒn','sˈaɪən'),('hˈaɡə','hˈeɪɡɑː'),('sˈaɹaɪ','sˈɛəɹaɪ'),('ˈaɪdˈiː sˈɛvənti','ˈeɪdˈiː sˈɛvənti'),('ɹˈaɪt jiː ðɪs','ɹˈaɪt jˈiː, ðɪs'),('mˈɛltʃaɪsdˌɛk','mɛlkˈɪzədˌɛk'),('ˈɛsaʊ','ˈiːsɔː'),('ˌantɪpˈeɪtə','antˈɪpətə'),('lˈɛvaɪt','lˈiːvaɪt'),('ˈɑːɹˈɒnɪk','eəɹˈɒnɪk'),('ɐn ˈɛdəmˌaɪt','ˈan ˈiːdəmˌaɪt'),('ˈɛdəmˌaɪt','ˈiːdəmˌaɪt')]
 hit=set()
 for id,act,name,segs in SHOTS:
     if only and id not in only: continue
