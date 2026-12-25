@@ -726,24 +726,22 @@ LEAVE OUT: cuts, camera moves, new people, writing, music, speech, a second donk
 
 ### 18A-1. His feet on the mount of Olives: the picture (Gemini)
 
-Attach: lamb-style-sheet.png
+Attach: nothing
 
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-
-
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture. The picture fills the whole frame to every edge.
 
-PLACE: One wide, low hill covered with old olive trees, seen from the front, filling the width of the picture, under a dark sky. A great soft white light fills the sky above the middle of the hill.
+PLACE: One wide, low, round hill covered with old olive trees, seen from the front, filling the width of the picture. Sunrise. A wide, soft, bright white light fills the whole sky behind the hill, with no hard rays. A few small flowers in the grass at the bottom.
 
-WHO AND HOW MANY: exactly one person: a tall figure in a long robe, completely black like a shadow, no face and no features at all, seen against the light.
+WHO AND HOW MANY: exactly one person: one man standing on the very top of the hill, in the middle, seen full length from head to feet. He is only a soft dark silhouette against the light, with no face. He is slim, in a simple robe that stops at his ankles, with sandals and short hair, and a bare head. He is about one quarter as tall as the picture.
 
-WHAT WE SEE: the dark figure stands at the top of the hill in the middle, tall against the light. The hill is whole.
+WHAT WE SEE: he stands with both feet on the hilltop, arms open wide in welcome. The hill is whole, one single piece. The mood is glory, peace and joy, like a king coming home.
 
 COLOR: black, white and grey only.
 
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, any second person, a face, a halo, a ring, wings, fire, lightning, buildings.
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, a second person, a face on the man, a halo, a ring, wings, a hood, a cape, long hair, a trailing robe, fire, lightning, dark clouds, buildings, anything scary.
 ```
 
 ### 18A-2. His feet on the mount of Olives: make it move (Flow)
@@ -753,13 +751,13 @@ Attach: your 18A picture as the START FRAME
 ```
 Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Bring this exact picture to life. Keep the dark figure, the trees, the place and the drawing style exactly as they are.
+Bring this exact picture to life. Keep the man, the trees, the place and the drawing style exactly as they are.
 
-The dark figure stands still. The hill splits down the middle from top to bottom, and its two halves slide slowly apart, one to the left and one to the right, with dust rising, until a very great valley lies open between them. The white light shines down through the valley. The dark figure stays in the light above, completely black, with no face.
+The man stands still with his arms open. Below him, the hill gently opens down the middle from top to bottom, and its two halves slide slowly and smoothly apart, one to the left and one to the right, with a little soft dust, until a wide green valley lies open between them. The man stays in the light above the valley, the same size. The white light grows brighter and shines down through the valley. The man stays a soft dark silhouette with no face.
 
 Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
 
-LEAVE OUT: cuts, camera moves, new people, writing, music, speech, a face, a halo, a ring, wings, fire, lava, lightning.
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, a face on the man, a halo, a ring, wings, fire, lava, lightning, falling trees, anything scary.
 ```
 
 ### 13B-1. Father and son (Hebrews 11): the picture (Gemini)
