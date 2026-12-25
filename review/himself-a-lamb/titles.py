@@ -24,6 +24,7 @@ def sceptre(d,y):
 def make(name,act,title,icon,dur,no):
     im,d=blank(); T=lambda s,y,f,z: d.text((X,y),s,font=ImageFont.truetype(f,z),fill=IV,anchor='mm')
     if act: icon and icon(d,225); T(act,338,f7,46); T(title,432,f6,min(104,int(104*1000/ImageFont.truetype(f6,104).getlength(title)))); rule(d,526)
+    elif '|' in title: rule(d,206,230); [T(l,q,f6,112) for l,q in zip(title.split('|'),(304,428))]; rule(d,532,230)
     else: rule(d,232,230); T(title,356,f6,min(150,int(150*1000/ImageFont.truetype(f6,150).getlength(title)))); rule(d,482,230)
     a=np.asarray(im.filter(ImageFilter.GaussianBlur(.6))).astype('float32')
     if '--still' in sys.argv: Image.fromarray(a.astype('uint8')).save(out/f'{name}.png'); return
@@ -41,7 +42,19 @@ def make(name,act,title,icon,dur,no):
         z*=min(1,max(0,(dur-q)/.35)); p.stdin.write(np.clip(z,0,255).astype('uint8').tobytes())
     p.stdin.close(); p.wait(); wav.unlink()
 from script import NAME,SHOTS
-ICON={}   # act number -> crown, headdress, sceptre, or a new drawing function(d,y); no entry = no picture
+def star(d,x,y,r):
+    d.polygon([(x+(r if k%2==0 else r*.24)*np.sin(k*np.pi/4),y-(r if k%2==0 else r*.24)*np.cos(k*np.pi/4)) for k in range(8)] if r<30 else [(x+(r if k%4==0 else r*.5 if k%4==2 else r*.17)*np.sin(k*np.pi/8),y-(r if k%4==0 else r*.5 if k%4==2 else r*.17)*np.cos(k*np.pi/8)) for k in range(16)],fill=IV)
+def stars(d,y):                                    # the seed as the stars (Genesis 15:5)
+    star(d,X,y-6,66)
+    for a,b,z in ((-112,22,20),(-72,-48,13),(-164,-26,12),(112,22,20),(72,-48,13),(164,-26,12),(-60,48,9),(60,48,9)): star(d,X+a,y+b,z)
+def altar(d,y):                                    # the altar, with the wood laid in order (Genesis 22:9)
+    for k,(n,w) in enumerate(((4,46),(5,42))):
+        for i in range(n): x=X-(n*w)/2+i*w; d.rounded_rectangle((x+2,y+10+k*30,x+w-2,y+37+k*30),9,fill=IV)
+    for k,(a,b) in enumerate(((-78,70),(-66,80),(-74,62))): d.line([(X+a,y-4-k*17),(X+b,y-4-k*17)],fill=IV,width=11); d.ellipse((X+b-8,y-11-k*17,X+b+6,y+3-k*17),fill=BK,outline=IV,width=3)
+def crosses(d,y):                                  # the one mount
+    d.pieslice((X-190,y+30,X+190,y+120),180,360,fill=IV)
+    for a,h,w in ((0,122,10),(-92,82,7),(92,82,7)): b=y+38+(8 if a else 0); d.rectangle((X+a-w/2,b-h,X+a+w/2,b),fill=IV); d.rectangle((X+a-h*.3,b-h*.76,X+a+h*.3,b-h*.76+w),fill=IV)
+ICON={1:stars,2:altar,3:crosses}   # act number -> a drawing function(d,y); no entry = no picture
 acts=[s for s in SHOTS if not s[3]]
-make('title','',NAME,None,4.,0)
+make('title','',NAME.replace(' Provide ',' Provide|'),None,4.,0)
 for n,(id,act,name,_) in enumerate(acts,1): make(id,act,name,ICON.get(n),3.,n)

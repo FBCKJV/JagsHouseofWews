@@ -93,17 +93,52 @@ def s17(t,E):
     if 'M' not in S0: S0['M']=art('tomb')
     g=ramp(t,V(0)+1.2,V(0)+3.6); im=S0['M']*(.62+.38*g); d=np.exp(-((XX-485)/150)**2-((YY-450)/190)**2)[...,None]
     im=gild(im*(1+.22*g*d),490,470,330,.35+.65*g); return move(light(im,glow(488,440,330+14*np.sin(t*1.4),.62*g)),t,0,E,(672,378,1.0),(560,410,1.3))
-def s18(t,E):                                      # the Lamb on mount Sion; joined after clip 18A
+def olives():
+    """Layers for the mount of Olives, from the first picture of clip 18A and one clean moment of it (the halves apart, the valley between)."""
+    P,Q=[cv2.imread(str(H/'sheets/art'/f'{n}.jpg'),0).astype('float32') for n in ('olives','olives-open')]; y,x=np.mgrid[0:HH,0:W].astype('float32'); sh=lambda im,dx:cv2.warpAffine(im,np.float32([[1,0,dx],[0,1,0]]),(W,HH),borderMode=cv2.BORDER_REPLICATE)
+    b=np.clip((x-572)/20,0,1); A=P*(1-b)+sh(Q,194)*b; b=np.clip((708-x)/20,0,1); B=P*(1-b)+sh(Q,-108)*b
+    ea=np.interp(np.arange(HH),[0,405,430,450,470,484,487,505,530,550,556,575,590,605,630,650,665,690,720],[642,642,641,643,644,645,650,651,650,651,652,649,649,651,650,649,651,650,651]); eb=np.interp(np.arange(HH),[0,402,412,430,450,460,490,530,550,565,590,600,612,628,632,660,690,720],[658,658,662,656,651,644,645,645,645,648,642,642,634,633,637,638,639,637])
+    g=cv2.GaussianBlur(cv2.medianBlur(P.astype('uint8'),5),(1,3),0).astype('float32'); d=np.abs(g[6:]-g[:-6])>13; d[:326]=False; top=np.where(d.any(0),d.argmax(0)+2,HH).astype('float32'); top[545:735]=np.interp(np.arange(545,735),[545,600,640,690,735],[top[540],406,404,405,top[740]]); top=cv2.morphologyEx(top[None],cv2.MORPH_OPEN,np.ones((1,9),'uint8'))[0]
+    hill=np.clip(y-top[None]+1,0,1); ma=hill*np.clip(ea[:,None]-x,0,1); mb=hill*np.clip(x-eb[:,None],0,1)
+    fig=((P<150)&(x>545)&(x<738)&(y>212)&(y<417)&~((y>404)&((x<598)|(x>680)))).astype('uint8'); n,l,st,_=cv2.connectedComponentsWithStats(fig); fig=(l==1+st[1:,4].argmax()).astype('uint8'); fig=cv2.GaussianBlur(cv2.morphologyEx(fig,cv2.MORPH_CLOSE,np.ones((5,5),'uint8')).astype('float32'),(3,3),0)
+    k=((hill<.5)&(cv2.dilate(fig,np.ones((9,9)))<.02)&(cv2.dilate(hill,np.ones((7,7)))<.5)).astype('float32'); f=cv2.GaussianBlur(P*k,(0,0),22)/np.maximum(cv2.GaussianBlur(k,(0,0),22),1e-4); wide=cv2.GaussianBlur(P*k,(0,0),70)/np.maximum(cv2.GaussianBlur(k,(0,0),70),1e-4); f=np.where(cv2.GaussianBlur(k,(0,0),22)>.01,f,wide); k=cv2.GaussianBlur(k,(5,5),0); sky_=P*k+f*(1-k)
+    q=Q.astype('uint8'); m=np.zeros_like(q)
+    for a in ((445,415,460,434),(456,498,471,516),(728,605,742,642),(740,412,762,432),(612,380,668,426)): m[a[1]:a[3],a[0]:a[2]]=1
+    q=cv2.inpaint(q,m,4,cv2.INPAINT_TELEA).astype('float32'); z=1.36; T=np.float32([[z,0,640-z*620],[0,z,440-z*440]]); val=cv2.warpAffine(q,T,(W,HH),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); va=np.clip((y-428)/16,0,1); back=sky_*(1-va)+val*va
+    drop=52*(np.abs(x-640)/150)**1.8; tex=cv2.remap(P,x,y-drop,cv2.INTER_LINEAR); crest=406+drop; kn=np.clip(y-crest+1,0,1)*(1-np.clip((y-crest-46)/42,0,1))*np.clip((190-np.abs(x-640))/60,0,1); tex=tex-70*np.exp(-((y-crest)/1.5)**2); back=back*(1-kn)+tex*kn
+    shd=np.clip(cv2.GaussianBlur(P,(0,0),2)/np.maximum(cv2.GaussianBlur(np.where((x>585)&(x<692),A*(x<640)+B*(x>=640),P),(0,0),2),1),.55,1); shd=1-(1-shd)*np.clip((y-405)/4,0,1)*np.clip((486-y)/30,0,1)*np.clip((54-np.abs(x-638))/14,0,1)
+    return dict(P=P,A=A,B=B,ma=ma,mb=mb,fig=fig,back=back,shd=shd,x=x,y=y)
+def mount(t,a):
+    """The mount of Olives at film time t; it begins to divide at time a. His feet never leave it."""
+    if 'O' not in S0: S0['O']=olives()
+    o=S0['O']; P=o['P']; u=ramp(t,a+.7,a+5.6); k=min(1,max(0,(t-a)/1.1)); im=P
+    if k>0:
+        dx=3+165*u; q=lambda m,d:cv2.warpAffine(m,np.float32([[1,0,d],[0,1,0]]),(W,HH),borderMode=cv2.BORDER_REPLICATE); im=o['back']
+        for l,m,d in ((o['A'],o['ma'],-dx),(o['B'],o['mb'],dx)): m=q(m,d); im=im*(1-m)+q(l,d)*o['shd']*m
+        im=im*(1-o['fig'])+P*o['fig']
+        v=np.clip((404+340*k-o['y'])/26,0,1); im=P*(1-v)+im*v
+        s=np.sin(np.pi*min(1,max(0,(t-a)/5.4)))                                          # a little soft dust at the foot of the cliffs
+        for i in range(10):
+            e=-1 if i%2 else 1; h=(t*.33+i*.137)%1; im=im+(214-im)*.34*s*np.sin(np.pi*h)*np.exp(-((o['x']-640-e*(dx+8+26*h))/(34+22*h))**2-((o['y']-690+(i//2)*44+70*h)/(24+18*h))**2)
+    im=cv2.resize(im,(SW,SH),interpolation=cv2.INTER_CUBIC)[...,None].repeat(3,2); g=ramp(t,.4,3.5)*.45+ramp(t,a+.5,a+5.5)*.55
+    im=gild(im,672,300,300+230*g,.25+.75*g)
+    r=np.clip((im-70)/90,0,1)*np.exp(-((XX-672)/(60+120*u))**2)[...,None]*np.clip((YY-430)/40,0,1)[...,None]; return light(im,WARM*.30*u*r)
+def s18(t,E):                                      # His feet on the mount, it divides, then the Lamb on mount Sion
+    a=V(1)+6.55+.35; b=V(2)+3.8+.35
+    if t<b: sh=1.6*np.sin(t*41)*np.sin(np.pi*min(1,max(0,(t-a)/4.6))); return move(mount(t,a+.5),t,0,b,(672+sh,378,1.0),(672+sh,390,1.10))
+    return sion(t-b,E-b)
+def sion(t,E):
     if 'M' not in S0: S0['M']=art('sion')
-    g=ramp(t,0,2.5); im=S0['M']; f=np.clip((im-22)/30,0,1); return move(light(gild(im,668,165,330,.75+.25*g),glow(668,160,250+90*g,.5)*f*np.clip((262-YY)/50,.12,1)[...,None]),t,0,E,(672,470,1.18),(672,378,1.0))
+    g=ramp(t,0,2.5); im=S0['M']; f=np.clip((im-22)/30,0,1); return move(light(gild(im,668,165,330,.75+.25*g),glow(668,160,250+90*g,.5)*f*np.clip((262-YY)/50,.12,1)[...,None]),t,0,E,(672,338,1.12),(672,378,1.0))
 def s19(t,E):
     if 'M' not in S0: S0['M']=art('nations')
     im=gild(S0['M'],676,165,520,1.); f=np.clip((im-60)/120,0,1)*np.clip((430-YY)/120,0,1)[...,None]; return move(light(im,glow(676,165,300+14*np.sin(t*1.3),.45)*f),t,0,E,(480,600,1.75),(672,378,1.0))
 #        start: when the voice comes in; tail: picture after the last word; labels (text, x, y, from, to)
 PLAN={'01':dict(start=1.6,tail=2.2,gold=1),'04':dict(start=1.4,tail=3.4),'05':dict(start=.9,tail=1.6),'09':dict(start=3.4,tail=2.2),'14':dict(start=1.6,tail=5.6),
- '15':dict(start=1.0,tail=2.6,labels=lambda v:[('Cedar',442,535,v+4.0,v+5.6),('Scarlet',640,535,v+6.5,v+7.8),('Hyssop',850,535,v+8.6,v+11.2)]),'17':dict(start=1.2,tail=3.2,gold=1),'19':dict(start=1.2,tail=2.4,gold=1),'20':dict(start=4.2,tail=4.2,gold=1,iris=1)}
+ '15':dict(start=1.0,tail=2.6,labels=lambda v:[('Cedar',442,535,v+4.0,v+5.6),('Scarlet',640,535,v+6.5,v+7.8),('Hyssop',850,535,v+8.6,v+11.2)]),'17':dict(start=1.2,tail=3.2,gold=1),'18':dict(start=1.6,tail=5.4,gold=1,gap=(2,7.2)),   # gap: 7.2 s with no voice before line 2, while the mount divides
+ '19':dict(start=1.2,tail=2.4,gold=1),'20':dict(start=4.2,tail=4.2,gold=1,iris=1)}
 if __name__=='__main__':
-    sid,out=sys.argv[1:3]; p=PLAN[sid]; S=next(s for s in json.load(open(H/'timing.json'))['shots'] if s['id']==sid); segs=S['segs']; A0=segs[0]['a']; st=p['start']; S0['v']=[st+g['a']-A0 for g in segs]; END=round((st+segs[-1]['b']-A0+p['tail'])*F)/F; scene=globals()['s'+sid]
+    sid,out=sys.argv[1:3]; p=PLAN[sid]; S=next(s for s in json.load(open(H/'timing.json'))['shots'] if s['id']==sid); segs=[dict(g,a0=g['a']) for g in S['segs']]; gn,gs=p.get('gap',(99,0)); [g.update(a=g['a']+gs,b=g['b']+gs) for g in segs[gn:]]; A0=segs[0]['a']; st=p['start']; S0['v']=[st+g['a']-A0 for g in segs]; END=round((st+segs[-1]['b']-A0+p['tail'])*F)/F; scene=globals()['s'+sid]
     C=[[st+g['a']-A0-.3,st+g['b']-A0+.35,card(g['q'],g['ref'],F6,F7)] for g in segs if g.get('ref')]
     for a,b in zip(C,C[1:]):
         if b[0]-a[1]<1.2: a[1]=b[0]
@@ -130,8 +165,10 @@ if __name__=='__main__':
     r=np.fft.rfft(rng.normal(0,1,n)); f=np.fft.rfftfreq(n,1/sr); w=np.fft.irfft(r*np.exp(-((f-330)/260)**2),n); w/=w.std(); w*=.016*(.65+.35*np.sin(t*.8+1)*np.sin(t*.37))
     for a,b,_ in C: w*=1-.6*np.clip(np.minimum((t-a)/.3,(b-t)/.3),0,1)
     for i in range(int(END*F)): k=int(i/F*sr); m=min(300,n-k); w[k:k+m]+=rng.normal(0,.004,m)*np.exp(-np.arange(m)/60)
+    if sid=='18': q=(t-S0['v'][1]-7.4)/5.4; r=np.fft.rfft(rng.normal(0,1,n)); m=np.fft.irfft(r*np.exp(-((f-70)/45)**2),n); w+=m/m.std()*.075*np.where((q>0)&(q<1),np.sin(np.pi*np.clip(q,0,1))**.7,0)*(.8+.2*np.sin(t*23))   # the mount dividing
     w*=np.clip(np.minimum(t/.5,(END-t)/.6),0,1); raw=pathlib.Path(out).with_suffix('.raw'); (np.repeat(w[:,None],2,1)*32767).astype('int16').tofile(raw)
     v0=S['start']+A0; vd=segs[-1]['b']-A0
-    pr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{HH}','-r',str(F),'-i','-','-f','s16le','-ar','48000','-ac','2','-i',str(raw),'-i',str(H/'voice.wav'),'-filter_complex',f'[2:a]atrim={v0}:{v0+vd},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,adelay={int(st*1000)}:all=1,volume=1.9,apad=whole_dur={END}[w];[1:a][w]amix=inputs=2:duration=shortest:normalize=0,loudnorm=I=-16:TP=-1.5[a]','-map','0:v','-map','[a]','-t',str(END),'-pix_fmt','yuv420p','-c:v','libx264','-preset','fast','-crf','19','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',out],stdin=subprocess.PIPE)
+    vo=f'[2:a]atrim={v0}:{v0+vd},asetpts=PTS-STARTPTS[vo]' if not gs else (lambda c:f'[2:a]asplit[p][q];[p]atrim={v0}:{c},asetpts=PTS-STARTPTS,apad=whole_dur={c-v0+gs}[p1];[q]atrim={c}:{v0+vd-gs},asetpts=PTS-STARTPTS[q1];[p1][q1]concat=n=2:v=0:a=1[vo]')(S['start']+segs[gn]['a0']-.15)
+    pr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{HH}','-r',str(F),'-i','-','-f','s16le','-ar','48000','-ac','2','-i',str(raw),'-i',str(H/'voice.wav'),'-filter_complex',vo+f';[vo]aresample=48000,aformat=channel_layouts=stereo,adelay={int(st*1000)}:all=1,volume=1.9,apad=whole_dur={END}[w];[1:a][w]amix=inputs=2:duration=shortest:normalize=0,loudnorm=I=-16:TP=-1.5[a]','-map','0:v','-map','[a]','-t',str(END),'-pix_fmt','yuv420p','-c:v','libx264','-preset','fast','-crf','19','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',out],stdin=subprocess.PIPE)
     for i in range(round(END*F)): pr.stdin.write(frame(i).tobytes())
     pr.stdin.close(); pr.wait(); raw.unlink(); print(sid,END,'s, cards',[(round(a,1),round(b,1)) for a,b,_ in C])
