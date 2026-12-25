@@ -404,42 +404,20 @@ Black-and-white 1930s hand-inked cartoon, black, white and grey only. One contin
 LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths.
 ```
 
-### 11B-1. Where is the lamb? Abraham answers: the picture (Gemini)
-
-Attach: abraham-wide.png, isaac-wide.png, wood-picture.png
-
-```
-Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. The attached wood picture shows the two men a moment earlier: match its fire pot, its bundle of wood, its staff and its rocky ground, but show them from closer.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
-
-PLACE: High on a mountain path in soft daylight, plain pale sky, low rocky slope behind.
-
-WHO AND HOW MANY: exactly two men, close to us, seen from the chest up: the old man Abraham from the attached portrait on the left and the grown young man Isaac from the attached portrait on the right with a bundle of cut wood on his back.
-
-WHAT WE SEE: the two face each other. Abraham has one hand on Isaac's shoulder. His eyes are wet and his face is kind. Isaac looks at him, waiting. There is empty sky above them.
-
-COLOR: black, white and grey only.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, trousers, boots, a third person, animals, weapons.
-```
-
 ### 11B-2. Where is the lamb? Abraham answers: make it move (Flow)
 
-Attach: your 11B picture as the START FRAME
+Attach: 11B-start-frame.png as the START FRAME
 
 ```
 Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
 Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
 
-Abraham slowly lifts his face and looks up to the sky, sure and at peace. Then Isaac looks up too, and a soft white light from above falls gently on both faces. Their mouths stay closed.
+Abraham looks at his son with wet eyes. Then he slowly lifts his face and looks up to the sky, sure and at peace. Isaac follows his eyes and looks up too. A soft white light from above falls gently on both faces. Both men stay where they are, and their hands stay where they are. Their mouths stay closed.
 
 Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
 
-LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths.
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, walking, orange or any color, any person or face in the light.
 ```
 
 ### 13A-1. The ram in the thicket: the picture (Gemini)
