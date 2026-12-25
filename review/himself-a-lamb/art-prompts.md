@@ -467,7 +467,7 @@ Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not 
 
 The attached wood picture shows the same path and the same mountain. Keep the path, the rocks, the bushes, the far hills and the camera exactly where they are. Take out both men and the bundle of wood.
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: The same path up the same mountain, now under a dark sky. A great soft white light glows behind the slope on the right.
 
@@ -733,7 +733,7 @@ Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not 
 
 
 
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, soft grey wash shading, detailed painted background, light film grain. One still picture. The picture fills the whole frame to every edge.
 
 PLACE: One wide, low hill covered with old olive trees, seen from the front, filling the width of the picture, under a dark sky. A great soft white light fills the sky above the middle of the hill.
 

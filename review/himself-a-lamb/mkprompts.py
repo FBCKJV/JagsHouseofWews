@@ -16,7 +16,7 @@ GOLD="COLOR: black, white and grey, except the light. The light is soft and shap
 CHRIST="a tall figure in a long robe, completely black like a shadow, no face and no features at all, seen against the light"
 ABE="the old man Abraham from the attached portrait"
 ISA="the grown young man Isaac from the attached portrait"
-def look(who): return LOOK if not who.startswith(("nobody","exactly three things","exactly one small white bird")) else LOOK.replace(" pie-cut eyes, white gloves,","").replace(" Original character designs.","")
+def look(who): return LOOK if not who.startswith(("nobody","exactly three things","exactly one small white bird","exactly one person: "+CHRIST[:14],"exactly one person, full length: "+CHRIST[:14])) else LOOK.replace(" pie-cut eyes, white gloves,","").replace(" Original character designs.","")
 def names(at): return any(a in at for a in ("abraham","isaac","sarah","hagar"))
 def lead(at,close=False): return " ".join(x for x in (STYLE if "style-sheet" in at else "",KEEP if names(at) else "",(CLOSE if close else SAME) if "mountain" in at else "") if x)
 WIDE="Wide landscape %s, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square."
@@ -118,7 +118,7 @@ const B=[...document.querySelectorAll('input')];function show(){B.forEach(b=>b.c
 B.forEach(b=>{if(b.id in S)b.checked=S[b.id]||b.defaultChecked;b.onchange=()=>{S[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}show()}});show();
 document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const d=b.parentNode.querySelector('details'),t=d.querySelector('textarea');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){d.open=true;t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch(e){}}
 b.textContent=ok?'Copied':'Press and hold the words below to copy';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='Copy this prompt';b.classList.remove('ok')},2500)})</script></html>"""
-DONE={"P1","P2","P3","P4","1","4","5","9","14","15A","15B","17","18B","19","10-1","10-2","11A-1","11A-2","13A-1","13A-2"}
+DONE={"P1","P2","P3","P4","1","4","5","9","14","15A","15B","17","18B","19","10-1","10-2","11A-1","11A-2","13A-1","13A-2","11B-2"}
 GROUPS=[("Portraits","Gemini. New chat for each one. No Flow credits.",PORTRAITS),("Still pictures","Gemini, wide 16:9. No Flow credits. Start with the mountain. I add the movement, the stars and the gold light.",PICTURES),("Clips: picture first, then movement","Two steps each. Step 1 in Gemini, free. Send the picture to be checked. Step 2 in Flow: put that picture in as the start frame, landscape 16:9, 8 seconds, one video. The most important come first; make the last one only if there are credits left.",CLIPS)]
 fn=lambda at:", ".join(a+("-wide" if names([a]) else "")+(".png" if " " not in a else "") for a in at)
 if __name__=="__main__":
