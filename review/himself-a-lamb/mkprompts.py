@@ -20,8 +20,9 @@ def look(who): return LOOK if not who.startswith(("nobody","exactly three things
 def names(at): return any(a in at for a in ("abraham","isaac","sarah","hagar"))
 def lead(at,close=False): return " ".join(x for x in (STYLE if "style-sheet" in at else "",KEEP if names(at) else "",(CLOSE if close else SAME) if "mountain" in at else "") if x)
 WIDE="Wide landscape %s, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square."
+COPY={"abraham":"Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top.","isaac":"Isaac has long dark wavy hair, a short dark beard, a plain light robe with a dark cloth belt, and sandals.","sarah":"Sarah is an old woman with white hair, a long white head scarf, a plain dark robe with light bands at the cuffs and hem, and sandals."}
 def pic(at,place,who,happen,no="",cr=CR):
-    return "\n\n".join([WIDE%"picture",lead(at),look(who)+" One still picture. "+FULL,"PLACE: "+place,"WHO AND HOW MANY: "+who,"WHAT WE SEE: "+happen,BW,"LEAVE OUT: "+OUT+", "+cr+OLD+(", "+no if no else "")+"."])
+    return "\n\n".join([WIDE%"picture",lead(at)+"".join(" "+COPY[a] for a in at if a in COPY),look(who)+" One still picture. "+FULL,"PLACE: "+place,"WHO AND HOW MANY: "+who,"WHAT WE SEE: "+happen,BW,"LEAVE OUT: "+OUT+", "+cr+OLD+(", "+no if no else "")+"."])
 S="lamb-style-sheet"
 PORTRAITS=[
 ("P1","Abraham",[S],"""Use the attached style sheet only for the drawing style. Do not copy its people, crown, gold light, panels or words.
@@ -118,7 +119,7 @@ const B=[...document.querySelectorAll('input')];function show(){B.forEach(b=>b.c
 B.forEach(b=>{if(b.id in S)b.checked=S[b.id]||b.defaultChecked;b.onchange=()=>{S[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}show()}});show();
 document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const d=b.parentNode.querySelector('details'),t=d.querySelector('textarea');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){d.open=true;t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch(e){}}
 b.textContent=ok?'Copied':'Press and hold the words below to copy';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='Copy this prompt';b.classList.remove('ok')},2500)})</script></html>"""
-DONE={"P1","P2","P3","P4","1","4","5","9","14","15A","15B","17","18B","19","16B","10-1","10-2","11A-1","11A-2","13A-1","13A-2","11B-2","16A-1","16A-2","12-1","12-2","13B-1","13B-2"}
+DONE={"P1","P2","P3","P4","1","4","5","9","14","15A","15B","17","18B","19","16B","10-1","10-2","11A-1","11A-2","13A-1","13A-2","11B-2","16A-1","16A-2","12-1","12-2","13B-1","13B-2","3-1","3-2"}
 GROUPS=[("Portraits","Gemini. New chat for each one. No Flow credits.",PORTRAITS),("Still pictures","Gemini, wide 16:9. No Flow credits. Start with the mountain. I add the movement, the stars and the gold light.",PICTURES),("Clips: picture first, then movement","Two steps each. Step 1 in Gemini, free. Send the picture to be checked. Step 2 in Flow: put that picture in as the start frame, landscape 16:9, 8 seconds, one video.",CLIPS)]
 fn=lambda at:", ".join(a+("-wide" if names([a]) else "")+(".png" if " " not in a else "") for a in at)
 if __name__=="__main__":

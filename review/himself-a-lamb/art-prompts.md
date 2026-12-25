@@ -111,7 +111,7 @@ Attach: lamb-style-sheet.png, abraham-wide.png
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
@@ -133,7 +133,7 @@ Attach: lamb-style-sheet.png, abraham-wide.png, sarah-wide.png, hagar-wide.png
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top. Sarah is an old woman with white hair, a long white head scarf, a plain dark robe with light bands at the cuffs and hem, and sandals.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
@@ -155,7 +155,7 @@ Attach: lamb-style-sheet.png, abraham-wide.png, isaac-wide.png, mountain.png
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Keep the mountain in the attached picture exactly the same: its shape, its size and where it stands. Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top. Isaac has long dark wavy hair, a short dark beard, a plain light robe with a dark cloth belt, and sandals.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
@@ -335,7 +335,7 @@ Attach: abraham-wide.png, isaac-wide.png, mountain.png
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. The attached mountain picture shows the same mountain from far away. Now we are up close, standing on its path: match its rock, its dry grass and its pale winding path.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. The attached mountain picture shows the same mountain from far away. Now we are up close, standing on its path: match its rock, its dry grass and its pale winding path. Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top. Isaac has long dark wavy hair, a short dark beard, a plain light robe with a dark cloth belt, and sandals.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
@@ -373,7 +373,7 @@ Attach: abraham-wide.png, isaac-wide.png, wood-picture.png
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. The attached wood picture shows the two men a moment earlier: match its fire pot, its bundle of wood, its staff and its rocky ground, but show them from closer.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. The attached wood picture shows the two men a moment earlier: match its fire pot, its bundle of wood, its staff and its rocky ground, but show them from closer. Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top. Isaac has long dark wavy hair, a short dark beard, a plain light robe with a dark cloth belt, and sandals.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
@@ -427,7 +427,7 @@ Attach: abraham-wide.png, isaac-wide.png
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top. Isaac has long dark wavy hair, a short dark beard, a plain light robe with a dark cloth belt, and sandals.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
@@ -503,7 +503,7 @@ Attach: abraham-wide.png, isaac-wide.png
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top. Isaac has long dark wavy hair, a short dark beard, a plain light robe with a dark cloth belt, and sandals.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
@@ -541,7 +541,7 @@ Attach: abraham-wide.png
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
@@ -579,7 +579,7 @@ Attach: abraham-wide.png
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
@@ -617,7 +617,7 @@ Attach: abraham-wide.png, sarah-wide.png
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top. Sarah is an old woman with white hair, a long white head scarf, a plain dark robe with light bands at the cuffs and hem, and sandals.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
@@ -655,7 +655,7 @@ Attach: abraham-wide.png, sarah-wide.png
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top. Sarah is an old woman with white hair, a long white head scarf, a plain dark robe with light bands at the cuffs and hem, and sandals.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
@@ -693,7 +693,7 @@ Attach: abraham-wide.png, sarah-wide.png
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top. Sarah is an old woman with white hair, a long white head scarf, a plain dark robe with light bands at the cuffs and hem, and sandals.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
@@ -769,7 +769,7 @@ Attach: abraham-wide.png, isaac-wide.png
 ```
 Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
-Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below.
+Keep the people in the attached portraits exactly the same: face, beard, hair, clothes. Put them in the new place described below. Abraham has a black and white striped headdress with a dark cord, a long white beard, a plain dark grey robe with a rope belt, sandals, and a wooden staff with a curved hook at the top. Isaac has long dark wavy hair, a short dark beard, a plain light robe with a dark cloth belt, and sandals.
 
 Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
 
