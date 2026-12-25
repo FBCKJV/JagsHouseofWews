@@ -59,6 +59,9 @@ Stop for Chris at the steps marked **(Chris)**.
 - Leave out by name: writing, music, speech, frames, cuts, camera moves, crosses, churches, minarets, domes.
 - The priest's headdress is described, not named: a rounded turban of wrapped white linen with one small plain metal plate.
 - Things in an attached picture leak into the new one. Say what to use it for and what not to show.
+- **Save credits with still pictures.** Scenes without acting are made free in Gemini (same prompts, "one still picture", white light and an empty
+  sky) and brought to life here: `review/himself-a-lamb/stills.py` adds slow camera moves, stars, gold light, blinks, things rising or flying.
+  Ask for scenes on the same place as edits of one attached picture; Gemini keeps it exactly the same.
 - **Never pay Flow to change a clip.** It charged 60 credits for the same video again. He sends the flawed clip here.
 - "Interests of third-party content providers": the scene looks like a famous film. (An old lion and cub on a hilltop was
   refused; an old lion by a stone den was not.) Change the setting, not only the words.

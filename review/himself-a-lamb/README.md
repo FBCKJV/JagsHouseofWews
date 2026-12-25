@@ -9,6 +9,6 @@ Lamb (the temple, hyssop and scarlet, the cross, the third day, the return, Gala
 ## Status
 - [x] Script and storyboard, voice recorded and checked (4:17 before the fades and card holds)
 - [x] The author's answers: Melchizedek a faceless silhouette with the gold light and a crown; Isaac a grown man; Zechariah 14:4 added before Revelation 14:1
-- [ ] Portraits: Abraham, Sarah, Isaac, Hagar (`art-prompts.md`)
-- [ ] 10 still pictures in Gemini, animated here (stars, light, slow moves)
+- [x] Portraits and mountain, made by the author in Gemini (`sheets/art/`)
+- [x] 10 still pictures in Gemini, brought to life by `stills.py`: scenes 1, 4, 5, 9, 14, 15, 17, 19, 20. Scene 18's second half (`s18`) waits for clip 18A
 - [ ] 13 clips in Google Flow, and 13B if credits are left (the author has 512, about 17 clips)
