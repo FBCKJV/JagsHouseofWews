@@ -15,6 +15,7 @@ def fill(g,mask,box):
 #  no verses:   dict(cuts=[(film from,to, clip number, clip from,to, carries straight on from the cut before?),...])
 #  either:      labels=[(text, x, y, from, to[, x it walks to])], gold=True (keep the clip's gold), fix=function(frame) to paint something out
 PLAN={
+ '06':dict(start=1.2,pics=[(0,8.4),(8.6,13.8)],tail=4.2,gold=True),   # clip 6: gold spot 330,330,260; 0-2.4 s slowed so the laugh meets the words; the turn to the tent slowed too
  '08':dict(start=1.5,pics=[(0,4.4),(4.6,15)],tail=1.8),   # clip 8 through push.py
  '03':dict(start=1.2,pics=[(0,12.6)],tail=1.9,gold=True),   # clip 3 slowed to 10 s and held, gold spot 650,235,430
  '13H':dict(start=3.0,pics=[(0,2.7)]), '13I':dict(start=2.4,pics=[(2.7,4.2),(4.2,8)],tail=4.4),   # clip 13B around Hebrews 11:17-19
