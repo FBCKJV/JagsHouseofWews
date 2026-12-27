@@ -150,6 +150,18 @@ def main():
                          'verses': x.get('verses', []),
                          **({'theme': x['theme']} if x.get('theme') else {})})
 
+    # the Videos tab: each film with its still picture (same name, .jpg) and the lesson it belongs to
+    videos = []
+    for x in cat.get('videos', []):
+        where = 'video ' + x['title']
+        still = x['file'][:-4] + '.jpg'
+        exists(x['file'], where)
+        exists(still, where)
+        if x['lesson'] not in seen:
+            problems.append(f'{where}: no such lesson "{x["lesson"]}"')
+        videos.append({'title': x['title'], 'group': x['group'], 'length': x.get('length', ''), 'about': x.get('about', ''),
+                       'lesson': x['lesson'], 'src': '../' + x['file'], 'still': '../' + still})
+
     # links from slide decks to other lessons ([[lesson:id|…]] and read: lines) must name a lesson that exists
     known = {l['id'] for l in lessons} | {m['from'] for m in cat.get('moved', [])}
     for l in lessons:
@@ -167,10 +179,10 @@ def main():
     lessons.sort(key=lambda l: (order.get(l['shelf'], 99), l['order'], l['title'].lower()))
     with open(OUT, 'w', encoding='utf-8') as f:
         # "moved": lessons replaced by another; old links forward to the new one
-        json.dump({'shelves': cat['shelves'], 'lessons': lessons, 'pictures': pictures, 'moved': cat.get('moved', [])},
+        json.dump({'shelves': cat['shelves'], 'lessons': lessons, 'pictures': pictures, 'videos': videos, 'moved': cat.get('moved', [])},
                   f, ensure_ascii=False, separators=(',', ':'))
 
-    print(f'Lessons: {len(lessons)} on {len(cat["shelves"])} shelves; pictures: {len(pictures)}')
+    print(f'Lessons: {len(lessons)} on {len(cat["shelves"])} shelves; pictures: {len(pictures)}; videos: {len(videos)}')
     for p in problems:
         print('  !', p)
     return 1 if problems else 0
