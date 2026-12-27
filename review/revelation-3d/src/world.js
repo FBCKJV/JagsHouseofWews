@@ -1,6 +1,6 @@
 // The one world both accounts are played over. update(T, acct) sets everything from the clock alone, so it can be scrubbed.
 import {THREE,V,clamp,ss,lerp,rnd,C,G,merge,cone,cyl,sph,box,lit,glowMat,mesh,glow,tube,personG,horseG,angelG,angelMat,wings,thinWings,M,ANIM,billow,crowd,dust,altarG,palaceG,gateG,lifeG,crownG,pitMouthG,houseG} from './kit.js';
-import {altarSkin,figureSkin4,buildSkin,dryT,grassT,cragT,seaT,limeT,stormT,gloryT,crownT,figureSkin3,frames,tips,dragonSkin,wingCut,figureSkin,figureSkin2,onSkin2,riderSkin,riderAt,citySkin,jasper,goldT,foundT,lavaT,rockT,pitT,houseT,PITM,treeCut,CITY} from './models.js';
+import {babSkin,landTrees,TREES,altarSkin,figureSkin4,buildSkin,dryT,grassT,cragT,seaT,limeT,stormT,gloryT,crownT,figureSkin3,frames,tips,dragonSkin,wingCut,figureSkin,figureSkin2,onSkin2,riderSkin,riderAt,citySkin,jasper,goldT,foundT,lavaT,rockT,pitT,houseT,PITM,treeCut,CITY} from './models.js';
 import {feature} from 'topojson-client';
 import {BEATS} from './beats.js';
 const ix=Object.fromEntries(BEATS.map((b,i)=>[b.id,i]));
@@ -95,9 +95,13 @@ function river(pts,w){const c=new THREE.CatmullRomCurve3(pts.map(p=>V(p[0],0,p[1
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));g.setIndex(id);g.computeVertexNormals();const m=new THREE.MeshStandardMaterial({color:'#3b87a8',roughness:.3,side:THREE.DoubleSide});m.onBeforeCompile=s=>{Object.assign(s.uniforms,seaU);s.vertexShader='varying vec3 wp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nwp=position;');s.fragmentShader='uniform float t;uniform sampler2D seaT;varying vec3 wp;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec3 sw=mix(texture2D(seaT,wp.xz*.16+vec2(0.,-t*.03)).rgb,texture2D(seaT,wp.zx*.09-vec2(t*.018,0.)).rgb,.45);diffuseColor.rgb*=.75*clamp(dot(sw,vec3(.2,.5,.3))/.06,.35,2.6);')};return add(mesh(g,m))}
 const euph=river([[37,-44],[33,-25],[35,-6],[31,14],[36,34],[34,48]],1.5),riv2=river([[17,-28],[20,-12],[17.5,4],[15,15],[9,22],[8,32],[2,45]],.75),riv3=river([[-3,-34],[-7,-18],[-13,-9],[-23,-5]],.65);
 const tr=[[],[]];for(let i=0;i<900;i++){const a=rnd()*6.283,r=8+rnd()*48,x=Math.cos(a)*r,z=Math.sin(a)*r,y=H(x,z);if(y<.4||y>5||Math.abs(x-34)<4||Math.hypot(x-PIT[0],z-PIT[1])<8||Math.hypot(x-BAB[0],z-BAB[1])<8||Math.hypot(x-LAKE[0],z-LAKE[1])<8||(x>1&&x<20&&z>5&&z<28&&rnd()>.12)||n2(x*1.3,z)<-.12)continue;tr[z+Math.sin(x*.5)*1.6>6&&x>-22?0:1].push([x,y,z,rnd()*6,.8+rnd()*.7])}
-const clump=(r,c,p,s)=>{const g=new THREE.IcosahedronGeometry(r,1),a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),k=1+.2*Math.sin(x*9+y*5)*Math.cos(z*8-y*4);a.setXYZ(i,x*k,y*k,z*k)}return G(g,c,{p,s})};
-const olive=merge([G(cyl(.06,.12,.6,6),'#6a5540',{p:[0,.3,0],r:[0,0,.12]}),clump(.42,'#6f8250',[0,.95,0],[1.15,.8,1.1]),clump(.3,'#7d9060',[.34,.82,.12],[1,.8,1]),clump(.3,'#637646',[-.3,.86,-.14],[1,.85,1])]),cypress=merge([G(cyl(.05,.07,.3,5),'#5b4430',{p:[0,.15,0]}),clump(.3,'#3f5a34',[0,1.1,0],[.85,3.1,.85])]);
-const trees=tr.map(p=>{const m=lit({roughness:1}),o=crowd(olive,m,p.filter((_,i)=>i%4)),c=crowd(cypress,m,p.filter((_,i)=>!(i%4)));o.add(c);world.add(o);return o});
+// the olive and the cypress: the author's front and side views stood across one another, and the view from above laid over the crown
+const treeG=(names,h,ty)=>{const P=[],U=[],N=[],I=[],quad=(f,n,uv)=>{const b=P.length/3;for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const a=i/n,c=j/n;P.push(...f(a,c));U.push(uv[0]+uv[2]*a,uv[1]+uv[3]*c);N.push(0,1,0);if(i<n&&j<n){const q=b+i*(n+1)+j;I.push(q,q+n+1,q+1,q+1,q+n+1,q+n+2)}}};
+  const [f,s,t]=names.map(n=>TREES[n]),w=h*f[4];[[f,0],[s,Math.PI/2],[f,Math.PI/4],[s,Math.PI*.75]].forEach(([v,r])=>quad((a,c)=>{const x=(a-v[5])*h*v[4];return[x*Math.cos(r),c*h,-x*Math.sin(r)]},1,v));
+  quad((a,c)=>{const x=a*2-1,z=c*2-1;return[x*w*.44,h*(ty[0]-ty[1]*Math.min(1.2,x*x+z*z)),-z*w*.44]},4,t);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);return g};
+const olive=treeG(['of','os','ot'],1.5,[.8,.2]),cypress=treeG(['cf','cs','ct'],2.3,[.42,.05]),treeT=new THREE.TextureLoader().load(landTrees);treeT.colorSpace=THREE.SRGBColorSpace;treeT.anisotropy=4;
+const trees=tr.map(p=>{const m=new THREE.MeshStandardMaterial({map:treeT,alphaTest:.4,side:THREE.DoubleSide,roughness:1});m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);').replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb*=.8;')};const o=crowd(olive,m,p.filter((_,i)=>i%4)),c=crowd(cypress,m,p.filter((_,i)=>!(i%4)));o.receiveShadow=c.receiveShadow=false;o.add(c);world.add(o);return o});
 
 /* ── Jerusalem, Babylon, ships ── */
 const homes=[];for(let i=0;i<4000&&homes.length<58;i++){const a=rnd()*6.283,r=1.7+rnd()*2.65,x=Math.cos(a)*r,z=Math.sin(a)*r,k=.5+rnd()*.24;if((z<.75&&Math.abs(x)<1.75)||homes.some(h=>Math.hypot(h[0]-x,h[2]-z)<(h[4]+k)*.56))continue;homes.push([x,3.62,z,Math.round(rnd()*3)*Math.PI/2+Math.atan2(x,z)*.3,k])}
@@ -108,10 +112,12 @@ const jer=add(new THREE.Group()),homeM=skinOf(houseT),cityM=skinB(.05),B1=n=>fra
 {const wl=[],tw=[];for(let i=0;i<16;i++){const a=(i+.5)/16*6.283;if(i!==3)wl.push([Math.cos(a)*4.9,WY,Math.sin(a)*4.9,Math.PI/2-a,1.1]);if(i%4===1){const b=(i+1)/16*6.283;tw.push([Math.cos(b)*4.98,WY,Math.sin(b)*4.98,Math.PI/2-b,1.62])}}const a=3.5/16*6.283;tw.push([Math.cos(a)*4.95,WY,Math.sin(a)*4.95,Math.PI/2-a,2.15]);
  const t=mesh(B1('temple'),cityM);jer.userData.temple=t;t.scale.setScalar(2.45);t.position.set(0,WY+.12,-2.05);jer.add(crowd(B1('wall'),cityM,wl),crowd(B1('tower'),cityM,tw),t,mesh(G(box(3.3,.34,4.7),'#e6d6b4',{p:[0,WY,-1.75]}),stone(0)));
  jer.add(crowd(houseG(),homeM,homes.filter((_,i)=>i%5<3)),crowd(B1('house2'),cityM,homes.filter((_,i)=>i%5>2).map(h=>[h[0],h[1],h[2],h[3],h[4]*.62])))}
-const bab=add(new THREE.Group(),BAB[0],0,BAB[1]),bA=[];for(let i=0;i<110;i++){const k=i%7,a=k/7*6.283,cx=k?4.2*Math.cos(a):0,cz=k?4.2*Math.sin(a):0,x=cx+(rnd()-.5)*2.6,z=cz+(rnd()-.5)*2.6,q=Math.hypot(x-cx,z-cz),h=(1.9-q)*(.9+rnd()*1.9)+.5,y=H(BAB[0]+x,BAB[1]+z);if(h>.3)bA.push(G(box(.34+rnd()*.3,h,.34+rnd()*.3),['#a98a94','#8c6f86','#c0a27a','#7c6680'][i%4],{p:[x,y+h/2-.1,z]}))}
-const babM=mesh(merge(bA),stone());bab.add(babM);const babLite=glow('#ff5a72',17,.35);babLite.position.y=5;bab.add(babLite);
-const shipG=merge([G(box(.45,.28,1.3),'#5c4030',{p:[0,.12,0]}),G(cone(.24,.5,4),'#5c4030',{p:[0,.12,.8],r:[Math.PI/2,0,0]}),G(cyl(.03,.03,1.2,4),'#5c4030',{p:[0,.8,0]}),G(box(.8,.62,.04),'#e4dcc6',{p:[0,.95,.03]})]);
-const sp=[[],[]];for(let i=0;i<26;i++){const x=-31-rnd()*20,z=-28+rnd()*54;if(Math.hypot(x,z)<54)sp[z>5?0:1].push([x,-.05,z,rnd()*6,1.35])}const ships=sp.map(p=>{const m=crowd(shipG,lit(),p);world.add(m);return m});
+const bab=add(new THREE.Group(),BAB[0],0,BAB[1]),bT=[],bH=[];
+{const at=[];for(let i=0;i<3000&&at.length<64;i++){const k=i%7,a=k/7*6.283,cx=k?4.2*Math.cos(a):0,cz=k?4.2*Math.sin(a):0,x=cx+(rnd()-.5)*3.2,z=cz+(rnd()-.5)*3.2,q=Math.hypot(x-cx,z-cz),tall=q<.75,w=tall?1:.95;
+  if(Math.hypot(x,z)<(tall?3.1:3.3)||q>2.1||at.some(p=>Math.hypot(p[0]-x,p[1]-z)<(p[2]+w)*.55))continue;at.push([x,z,w]);const y=Math.min(...[[-.4,-.4],[.4,-.4],[-.4,.4],[.4,.4]].map(d=>H(BAB[0]+x+d[0],BAB[1]+z+d[1]))),r=Math.floor(rnd()*4)*Math.PI/2+.5;(tall?bT:bH).push([x,y-.06,z,r,tall?(k?3.1:4.4)+rnd()*.7:1.15+rnd()*.45])}}
+const babSM=skinM(babSkin),babM=crowd(frames('btower')[0],litM(babSM,.12),bT);babM.add(crowd(frames('bhouse')[0],babM.material,bH),crowd(frames('bpalace')[0],babM.material,[[0,H(BAB[0],BAB[1])-.05,0,.46,5.4]]));bab.add(babM);const babLite=glow('#ff5a72',17,.35);babLite.position.y=5;bab.add(babLite);
+const shipG=frames('ship')[0];
+const sp=[[],[]];for(let i=0;i<26;i++){const x=-31-rnd()*20,z=-28+rnd()*54;if(Math.hypot(x,z)<54)sp[z>5?0:1].push([x,-.05,z,rnd()*6,1.35])}const ships=sp.map(p=>{const m=crowd(shipG,litM(babSM,.1),p);world.add(m);return m});
 
 /* ── heaven ── */
 const HV=V(0,44,-10),heav=add(new THREE.Group(),0,44,-10);
