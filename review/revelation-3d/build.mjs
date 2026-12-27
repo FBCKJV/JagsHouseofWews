@@ -18,6 +18,7 @@ const rev = JSON.parse(fs.readFileSync(path.join(repo,'studies/data/books/Revela
 let own=''; (function w(o){ if(typeof o==='string') own+=o+'\n'; else if(o&&typeof o==='object') Object.values(o).forEach(w); })(rev);
 own = norm(own).toLowerCase();
 const KJV = {}, bad=[];
+for(const b of BEATS) (b.j?.r||[]).forEach(r=>KJV[r]=verses(r));
 for(const b of BEATS) for(const k of ['a','b']) if(b[k]){
   [...b[k].r, ...b[k].spots.map(s=>s[2])].forEach(r=>KJV[r]=verses(r));
   if(!own.includes(norm(b[k].say).toLowerCase())) bad.push(b.id+k+': '+b[k].say);
@@ -28,7 +29,7 @@ console.log(BEATS.length,'scenes,',Object.keys(KJV).length,'passages from the KJ
 if(process.argv[2]==='--check') process.exit();
 const topo = JSON.parse(fs.readFileSync(req.resolve('world-atlas/land-110m.json')));
 const font = (p,f)=>fs.readFileSync(path.join(deps,'node_modules/@fontsource',p,'files',f)).toString('base64');
-const r = await req('esbuild').build({entryPoints:[path.join(here,'src/main.js')],bundle:true,minify:true,write:false,format:'iife',target:'es2020',
+const r = await req('esbuild').build({entryPoints:[path.join(here,'src/main.js')],bundle:true,minify:true,write:false,format:'iife',loader:{'.jpg':'dataurl'},target:'es2020',
   nodePaths:[path.join(deps,'node_modules')],define:{__KJV__:JSON.stringify(KJV),__TOPO__:JSON.stringify(topo)}});
 const js = r.outputFiles[0].text.replace(/<\/script/g,'<\\/script');
 let html = fs.readFileSync(path.join(here,'src/page.html'),'utf8');
