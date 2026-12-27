@@ -2,7 +2,7 @@
 
 `revelation-3d.html` is the finished page: one file that works with no internet. It is **built**, so change `src/` and rebuild.
 
-- `src/beats.js`: the 36 scenes in order, their days, verses, words from the studies, camera places and names to tap
+- `src/beats.js`: the 39 scenes in order, their days, verses, words from the studies, camera places and names to tap
 - `src/world.js`: everything seen. All of it is worked out from the clock, so it can be scrubbed both ways
 - `models/`: the animals, beasts and wings, from public-domain (CC0) models; see `models/CREDITS.md`
 - `src/kit.js`, `src/main.js`, `src/page.html`: figures and particles; panes, bar and labels; the page

@@ -1,15 +1,16 @@
 // The CC0 models in models/ (see models/CREDITS.md), unpacked into geometries.
 import * as THREE from 'three';
 import horse from '../models/horse.json'; import horselo from '../models/horselo.json'; import lamb from '../models/lamb.json'; import calf from '../models/calf.json';
-import eagle from '../models/eagle.json'; import wing from '../models/wing.json'; import lion from '../models/lion.json'; import beast from '../models/beast.json';
-import scarlet from '../models/scarlet.json'; import dragon from '../models/dragon.json'; import dragonw from '../models/dragonw.json'; import skin from '../models/dragon.jpg'; import cut from '../models/dragonw.png';
+import eagle from '../models/eagle.json'; import wing from '../models/wing.json';
+import dragon from '../models/dragon.json'; import dragonw from '../models/dragonw.json'; import skin from '../models/dragon.jpg'; import cut from '../models/dragonw.png';
+import figs from '../models/figures.json'; import fskin from '../models/figures.jpg';
 import riders from '../models/riders.json'; import rskin from '../models/riders.jpg';
-const RAW={...Object.fromEntries(riders.flatMap((r,i)=>['body','frontU','frontL','hindU','hindL'].map(k=>[k+i,r[k]]))),horse,horselo,lamb,calf,eagle,wing,lion,beast,scarlet,dragon,dragonw};
+const RAW={...figs,...Object.fromEntries(riders.flatMap((r,i)=>['body','frontU','frontL','hindU','hindL'].map(k=>[k+i,r[k]]))),horse,horselo,lamb,calf,eagle,wing,dragon,dragonw};
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer, done={};
-export const dragonSkin=skin, wingCut=cut, riderSkin=rskin, riderAt=(i,k)=>riders[i][k+'At'], tips=n=>RAW[n].tips.map(t=>new THREE.Vector3(...t));
+export const figureSkin=fskin, dragonSkin=skin, wingCut=cut, riderSkin=rskin, riderAt=(i,k)=>riders[i][k+'At'], tips=n=>RAW[n].tips.map(t=>new THREE.Vector3(...t));
 // every frame of a model, indexed, smooth; flip = turn x round (the wing is modelled from its tip)
-export function frames(n,flip){const key=n+(flip?1:0); if(done[key])return done[key]; const m=RAW[n],id=new Uint16Array(bytes(m.i)),src=new Uint8Array(bytes(m.c)),col=new Float32Array(src.length),c=new THREE.Color();
+export function frames(n,flip){const key=n+(flip?1:0); if(done[key])return done[key]; const m=RAW[n],id=new Uint16Array(bytes(m.i)),src=new Uint8Array(m.c?bytes(m.c):0),col=new Float32Array(src.length),c=new THREE.Color();
   for(let i=0;i<src.length;i+=3){c.setRGB(src[i]/255,src[i+1]/255,src[i+2]/255,THREE.SRGBColorSpace);col[i]=c.r;col[i+1]=c.g;col[i+2]=c.b}
   if(flip)for(let i=0;i<id.length;i+=3){const t=id[i];id[i]=id[i+1];id[i+1]=t}
   return done[key]=m.p.map(b=>{const q=new Int16Array(bytes(b)),p=new Float32Array(q.length);for(let i=0;i<q.length;i++)p[i]=q[i]*m.s;if(flip)for(let i=0;i<p.length;i+=3)p[i]=1-p[i];
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));if(m.uv)g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(bytes(m.uv)),2));g.setIndex(new THREE.BufferAttribute(id,1));if(m.n)g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(bytes(m.n)),3,true));else g.computeVertexNormals();return g})}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));if(m.c)g.setAttribute('color',new THREE.BufferAttribute(col,3));if(m.uq)g.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(bytes(m.uq)),2,true));if(m.uv)g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(bytes(m.uv)),2));g.setIndex(new THREE.BufferAttribute(id,1));if(m.n)g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(bytes(m.n)),3,true));else g.computeVertexNormals();return g})}
