@@ -1,0 +1,38 @@
+// node build.mjs  ->  revelation-3d.html (one file, nothing loaded from the network)
+// Needs: npm i esbuild three world-atlas topojson-client @fontsource/crimson-pro @fontsource/im-fell-english
+// in the folder named by DEPS, and the KJVBible repo beside this one.
+import fs from 'fs'; import path from 'path'; import {createRequire} from 'module'; import {fileURLToPath, pathToFileURL} from 'url';
+const here = path.dirname(fileURLToPath(import.meta.url)), repo = path.join(here,'../..');
+const deps = process.env.DEPS || here, req = createRequire(path.join(deps,'x.js'));
+const {BEATS,SPANS} = await import(pathToFileURL(path.join(here,'src/beats.js')));
+const books = {};
+function verses(ref){
+  const m = ref.match(/^(.+) (\d+):(\d+)(?:-(\d+))?$/); if(!m) throw Error('Bad reference '+ref);
+  const [,b,c,f,l] = m; books[b] ??= JSON.parse(fs.readFileSync(path.join(repo,'../KJVBible/bible',b.replace(/ /g,'')+'.json')));
+  const ch = books[b].chapters.find(x=>x.chapter==c), out=[];
+  for(let v=+f; v<=+(l||f); v++){ const x=ch?.verses.find(y=>y.verse==v); if(!x) throw Error('No such verse '+ref); out.push([v,x.text]); }
+  return out;
+}
+const norm = s=>s.replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[*]/g,'').replace(/\s+/g,' ');
+const rev = JSON.parse(fs.readFileSync(path.join(repo,'studies/data/books/Revelation.json')));
+let own=''; (function w(o){ if(typeof o==='string') own+=o+'\n'; else if(o&&typeof o==='object') Object.values(o).forEach(w); })(rev);
+own = norm(own).toLowerCase();
+const KJV = {}, bad=[];
+for(const b of BEATS) for(const k of ['a','b']) if(b[k]){
+  [...b[k].r, ...b[k].spots.map(s=>s[2])].forEach(r=>KJV[r]=verses(r));
+  if(!own.includes(norm(b[k].say).toLowerCase())) bad.push(b.id+k+': '+b[k].say);
+}
+SPANS.forEach(s=>KJV[s[4]]=verses(s[4]));
+if(bad.length) throw Error('Not in the studies word for word:\n'+bad.join('\n'));
+console.log(BEATS.length,'scenes,',Object.keys(KJV).length,'passages from the KJV, every quotation found in the studies');
+if(process.argv[2]==='--check') process.exit();
+const topo = JSON.parse(fs.readFileSync(req.resolve('world-atlas/land-110m.json')));
+const font = (p,f)=>fs.readFileSync(path.join(deps,'node_modules/@fontsource',p,'files',f)).toString('base64');
+const r = await req('esbuild').build({entryPoints:[path.join(here,'src/main.js')],bundle:true,minify:true,write:false,format:'iife',target:'es2020',
+  nodePaths:[path.join(deps,'node_modules')],define:{__KJV__:JSON.stringify(KJV),__TOPO__:JSON.stringify(topo)}});
+const js = r.outputFiles[0].text.replace(/<\/script/g,'<\\/script');
+let html = fs.readFileSync(path.join(here,'src/page.html'),'utf8');
+const put=(k,v)=>{ html = html.split(k).join(v); };
+put('%%CP4%%',font('crimson-pro','crimson-pro-latin-400-normal.woff2')); put('%%CP7%%',font('crimson-pro','crimson-pro-latin-700-normal.woff2'));
+put('%%FELL%%',font('im-fell-english','im-fell-english-latin-400-normal.woff2')); put('%%JS%%',js);
+fs.writeFileSync(path.join(here,'revelation-3d.html'),html); console.log('revelation-3d.html',(html.length/1e6).toFixed(2),'MB');
