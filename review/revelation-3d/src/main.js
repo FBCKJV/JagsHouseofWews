@@ -97,4 +97,4 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(Math.max(now-
     const sh=!P.d||P.card.classList.contains('shut');let ox=0,oy=0;if(!sh){if(P.narrow)oy=Math.min(P.card.offsetHeight,h*.6)*.45;else ox=-Math.min(P.card.offsetWidth,w*.5)*.42}if(mopen&&!P.narrow)ox+=mean.offsetWidth*.42;P.ox=lerp(P.ox??ox,ox,.12);P.oy=lerp(P.oy??oy,oy,.12);P.cam.setViewOffset(w,h,P.ox,P.oy,w,h);
     update(T,time,h*dpr/(2*Math.tan(21*Math.PI/180)));gl.setViewport(0,0,w,h);gl.setScissor(0,0,w,h);gl.render(scene,P.cam);labels(P)}}
 window.__rev={A,go:(i,p=.7)=>{setPlay(false);step(i,p);running=false;hush();ear()},snd,get cur(){return cur},N,ids:BEATS.map(b=>b.id),get T(){return T},panes,snap:()=>panes.forEach(P=>aim(P,true))};
-talk=false;ear();layout();changed(true);aim(pane,true);requestAnimationFrame(frame);
+$('#load').remove();talk=false;ear();layout();changed(true);aim(pane,true);requestAnimationFrame(frame);
