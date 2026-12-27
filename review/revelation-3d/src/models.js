@@ -1,13 +1,14 @@
 // The CC0 models in models/ (see models/CREDITS.md), unpacked into geometries.
 import * as THREE from 'three';
-import horse from '../models/horse.json'; import horselo from '../models/horselo.json'; import lamb from '../models/lamb.json'; import calf from '../models/calf.json';
-import eagle from '../models/eagle.json'; import wing from '../models/wing.json';
+import horse from '../models/horse.json'; import horselo from '../models/horselo.json'; import lamb from '../models/lamb.json';
+import wing from '../models/wing.json';
 import dragon from '../models/dragon.json'; import dragonw from '../models/dragonw.json'; import skin from '../models/dragon.jpg'; import cut from '../models/dragonw.png';
 import figs from '../models/figures.json'; import fskin from '../models/figures.jpg';
+import figs2 from '../models/figures2.json'; import fskin2 from '../models/figures2.jpg';
 import riders from '../models/riders.json'; import rskin from '../models/riders.jpg';
-const RAW={...figs,...Object.fromEntries(riders.flatMap((r,i)=>['body','frontU','frontL','hindU','hindL'].map(k=>[k+i,r[k]]))),horse,horselo,lamb,calf,eagle,wing,dragon,dragonw};
+const RAW={...figs,...figs2,...Object.fromEntries(riders.flatMap((r,i)=>['body','frontU','frontL','hindU','hindL'].map(k=>[k+i,r[k]]))),horse,horselo,lamb,wing,dragon,dragonw};
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer, done={};
-export const figureSkin=fskin, dragonSkin=skin, wingCut=cut, riderSkin=rskin, riderAt=(i,k)=>riders[i][k+'At'], tips=n=>RAW[n].tips.map(t=>new THREE.Vector3(...t));
+export const figureSkin=fskin, figureSkin2=fskin2, onSkin2=n=>n in figs2, dragonSkin=skin, wingCut=cut, riderSkin=rskin, riderAt=(i,k)=>riders[i][k+'At'], tips=n=>RAW[n].tips.map(t=>new THREE.Vector3(...t));
 // every frame of a model, indexed, smooth; flip = turn x round (the wing is modelled from its tip)
 export function frames(n,flip){const key=n+(flip?1:0); if(done[key])return done[key]; const m=RAW[n],id=new Uint16Array(bytes(m.i)),src=new Uint8Array(m.c?bytes(m.c):0),col=new Float32Array(src.length),c=new THREE.Color();
   for(let i=0;i<src.length;i+=3){c.setRGB(src[i]/255,src[i+1]/255,src[i+2]/255,THREE.SRGBColorSpace);col[i]=c.r;col[i+1]=c.g;col[i+2]=c.b}

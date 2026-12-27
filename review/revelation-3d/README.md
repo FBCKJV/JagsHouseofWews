@@ -4,7 +4,7 @@
 
 - `src/beats.js`: the 39 scenes in order, their days, verses, words from the studies, camera places and names to tap
 - `src/world.js`: everything seen. All of it is worked out from the clock, so it can be scrubbed both ways
-- `models/`: the animals, beasts and wings, from public-domain (CC0) models; see `models/CREDITS.md`
+- `models/`: the figures, carved from the author's own sheets, and a few animals from public-domain (CC0) models; see `models/CREDITS.md`
 - `src/kit.js`, `src/main.js`, `src/page.html`: figures and particles; panes, bar and labels; the page
 - `build.mjs`: pulls the KJV from the KJVBible repo beside this one, and stops if a reference is bad or a quotation is not in the
   Revelation studies word for word. `node build.mjs --check` checks without building

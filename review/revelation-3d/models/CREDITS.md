@@ -8,9 +8,9 @@ The rest are CC0 (public domain), from OpenGameArt. Credit is not required; it i
 
 | Used for | Source |
 |---|---|
-| The other horses, lamb, calf | Farm Animals Pack, Quaternius: opengameart.org/content/lowpoly-animated-farm-animal-pack |
-| Eagle | Animal Pack Vol. 2, Quaternius: opengameart.org/content/animated-animales-low-poly |
+| The other horses, lamb | Farm Animals Pack, Quaternius: opengameart.org/content/lowpoly-animated-farm-animal-pack |
 | Angels' wings | Angel Wing: opengameart.org/content/angel-wing |
 
 `convert.py` (Blender's Python, `pip install bpy`) turns the downloads into the small `.json` files here:
-`python convert.py <horse|horselo|lamb|calf|eagle|wing> <downloads folder>`. People, angels, cities and trees are made in `src/`.
+`python convert.py <horse|horselo|lamb|wing> <downloads folder>`. People, angels, cities and trees are made in `src/`.
+The woman clothed with the sun, the two witnesses, the angels with the trumpets and vials, the calf, the man and the flying eagle are carved from the author's own sheets by `figures2.py`. `carve.py` is the carving tool both scripts share.

@@ -79,9 +79,5 @@ if name in('horse','horselo'):
 elif name=='lamb':
     load(FARM+'Sheep.fbx');o=mesh('Sheep');v,f,mi=grab(o,1,1,'Idle');v=three(v);c=vcol(len(v),f,mi,['#fffdf6','#efe2d0']);v=norm([v],1.5)[0]
     wool=(c[:,2]>240)&(v[:,1]>.5);n=np.array([noise.noise(Vector(p)*7) for p in v]);m=v[wool].mean(0);d=v-m;v+=d/np.maximum(np.linalg.norm(d,axis=1),.1)[:,None]*(n*.07*wool)[:,None];save(name,[v],f,c)
-elif name=='calf':
-    load(FARM+'Cow.fbx');o=mesh('Cow');v,f,mi=grab(o,1,1,'Idle');v=three(v);c=vcol(len(v),f,mi,['#c0793f','#a4622f','#e0b08c']);v=norm([v],1.7)[0];save(name,[v],f,fur(v,c))
-elif name=='eagle':
-    load(AN+'Eagle.fbx');o=mesh('Eagle');m=o.modifiers.new('d','DECIMATE');m.ratio=.13;fr=[grab(o,0,8,'Flying')];v,f,mi=fr[0];k=2.6/(np.ptp(three(v)[:,0]));save(name,[three(x[0])*k for x in fr],f,vcol(len(v),f,mi,['#6b4a2c','#e9b23a','#f7f1e2','#e0a838']))
 elif name=='wing':
     load('x-wing/angel_wing_low_poly.fbx');o=mesh('Wing');m=o.modifiers.new('d','DECIMATE');m.ratio=.55;v,f,mi=grab(o);v=three(v);v=(v-[v[:,0].min(),v[:,1].min()+.45*np.ptp(v[:,1]),0])/np.ptp(v[:,0]);save(name,[v],f,np.tile(hexc('#ffffff'),(len(v),1)))
