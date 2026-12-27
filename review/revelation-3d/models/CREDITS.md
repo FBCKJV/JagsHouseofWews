@@ -2,7 +2,7 @@
 
 The great red dragon is shaped and skinned from the author's own picture by `dragon.py`: seven heads, ten horns, seven crowns.
 The four horsemen and their horses are carved from the author's own turnaround sheet (front, side, back) by `riders.py`.
-The beast out of the sea, the beast out of the earth, the first of the four beasts, the wings full of eyes, the mighty angel, the woman on the scarlet beast and Babylon enthroned are carved from the author's own sheets by `figures.py` (outlines in `figures_measured.py`).
+The beast out of the sea, the beast out of the earth, the first of the four beasts, the wings full of eyes, the mighty angel, the woman on the scarlet beast, Babylon enthroned, Abaddon, Lucifer and the locusts are carved from the author's own sheets by `figures.py` (outlines in `figures_measured.py`).
 
 The rest are CC0 (public domain), from OpenGameArt. Credit is not required; it is given here gladly.
 
