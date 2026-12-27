@@ -126,3 +126,25 @@ export function gateG(){
 export function lifeG(){
   const P=[],T=[],N=[];[[0,0,650],[Math.PI/2,1,600],[Math.PI/4,0,-650],[-Math.PI/4,1,-600]].forEach(([a,j,w])=>{const h=w/532/2,c=Math.cos(a),s=Math.sin(a),v=(x,y)=>{P.push(x*h*c,y-.012,x*h*s);T.push((j+.5+x*.499)/2,y);N.push(x*h*c*.5,.85,x*h*s*.5)};for(const[x,y]of[[-1,0],[1,0],[1,1],[-1,0],[1,1],[-1,1]])v(x,y)});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(T,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return g}
+
+// the mouth of the pit, one unit in radius: the author's top view laid over its own stones, and the throat going down (top = how high the stones stand, throat = [radius, height] at the bottom)
+export function pitMouthG(q,top,throat){
+  const N=q.rim.length,P=[],T=[],I=[],K=[1,1,.98,.93,.62,.5,.42,.3,-.5],C=(1/1.02)/2,rows=[];
+  const down=[[.3,throat[0],throat[1]],[.4,.42,throat[1]*.55],[.5,.5,throat[1]*.2],[.585,.585,top*.55]];
+  for(let j=0;j<N;j++){const a=j/N*6.2832,c=Math.cos(a),s=Math.sin(a);for(const[u,r,y]of down){P.push(r*c,y,r*s);T.push(.5+u*c*C,.5-u*s*C)}for(let i=0;i<9;i++){const r=lerp(.6,1,i/8)*q.rim[j];P.push(r*c,top*K[i]*(K[i]<0?1:.5+.62*q.h[j][i]),r*s);T.push(.5+r*c*C,.5-r*s*C)}}
+  const M=13;for(let j=0;j<N;j++)for(let i=0;i<M-1;i++){const a=j*M+i,b=((j+1)%N)*M+i;I.push(a,b,a+1,b,b+1,a+1)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(T,2));g.setIndex(I);const f=g.toNonIndexed();f.computeVertexNormals();return f}
+// the stone house, one unit high, measured on the author's sheet: its walls, roof and parapet, the stair on its side and the room built against it
+export function houseG(){
+  const P=[],T=[],K=512,uv=(x,y)=>[(x-60)/1880,1-(y-385)/530],W=.376,D=.484,e=.035;
+  const quad=(p,x0,y0,x1,y1)=>{const t=[uv(x0,y1),uv(x1,y1),uv(x1,y0),uv(x0,y0)];for(const i of[0,1,2,0,2,3]){P.push(...p[i]);T.push(...t[i])}};
+  const poly=(p,t)=>{for(let i=1;i<p.length-1;i++)for(const j of[0,i,i+1]){P.push(...p[j]);T.push(...uv(...t[j]))}};
+  quad([[-W,0,D],[W,0,D],[W,1,D],[-W,1,D]],176,394,560,905);quad([[W,0,-D],[-W,0,-D],[-W,1,-D],[W,1,-D]],1441,394,1825,905);
+  quad([[-W,0,-D],[-W,0,D],[-W,1,D],[-W,1,-D]],753,394,1247,905);quad([[W,0,D],[W,0,-D],[W,1,-D],[W,1,D]],1441,394,1825,905);
+  const r=.925,w=W-e,d=D-e;quad([[-w,r,d],[w,r,d],[w,r,-d],[-w,r,-d]],1346,700,1430,890);
+  quad([[-W,1,D],[W,1,D],[w,1,d],[-w,1,d]],176,434,560,444);quad([[W,1,-D],[-W,1,-D],[-w,1,-d],[w,1,-d]],176,434,560,444);quad([[W,1,D],[W,1,-D],[w,1,-d],[w,1,d]],176,434,560,444);quad([[-W,1,-D],[-W,1,D],[-w,1,d],[-w,1,-d]],176,434,560,444);
+  quad([[w,r,d],[-w,r,d],[-w,1,d],[w,1,d]],1441,394,1825,430);quad([[-w,r,-d],[w,r,-d],[w,1,-d],[-w,1,-d]],176,394,560,430);quad([[-w,r,d],[-w,r,-d],[-w,1,-d],[-w,1,d]],176,394,560,430);quad([[w,r,-d],[w,r,d],[w,1,d],[w,1,-d]],176,394,560,430);
+  const X=-W-.18,z=x=>(x-1000)/K,h=y=>(905-y)/K,o=[[753,905],[1195,905],[1195,828],[885,612],[753,612]];poly(o.map(([x,y])=>[X,h(y),z(x)]),o);poly(o.slice().reverse().map(([x,y])=>[-W,h(y),z(x)]),o.slice().reverse());
+  quad([[X,h(828),z(1195)],[-W,h(828),z(1195)],[-W,h(612),z(885)],[X,h(612),z(885)]],106,614,168,892);quad([[X,h(612),z(885)],[-W,h(612),z(885)],[-W,h(612),z(753)],[X,h(612),z(753)]],1346,700,1430,890);quad([[X,0,z(1195)],[-W,0,z(1195)],[-W,h(828),z(1195)],[X,h(828),z(1195)]],180,830,270,905);quad([[-W,0,z(753)],[X,0,z(753)],[X,h(612),z(753)],[-W,h(612),z(753)]],1346,612,1430,905);
+  const A=W+.18,y=.573,f=D*.7;quad([[W,0,f],[A,0,f],[A,y,f],[W,y,f]],568,612,654,905);quad([[A,0,-D],[W,0,-D],[W,y,-D],[A,y,-D]],1346,612,1430,905);quad([[A,0,f],[A,0,-D],[A,y,-D],[A,y,f]],1441,612,1825,905);quad([[W,y,f],[A,y,f],[A,y,-D],[W,y,-D]],1346,700,1430,890);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(T,2));g.computeVertexNormals();return g}

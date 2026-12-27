@@ -17,3 +17,4 @@ The woman clothed with the sun, the two witnesses, John, the angels with the tru
 The golden altar is measured on the author's own sheet and wears its front view (`altar.py`, built in `src/kit.js`).
 The four and twenty elders on their seats, the seven lamps of fire, the throne and the sealed of the twelve tribes are carved from the author's own sheets by `figures3.py`.
 The pearl gates, the three palaces of the holy city, the tree of life and the jasper of the wall are measured on, and wear, the author's own sheets (`city.py`, built in `src/kit.js`).
+The street of gold, the twelve foundations, the mouth of the pit, the lake of fire, the rock of hell and the first house of Jerusalem are cut from the author's own sheets (`ground.py`, built in `src/kit.js`).
