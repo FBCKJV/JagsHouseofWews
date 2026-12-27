@@ -1,9 +1,9 @@
-# The four beasts, the angels with the trumpets and vials, the two witnesses and the woman clothed with the sun, carved from the author's own sheets.
-#   python figures2.py <woman> <witnesses> <vial> <trumpet> <man> <calf> <eagle> <pouring vial> <sounding trumpet>   ->  figures2.json, figures2.jpg
+# The four beasts, the angels with the trumpets and vials, the two witnesses, John and the woman clothed with the sun, carved from the author's own sheets.
+#   python figures2.py <woman> <witnesses> <vial> <trumpet> <man> <calf> <eagle> <pouring vial> <sounding trumpet> <John> <John astonished> <John in wonder> <John kneeling>   ->  figures2.json, figures2.jpg
 # Every outline is measured on a sheet 2000 across.
 import carve
 from carve import *
-WOMAN,WIT,VIAL,TRUMP,MAN,CALF,EAGLE,POUR,SOUND=range(9);SK=IM[0].shape[1]/2000;H0=440.
+WOMAN,WIT,VIAL,TRUMP,MAN,CALF,EAGLE,POUR,SOUND,JOHN,JOHNA,JOHNW,JOHNK=range(13);SK=IM[0].shape[1]/2000;H0=440.
 def area(P,w,h):
     im=Image.new('L',(w,h));ImageDraw.Draw(im).polygon([tuple(p) for p in P],fill=1);return np.asarray(im)>0
 class Plain(Fig):

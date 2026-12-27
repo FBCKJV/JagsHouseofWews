@@ -6,7 +6,7 @@ from PIL import Image,ImageDraw
 from scipy import ndimage as nd
 from skimage import measure
 HERE=os.path.dirname(os.path.abspath(__file__))+'/';IM=[cv2.imread(p) for p in sys.argv[1:]];K=IM[0].shape[1]/1500;AW=2048
-A=Image.new('RGB',(AW,4000),(70,60,52));cur=[0,0,0]
+A=Image.new('RGB',(AW,6000),(70,60,52));cur=[0,0,0]
 SW={'gold':(212,168,74),'bone':(190,172,138),'dark':(38,32,28),'gem':(110,60,130),'fire':(255,150,40),'page':(226,212,180),'wood':(92,64,42),'iron':(112,106,100)}
 def place(im):
     w,h=im.size
