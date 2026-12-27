@@ -20,6 +20,9 @@ def pmask(P,w=1500,h=2000):
     im=Image.new('L',(w,h));ImageDraw.Draw(im).polygon([tuple(p) for p in P],fill=1);return np.asarray(im)>0
 def tile(c,m,b,x0,y0,soft=0): # hide what overlaps with the figure's own skin from beside it
     p=c[int((b[1]-y0)*K):int((b[3]-y0)*K),int((b[0]-x0)*K):int((b[2]-x0)*K)];p=np.concatenate([p,p[:,::-1]],1);p=np.concatenate([p,p[::-1]],0);h,w=c.shape[:2];t=np.tile(p,(h//p.shape[0]+1,w//p.shape[1]+1,1))[:h,:w];t=t*(1-soft)+nd.gaussian_filter(t.astype(float),(14,14,0))*soft;a=nd.gaussian_filter(m.astype(float),2.5)[...,None];return (c*(1-a)+t*a).astype('u1')
+def thinned(v,f,n): # fewer faces where the shape is plain (pip install fast-simplification)
+    if not n or len(f)<=n:return v,f
+    import fast_simplification as q;v,f=q.simplify(v.astype('f4'),f.astype('i4'),target_count=n);return v.astype(float),f.astype(int)
 class Fig:
     """views: name -> (box, middle of the figure, +1 or -1 for which way lat runs)"""
     def __init__(s,sheet,views,base,cx,sgn=-1,fills=(),lift=1.3,gam=.85,unit=100.,trust=(),sat=1.5,pale=0,soft=.25,q=1.,er=2):
@@ -60,7 +63,7 @@ class Fig:
                 o=(o(yy,cc) if callable(o) else o)*np.ones(yy.shape);W=X if not fr else Z;g=np.minimum(t[...,None]-np.abs(W[None,None]-o[...,None]),9)
                 if fr:g=g.transpose(0,2,1)
                 own[g>F]=n;F=np.maximum(F,g)
-        F=np.pad(F,1,constant_values=-9);v,fc,_,_=measure.marching_cubes(F,0);v=v-1;w=nd.map_coordinates(own.astype(float),np.clip(v,0,None).T,order=0).astype(int);p=np.stack([X[0]+v[:,2]*st,Y[0]+v[:,0]*st,Z[0]+v[:,1]*st],1)
+        F=np.pad(F,1,constant_values=-9);v,fc,_,_=measure.marching_cubes(F,0);v=v-1;v,fc=thinned(v,fc,getattr(s,'thin',0));w=nd.map_coordinates(own.astype(float),np.clip(v,0,None).T,order=0).astype(int);p=np.stack([X[0]+v[:,2]*st,Y[0]+v[:,0]*st,Z[0]+v[:,1]*st],1)
         q=s.xyz(p)
         if np.einsum('ij,ij->i',q[fc[:,0]],np.cross(q[fc[:,1]],q[fc[:,2]])).sum()<0:fc=fc[:,::-1]
         n=np.zeros_like(q);fn=np.cross(q[fc[:,1]]-q[fc[:,0]],q[fc[:,2]]-q[fc[:,0]])

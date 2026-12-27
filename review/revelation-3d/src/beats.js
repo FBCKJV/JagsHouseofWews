@@ -106,7 +106,7 @@ export const BEATS = [
   say:['First the dead in Christ, then those who are alive and remain, all are caught up, "raptured," into the clouds to meet Jesus.'],
   spots:[['Gathered from the four winds','corner','Matthew 24:31'],['The 144,000','k144','Revelation 14:1'],['The dead in Christ shall rise first','graves','1 Thessalonians 4:16'],['Caught up together with them in the clouds','rising','1 Thessalonians 4:17'],['Our gathering together unto him','son','2 Thessalonians 2:1']]},
  {id:'sealed', phase:'day', day:1335, when:'Sealed before the wrath', t:'The Lamb on mount Sion, and with him 144,000',
-  r:['Revelation 7:1-4','Revelation 14:1-5'], cam:[[20,15,36],[0,7,2]], cam2:[[9.5,9.5,16],[0,5.6,1]],
+  r:['Revelation 7:1-4','Revelation 14:1-5'], cam:[[20,15,36],[0,7,2]], cam2:[[9.6,6.9,8.4],[0.6,5,0.4]],
   say:['the 144,000 are sealed on their foreheads that they may not be harmed by the wrath to follow.','I believe they are sent to minister during the three and a half years of wrath to those who were not saved prior to the rapture.'],
   spots:[['Four angels holding the four winds','winds','Revelation 7:1','a'],['An hundred and forty and four thousand','k144','Revelation 7:4'],['The Lamb','lambzion','Revelation 14:1','b']]},
  {id:'rapture', phase:'day', day:1335, when:'Before the throne', t:'A great multitude, which no man could number',
