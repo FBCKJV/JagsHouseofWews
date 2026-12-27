@@ -7,7 +7,7 @@
 
   const KJV_APP = 'https://fbckjv.app/KJVBible/';
   // Shown on the About page. Started at v1.17 (after 17 merged updates); each merged update adds one.
-  const APP_VERSION = '2.82', APP_DATE = '2026-12-25';
+  const APP_VERSION = '2.83', APP_DATE = '2026-12-27';
   const view = document.getElementById('view');
   const crumbs = document.getElementById('crumbs');
   let INDEX = null;
@@ -247,6 +247,7 @@
       <nav class="home-sections" aria-label="More in the app">
         <a href="#doctrines"><strong>Doctrines</strong><span>Slides first, then the teachings</span></a>
         <a href="#lessons"><strong>Lessons</strong><span>Doctrine slides, classes and the archive</span></a>
+        <a href="#videos"><strong>Videos</strong><span>Cartoon films and video lessons</span></a>
         <a href="#pictures"><strong>Memes</strong><span>Charts and memes by topic</span></a>
       </nav>`;
     // Each testament folds; the choice is remembered on this device.
@@ -328,6 +329,7 @@
     ['Install the app', 'On Android choose Install app from the browser menu; on iPhone use Share, then Add to Home Screen. It then opens full screen like the KJV Bible app.'],
     ['Lessons & Classes', 'The doctrine slides come first, then the classes week by week, then the archive of sermons, history and answering error. Slides open in a new tab; notes open right on the page.'],
     ['Teaching from the slides', 'At the top of every slide deck: Projector (or the P key) makes the words sturdier, brighter and as large as the screen allows, for a dim projector. Day and Night (or D) switch between bright words on a dark screen and dark words on a light page. Full screen (or F) hides the browser bar. The arrow keys or a clicker move the slides.'],
+    ['Videos', 'The Videos tab at the bottom has the cartoon films and the video lessons. Tap one to play it right on the page. The title under it opens the lesson it belongs to.'],
     ['Memes', 'The Memes tab at the bottom shows the memes and charts by topic. Tap one to see it full size. The KJV Bible app is a tap away from any verse in a study.'],
     ['Search', 'Tap the magnifying glass at the top to search every study, teaching and lesson. Type a verse like “john 3:16” to see everywhere it is taught.'],
     ['The chapter grid', 'Solid squares are series studies, dashed squares are earlier one-off studies, and dim squares are chapters not yet studied.']
@@ -760,6 +762,34 @@
       d.addEventListener('toggle', fill);
       fill();
     });
+  }
+
+  // Films and video lessons, played on the page. Starting one stops the others.
+  async function videosView() {
+    document.title = 'Videos — Jag\'s House of Wews';
+    setCrumbs([['Home', '#'], ['Videos', '#videos']]);
+    view.classList.add('wide');
+    const lib = await loadLessons();
+    if (location.hash !== '#videos') return;
+    const all = lib.videos || [];
+    const groups = [...new Set(all.map(v => v.group))];
+    view.innerHTML = `
+      <div class="hero">
+        <h1>Videos</h1>
+        <p>Cartoon films and video lessons. Tap one to play it.</p>
+        ${SHARE_ROW}
+      </div>
+      ${all.length ? '' : `<p class="hero-note" role="status">The videos could not be loaded just now. Check the connection, then
+        <a class="btn" href="#videos" onclick="location.reload(); return false">Try again</a></p>`}
+      ${groups.map(g => { const vids = all.filter(v => v.group === g); return `<section>
+        <div class="section-header"><h2>${esc(g)}</h2><span>${vids.length}</span></div>
+        <div class="video-list">${vids.map(v => `<article class="video-card">
+          <video controls playsinline preload="none" poster="${esc(v.still)}" src="${esc(v.src)}" aria-label="${esc(v.title)}"></video>
+          <a href="#lesson-${esc(v.lesson)}"><strong>${esc(v.title)}</strong> <span>${esc(v.length)}</span>
+            ${v.about ? `<em>${esc(v.about)}</em>` : ''}</a>
+        </article>`).join('')}</div></section>`; }).join('')}`;
+    const players = [...view.querySelectorAll('video')];
+    players.forEach(p => p.addEventListener('play', () => players.forEach(o => { if (o !== p) o.pause(); })));
   }
 
   async function picturesView() {
@@ -1476,7 +1506,7 @@
 
   function markTab(h) {
     const tab = h === 'about' || h === 'heaven' || h.startsWith('search') ? '' : (h === 'doctrines' || h.startsWith('doctrine-')) ? 'doctrines'
-      : h === 'pictures' ? 'pictures' : (h === 'lessons' || h.startsWith('lesson-')) ? 'lessons' : 'books';
+      : h === 'pictures' ? 'pictures' : h === 'videos' ? 'videos' : (h === 'lessons' || h.startsWith('lesson-')) ? 'lessons' : 'books';
     document.getElementById('about-btn').classList.toggle('on', h === 'about');
     document.getElementById('search-btn').classList.toggle('on', h.startsWith('search'));
     document.querySelectorAll('#tabbar .tab[data-tab]').forEach(a => {
@@ -1518,7 +1548,7 @@
   shareBtn.addEventListener('click', sharePage);
   view.addEventListener('click', e => { if (e.target.closest('.share-page')) sharePage(); });
 
-  // ---------- router: (empty)  #Psalms  #Psalms-23  #doctrines  #doctrine-x  #lessons  #lesson-x  #pictures ----------
+  // ---------- router: (empty)  #Psalms  #Psalms-23  #doctrines  #doctrine-x  #lessons  #lesson-x  #videos  #pictures ----------
   async function route() {
     const h = decodeURIComponent(location.hash.slice(1));
     markTab(h);
@@ -1533,6 +1563,7 @@
       if (h === 'search' || h.startsWith('search=')) { await searchView(h.slice(7)); return; }
       if (h === 'doctrines') { await doctrinesView(); window.scrollTo(0, 0); return; }
       if (h === 'lessons') { await lessonsView(); window.scrollTo(0, 0); return; }
+      if (h === 'videos') { await videosView(); window.scrollTo(0, 0); return; }
       if (h === 'pictures') { await picturesView(); window.scrollTo(0, 0); return; }
       const pm = h.match(/^pic-(.+)$/);   // one meme (from search): the memes page with it open
       if (pm) {

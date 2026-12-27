@@ -105,6 +105,7 @@ each other.
 ## Into the app
 
 The app copy goes in `lessons/<series>/video/<film-id>.mp4` (GitHub refuses files over 100 MB). In `review/lessons.json` give
-it its own lesson with the part "Watch the film", and add it as "Film · <name>" to the lesson it came from. Then
+it its own lesson with the part "Watch the film", and add it as "Film · <name>" to the lesson it came from. List it in
+`"videos"` in the same file (group "Cartoon films") for the Videos tab, with a 640x360 still beside the film, `<film-id>.jpg`. Then
 `python3 tools/build_lessons.py`, bump the version in `studies/app.js` and `studies/sw.js`, test at phone size, open a PR, and wait
 for "merge".
