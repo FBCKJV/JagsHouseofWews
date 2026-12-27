@@ -11,9 +11,11 @@
 
 It is one story. Chapters 12-22 are told in the same days as 4-11 where they run together, and then go on past them. The order is
 the author's: the recap of 27 January 2023 in the Revelation studies ("So let's recap") and the Post-Tribulation, Pre-Wrath Timeline.
-Satan is cast down; the first four seals; the rider on the white horse becomes the beast; the fifth seal; the head wound and its
-healing, the false prophet, the abomination, the two witnesses and the mark, all before the sixth seal; then Matthew 24, 1 and 2
-Thessalonians, and the great multitude. In the trumpet and vial scenes the trumpet plays in the first half and its vial in the second.
+The first five seals; then, at the start of the great tribulation (day 1260, his own placing), Satan is cast down and the woman
+flees; the rider on the white horse becomes the beast; the head wound and its
+healing, the false prophet, the abomination, the two witnesses and the mark, all before the sixth seal; then Matthew 24 and 1 and 2
+Thessalonians, with the 144,000 coming sealed with Jesus as the elect are gathered, mount Sion, and the great multitude.
+Matthew 24 stands beside the seals as on the church's Book of Revelation Chronology chart. `PIECES` in `beats.js` is the "At the same time" list: what each one is doing in every scene. In the trumpet and vial scenes the trumpet plays in the first half and its vial in the second.
 A scene with a `cam2:` looks one way in its first half and another in its second.
 
 Build: in any folder run `npm i three@0.170.0 esbuild world-atlas topojson-client @fontsource/crimson-pro @fontsource/im-fell-english`,

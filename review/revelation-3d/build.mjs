@@ -4,7 +4,7 @@
 import fs from 'fs'; import path from 'path'; import {createRequire} from 'module'; import {fileURLToPath, pathToFileURL} from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url)), repo = path.join(here,'../..');
 const deps = process.env.DEPS || here, req = createRequire(path.join(deps,'x.js'));
-const {BEATS,SPANS} = await import(pathToFileURL(path.join(here,'src/beats.js')));
+const {BEATS,SPANS,PIECES} = await import(pathToFileURL(path.join(here,'src/beats.js')));
 const books = {};
 function verses(ref){
   const m = ref.match(/^(.+) (\d+):(\d+)(?:-(\d+))?$/); if(!m) throw Error('Bad reference '+ref);
@@ -22,7 +22,9 @@ for(const b of BEATS){
   [...b.r, ...b.spots.map(s=>s[2])].forEach(r=>KJV[r]=verses(r));
   b.say.forEach(t=>{ if(!own.includes(norm(t).toLowerCase())) bad.push(b.id+': '+t); });
 }
-SPANS.forEach(s=>KJV[s[4]]=verses(s[4]));
+SPANS.flat().forEach(s=>KJV[s[4]]=verses(s[4]));
+{ const at = BEATS.map(b=>b.id); let was;
+  for(const [n,l] of PIECES){ was=-1; for(const [id,t,,r] of l){ const i=at.indexOf(id); if(i<=was) throw Error(n+': '+id+' is not a scene, or is out of order'); was=i; if(t) KJV[r]=verses(r); } } }
 if(bad.length) throw Error('Not in the studies word for word:\n'+bad.join('\n'));
 console.log(BEATS.length,'scenes,',Object.keys(KJV).length,'passages from the KJV, every quotation found in the studies');
 if(process.argv[2]==='--check') process.exit();
