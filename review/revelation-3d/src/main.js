@@ -22,7 +22,7 @@ const pane=(()=>{const el=$('.pane'),cam=new THREE.PerspectiveCamera(42,1,.1,900
   const P={el,cam,ctl,card,labs,head,items:[],follow:true,shut:null,beat:-1,to:null};card.addEventListener('pointerdown',e=>e.stopPropagation());card.addEventListener('wheel',e=>e.stopPropagation());ctl.addEventListener('start',()=>{P.follow=false;P.to=null});return P})(),panes=[pane];
 // where in the book this scene is told: "Revelation 6 and 12"
 const where=b=>{const c={};b.r.forEach(r=>{const [,k,n]=r.match(/^(.+) (\d+):/);(c[k]??=new Set()).add(+n)});const l=c.Revelation||c[Object.keys(c)[0]],n=[...l].sort((x,y)=>x-y);return (c.Revelation?'Revelation':Object.keys(c)[0])+' '+(n.length>2?n.slice(0,-1).join(', ')+' and '+n.at(-1):n.join(' and '))};
-function fill(P,i){const d=BEATS[i];P.beat=i;P.d=d;P.half=second();P.labs.textContent='';P.items=[];P.head.innerHTML=`<b>${where(d)}</b><span>${PHASES[d.phase][0]}</span>`;
+function fill(P,i){P.born=performance.now();const d=BEATS[i];P.beat=i;P.d=d;P.half=second();P.labs.textContent='';P.items=[];P.head.innerHTML=`<b>${where(d)}</b><span>${PHASES[d.phase][0]}</span>`;
   d.spots.forEach(([t,a,r,side])=>{const e=mk('button','lab',t);e.addEventListener('pointerdown',x=>x.stopPropagation());e.onclick=()=>focus(P,a,t,r);P.labs.append(e);P.items.push({e,a,side})});
   LAYERS.forEach(([t,r,v,q])=>{const e=mk('button','lab layer',t);e.addEventListener('pointerdown',x=>x.stopPropagation());e.onclick=()=>{P.over=t;P.shut=false;if(P.narrow)openMean(false);drawCard(P,[t,r]);const c=V(...q[1]);go(P,V(...q[0]).sub(c).multiplyScalar(Math.min(fit(P),1.5)).add(c),c);P.follow=true};P.labs.append(e);P.items.push({e,l:v})});
   PLACES.forEach(([t,v])=>{const e=mk('div','lab place',t);P.labs.append(e);P.items.push({e,v})});P.follow=true;P.whole=false;P.over=null;drawCard(P);aim(P)}
@@ -55,19 +55,30 @@ BEATS.forEach((b,i)=>{const d=mk('i',kind(b));d.style.left=X(i)+'%';d.dataset.i=
 {let s=0;for(let i=1;i<=N;i++)if(i===N||BEATS[i].phase!==BEATS[s].phase){const [n,c]=PHASES[BEATS[s].phase],e=mk('div','ph',(i-s)/N>.07?n:'');e.title=n;e.style.cssText=`left:${s/N*100}%;width:calc(${(i-s)/N*100}% - 1px);background:${c}`;tr.append(e);s=i}}tr.append(head);
 const days=$('#days');{const w=mk('div','wrap');SPANS.forEach(row=>{const d=mk('div');row.forEach(([n,f,l,t,r,side])=>{const b=mk('button','bar',n);b.title=t;b.style.left=f/2550*100+'%';b.style.width=(l-f)/2550*100+'%';b.dataset.f=f;b.dataset.l=l;if(side){b.textContent='';b.append(mk('span','lft',n));b.setAttribute('aria-label',n)}b.onclick=()=>{const P=pane;P.shut=false;drawCard(P,[n+': '+t,r])};d.append(b)});w.append(d)});
   const d=mk('div');[[0,1260,'#e8612c'],[1260,1335,'#d0202c'],[1335,2550,'#77707f']].forEach(([f,l,c])=>{const e=mk('span','ph');e.style.cssText=`left:${f/25.5}%;width:${(l-f)/25.5}%;background:${c}`;d.append(e)});w.append(d);const n=mk('div','now');n.id='now';w.append(n);days.append(w)}
-const step=(i,at=0)=>{i=clamp(i,0,N-1);const was=Math.floor(T);T=i+at;target=i+.985;running=true;if(was!==i||at===0)changed(true)};
+const step=(i,at=0)=>{i=clamp(i,0,N-1);talk=true;cur='';deaf=-1;snd.pause();const was=Math.floor(T);T=i+at;target=i+.985;running=true;if(was!==i||at===0)changed(true)};
 let lastI=-1;
 function changed(force){const i=Math.min(Math.floor(T),N-1);if(i===lastI&&!force){const P=pane,h=second();if(P.half!==h){P.half=h;if(BEATS[i].cam2&&P.follow&&!P.over&&!P.whole)aim(P)}return}const prev=lastI;lastI=i;meanwhile(i);const sw=prev<0||sceneOf(prev)!==sceneOf(i);fill(pane,i);if(sw)aim(pane,true);const b=BEATS[i];tr.querySelectorAll('i').forEach(d=>d.classList.toggle('on',+d.dataset.i<=i));tr.setAttribute('aria-valuetext',b.t);tr.setAttribute('aria-valuemin',0);tr.setAttribute('aria-valuemax',N-1);tr.setAttribute('aria-valuenow',i)}
 let wtxt='';function clock(){const i=Math.min(Math.floor(T),N-1),b=BEATS[i],d=dayAt(T),s=(d==null?`<b>${b.when}</b>`:`<b>Day ${d.toLocaleString('en-US')}</b>`)+`<span>${d==null?PHASES[b.phase][0]:b.when+' · '+PHASES[b.phase][0]}</span>`;if(s!==wtxt)$('#when').innerHTML=wtxt=s;head.style.left=(T/N*100)+'%';
   const n=$('#now');n.style.display=d==null?'none':'';if(d!=null){n.style.left=d/25.5+'%';days.querySelectorAll('.bar').forEach(e=>e.classList.toggle('on',d>=+e.dataset.f&&d<=+e.dataset.l))}}
-let drag=false;const scrub=e=>{const r=tr.getBoundingClientRect(),t=clamp((e.clientX-r.left)/r.width,0,.9999)*N;T=t;target=Math.floor(t)+.985;running=false;changed()};
-tr.addEventListener('pointerdown',e=>{drag=true;tr.setPointerCapture(e.pointerId);scrub(e)});tr.addEventListener('pointermove',e=>drag&&scrub(e));tr.addEventListener('pointerup',()=>{drag=false;running=true});tr.addEventListener('pointercancel',()=>{drag=false;running=true});
-const setPlay=v=>{playing=v;$('#play').textContent=v?'Pause':'Play';if(v&&T>=N-.05)step(0)};
-$('#next').onclick=()=>{setPlay(false);step(Math.floor(T)+1)};$('#prev').onclick=()=>{setPlay(false);step(Math.floor(T)-1)};$('#play').onclick=()=>{setPlay(!playing);running=true};
+/* ── George reads ── while he reads, the scene keeps his pace; muted, it runs on its own time */
+const VO=window.__voice,snd=new Audio(),vbtn=$('#voice');snd.preload='auto';let von=true,talk=false,cur='',heard=-1,deaf=-1,url='',finding=false;try{von=localStorage.getItem('rev3d_voice')!=='off'}catch(e){}
+const segs=i=>VO[BEATS[i].id],part=(i,f)=>segs(i).length>1&&f>=HALF?1:0,span=(i,j)=>segs(i).length>1?(j?[HALF+.004,.985]:[0,HALF-.004]):[0,.985];
+const hush=()=>{talk=false;cur='';snd.pause()},ear=()=>{const v=von&&talk;vbtn.setAttribute('aria-label',von?'Mute George':'Unmute George');vbtn.title=von?'Mute George':'Unmute George';vbtn.classList.toggle('off',!von);$('#play').textContent=playing||v&&cur?'Pause':'Play'};
+function read(i,j,f){cur=i+'-'+j;const b=atob(segs(i)[j][1]),u=new Uint8Array(b.length);for(let n=0;n<b.length;n++)u[n]=b.charCodeAt(n);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}));const [x,y]=span(i,j),me=cur;snd.src=url;const at=clamp((f-x)/(y-x))*segs(i)[j][0];finding=at>.6;if(finding)snd.addEventListener('loadedmetadata',()=>{if(cur!==me)return;snd.addEventListener('seeked',()=>{finding=false},{once:true});snd.currentTime=at},{once:true}); // the clock waits until he has found his place
+  snd.play().then(()=>{if(cur!==me)return;ear()},()=>{if(cur===me){deaf=i;cur='';ear()}})}
+// the clock follows his voice; true while he has the scene
+function follow(dt){const i=Math.min(Math.floor(T),N-1);if(!von||!talk||deaf===i)return false;const j=part(i,T-i);if(cur!==i+'-'+j){read(i,j,T-i);return true}const [x,y]=span(i,j),d=segs(i)[j][0];
+  if(snd.ended){if(segs(i)[j+1]){T=i+span(i,j+1)[0];return true}heard=i;if(playing&&i<N-1)step(i+1);else{T=i+.985;hush();if(playing)setPlay(false);ear()}return true}
+  if(!finding&&snd.readyState>1&&!snd.seeking&&!snd.paused){const w=i+lerp(x,y,clamp(snd.currentTime/d)),q=T+dt*(y-x)/d;T=clamp(Math.abs(w-q)*d/(y-x)>.6?w:lerp(q,w,.08),i+x,i+y)}return true}
+vbtn.onclick=()=>{von=!von;try{localStorage.setItem('rev3d_voice',von?'on':'off')}catch(e){}if(von){talk=playing||running;deaf=-1}else{const t=playing;hush();target=Math.floor(T)+.985;running=true;playing=t}ear()};
+let drag=false;const scrub=e=>{const r=tr.getBoundingClientRect(),t=clamp((e.clientX-r.left)/r.width,0,.9999)*N;T=t;target=Math.floor(t)+.985;running=false;hush();changed()};
+tr.addEventListener('pointerdown',e=>{drag=true;tr.setPointerCapture(e.pointerId);scrub(e)});tr.addEventListener('pointermove',e=>drag&&scrub(e));tr.addEventListener('pointerup',()=>{drag=false;running=true;talk=true;deaf=-1;ear()});tr.addEventListener('pointercancel',()=>{drag=false;running=true});
+const setPlay=v=>{playing=v;if(v){talk=true;deaf=-1;const i=Math.floor(T);if(T>=N-.05&&heard===N-1)step(0);else if(von&&T-i>.9&&heard!==i)step(i)}else hush();ear()};
+$('#next').onclick=()=>{setPlay(false);step(Math.floor(T)+1)};$('#prev').onclick=()=>{setPlay(false);step(Math.floor(T)-1)};$('#play').onclick=()=>{const on=playing||(von&&talk&&cur);setPlay(!on);running=!on||!von};
 $('#view').onclick=()=>panes.forEach(P=>{P.whole=!P.whole;P.over=null;P.shut=P.whole;drawCard(P);aim(P)});
 $('#names').onclick=e=>{names=!names;e.currentTarget.setAttribute('aria-pressed',names)};$('#dbtn').onclick=e=>{const o=days.classList.toggle('on');e.currentTarget.setAttribute('aria-pressed',o);layout()};
 $('#help').onclick=()=>$('#about').showModal();$('#shut').onclick=()=>$('#about').close();
-addEventListener('keydown',e=>{if($('#about').open||e.ctrlKey||e.metaKey)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown')$('#next').click();else if(k==='ArrowLeft'||k==='PageUp')$('#prev').click();else if(k===' '&&e.target.tagName!=='BUTTON')$('#play').click();else return;e.preventDefault()});
+addEventListener('keydown',e=>{if($('#about').open||e.ctrlKey||e.metaKey)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown')$('#next').click();else if(k==='ArrowLeft'||k==='PageUp')$('#prev').click();else if(k===' '&&e.target.tagName!=='BUTTON')$('#play').click();else if(k==='m'||k==='M')vbtn.click();else return;e.preventDefault()});
 
 /* ── draw ── */
 const tmp=V(0,0,0);let last=performance.now(),slow=0,lowest=0;
@@ -78,12 +89,12 @@ function labels(P){const w=W,h=Hh,world=sceneOf(T)==='world',used=[];const cr=P.
       if([c,m].some(q=>x<q[2]&&x+o.w>q[0]&&y<q[3]&&y+o.h>q[1]))ok=false;else{used.push([x,y,o.w,o.h]);o.e.style.transform=`translate(${x|0}px,${y|0}px)`}}
     o.e.style.opacity=ok?1:0;o.e.style.pointerEvents=ok&&!o.v?'auto':'none';o.e.tabIndex=ok&&!o.v?0:-1})}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(Math.max(now-last,0)/1000,.1);slow=slow*.95+(now-last)*.05;last=now;if(slow>48&&now>6000){if(dpr>1){dpr=1;slow=20;layout()}else if(lowest<1){lowest=1;slow=20;shadows(false)}}
-  if(running&&!drag){const pl=halves(BEATS[Math.floor(T)]),sp=1/((playing?15:9)+(pl?5:0));if(T<target)T=Math.min(target,T+dt*sp);else if(playing){if(Math.floor(T)<N-1)step(Math.floor(T)+1);else setPlay(false)}}
+  if(running&&!drag&&!follow(dt)){const pl=halves(BEATS[Math.floor(T)]),sp=1/((playing?15:9)+(pl?5:0));if(T<target)T=Math.min(target,T+dt*sp);else if(playing){if(Math.floor(T)<N-1)step(Math.floor(T)+1);else setPlay(false)}}
   changed();clock();const time=window.__t??now/1000;
   const near=Math.round(T);$('#fade').style.opacity=near>0&&near<N&&sceneOf(near-.5)!==sceneOf(near+.01)?1-ss(0,.07,Math.abs(T-near)):0;
   {const P=pane,w=W,h=Hh;if(P.to){const t=clamp((now-P.to.s)/1700),e=t*t*t*(t*(6*t-15)+10);P.cam.position.lerpVectors(P.to.p0,P.to.p,e);P.ctl.target.lerpVectors(P.to.t0,P.to.t,e);if(t>=1)P.to=null}
-    P.ctl.autoRotate=P.follow&&!still&&!P.over;P.ctl.autoRotateSpeed=.22;P.ctl.update();
+    P.ctl.autoRotate=P.follow&&!still&&!P.over;P.ctl.autoRotateSpeed=.3*Math.cos((now-(P.born||0))*.00012);P.ctl.update();
     const sh=!P.d||P.card.classList.contains('shut');let ox=0,oy=0;if(!sh){if(P.narrow)oy=Math.min(P.card.offsetHeight,h*.6)*.45;else ox=-Math.min(P.card.offsetWidth,w*.5)*.42}if(mopen&&!P.narrow)ox+=mean.offsetWidth*.42;P.ox=lerp(P.ox??ox,ox,.12);P.oy=lerp(P.oy??oy,oy,.12);P.cam.setViewOffset(w,h,P.ox,P.oy,w,h);
     update(T,time,h*dpr/(2*Math.tan(21*Math.PI/180)));gl.setViewport(0,0,w,h);gl.setScissor(0,0,w,h);gl.render(scene,P.cam);labels(P)}}
-window.__rev={A,go:(i,p=.7)=>{setPlay(false);step(i,p);running=false},N,ids:BEATS.map(b=>b.id),get T(){return T},panes,snap:()=>panes.forEach(P=>aim(P,true))};
-layout();changed(true);aim(pane,true);requestAnimationFrame(frame);
+window.__rev={A,go:(i,p=.7)=>{setPlay(false);step(i,p);running=false;hush();ear()},snd,get cur(){return cur},N,ids:BEATS.map(b=>b.id),get T(){return T},panes,snap:()=>panes.forEach(P=>aim(P,true))};
+talk=false;ear();layout();changed(true);aim(pane,true);requestAnimationFrame(frame);
