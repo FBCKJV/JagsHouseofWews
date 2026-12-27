@@ -8,13 +8,16 @@ The rest are CC0 (public domain), from OpenGameArt. Credit is not required; it i
 
 | Used for | Source |
 |---|---|
-| The other horses, lamb | Farm Animals Pack, Quaternius: opengameart.org/content/lowpoly-animated-farm-animal-pack |
+| The other horses | Farm Animals Pack, Quaternius: opengameart.org/content/lowpoly-animated-farm-animal-pack |
 | Angels' wings | Angel Wing: opengameart.org/content/angel-wing |
 
 `convert.py` (Blender's Python, `pip install bpy`) turns the downloads into the small `.json` files here:
-`python convert.py <horse|horselo|lamb|wing> <downloads folder>`. People, angels, cities and trees are made in `src/`.
+`python convert.py <horse|horselo|wing> <downloads folder>`. Babylon, the ships and the trees of the land are made in `src/`.
 The woman clothed with the sun, the two witnesses, John, the angels with the trumpets and vials, the calf, the man and the flying eagle are carved from the author's own sheets by `figures2.py`. `carve.py` is the carving tool both scripts share.
 The golden altar is measured on the author's own sheet and wears its front view (`altar.py`, built in `src/kit.js`).
 The four and twenty elders on their seats, the seven lamps of fire, the throne and the sealed of the twelve tribes are carved from the author's own sheets by `figures3.py`.
 The pearl gates, the three palaces of the holy city, the tree of life and the jasper of the wall are measured on, and wear, the author's own sheets (`city.py`, built in `src/kit.js`).
 The street of gold, the twelve foundations, the mouth of the pit, the lake of fire, the rock of hell and the first house of Jerusalem are cut from the author's own sheets (`ground.py`, built in `src/kit.js`).
+The man and the woman in white, the common man, the soldier, the kings, Michael, the image of the beast, the Lamb and the scroll that unrolls seal by seal are carved from the author's own sheets by `figures4.py`.
+The temple at Jerusalem, the temple in heaven, the gate towers, the wall, the second house, the great white throne and the opened books are measured on, and wear, the author's own sheets (`buildings.py`).
+The dry ground, the grass, the mountain rock, the sea, the storm clouds, the clouds of glory, the limestone and the crown of the tree of life are cut from the author's own sheets (`ground2.py`).

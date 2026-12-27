@@ -56,10 +56,11 @@ export const angelG=(robe='#f4f0e2',tool)=>{const sk='#e0bd98',hold=tool==='trum
 export const angelMat=()=>lit({side:THREE.DoubleSide,emissive:'#9a937d',emissiveIntensity:.5});
 // many copies of one figure
 export function crowd(geo,mat,places){const m=new THREE.InstancedMesh(geo,mat,places.length),d=new THREE.Object3D();
-  places.forEach((p,i)=>{d.position.set(p[0],p[1],p[2]);d.rotation.set(0,p[3]||0,0);d.scale.setScalar(p[4]||1);d.updateMatrix();m.setMatrixAt(i,d.matrix)}); m.frustumCulled=false; m.userData.places=places; return run(m,geo)}
+  places.forEach((p,i)=>{d.position.set(p[0],p[1],p[2]);d.rotation.set(0,p[3]||0,0);d.scale.setScalar(p[4]||1);d.updateMatrix();m.setMatrixAt(i,d.matrix)}); m.computeBoundingSphere();m.boundingSphere.radius+=2; m.userData.places=places; return run(m,geo)}
 // billows of cloud that share one material
-let puffT;export function billow(list,color,op){if(!puffT){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');for(let i=0;i<46;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*66,r=26+rnd()*34,px=128+Math.cos(a)*d*1.1,py=134+Math.sin(a)*d*.62,g=x.createRadialGradient(px,py-r*.25,0,px,py,r),v=255-Math.max(0,py-120)*.75|0;g.addColorStop(0,`rgba(${v},${v},${Math.min(255,v+6)},.34)`);g.addColorStop(1,`rgba(${v},${v},${Math.min(255,v+6)},0)`);x.fillStyle=g;x.fillRect(0,0,256,256)}puffT=new THREE.CanvasTexture(c);puffT.colorSpace=THREE.SRGBColorSpace}
-  const m=new THREE.SpriteMaterial({map:puffT,color,transparent:true,opacity:op,depthWrite:false}),g=new THREE.Group();list.forEach(([x,y,z,s])=>{const q=new THREE.Sprite(m);q.position.set(x,y,z);q.scale.set(s*1.5,s,1);g.add(q)});g.material=m;return g}
+let puffT;const puffG=[];export function billow(list,color,op,src){if(!puffT){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');for(let i=0;i<46;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*66,r=26+rnd()*34,px=128+Math.cos(a)*d*1.1,py=134+Math.sin(a)*d*.62,g=x.createRadialGradient(px,py-r*.25,0,px,py,r),v=255-Math.max(0,py-120)*.75|0;g.addColorStop(0,`rgba(${v},${v},${Math.min(255,v+6)},.34)`);g.addColorStop(1,`rgba(${v},${v},${Math.min(255,v+6)},0)`);x.fillStyle=g;x.fillRect(0,0,256,256)}puffT=new THREE.CanvasTexture(c);puffT.colorSpace=THREE.SRGBColorSpace}
+  let mp=puffT;if(src){mp=new THREE.TextureLoader().load(src);mp.colorSpace=THREE.SRGBColorSpace;if(!puffG.length)for(let k=0;k<4;k++){const g=new THREE.Sprite().geometry.clone(),a=g.attributes.uv.data.array;for(let i=0;i<4;i++){a[i*5+3]=(a[i*5+3]+k%2)/2;a[i*5+4]=(a[i*5+4]+(k>>1))/2}puffG.push(g)}}
+  const m=new THREE.SpriteMaterial({map:mp,color,transparent:true,opacity:op,depthWrite:false}),g=new THREE.Group();list.forEach(([x,y,z,s],i)=>{const q=new THREE.Sprite(m);if(src)q.geometry=puffG[i*7%4];q.position.set(x,y,z);q.scale.set(s*1.5,s,1);g.add(q)});g.material=m;return g}
 // particles, a pure function of time, so scrubbing never breaks them
 export function dust({n=300,at=[0,0,0],spread=[1,1,1],vel=[0,1,0],swirl=0,life=2,size=.4,color='#fff',color2,op=1,add=true,grow=0}){
   const g=new THREE.BufferGeometry(),p=new Float32Array(n*3),s=new Float32Array(n*4); for(let i=0;i<n*4;i++)s[i]=rnd();
@@ -123,6 +124,9 @@ export function gateG(){
   for(const s of[-1,1])for(const[w,h,d,y]of[[153,66,210,33],[142,34,190,82]]){const b=new THREE.BoxGeometry(w/K,h/K,d/K).toNonIndexed();b.translate(s*201/K,y/K,0);const p=b.attributes.position,t=b.attributes.uv;for(let i=0;i<p.count;i++)t.setXY(i,...uv(p.getX(i)*K*.97,p.getY(i)*K));parts.push(b)}
   return mergeGeometries(parts)}
 // the tree of life, one unit high: the author's front and side views, cut out and crossed
+export function crownG(){ // the tree of life seen from above and from beneath: two level rounds, each to be seen from its own side
+  const P=[],T=[],N=[];for(const[y,r,o,u]of[[.74,.4,0,1],[.8,.27,0,1],[.47,.5,.5,-1]]){const v=(x,z)=>{P.push(x*r,y,z*r);T.push(o+(x*.98+1)/4,(1-z*.98*u)/2);N.push(x*.3,u,z*.3)};for(const[x,z]of u>0?[[-1,1],[1,1],[1,-1],[-1,1],[1,-1],[-1,-1]]:[[-1,1],[1,-1],[1,1],[-1,1],[-1,-1],[1,-1]])v(x,z)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(T,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return g}
 export function lifeG(){
   const P=[],T=[],N=[];[[0,0,650],[Math.PI/2,1,600],[Math.PI/4,0,-650],[-Math.PI/4,1,-600]].forEach(([a,j,w])=>{const h=w/532/2,c=Math.cos(a),s=Math.sin(a),v=(x,y)=>{P.push(x*h*c,y-.012,x*h*s);T.push((j+.5+x*.499)/2,y);N.push(x*h*c*.5,.85,x*h*s*.5)};for(const[x,y]of[[-1,0],[1,0],[1,1],[-1,0],[1,1],[-1,1]])v(x,y)});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(T,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return g}
