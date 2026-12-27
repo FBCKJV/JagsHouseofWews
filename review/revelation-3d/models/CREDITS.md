@@ -14,3 +14,4 @@ The rest are CC0 (public domain), from OpenGameArt. Credit is not required; it i
 `convert.py` (Blender's Python, `pip install bpy`) turns the downloads into the small `.json` files here:
 `python convert.py <horse|horselo|lamb|wing> <downloads folder>`. People, angels, cities and trees are made in `src/`.
 The woman clothed with the sun, the two witnesses, John, the angels with the trumpets and vials, the calf, the man and the flying eagle are carved from the author's own sheets by `figures2.py`. `carve.py` is the carving tool both scripts share.
+The golden altar is measured on the author's own sheet and wears its front view (`altar.py`, built in `src/kit.js`).

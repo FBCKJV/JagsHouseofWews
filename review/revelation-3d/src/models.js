@@ -5,9 +5,11 @@ import wing from '../models/wing.json';
 import dragon from '../models/dragon.json'; import dragonw from '../models/dragonw.json'; import skin from '../models/dragon.jpg'; import cut from '../models/dragonw.png';
 import figs from '../models/figures.json'; import fskin from '../models/figures.jpg';
 import figs2 from '../models/figures2.json'; import fskin2 from '../models/figures2.jpg';
+import altarSkin from '../models/altar.jpg';
 import riders from '../models/riders.json'; import rskin from '../models/riders.jpg';
 const RAW={...figs,...figs2,...Object.fromEntries(riders.flatMap((r,i)=>['body','frontU','frontL','hindU','hindL'].map(k=>[k+i,r[k]]))),horse,horselo,lamb,wing,dragon,dragonw};
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer, done={};
+export {altarSkin};
 export const figureSkin=fskin, figureSkin2=fskin2, onSkin2=n=>n in figs2, dragonSkin=skin, wingCut=cut, riderSkin=rskin, riderAt=(i,k)=>riders[i][k+'At'], tips=n=>RAW[n].tips.map(t=>new THREE.Vector3(...t));
 // every frame of a model, indexed, smooth; flip = turn x round (the wing is modelled from its tip)
 export function frames(n,flip){const key=n+(flip?1:0); if(done[key])return done[key]; const m=RAW[n],id=new Uint16Array(bytes(m.i)),src=new Uint8Array(m.c?bytes(m.c):0),col=new Float32Array(src.length),c=new THREE.Color();

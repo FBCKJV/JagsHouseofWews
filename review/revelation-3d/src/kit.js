@@ -74,3 +74,26 @@ export function dust({n=300,at=[0,0,0],spread=[1,1,1],vel=[0,1,0],swirl=0,life=2
       }`});
   const q=new THREE.Points(g,m);q.position.set(...at);q.frustumCulled=false;q.userData.o=op;q.userData.dust=true;return q}
 export {THREE};
+// The golden altar, measured on the author's sheet (2000 across, the front view's middle at 375.5, its foot at 945); one unit is 158 of its marks
+export function altarG(){
+  const K=158,X=170,Y=470,W=412,H=480,uv=(x,y)=>[(x-X)/W,1-(y-Y)/H],P=[],T=[],h=y=>(945-y)/K;
+  const quad=(a,b,c,d,ta,tb,tc,td)=>{P.push(...a,...b,...c,...a,...c,...d);T.push(...ta,...tb,...tc,...ta,...tc,...td)};
+  const turn=(x,z,i)=>i===0?[x,z]:i===1?[z,-x]:i===2?[-x,-z]:[-z,x];
+  const band=(y0,w0,y1,w1,x=0,e=2)=>{for(let i=0;i<4;i++){const at=(s,w,y)=>{const [a,c]=turn(s*w/K,w/K,i);return [a,h(y),c]},t=(s,w,y)=>uv(375.5+s*(Math.min(w,197)-e),y);
+    quad(at(-1,w1,y1),at(1,w1,y1),at(1,w0,y0),at(-1,w0,y0),t(-1,w1,y1-x),t(1,w1,y1-x),t(1,w0,y0+x),t(-1,w0,y0+x))}};
+  [[479,197],[525,197],[530,190],[545,184],[558,174],[566,170],[573,170],[574,165],[866,165],[870,171],[884,180],[896,189],[901,200],[926,200]].reduce((a,b)=>(band(...a,...b),b));
+  const flat=(y,w0,w1)=>{for(let i=0;i<4;i++){const at=(s,w)=>{const [a,c]=turn(s*w/K,w/K,i);return [a,h(y),c]};quad(at(-1,w1),at(1,w1),at(1,w0),at(-1,w0),uv(220,860),uv(236,860),uv(236,600),uv(220,600))}};
+  flat(479,180,197); flat(492,0,182); // the crown stands round about the top
+  for(let i=0;i<4;i++){const at=(s,y)=>{const [a,c]=turn(s*181/K,181/K,i);return [a,h(y),c]};quad(at(1,492),at(-1,492),at(-1,479),at(1,479),uv(236,620),uv(220,620),uv(220,600),uv(236,600))}
+  const body=new THREE.BufferGeometry();body.setAttribute('position',new THREE.Float32BufferAttribute(P,3));body.setAttribute('uv',new THREE.Float32BufferAttribute(T,2));body.computeVertexNormals();
+  const gold=(g,p=[0,0,0],r=[0,0,0])=>{g=g.index?g.toNonIndexed():g;g.applyMatrix4(new THREE.Matrix4().compose(V(...p),new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)),V(1,1,1)));const t=g.attributes.uv;for(let i=0;i<t.count;i++)t.setXY(i,...uv(218+22*Math.abs((t.getX(i)*4)%2-1),610+240*Math.abs((t.getY(i)*1.5)%2-1)));return g};
+  const parts=[body];
+  for(const x of[-1,1])for(const z of[-1,1]){
+    const c=new THREE.CatmullRomCurve3([[118,486],[150,470],[176,444],[190,410],[194,378],[191,354]].map(([a,y])=>V(x*a/K,h(y),z*a/K))),n=16,m=10,g=new THREE.TubeGeometry(c,n,1,m),q=g.attributes.position;
+    for(let i=0;i<=n;i++){const o=c.getPointAt(i/n),r=(25*Math.pow(1-i/n,.8)+1)/K;for(let j=0;j<=m;j++){const k=i*(m+1)+j;q.setXYZ(k,o.x+(q.getX(k)-o.x)*r,o.y+(q.getY(k)-o.y)*r,o.z+(q.getZ(k)-o.z)*r)}}
+    g.computeVertexNormals();parts.push(gold(g),gold(new THREE.BoxGeometry(62/K,20/K,62/K),[x*169/K,h(935),z*169/K]));
+    parts.push(gold(new THREE.TorusGeometry(21/K,6/K,8,18),[x*186/K,h(642),z*132/K]),gold(new THREE.SphereGeometry(16/K,14,10),[x*186/K,h(642),z*306/K]));
+  }
+  for(const x of[-1,1])parts.push(gold(new THREE.CylinderGeometry(11/K,11/K,600/K,12),[x*186/K,h(642),0],[Math.PI/2,0,0]));
+  return mergeGeometries(parts);
+}
