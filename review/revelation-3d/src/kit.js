@@ -97,3 +97,32 @@ export function altarG(){
   for(const x of[-1,1])parts.push(gold(new THREE.CylinderGeometry(11/K,11/K,600/K,12),[x*186/K,h(642),0],[Math.PI/2,0,0]));
   return mergeGeometries(parts);
 }
+
+// a palace of the holy city: rings measured on the author's sheet (models/city.py), with the sheet's own views on its four sides, and its porch and steps
+export function palaceG(q){
+  const P=[],T=[],uv=(j,x,y)=>[(j+.5+x/(2*q.half))/4,1-((1-y)/q.over+q.row)/3];
+  const quad=(a,b,c,d,j,e)=>{const t=p=>uv(j,j===1?p[2]:j===2?-p[0]:p[0],p[1]);for(const p of[a,b,c,a,c,d]){P.push(...p);T.push(...t(p))}};
+  const ring=([y,w,d])=>{const r=Math.min(w,d),c=y>=q.octo?r*.586:Math.min(.012,r*.5);return [[-w+c,d],[w-c,d],[w,d-c],[w,-d+c],[w-c,-d],[-w+c,-d],[-w,-d+c],[-w,d-c]].map(([x,z])=>[x,y,z])};
+  const R=[[0,q.rings[0][1],q.rings[0][2]],...q.rings];
+  for(let i=0;i<R.length-1;i++){const a=ring(R[i]),b=ring(R[i+1]);for(let k=0;k<8;k++){const m=(k+1)%8;quad(a[k],a[m],b[m],b[k],[0,0,1,2,2,2,1,0][k])}}
+  // the porch: its front, its two sides, its roof, and the steps down from it
+  const [px,pr,ps,pz,sz]=q.porch,bk=.02,z0=q.rings[0][2]*.8,ry=Math.min(pr*1.16,pr+.05);
+  quad([-px,ps,pz],[px,ps,pz],[px,pr*.94,pz],[-px,pr*.94,pz],0);quad([-px,pr*.94,pz],[px,pr*.94,pz],[0,ry,pz],[0,ry,pz],0);
+  quad([px,ps,pz],[px,ps,z0],[px,pr*.94,z0],[px,pr*.94,pz],1);quad([-px,ps,z0],[-px,ps,pz],[-px,pr*.94,pz],[-px,pr*.94,z0],1);
+  quad([px,pr*.94,pz],[px,pr*.94,z0],[0,ry,z0],[0,ry,pz],1);quad([-px,pr*.94,z0],[-px,pr*.94,pz],[0,ry,pz],[0,ry,z0],1);
+  const n=6;for(let i=0;i<n;i++){const y1=ps*(1-i/n),y0=ps*(1-(i+1)/n),a=lerp(pz,sz,i/n),b=lerp(pz,sz,(i+1)/n);quad([-px,y0,b],[px,y0,b],[px,y1,b],[-px,y1,b],0);quad([-px,y1,b],[px,y1,b],[px,y1,a],[-px,y1,a],0);quad([px,0,b],[px,0,a],[px,y1,a],[px,y1,b],1);quad([-px,0,a],[-px,0,b],[-px,y1,b],[-px,y1,a],1)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(T,2));g.computeVertexNormals();return g}
+// a gate of one pearl, one unit high: its moulding swept about the arch, measured on the author's sheet
+export function gateG(){
+  const K=774,Pr=[[125,50],[133,54],[151,54],[155,62],[163,74],[178,81],[194,83],[210,81],[225,74],[233,62],[236,54],[250,54],[254,50]],L=[...Pr,...Pr.slice().reverse().map(([r,d])=>[r,-d])],st=[];
+  for(let i=0;i<=4;i++)st.push([-1,0,lerp(0,520,i/4)]);for(let i=1;i<36;i++){const a=Math.PI*(1-i/36);st.push([Math.cos(a),Math.sin(a),520])}for(let i=0;i<=4;i++)st.push([1,0,lerp(520,0,i/4)]);
+  const uv=(x,y)=>[(3+clamp((280+x)/560,.02,.98))/4,1-clamp((778-y)/780,0,1)/3],P=[],T=[],I=[],m=L.length;
+  for(const[c,s,y]of st)for(const[r,d]of L){P.push(c*r/K,(y+s*r)/K,d/K);T.push(...uv(c*lerp(r,190,Math.abs(d)<56?.25:0),y+s*r))}
+  for(let i=0;i<st.length-1;i++)for(let j=0;j<m;j++){const a=i*m+j,b=i*m+(j+1)%m;I.push(a,a+m,b,b,a+m,b+m)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(T,2));g.setIndex(I);g.computeVertexNormals();const parts=[g.toNonIndexed()];
+  for(const s of[-1,1])for(const[w,h,d,y]of[[153,66,210,33],[142,34,190,82]]){const b=new THREE.BoxGeometry(w/K,h/K,d/K).toNonIndexed();b.translate(s*201/K,y/K,0);const p=b.attributes.position,t=b.attributes.uv;for(let i=0;i<p.count;i++)t.setXY(i,...uv(p.getX(i)*K*.97,p.getY(i)*K));parts.push(b)}
+  return mergeGeometries(parts)}
+// the tree of life, one unit high: the author's front and side views, cut out and crossed
+export function lifeG(){
+  const P=[],T=[],N=[];[[0,0,650],[Math.PI/2,1,600],[Math.PI/4,0,-650],[-Math.PI/4,1,-600]].forEach(([a,j,w])=>{const h=w/532/2,c=Math.cos(a),s=Math.sin(a),v=(x,y)=>{P.push(x*h*c,y-.012,x*h*s);T.push((j+.5+x*.499)/2,y);N.push(x*h*c*.5,.85,x*h*s*.5)};for(const[x,y]of[[-1,0],[1,0],[1,1],[-1,0],[1,1],[-1,1]])v(x,y)});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(T,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return g}

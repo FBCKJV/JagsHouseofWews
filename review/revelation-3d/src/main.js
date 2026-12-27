@@ -2,7 +2,7 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {THREE,V,clamp,ss,lerp} from './kit.js';
 import {BEATS,PHASES,SPANS,PIECES} from './beats.js';
-import {scene,update,sceneOf,shadows,A,PLACES} from './world.js';
+import {scene,update,sceneOf,shadows,A,PLACES,LAYERS} from './world.js';
 const KJV=__KJV__,$=s=>document.querySelector(s),N=BEATS.length;
 const mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const gl=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,powerPreference:'high-performance'});gl.setScissorTest(true);gl.toneMapping=THREE.ACESFilmicToneMapping;gl.toneMappingExposure=1.12;gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -17,20 +17,21 @@ const verse=r=>`<div class="ref">${r}</div>`+KJV[r].map(([n,t])=>`<p><sup>${n}</
 const nice=s=>s.replace(/'/g,'’').replace(/(^|[\s(])"/g,'$1“').replace(/"/g,'”');
 
 /* ── panes ── */
-const pane=(()=>{const el=$('.pane'),cam=new THREE.PerspectiveCamera(42,1,.1,900),ctl=new OrbitControls(cam,el);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.minDistance=2.5;ctl.maxDistance=190;ctl.maxPolarAngle=Math.PI*.62;
+const pane=(()=>{const el=$('.pane'),cam=new THREE.PerspectiveCamera(42,1,.1,900),ctl=new OrbitControls(cam,el);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.minDistance=2.5;ctl.maxDistance=250;ctl.maxPolarAngle=Math.PI*.68;
   const head=mk('div','head'),card=mk('div','card'),labs=mk('div');el.append(labs,head,card);
   const P={el,cam,ctl,card,labs,head,items:[],follow:true,shut:null,beat:-1,to:null};card.addEventListener('pointerdown',e=>e.stopPropagation());card.addEventListener('wheel',e=>e.stopPropagation());ctl.addEventListener('start',()=>{P.follow=false;P.to=null});return P})(),panes=[pane];
 // where in the book this scene is told: "Revelation 6 and 12"
 const where=b=>{const c={};b.r.forEach(r=>{const [,k,n]=r.match(/^(.+) (\d+):/);(c[k]??=new Set()).add(+n)});const l=c.Revelation||c[Object.keys(c)[0]],n=[...l].sort((x,y)=>x-y);return (c.Revelation?'Revelation':Object.keys(c)[0])+' '+(n.length>2?n.slice(0,-1).join(', ')+' and '+n.at(-1):n.join(' and '))};
 function fill(P,i){const d=BEATS[i];P.beat=i;P.d=d;P.half=second();P.labs.textContent='';P.items=[];P.head.innerHTML=`<b>${where(d)}</b><span>${PHASES[d.phase][0]}</span>`;
   d.spots.forEach(([t,a,r,side])=>{const e=mk('button','lab',t);e.addEventListener('pointerdown',x=>x.stopPropagation());e.onclick=()=>focus(P,a,t,r);P.labs.append(e);P.items.push({e,a,side})});
+  LAYERS.forEach(([t,r,v,q])=>{const e=mk('button','lab layer',t);e.addEventListener('pointerdown',x=>x.stopPropagation());e.onclick=()=>{P.over=t;P.shut=false;if(P.narrow)openMean(false);drawCard(P,[t,r]);const c=V(...q[1]);go(P,V(...q[0]).sub(c).multiplyScalar(Math.min(fit(P),1.5)).add(c),c);P.follow=true};P.labs.append(e);P.items.push({e,l:v})});
   PLACES.forEach(([t,v])=>{const e=mk('div','lab place',t);P.labs.append(e);P.items.push({e,v})});P.follow=true;P.whole=false;P.over=null;drawCard(P);aim(P)}
 const said=t=>`<div class="say"><small>From the study</small><p>${t}</p></div>`;
 function drawCard(P,spot){const d=P.d,c=P.card;c.className='card'+(P.shut?' shut':'');c.innerHTML='';const bar=mk('div','bar'),h=mk('h2','',spot?spot[0]:d.t),x=mk('button','',spot?'Back to scene':P.shut?'Read':'Hide');bar.append(h,x);
   x.onclick=()=>{if(spot){P.over=null;P.follow=true;drawCard(P);aim(P)}else{P.shut=!P.shut;if(!P.shut&&P.narrow)openMean(false);drawCard(P);aim(P)}};
   c.append(bar,mk('div','body',spot?verse(spot[1]):d.r.map(verse).join('')+said(d.say.map(nice).join('</p><p>'))));if(spot)c.classList.remove('shut');c.scrollTop=0}
 const fit=P=>Math.pow(Math.max(1,1.3/P.asp),.78);
-function aim(P,snap){const pl=PLAYS.test(P.d.id),[p,t]=P.d.cam2&&P.half?P.d.cam2:P.d.cam,t3=V(...t),q=V(...p).sub(t3).multiplyScalar(fit(P)*(pl?1.2:1)).add(t3);if(pl){t3.y+=8;q.y+=3}if(P.whole){t3.set(0,20,-2);q.set(6,40,112).sub(t3).multiplyScalar(fit(P)).add(t3)}go(P,q,t3,snap)}
+function aim(P,snap){const pl=PLAYS.test(P.d.id),[p,t]=P.d.cam2&&P.half?P.d.cam2:P.d.cam,t3=V(...t),q=V(...p).sub(t3).multiplyScalar(fit(P)*(pl?1.2:1)).add(t3);if(pl){t3.y+=8;q.y+=3}if(P.whole){t3.set(-4,3,0);q.set(8,27,160).sub(t3).multiplyScalar(fit(P)).add(t3)}go(P,q,t3,snap)}
 function go(P,p,t,snap){if(snap||still){P.cam.position.copy(p);P.ctl.target.copy(t);P.to=null}else P.to={p0:P.cam.position.clone(),t0:P.ctl.target.clone(),p,t,s:performance.now()}}
 function focus(P,a,t,r){const at=A.pos[a];if(!at)return;P.over=a;drawCard(P,[t,r]);const far=at.length()>100;if(!far){const d=P.cam.position.clone().sub(at),D=clamp(d.length()*.5,7,26)*Math.min(fit(P),1.5);d.normalize();d.y=Math.max(d.y,.22);go(P,at.clone().add(d.normalize().multiplyScalar(D)),at.clone().add(V(0,-1.6,0)))}else go(P,V(at.x*-.12,9,48),at.clone().multiplyScalar(.7));P.follow=true}
 
@@ -63,7 +64,7 @@ let drag=false;const scrub=e=>{const r=tr.getBoundingClientRect(),t=clamp((e.cli
 tr.addEventListener('pointerdown',e=>{drag=true;tr.setPointerCapture(e.pointerId);scrub(e)});tr.addEventListener('pointermove',e=>drag&&scrub(e));tr.addEventListener('pointerup',()=>{drag=false;running=true});tr.addEventListener('pointercancel',()=>{drag=false;running=true});
 const setPlay=v=>{playing=v;$('#play').textContent=v?'Pause':'Play';if(v&&T>=N-.05)step(0)};
 $('#next').onclick=()=>{setPlay(false);step(Math.floor(T)+1)};$('#prev').onclick=()=>{setPlay(false);step(Math.floor(T)-1)};$('#play').onclick=()=>{setPlay(!playing);running=true};
-$('#view').onclick=()=>panes.forEach(P=>{P.whole=!P.whole;P.over=null;drawCard(P);aim(P)});
+$('#view').onclick=()=>panes.forEach(P=>{P.whole=!P.whole;P.over=null;P.shut=P.whole;drawCard(P);aim(P)});
 $('#names').onclick=e=>{names=!names;e.currentTarget.setAttribute('aria-pressed',names)};$('#dbtn').onclick=e=>{const o=days.classList.toggle('on');e.currentTarget.setAttribute('aria-pressed',o);layout()};
 $('#help').onclick=()=>$('#about').showModal();$('#shut').onclick=()=>$('#about').close();
 addEventListener('keydown',e=>{if($('#about').open||e.ctrlKey||e.metaKey)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown')$('#next').click();else if(k==='ArrowLeft'||k==='PageUp')$('#prev').click();else if(k===' '&&e.target.tagName!=='BUTTON')$('#play').click();else return;e.preventDefault()});
@@ -71,7 +72,7 @@ addEventListener('keydown',e=>{if($('#about').open||e.ctrlKey||e.metaKey)return;
 /* ── draw ── */
 const tmp=V(0,0,0);let last=performance.now(),slow=0,lowest=0;
 function labels(P){const w=W,h=Hh,world=sceneOf(T)==='world',used=[];const cr=P.card.getBoundingClientRect(),pr=P.el.getBoundingClientRect(),c=[cr.left-pr.left-4,cr.top-pr.top-4,cr.right-pr.left+4,cr.bottom-pr.top+4],mr=mean.getBoundingClientRect(),m=[mr.left-pr.left-4,mr.top-pr.top-4,mr.right-pr.left+4,mr.bottom-pr.top+4];
-  P.items.forEach(o=>{const v=o.v||A.pos[o.a];let ok=!!v&&(!o.v||(names&&world&&T<BEATS.length-5))&&(!o.side||(o.side==='b')===second());if(ok){tmp.copy(v).project(P.cam);ok=tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05}
+  P.items.forEach(o=>{const v=o.l||o.v||A.pos[o.a];let ok=!!v&&(o.l?P.whole&&!P.over&&world&&T<AT.indexOf('newearth'):!(P.whole&&!P.over&&world))&&(!o.v||(names&&world&&T<BEATS.length-5))&&(!o.side||(o.side==='b')===second());if(ok){tmp.copy(v).project(P.cam);ok=tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05}
     if(ok){if(!o.w){o.w=o.e.offsetWidth;o.h=o.e.offsetHeight}let x=clamp((tmp.x+1)/2*w-o.w/2,6,w-o.w-6),y=clamp((1-tmp.y)/2*h-o.h-6,58,h-o.h-6);
       for(let n=0;n<6;n++){const q=used.find(u=>x<u[0]+u[2]+4&&x+o.w+4>u[0]&&y<u[1]+u[3]+3&&y+o.h+3>u[1]);if(!q)break;y=q[1]+q[3]+4}
       if([c,m].some(q=>x<q[2]&&x+o.w>q[0]&&y<q[3]&&y+o.h>q[1]))ok=false;else{used.push([x,y,o.w,o.h]);o.e.style.transform=`translate(${x|0}px,${y|0}px)`}}

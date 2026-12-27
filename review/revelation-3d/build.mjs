@@ -22,6 +22,7 @@ for(const b of BEATS){
   [...b.r, ...b.spots.map(s=>s[2])].forEach(r=>KJV[r]=verses(r));
   b.say.forEach(t=>{ if(!own.includes(norm(t).toLowerCase())) bad.push(b.id+': '+t); });
 }
+for(const m of fs.readFileSync(path.join(here,'src/world.js'),'utf8').match(/export const LAYERS=[^;]+;/)[0].matchAll(/\['[^']+','([^']+)',V\(/g)) KJV[m[1]]=verses(m[1]);
 SPANS.flat().forEach(s=>KJV[s[4]]=verses(s[4]));
 { const at = BEATS.map(b=>b.id); let was;
   for(const [n,l] of PIECES){ was=-1; for(const [id,t,,r] of l){ const i=at.indexOf(id); if(i<=was) throw Error(n+': '+id+' is not a scene, or is out of order'); was=i; if(t) KJV[r]=verses(r); } } }
@@ -30,7 +31,7 @@ console.log(BEATS.length,'scenes,',Object.keys(KJV).length,'passages from the KJ
 if(process.argv[2]==='--check') process.exit();
 const topo = JSON.parse(fs.readFileSync(req.resolve('world-atlas/land-110m.json')));
 const font = (p,f)=>fs.readFileSync(path.join(deps,'node_modules/@fontsource',p,'files',f)).toString('base64');
-const r = await req('esbuild').build({entryPoints:[path.join(here,'src/main.js')],bundle:true,minify:true,write:false,format:'iife',loader:{'.jpg':'dataurl','.png':'dataurl'},target:'es2020',
+const r = await req('esbuild').build({entryPoints:[path.join(here,'src/main.js')],bundle:true,minify:true,write:false,format:'iife',loader:{'.jpg':'dataurl','.png':'dataurl','.webp':'dataurl'},target:'es2020',
   nodePaths:[path.join(deps,'node_modules')],define:{__KJV__:JSON.stringify(KJV),__TOPO__:JSON.stringify(topo)}});
 const js = r.outputFiles[0].text.replace(/<\/script/g,'<\\/script');
 let html = fs.readFileSync(path.join(here,'src/page.html'),'utf8');
