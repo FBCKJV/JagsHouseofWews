@@ -1,6 +1,6 @@
 // The one world both accounts are played over. update(T, acct) sets everything from the clock alone, so it can be scrubbed.
 import {THREE,V,clamp,ss,lerp,rnd,C,G,merge,cone,cyl,sph,box,lit,glowMat,mesh,glow,tube,personG,horseG,angelG,angelMat,wings,thinWings,M,ANIM,billow,crowd,dust,altarG,palaceG,gateG,lifeG,crownG,pitMouthG,houseG} from './kit.js';
-import {birdSkin,horseSkin,thingSkin,palmT,babSkin,landTrees,TREES,altarSkin,figureSkin4,buildSkin,dryT,grassT,cragT,seaT,limeT,stormT,gloryT,crownT,figureSkin3,frames,tips,dragonSkin,wingCut,figureSkin,figureSkin2,onSkin2,riderSkin,riderAt,citySkin,jasper,goldT,foundT,lavaT,rockT,pitT,houseT,PITM,treeCut,CITY} from './models.js';
+import {womanSkin,birdSkin,horseSkin,thingSkin,palmT,babSkin,landTrees,TREES,altarSkin,figureSkin4,buildSkin,dryT,grassT,cragT,seaT,limeT,stormT,gloryT,crownT,figureSkin3,frames,tips,dragonSkin,wingCut,figureSkin,figureSkin2,onSkin2,riderSkin,riderAt,citySkin,jasper,goldT,foundT,lavaT,rockT,pitT,houseT,PITM,treeCut,CITY} from './models.js';
 import {feature} from 'topojson-client';
 import {BEATS} from './beats.js';
 const ix=Object.fromEntries(BEATS.map((b,i)=>[b.id,i]));
@@ -76,7 +76,7 @@ const live=(m,kind,...o)=>{const body=STIR[kind](...o),old=m.onBeforeCompile;m.o
  #else
   float ph=modelMatrix[3].x*.4+modelMatrix[3].z*.3;
  #endif
- ${body}transformed=q;}`)};m.customProgramCacheKey=()=>'live'+kind+o.join();return m};
+ ${body}transformed=q;}`)};m.customProgramCacheKey=()=>'live'+kind+o.join();if(!'bird peck palm ship'.includes(kind))m.userData.who=1;return m};
 const skinM=src=>{const tx=new THREE.TextureLoader().load(src);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;return new THREE.MeshStandardMaterial({map:tx,roughness:.7,emissive:'#fff',emissiveMap:tx,emissiveIntensity:.08})},litM=(m,k=.34)=>{const c=m.clone();c.emissiveIntensity=k;return c},figM3=skinM(figureSkin3),fig4=skinM(figureSkin4),buildM=skinM(buildSkin),horseSM=skinM(horseSkin),thingM=skinM(thingSkin);const steed=(k,c='#ffffff',rate=8.6,far=.42)=>{const m=litM(horseSM,k);m.color.set(c);return live(m,'horse',rate,far)},thing=(n,s=1,k=.2)=>{const m=mesh(frames(n)[0],litM(thingM,k));m.scale.setScalar(s);return m};
 const folkM=(k,c='#ffffff',how=['stand',.8,.34])=>{const m=litM(fig4,k);m.color.set(c);return live(m,...how)},MARCH=['march',.91],folk=(names,m,places)=>{const g=new THREE.Group(),n=names.length;g.add(...names.map((q,j)=>crowd(frames(q)[0],m,places.filter((_,i)=>i%n===j))));g.material=m;g.userData.places=places;Object.defineProperty(g,'count',{set(v){g.children.forEach((c,j)=>c.count=Math.ceil(Math.max(0,v-j)/n))}});return g},MW=['man','wife'],MWl=['manlo','wifelo'];
 const wingM=live(angelMat(),'wings'),winged=(n,k,o=1.24,c)=>{const g=new THREE.Group(),b=mesh(frames(n)[0],folkM(.2,c));b.scale.setScalar(k);g.add(b,mesh(merge(wings(1.3,.95,c||'#ffffff',o,-.17)),wingM));return g};
@@ -217,7 +217,7 @@ const dragon=add(new THREE.Group()),dWings=[];{const L=new THREE.TextureLoader()
  const mt=o=>new THREE.MeshStandardMaterial({map:tx,roughness:.62,emissive:'#ffffff',emissiveMap:tx,emissiveIntensity:.07,...o}),geo=n=>{const g=frames(n)[0].clone();g.deleteAttribute('color');return g};
  const g=new THREE.Group(),wm=mt({side:THREE.DoubleSide,alphaMap:cut,alphaTest:.5});g.add(mesh(geo('dragon'),live(mt({side:THREE.DoubleSide}),'dragon')));for(const s of[1,-1]){const h=new THREE.Group(),w=mesh(geo('dragonw'),wm);w.scale.x=s;h.position.set(s*.45,2.35,-.35);h.userData.s=s;h.add(w);g.add(h);dWings.push(h)}g.scale.setScalar(1.1);dragon.add(g)}
 const thirdStars=D({n:160,spread:[16,8,4],vel:[4,-14,0],life:3,size:.9,color:'#fff2c0',color2:'#ff7a3a'});
-const woman=add(new THREE.Group());{woman.add(fig('woman',figLit));const mo=fig('moon',figLit);woman.add(mo);woman.userData.moon=mo;const g=glow('#ffd873',9,.8);g.position.set(0,1.6,-.5);woman.add(g);const g2=glow('#fff2c0',3.4,.45);g2.position.set(0,1.7,-.35);woman.add(g2);
+const woman=add(new THREE.Group());{const wm=litM(skinM(womanSkin),.3);woman.add(fig('woman',live(wm.clone(),'stand',3,.1)));const mo=fig('moon',wm);woman.add(mo);woman.userData.moon=mo;const g=glow('#ffd873',9,.8);g.position.set(0,1.6,-.5);woman.add(g);const g2=glow('#fff2c0',3.4,.45);g2.position.set(0,1.7,-.35);woman.add(g2);
  for(let i=0;i<12;i++){const a=i/12*6.283,q=glow('#fff3c8',.26,.9);q.position.set(Math.sin(a)*.27,2.82+Math.cos(a)*.18,Math.cos(a)*.2);woman.add(q)}
  const ew=new THREE.Group();pair(ew,'wingE1',.1,2.15,-.24,.12,-.1,1.15);woman.add(ew);woman.userData.w=ew}
 const michael=add(new THREE.Group());for(let i=0;i<9;i++){const m=winged(i?'michlo':'mich',1.18,1.3);m.scale.setScalar(i?1.3:2.1);m.position.set(i?(i%2?1:-1)*(1.6+i*.55):0,i?-.8+(i%3)*.5:0,i?-1.4-(i%4)*.6:0);michael.add(m)}

@@ -13,7 +13,7 @@ The rest are CC0 (public domain), from OpenGameArt. Credit is not required; it i
 
 `convert.py` (Blender's Python, `pip install bpy`) turns the downloads into the small `.json` files here:
 `python convert.py <horse|horselo|wing> <downloads folder>`. 
-The woman clothed with the sun, the two witnesses, John, the angels with the trumpets and vials, the calf, the man and the flying eagle are carved from the author's own sheets by `figures2.py`. `carve.py` is the carving tool both scripts share.
+The two witnesses, John, the angels with the trumpets and vials, the calf, the man and the flying eagle are carved from the author's own sheets by `figures2.py`. `carve.py` is the carving tool both scripts share.
 The golden altar is measured on the author's own sheet and wears its front view (`altar.py`, built in `src/kit.js`).
 The four and twenty elders on their seats, the seven lamps of fire, the throne and the sealed of the twelve tribes are carved from the author's own sheets by `figures3.py`.
 The pearl gates, the three palaces of the holy city, the tree of life and the jasper of the wall are measured on, and wear, the author's own sheets (`city.py`, built in `src/kit.js`).
@@ -26,3 +26,4 @@ The white horse, the saints on white horses, the horsemen of the kings, the hors
 The fowls of the supper of the great God, on the wing and at meat, are cut from the author's own sheet by `birds.py`.
 The reading voice is Kokoro ("George", bm_george; Apache 2.0, github.com/hexgrad/kokoro), run here by `voice/voice.py`. What he reads is set in `src/voice.js`; `voice/say.json` spells old words for his ear only.
 After a change to what he reads: `node build.mjs --script script.json`, `voice/voice.py`, `voice/long.py`, then `node build.mjs`.
+The woman clothed with the sun, her crown of twelve stars and the moon under her feet are carved from the author's second sheet by `woman.py` (the first carving, in `figures2`, is no longer shown).
