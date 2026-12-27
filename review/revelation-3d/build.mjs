@@ -29,7 +29,7 @@ console.log(BEATS.length,'scenes,',Object.keys(KJV).length,'passages from the KJ
 if(process.argv[2]==='--check') process.exit();
 const topo = JSON.parse(fs.readFileSync(req.resolve('world-atlas/land-110m.json')));
 const font = (p,f)=>fs.readFileSync(path.join(deps,'node_modules/@fontsource',p,'files',f)).toString('base64');
-const r = await req('esbuild').build({entryPoints:[path.join(here,'src/main.js')],bundle:true,minify:true,write:false,format:'iife',loader:{'.jpg':'dataurl'},target:'es2020',
+const r = await req('esbuild').build({entryPoints:[path.join(here,'src/main.js')],bundle:true,minify:true,write:false,format:'iife',loader:{'.jpg':'dataurl','.png':'dataurl'},target:'es2020',
   nodePaths:[path.join(deps,'node_modules')],define:{__KJV__:JSON.stringify(KJV),__TOPO__:JSON.stringify(topo)}});
 const js = r.outputFiles[0].text.replace(/<\/script/g,'<\\/script');
 let html = fs.readFileSync(path.join(here,'src/page.html'),'utf8');

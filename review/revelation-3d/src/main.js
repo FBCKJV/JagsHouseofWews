@@ -89,5 +89,5 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(Math.max(now-
     update(T,P.k,time,h*dpr/(2*Math.tan(21*Math.PI/180)));gl.setViewport(x,Hh-y-h,w,h);
     if(P.k==='ab'&&joining){if(W/Hh<1.05)gl.setScissor(0,Hh/2*(1-op),W,Math.max(1,Hh*op));else gl.setScissor(W/2*(1-op),0,Math.max(1,W*op),Hh)}else gl.setScissor(x,Hh-y-h,w,h);
     gl.render(scene,P.cam);if(P.on)labels(P)})}
-window.__rev={go:(i,p=.7)=>{setPlay(false);step(i,p);running=false},mode:m=>document.querySelector(`[data-m=${m}]`).click(),N,ids:BEATS.map(b=>b.id),get T(){return T},panes,get shown(){return shown},snap:()=>panes.forEach(P=>aim(P,true))};
+window.__rev={A,go:(i,p=.7)=>{setPlay(false);step(i,p);running=false},mode:m=>document.querySelector(`[data-m=${m}]`).click(),N,ids:BEATS.map(b=>b.id),get T(){return T},panes,get shown(){return shown},snap:()=>panes.forEach(P=>aim(P,true))};
 layout();changed(true);panes.forEach(P=>aim(P,true));requestAnimationFrame(frame);

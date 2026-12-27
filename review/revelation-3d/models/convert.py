@@ -122,29 +122,3 @@ elif name in('lion','beast','scarlet'):
             if i==3 and not red:hv3=parts[-1]
             tips.append([round(float(x),3) for x in (cen[0],top,cen[2])])
         V,F,C=join(parts);save(name,[V],F,C,extra={'tips':tips})
-elif name=='dragon':
-    load('x-drag3/dragon.obj');o=mesh('dragon');me=o.data;me.calc_loop_triangles();v=np.array([o.matrix_world@x.co for x in me.vertices]);v=three(v);uvl=me.uv_layers[0].data;img=bpy.data.images.load(D+'x-drag3/dragon.png');W,Hh=img.size;px=np.array(img.pixels[:]).reshape(Hh,W,4)
-    # split at the texture seams, keep the picture
-    key={};V=[];U=[];F=[]
-    for t in me.loop_triangles:
-        q=[]
-        for l,vi in zip(t.loops,t.vertices):
-            u=tuple(round(x,4) for x in uvl[l].uv);k=(vi,u)
-            if k not in key:key[k]=len(V);V.append(v[vi]);U.append(u)
-            q.append(key[k])
-        F.append(q)
-    V=norm([np.array(V)],2.6)[0];U=np.array(U);F=np.array(F);print('dragon box',V.min(0),V.max(0),'tex',W,Hh);np.savez('/tmp/dragon.npz',V=V,U=U,F=F)
-    tri=V[F].mean(1);zf=V[:,2].max();hd=(tri[:,1]>1.18)&(tri[:,2]>zf*.33);hv=np.unique(F[hd]);rm={a:i for i,a in enumerate(hv)};HV=V[hv];HF=np.array([[rm[i] for i in t] for t in F[hd]]);b=HV[HV[:,1]<1.32].mean(0);BF=F[~hd]
-    Vs=[V];Us=[U];Fs=[BF];n=len(V);ex=[];tips=[];H=[2,1,1,2,1,1,2]
-    for i in range(7):
-        k=i/3-1;s=.8+.12*(1-abs(k));R=Matrix.Rotation(k*1.05,3,'Y')@Matrix.Rotation(.12+.34*abs(k)-(.12 if i%2 else -.05),3,'X');off=Vector((k*.42,-.08,-.10+.08*(1-abs(k))));h=np.array([Vector(b)+off+R@(Vector(p-b)*s*(1.12)) for p in HV]);Vs.append(h);Us.append(U[hv]);Fs.append(HF+n);n+=len(h)
-        top=h[:,1].max();q=h[h[:,1]>top-.42];cc=q.mean(0);ex.append(crown((cc[0],top-.30,cc[2]),.17));tips.append([round(float(x),3) for x in (cc[0],top,cc[2])])
-        for j in range(H[i]):
-            ox=(j-(H[i]-1)/2)*.16;ex.append(horn((cc[0]+ox,top-.32,cc[2]),R@Vector((ox*2,1,-.25)),.5,.05,'#1d1414'))
-    V2=np.concatenate(Vs);U2=np.concatenate(Us);F2=np.concatenate(Fs);uvi=lambda p:px[np.clip((p[:,1]%1*Hh).astype(int),0,Hh-1),np.clip((p[:,0]%1*W).astype(int),0,W-1),:3]*255;col=uvi(U2)
-    # red as the text has it: keep the painting's light and shade
-    red=px[...,:3].mean(2,keepdims=True);sat=np.clip(px[...,:3].max(2,keepdims=True)-px[...,2:3],0,1);p2=px.copy();p2[...,:3]=np.clip(red*np.array([1.75,.2,.17])+sat*np.array([.18,.05,0]),0,1);im=bpy.data.images.new('r',W,Hh);im.pixels=p2.ravel().tolist();im.scale(512,512);im.filepath_raw=HERE+'dragon.jpg';im.file_format='JPEG';im.save()
-    c2=np.clip(col.mean(1,keepdims=True)*np.array([1.75,.2,.17]),0,255);save('dragon',[V2],F2,c2,U2,{'tips':tips});E=join(ex)
-    load('drag2.blend');o=mesh('Dragon');fr=[grab(o,0,f,'Flying') for f in np.linspace(*[bpy.data.actions[0].frame_range[i] for i in(0,1)],7)[:6]];v0=three(fr[0][0]);f=fr[0][1];sp=np.ptp(v0[:,0]);g={x.name:x.index for x in o.vertex_groups}
-    tc=v0[f].mean(1);yy=v0[np.abs(v0[:,0])<sp*.05][:,1];wt=(np.abs(tc[:,0])>sp*.05)&(tc[:,1]>np.percentile(yy,45));ids=np.unique(f[wt]);zz=v0[ids];rm={a:i for i,a in enumerate(ids)};WF=np.array([[rm[i] for i in t] for t in f[wt]]);k=6.6/sp;c0=np.array([0,zz[np.abs(zz[:,0])<sp*.09][:,1].mean(),zz[np.abs(zz[:,0])<sp*.09][:,2].mean()])
-    WV=[(three(x[0])[ids]-c0)*k+[0,1.75,-.1] for x in fr];wc=np.tile(hexc('#6d0f16'),(len(ids),1));n=len(ids);save('dragonx',[np.concatenate([w,E[0]]) for w in WV],np.concatenate([WF,E[1]+n]),np.concatenate([wc,E[2]]))
