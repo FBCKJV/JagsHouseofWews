@@ -18,10 +18,9 @@ const rev = JSON.parse(fs.readFileSync(path.join(repo,'studies/data/books/Revela
 let own=''; (function w(o){ if(typeof o==='string') own+=o+'\n'; else if(o&&typeof o==='object') Object.values(o).forEach(w); })(rev);
 own = norm(own).toLowerCase();
 const KJV = {}, bad=[];
-for(const b of BEATS) (b.j?.r||[]).forEach(r=>KJV[r]=verses(r));
-for(const b of BEATS) for(const k of ['a','b']) if(b[k]){
-  [...b[k].r, ...b[k].spots.map(s=>s[2])].forEach(r=>KJV[r]=verses(r));
-  if(!own.includes(norm(b[k].say).toLowerCase())) bad.push(b.id+k+': '+b[k].say);
+for(const b of BEATS){
+  [...b.r, ...b.spots.map(s=>s[2])].forEach(r=>KJV[r]=verses(r));
+  b.say.forEach(t=>{ if(!own.includes(norm(t).toLowerCase())) bad.push(b.id+': '+t); });
 }
 SPANS.forEach(s=>KJV[s[4]]=verses(s[4]));
 if(bad.length) throw Error('Not in the studies word for word:\n'+bad.join('\n'));
