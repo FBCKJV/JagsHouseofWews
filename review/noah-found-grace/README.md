@@ -28,6 +28,8 @@ rainbow are drawn here; the three crosses in scene 30 come from `himself-a-lamb/
 - [x] Scene 17 finished: `python scene.py 17 out/scene-17.mp4` (pictures, George, the verse card, film look; the next scenes go in its SHOTS)
 - [x] Chris: in 17 the animals leave the picture at the right and the road to the door comes back from the right (`road.py`); footsteps and birds in the quiet
       (`sounds.py`, made here)
+- [x] Chris: in 17 the first line comes round again, small and turned about, on the far road behind the second line (`herd.py`)
+- [x] 25, the olive leaf (`dove.py` → `out/25-olive-leaf.mp4`)
 - [ ] 17D, seven clean beasts going in (picture, then GIF), on "God told Noah to take them by sevens"; then the tortoises
 - [x] Chris: no rain in 17 or 18. The first drop falls in 19, after the door is shut
 - [ ] Flow only for what the GIFs can't do. Everything else is animated here (15 can also use the poses in `15-laughing.jpg`)

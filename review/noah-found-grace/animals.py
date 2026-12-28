@@ -4,6 +4,7 @@ import numpy as np,cv2,sys
 import pathlib
 from gifclip import film
 from road import ground,relaid
+from herd import Far
 a=np.load(sys.argv[1],mmap_mode='r'); n=len(a); X0,Y0,X1,Y1=690,150,1460,560          # the patch of open sky the birds are in
 def flown(k,dx,dy):
     y=a[k].astype('float32'); p=y[Y0:Y1,X0:X1].copy(); h,w=p.shape
@@ -20,7 +21,9 @@ def flown(k,dx,dy):
     return np.clip(y*(1-q)+y*r*q,0,255).astype('uint8')
 if __name__=='__main__':
     w=film(sys.argv[2]); two='17a2' in sys.argv[1]; P=np.load(str(pathlib.Path(sys.argv[1]).parent/'17a2.npy'),mmap_mode='r')[0]; N,E=ground(P)
-    fr=[relaid(a[k] if two else flown(k,k*13.,-k*2.2),P,N,E) for k in range(n)]
+    far=Far(np.load(str(pathlib.Path(sys.argv[1]).parent/'17a.npy'),mmap_mode='r'),np.load(str(pathlib.Path(sys.argv[1]).parent/'17a2.npy'),mmap_mode='r')) if two else None
+    fr=[relaid(a[k] if two else flown(k,k*13.,-k*2.2),P,*(far.on(N,E,k,n) if two else (N,E))) for k in range(n)]
+    if len(sys.argv)>3: cv2.imwrite(sys.argv[3],np.vstack([np.hstack([cv2.resize(fr[r*5+c][760:1030,2060:2560],None,fx=.76,fy=.76,interpolation=3) for c in range(5)]) for r in range(6)]))      # every drawing of the far road, to look over
     for shot in 'WC':
         for i in range(n*3):
             y=fr[i//3]; e=i/(n*3)

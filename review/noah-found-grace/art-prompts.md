@@ -74,14 +74,6 @@ Attach: 5579.jpg
 Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The hammer stays up in the air and never comes down. The old man is tired: his shoulders rise and fall with two deep breaths, and he looks up at the sky, then back at his work. The younger man holds the plank and watches him. A few snowflakes fall. Leave out: new people, writing, cuts, zoom, a hammer blow, dust, flying wood, a third man.
 ```
 
-### 25. The olive leaf
-
-Attach: 5589.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The white dove settles on Noah's hand and folds its wings, still holding the olive leaf. Noah's face opens into a slow, gentle smile, and his eyes shine. Leave out: new people, writing, cuts, zoom, a second bird.
-```
-
 ### 26. Go forth
 
 Attach: 5599.jpg
