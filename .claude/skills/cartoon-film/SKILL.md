@@ -70,6 +70,9 @@ Stop for Chris at the steps marked **(Chris)**.
 - **Save credits with still pictures.** Scenes without acting are made free in Gemini (same prompts, "one still picture", white light and an empty
   sky) and brought to life here: `review/himself-a-lamb/stills.py` adds slow camera moves, stars, gold light, blinks, things rising or flying.
   Ask for scenes on the same place as edits of one attached picture; Gemini keeps it exactly the same.
+- **Try a free GIF before Flow.** Gemini's app offers to turn a picture into a GIF (Chris found it December 2026): 3 seconds, 640x360, 30 real drawings, true
+  acting, no Flow credits. `review/noah-found-grace/gifclip.py` redraws it at 1280x720 (needs `torch` and `realesr-animevideov3.pth`). Ask for one small action
+  with the camera still; an action that ends where it began (a hammer blow) can repeat. Use Flow only for what a GIF gets wrong.
 - **Make every clip in two steps.** Flow ignores attached portraits, but it keeps a start frame exactly. First a wide start picture in Gemini
   (free, portraits attached, checked here), then Flow with that picture as the start frame and a short prompt that only says what moves.
   Ask for wide 16:9 in the first line and check Flow's own shape setting. Clips may come back 8 seconds long; that is enough.

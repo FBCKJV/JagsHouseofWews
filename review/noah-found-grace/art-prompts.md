@@ -2,172 +2,160 @@
 
 Built by `mkprompts.py`; edit that file, not this one. The first two groups are what is left to make.
 
-## Two pictures to finish
+## Free GIFs from Gemini
 
-Gemini, free. Start a new chat for each one and attach the picture it names. Send me both.
+Do the first two, then send them to me before you make the rest. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.
+
+### 13A. The first beam
+
+Attach: 5597.jpg
+
+```
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Noah swings the big hammer down once onto the wooden peg, strong and heavy, then lifts it back up to exactly where it began. The two men on the left hold the beam and brace at the blow. The young man on the right watches. Leave out: new people, writing, cuts, zoom, a second hammer.
+```
+
+### 18. Eight souls
+
+Attach: 5586.jpg
+
+```
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. All eight people walk slowly up the ramp toward the dark door, with natural steps. The old man at the back steps onto the ramp last. The dark clouds drift. Leave out: new people, writing, cuts, zoom, a ninth person, anyone walking backward, the door closing.
+```
+
+### 20. The people outside
+
+Attach: 20-flood.jpg (the cleaned picture I sent)
+
+```
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The water rises and falls in heavy waves. The bride and groom hold on to the roof and to each other, and the groom reaches out toward the far-off ark. Hard rain falls. The ark rocks slowly, far away. Everyone is frightened. Nothing is funny. Leave out: new people, writing, cuts, zoom, anyone going under the water.
+```
+
+### 19. The fountains of the great deep
+
+Attach: 5587.jpg
+
+```
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Rain begins to fall hard. The long crack in the ground opens wider, and tall columns of water burst up out of it. Leave out: new people, writing, cuts, zoom, fire, lava, lightning, people.
+```
+
+### 17A. Two and two
+
+Attach: 5598.jpg
+
+```
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. All the animals walk slowly to the right along the road, two and two, with natural steps. The elephants swing their trunks. The birds flap their wings and fly toward the ark. Leave out: new people, writing, cuts, zoom, a third of any animal, animals walking backward.
+```
+
+### 17A2. Two and two, the second line
+
+Attach: 5595.jpg
+
+```
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. All the animals walk slowly to the right along the road, two and two, with natural steps. The birds flap their wings and fly toward the ark. Leave out: new people, writing, cuts, zoom, a third of any animal, animals walking backward.
+```
+
+### 17B. The last two
+
+Attach: 5585.jpg
+
+```
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The two tortoises plod slowly up the ramp, side by side, toward the dark door. Leave out: new people, writing, cuts, zoom, a third tortoise.
+```
+
+### 9. Noah walked with God
+
+Attach: 5576.jpg
+
+```
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Noah, the big man on the left, walks slowly and calmly to the right with his head up. The crowd behind him walks the other way, to the left, laughing. Leave out: new people, writing, cuts, zoom, a second Noah.
+```
+
+### 14. A preacher of righteousness
+
+Attach: 5580.jpg
+
+```
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Noah pleads with the crowd: he stretches both hands out to them, then points back to the open door. His face is loving and urgent. Two people in the crowd slowly shake their heads. Leave out: new people, writing, cuts, zoom, a book, a staff.
+```
+
+### 15. The scoffers
+
+Attach: 15.jpg (the cleaned picture I sent)
+
+```
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The big man on the right jerks his thumb back at the far-off ark and roars with laughter. Everyone at the table laughs and rocks. The ark does not move. Leave out: new people, writing, cuts, zoom, an eighth person.
+```
+
+### 13B. Year after year
+
+Attach: 5579.jpg
+
+```
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The old man swings his hammer down once onto the wooden peg, slow and tired, then lifts it back up to exactly where it began. The younger man holds the plank. A few snowflakes fall. Leave out: new people, writing, cuts, zoom, a second hammer, a third man.
+```
+
+### 25. The olive leaf
+
+Attach: 5589.jpg
+
+```
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The white dove settles on Noah's hand and folds its wings, still holding the olive leaf. Noah's face opens into a slow, gentle smile, and his eyes shine. Leave out: new people, writing, cuts, zoom, a second bird.
+```
 
 ### 26. Go forth
 
-Attach: 5590.jpg (the open doorway)
+Attach: 5599.jpg
 
 ```
-Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Make the attached picture again exactly the same: the same view, the same place, the same people and animals in the same poses, the same drawing style and shading. Change only this:
-
-1. The two swinging doors are gone. The doorway is one plain open square with nothing hanging in it, and a wide wooden ramp goes down from it into the daylight. 2. The broad man with curly hair has no beard: a clean chin and cheek. 3. The young man with straight hair is as tall as the women beside him, with a grown man's shoulders.
-
-COLOR: black, white and grey only. Any light is plain white.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, door leaves, hinges, a child, a ninth person.
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The eight people, holding hands, take slow steps away from us, out through the open doorway into the bright daylight. Leave out: new people, writing, cuts, zoom, a ninth person, anyone turning around.
 ```
 
 ### 27. The altar
 
-Attach: 5591.jpg (the altar)
+Attach: 5600.jpg
 
 ```
-Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Make the attached picture again exactly the same: the same view, the same place, the same people and animals in the same poses, the same drawing style and shading. Change only this:
-
-Japheth, the young man with straight black hair and one stripe at the hem of his robe, is now a grown man of about thirty: as big as the woman beside him or a little bigger, broad shoulders, a grown man's face, a short neat black beard, long sleeves. He kneels in the same place, looking up.
-
-COLOR: black, white and grey only. Any light is plain white.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, a child, bare arms, a ninth person, a second lamb.
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The fire burns and pale smoke rises straight up. Noah lifts his arms a little higher and raises his face to the sky. The others bow their heads. The lamb stands still and blinks. Leave out: new people, writing, cuts, zoom, blood, knives, the lamb moving away.
 ```
 
-## Eight Flow clips
+### 32. Whosoever
 
-Video, Omni Flash, landscape 16:9, 720p, 8 seconds, one video, 24 credits each. Attach the picture as the START FRAME. They are in order: the most important first.
-
-### 13A clip. The first beam
-
-Attach: 5597.jpg as the START FRAME
+Attach: 5592.jpg
 
 ```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
-
-Noah swings the hammer down and drives the peg, three slow, strong blows. The sons hold the beam. He stops, wipes his forehead with his arm, looks at the great length of the beam, and lifts the hammer again.
-
-Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
-
-LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a second hammer.
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The young woman walks slowly up the ramp, away from us, toward the shining open door. Leave out: new people, writing, cuts, zoom, a second person, the door closing.
 ```
 
-### 18 clip. Eight souls
+### 3. Out of the garden
 
-Attach: 5586.jpg as the START FRAME
-
-```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
-
-The family walks slowly up the ramp and in at the dark door, one after another. Noah is last. Halfway up he stops, turns, and looks back with sad eyes at the empty country. Then he turns and goes on up.
-
-Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
-
-LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a ninth person, the door closing.
-```
-
-### 19 clip. The fountains of the great deep
-
-Attach: 5587.jpg as the START FRAME
+Attach: 5594.jpg
 
 ```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Bring this exact picture to life. Keep the land, the town, the place and the drawing style exactly as they are.
-
-A few large drops of rain hit the dust. The ground shakes, the long crack opens, and great columns of water burst up out of it, higher and higher. The sky breaks open and hard rain pours down.
-
-Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
-
-LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, fire, lava, lightning, people.
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Adam and Eve walk slowly away to the right with their heads down. The sword of fire flickers and turns in the air behind them. Leave out: new people, writing, cuts, zoom, a snake, angels.
 ```
 
-### 9 clip. Noah walked with God
+### 6. Filled with violence
 
-Attach: 5576.jpg as the START FRAME
-
-```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
-
-Noah walks slowly and steadily to the right along the road, looking up. All the others walk past him to the left. One turns his head to stare at Noah, then goes on.
-
-Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
-
-LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a second Noah.
-```
-
-### 13B clip. Year after year
-
-Attach: 5579.jpg as the START FRAME
+Attach: 5563.jpg
 
 ```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
-
-Noah, old now, swings the hammer more slowly, two blows. He stops to rest, breathing hard, one hand on the plank. He looks up at the sky a moment, nods to himself, and lifts the hammer again. A few snowflakes fall.
-
-Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
-
-LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a second hammer, rain.
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The two shadows on the wall struggle and strike at each other. The flames leap and the smoke rolls up. No real people are seen, only the shadows. Leave out: new people, writing, cuts, zoom, blood, weapons.
 ```
 
-### 32 clip. Whosoever
+### 29. Today
 
-Attach: 5592.jpg as the START FRAME
-
-```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
-
-She stands still a moment. Then she walks slowly up the ramp toward the light. She stops at the door, then steps inside, and the light surrounds her. The door stays open.
-
-Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
-
-LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a second person, the door closing.
-```
-
-### 25 clip. The olive leaf
-
-Attach: 5589.jpg as the START FRAME
+Attach: 5573.jpg
 
 ```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
-
-The dove settles on Noah's hand and folds its wings. Noah brings it slowly close to his face and sees the leaf. His eyes fill with tears, and he begins to smile, then laughs softly for joy.
-
-Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
-
-LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a second bird.
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Everyone hurries past in both directions with natural steps. Only the young man in the middle stands still, looking at us. He blinks. Leave out: new people, writing, cuts, zoom, a tenth person.
 ```
 
-### 17A clip. Two and two
+### 31. The same feast, today
 
-Attach: 5598.jpg as the START FRAME
+Attach: 5575.jpg
 
 ```
-Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Bring this exact picture to life. Keep the animals, the ark, the place and the drawing style exactly as they are.
-
-The animals walk slowly to the right, two and two, toward the ramp, calm and in order. The elephants swing their trunks. The birds fly over in pairs toward the ark.
-
-Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
-
-LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a third of any animal, running, fighting.
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The people at the table laugh, eat and lift their glasses. The strings of lights sway. Nobody looks at the shining door on the hill. Leave out: new people, writing, cuts, zoom, an eighth person.
 ```
 
 ## The cast and the ark
