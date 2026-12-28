@@ -1,4 +1,4 @@
-"""Scene 17A, from Gemini's GIF: python animals.py 17a.npy out.mp4 .  Its birds flapped on the spot, so they are lifted off the sky and flown on toward the ark.
+"""Scene 17A, from Gemini's GIF: python animals.py 17a.npy out.mp4 , or 17a2.npy (its birds fly by themselves) .  Its birds flapped on the spot, so they are lifted off the sky and flown on toward the ark.
 First the whole road, then closer on the front of the line. Eight drawings a second."""
 import numpy as np,cv2,sys
 from gifclip import film
@@ -17,11 +17,11 @@ def flown(k,dx,dy):
     r=cv2.warpAffine(ratio.astype('float32'),M,s,borderValue=1.); q=cv2.warpAffine(soft,M,s)
     return np.clip(y*(1-q)+y*r*q,0,255).astype('uint8')
 if __name__=='__main__':
-    w=film(sys.argv[2]); fr=[flown(k,k*13.,-k*2.2) for k in range(n)]
+    w=film(sys.argv[2]); two='17a2' in sys.argv[1]; fr=[a[k] if two else flown(k,k*13.,-k*2.2) for k in range(n)]
     for shot in 'WC':
         for i in range(n*3):
             y=fr[i//3]; e=i/(n*3)
-            if shot=='C': wd=1500; x=880+110*e; t=500.; y=cv2.warpAffine(y,np.float32([[1280/wd,0,-x*1280/wd],[0,1280/wd,-t*1280/wd]]),(1280,720),flags=cv2.INTER_CUBIC)
+            if shot=='C': wd,x,t=(1500,880+110*e,500.) if not two else (1500,700+130*e,585.); y=cv2.warpAffine(y,np.float32([[1280/wd,0,-x*1280/wd],[0,1280/wd,-t*1280/wd]]),(1280,720),flags=cv2.INTER_CUBIC)
             else: y=cv2.resize(y,(1280,720),interpolation=cv2.INTER_AREA)
             w.stdin.write(y.tobytes())
     w.stdin.close(); w.wait(); print(sys.argv[2],n/4,'s')

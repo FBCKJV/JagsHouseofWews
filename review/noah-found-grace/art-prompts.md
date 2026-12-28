@@ -2,9 +2,29 @@
 
 Built by `mkprompts.py`; edit that file, not this one. The first two groups are what is left to make.
 
+## One new picture
+
+The animals reach the door. Make this in Gemini as a picture first, then use it for GIF 17C below.
+
+### 17C picture. Into the ark
+
+Attach: 5585.jpg (the tortoises at the ramp)
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Make the attached picture again exactly the same: the same view, the same ark, ramp, door, ground and sky, the same drawing style and shading. Change only the animals:
+
+The two tortoises are gone. In their place are exactly four animals, all seen from behind, walking away from us up the ramp toward the dark open door. First, on the upper half of the ramp, two elephants side by side, small enough to fit through the door together. Behind them, at the foot of the ramp, a lion with a dark mane on the left and a lioness with no mane on the right, side by side. All four look straight ahead at the door. We see their backs and tails, not their faces.
+
+COLOR: black, white and grey only. Any light is plain white.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, people, tortoises, any other animal, any animal facing us, door leaves.
+```
+
 ## Free GIFs from Gemini
 
-The first beam, the eight souls and the first line of animals are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.
+The first beam, the eight souls and both lines of animals are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.
 
 ### 19. The fountains of the great deep
 
@@ -14,12 +34,12 @@ Attach: 5587.jpg
 Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Rain begins to fall hard. The long crack in the ground opens wider, and tall columns of water burst up out of it. Leave out: new people, writing, cuts, zoom, fire, lava, lightning, people.
 ```
 
-### 17A2. Two and two, the second line
+### 17C. Into the ark
 
-Attach: 5595.jpg
+Attach: the NEW picture 17C
 
 ```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. All the animals walk slowly to the right along the road, two and two, with natural steps. The birds flap their wings and fly toward the ark. Leave out: new people, writing, cuts, zoom, a third of any animal, animals walking backward.
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. All four animals walk away from us, up the ramp. The two elephants, side by side, go in through the open door and into the dark. The lion and the lioness follow them up the ramp. We only see their backs. Leave out: new people, writing, cuts, zoom, any animal turning around, any animal walking toward us, a third elephant, a third lion.
 ```
 
 ### 17B. The last two
