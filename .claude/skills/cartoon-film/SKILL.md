@@ -91,6 +91,15 @@ For harder scenes copy from `review/yet-it-was/`: `scene02.py` (gold in one ligh
 `tree.py` and `family.py` (a diagram drawn here from cut-out portraits), `scene12_fix.py` (changing one man's hat and collar),
 `scene13_fix.py` (an object that melts in late), `scene16.py` (flames into a soft glow, closing circle).
 
+**Still pictures brought to life** (Chris liked this better than a camera drifting over a still, and it costs no credits): copy
+`stage.py`, `scenes.py`, `seg.py` and `join.py` from `review/look-and-live/`. Each person is cut out of the picture and moves on
+joints (head, arms, hands), with breathing, blinking and tears, over an empty set with moving clouds. Cut to closer shots inside
+a scene. Keep hands wholly inside or outside a joint, or the fingers melt. Ask Flow only for what puppets can't do: walking, a hammer blow.
+
+**Words George gets wrong** (start from `review/look-and-live/fix.json`): wrath is "rath", loatheth is "LOATH-eth", Nehushtan is
+"nih-HUSH-tan", and "live" at the end of a sentence comes out as "lyve", so check the sounds of every "live". Transcribing does
+not catch these; print the sounds he is given and read them.
+
 Finish writing a fixed clip before starting the build that reads it. Build scenes at the same time where they don't depend on
 each other.
 
