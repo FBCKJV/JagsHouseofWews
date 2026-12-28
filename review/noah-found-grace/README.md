@@ -29,6 +29,8 @@ rainbow are drawn here; the three crosses in scene 30 come from `himself-a-lamb/
 - [x] Chris: in 17 the animals leave the picture at the right and the road to the door comes back from the right (`road.py`); footsteps and birds in the quiet
       (`sounds.py`, made here)
 - [x] Chris: in 17 the first line comes round again, small and turned about, on the far road behind the second line (`herd.py`)
+- [x] Scenes 09, 14, 19 and 26 built (`flow.py`, `four.py`, `sounds.py`, `scene.py`) from Chris's Flow clips, 3 seconds each. 14 uses only the first 46 frames: after that Flow brought storm clouds and rain, years too soon
+- [ ] Chris: a low grain in the sound, fine with the old style; when the scenes are joined, measure the quiet parts of each, make them even, and lower it if it builds up
 - [x] Scene 18 built (`shut.py`, `sounds.py 18`, `scene.py 18`): the eight, Noah looks back, the empty ramp, the door shut with gold round its edge
 - [x] Scene 15 built (`feast.py`, `sounds.py 15`, `scene.py 15`) from the clip Chris made in Flow, 3 seconds, 9 credits (`gif/15.mp4`). A man in it says "Look at that big ship!", left out
 - [x] 25, the olive leaf (`dove.py` → `out/25-olive-leaf.mp4`)

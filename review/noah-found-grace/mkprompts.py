@@ -96,11 +96,7 @@ FIXES=[("26","Go forth",["5590.jpg (the open doorway)"],fix("1. The two swinging
 def gif(what,no="",hold="The camera stays perfectly still."):
     return " ".join(["Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only.",hold,what,"Leave out: new people, writing, cuts, zoom"+(", "+no if no else "")+"."])
 GIFS=[  # one small action each: three seconds is short
-("19","The fountains of the great deep","5587.jpg",gif("Rain begins to fall hard. The long crack in the ground opens wider, and tall columns of water burst up out of it.","fire, lava, lightning, people")),
-("9","Noah walked with God","5576.jpg",gif("Noah, the big man on the left, walks slowly and calmly to the right with his head up. The crowd behind him walks the other way, to the left, laughing.","a second Noah")),
-("14","A preacher of righteousness","5580.jpg",gif("Noah pleads with the crowd: he stretches both hands out to them, then points back to the open door. His face is loving and urgent. Two people in the crowd slowly shake their heads.","a book, a staff")),
 ("13B","Year after year","5579.jpg",gif("The hammer stays up in the air and never comes down. The old man is tired: his shoulders rise and fall with two deep breaths, and he looks up at the sky, then back at his work. The younger man holds the plank and watches him. A few snowflakes fall.","a hammer blow, dust, flying wood, a third man")),
-("26","Go forth","5599.jpg",gif("The eight people, holding hands, take slow steps away from us, out through the open doorway into the bright daylight.","a ninth person, anyone turning around")),
 ("27","The altar","5600.jpg",gif("The fire burns and pale smoke rises straight up. Noah lifts his arms a little higher and raises his face to the sky. The others bow their heads. The lamb stands still and blinks.","blood, knives, the lamb moving away")),
 ("32","Whosoever","5592.jpg",gif("The young woman walks slowly up the ramp, away from us, toward the shining open door.","a second person, the door closing")),
 ("3","Out of the garden","5594.jpg",gif("Adam and Eve walk slowly away to the right with their heads down. The sword of fire flickers and turns in the air behind them.","a snake, angels")),

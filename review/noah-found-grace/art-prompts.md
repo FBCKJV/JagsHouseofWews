@@ -6,44 +6,12 @@ Built by `mkprompts.py`; edit that file, not this one. The first two groups are 
 
 The first beam, the eight souls and all the animals are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.
 
-### 19. The fountains of the great deep
-
-Attach: 5587.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Rain begins to fall hard. The long crack in the ground opens wider, and tall columns of water burst up out of it. Leave out: new people, writing, cuts, zoom, fire, lava, lightning, people.
-```
-
-### 9. Noah walked with God
-
-Attach: 5576.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Noah, the big man on the left, walks slowly and calmly to the right with his head up. The crowd behind him walks the other way, to the left, laughing. Leave out: new people, writing, cuts, zoom, a second Noah.
-```
-
-### 14. A preacher of righteousness
-
-Attach: 5580.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Noah pleads with the crowd: he stretches both hands out to them, then points back to the open door. His face is loving and urgent. Two people in the crowd slowly shake their heads. Leave out: new people, writing, cuts, zoom, a book, a staff.
-```
-
 ### 13B. Year after year
 
 Attach: 5579.jpg
 
 ```
 Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The hammer stays up in the air and never comes down. The old man is tired: his shoulders rise and fall with two deep breaths, and he looks up at the sky, then back at his work. The younger man holds the plank and watches him. A few snowflakes fall. Leave out: new people, writing, cuts, zoom, a hammer blow, dust, flying wood, a third man.
-```
-
-### 26. Go forth
-
-Attach: 5599.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The eight people, holding hands, take slow steps away from us, out through the open doorway into the bright daylight. Leave out: new people, writing, cuts, zoom, a ninth person, anyone turning around.
 ```
 
 ### 27. The altar

@@ -44,6 +44,18 @@ def make(dur,walk,ramp,small,birds):
         while t<b: put(far(chirp()),t,g.uniform(.035,.075),g.uniform(.15,.85)); t+=g.uniform(.5,1.5)*gap
         put(far(flaps(6)),a+.3,.05,.35)
     return L[:int(R*dur)]
+def swell(n,pts): return np.interp(np.arange(n)/R,[p[0] for p in pts],[p[1] for p in pts])
+def wash(dur,lo,hi,pts): n=int(R*dur); q=np.stack([band(g.normal(0,1,n),lo,hi) for _ in (0,1)],1); return q/np.abs(q).std()*swell(n,pts)[:,None]
+def more(sid):
+    if sid=='09': x=make(28.11,[(13.95,17.2,.45),(23.2,28,.45)],[],[],[(.2,7,2.5),(14,17,2)]); return x*2.2
+    if sid=='14': return make(18.76,[],[],[],[(.3,3.4,2),(8,18,3.5)])*1.6+wash(18.76,180,700,[(0,.012),(18.7,.012)])
+    if sid=='26':
+        x=make(21.33,[(17.2,21,.3)],[],[],[(16.2,21,.9)])*2.4; n=int(R*2.7); t=np.arange(n)/R; ph=2*np.pi*np.cumsum(62+15*np.sin(2*np.pi*.3*t))/R; cr=sum(np.sin(k*ph)/k for k in range(1,12))*(.5+.5*np.abs(np.sin(2*np.pi*2.1*t)))+g.normal(0,.5,n)
+        i=int(R*13.8); x[i:i+n]+=(band(cr,70,900)*np.sin(np.pi*t/2.7)**.7*.12)[:,None]; m=int(R*1.4); t=np.arange(m)/R; i=int(R*16.35); x[i:i+m]+=((np.sin(2*np.pi*(50*t+1.2*(1-np.exp(-t*25))))*np.exp(-t*4.5)+band(g.normal(0,1,m),120,700)*np.exp(-t*16)*.5)*np.minimum(1,t/.004)*.42)[:,None]; return x
+    D=27.03; x=wash(D,900,5200,[(0,0),(4.2,0),(5.4,.01),(5.5,0),(13.5,.012),(15,.045),(26,.05),(27,0)])+wash(D,60,420,[(0,0),(13.5,0),(16,.03),(16.7,.13),(18.4,.10),(21.5,.05),(22.3,.12),(25.8,.11),(27,0)])       # rain; the deep
+    for t0 in (1.35,3.0,3.9,4.3,4.65,4.9,5.05,5.2):                                       # one drop on dust. Then another
+        n=int(R*.16); t=np.arange(n)/R; f=620*g.uniform(.85,1.2)*(1+.7*t/.16); d=(np.sin(2*np.pi*np.cumsum(f)/R)*np.exp(-t*38)*.5+band(g.normal(0,1,n),300,2200)*np.exp(-t*70)*.5)*np.minimum(1,t/.002); i=int(R*t0); x[i:i+n]+=(d*.30)[:,None]
+    x[int(R*5.5):int(R*13.5)]*=.25; return x
 if __name__=='__main__':
     if sys.argv[1]=='17': x=make(38.54,[(.1,3.0,1),(11.05,20.0,1)],[(20.0,23.9)],[(24.1,33.2),(24.4,33.2),(24.2,33.2),(33.6,37.6)],[(0,2.4,1),(11.2,19.5,1),(20.5,33,2.4),(33.5,37.5,1.2)])
     if sys.argv[1]=='18':                      # eight people on the wood, then nothing; the door, slow and heavy
@@ -58,6 +70,7 @@ if __name__=='__main__':
             while t<b:
                 p=g.uniform(.84,1.2); q=np.interp(np.arange(0,len(la)-1,p),np.arange(len(la)),la); m=int(R*.16); w=np.ones(len(q)); w[:m]=np.linspace(0,1,m); w[-m:]=np.linspace(1,0,m); z=g.uniform(.2,.8); i=int(R*t)
                 e=min(1,(b-t)/1.1)*min(1,.4+(t-a)/.8); q=q*w*v*e*g.uniform(.5,1); x[i:i+len(q)]+=np.stack([q*np.sqrt(1-z),q*np.sqrt(z)],1)[:len(x)-i]; t+=g.uniform(.22,.42)
+    if sys.argv[1] in ('09','14','19','26'): x=more(sys.argv[1])
     n=int(R*.02)
     for a in (3.05,) if sys.argv[1]=='17' else (): x[int(R*a):int(R*11.0)]=0
     print('peak',round(float(np.abs(x).max()),2)); sf.write(f'out/sounds-{sys.argv[1]}.wav',np.tanh(x),R)

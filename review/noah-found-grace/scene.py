@@ -4,7 +4,11 @@ import sys,json,subprocess,os,cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 from card import card,W,HH as H
 F=24
-SHOTS={'15':[('15a-the-feast',0,3.7,3.7),('15b-the-mocker',0,3.7,None),('15c-the-wedding',0,6.55,6.55),('15d-waiting',0,4.2,None),('15e-the-open-door',0,7.2,None)],
+SHOTS={'09':[('09a-who-was-noah',0,4.3,4.3),('09b-three-sons',0,3.5,None),('09c-walking',0,3.4,3.4),('09d-not-sinless',0,3.1,3.1),('09e-his-own-time',0,2.4,2.7),('09f-a-believer',0,4.6,None)],
+       '14':[('14a-he-preached',0,3.6,None),('14b-pleading',0,3.7,3.7),('14c-the-crowd',0,2.6,2.6),('14d-still-open',0,4.7,None)],
+       '19':[('19a-the-first-drop',0,5.5,None),('19b-the-deep-broken-up',0,5,4.9),('19c-windows-of-heaven',0,3.6,3.6),('19d-like-a-fountain',0,5.4,None)],
+       '26':[('26a-waiting-inside',0,6.9,None),('26b-the-door-comes-down',0,3.1,3.1),('26c-go-forth',0,5,None)],
+       '15':[('15a-the-feast',0,3.7,3.7),('15b-the-mocker',0,3.7,None),('15c-the-wedding',0,6.55,6.55),('15d-waiting',0,4.2,None),('15e-the-open-door',0,7.2,None)],
        '17':[('17a-two-and-two',0,3.05,3.05),
              ('17a-two-and-two',3.75,7.2,3.2),('17a2-second-line',0,3.4,3.2),('17a2-second-line',3.75,6.6,2.6),('17c-into-the-ark',.3,4.6,4.0),
              ('17d-by-sevens',0,9.3,9.3),('17b-tortoises',0,4.7,None)],
