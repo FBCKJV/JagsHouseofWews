@@ -92,6 +92,7 @@ in the repo, without publishing artifacts or building a separate page:
   someone with little Bible knowledge and they would get something out of it, with nobody there to stop it and explain. (He
   showed the first two in Sunday school in December 2026 and had to keep pausing to explain.) The films add to his studies and
   decks; they don't replace them. Thoroughness comes before shortness: no set length, and never cut an explanation to save time or credits.
+  Plan each film so it can be finished without Flow (he has very few credits): still pictures animated here come first, a Flow clip is a bonus.
 - Whenever a file is changed, give the user the full file (SendUserFile), not fragments.
 - Links go one way only: nothing is ever added to fbckjv.app.
 - The "View on Telegram" buttons are off (`TELEGRAM_LINKS` in `studies/app.js`) because the text is in the app. The 69

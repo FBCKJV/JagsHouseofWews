@@ -22,13 +22,17 @@ credits and length, and not as thorough as he wants. So, for every film from her
   studies and decks. If he hasn't written the explanation, ask him; don't invent doctrine.
 - **End with the gospel**, clear enough for someone who has never heard it.
 - **Length follows the teaching.** No set limit. A long subject can be a series of short parts, each complete by itself.
-- **Credits don't set the length.** Plan first with still pictures brought to life here, cards, maps and labelled drawings, which cost
-  nothing. Tell Chris at the script stage which few scenes really need Flow.
+- **Don't depend on Flow.** Chris has Google AI Pro, but on 28 December 2026 he was down to 2 Flow credits and believes it gives about 50 a
+  day; a clip has cost about 30, so count on one clip a day at most. Plan every scene so the film can be finished with no Flow at
+  all: still pictures from Gemini brought to life here, cards, maps and labelled drawings. Reuse sets and people from scene to
+  scene and film to film (`review/*/art`, `bg`, `mk`), so fewer new pictures are needed. At the script stage, name the one to three
+  scenes a Flow clip would help most, in order; each has a puppet version that stands if the clip never comes. Never suggest
+  buying credits or an add-on.
 - **The cold-viewer test, before any picture is made:** go through the script line by line as someone who has never opened a Bible, and
   list every place they would ask "who?", "what does that mean?" or "why?". Fix each, and show Chris the list with the script.
   Ask him where he had to stop and explain in class; those answers go in the script.
 
-**Who does what.** Chris makes the clips in Google Flow on his phone. Claude does everything else: script, voice, verse
+**Who does what.** Chris makes the pictures in Gemini, and a Flow clip when he has credits, on his phone. Claude does everything else: script, voice, verse
 cards, labels, prompts, touch-ups, timing, joining, and adding it to the app.
 
 ## The style (settled; don't reopen it)
@@ -49,7 +53,7 @@ cards, labels, prompts, touch-ups, timing, joining, and adding it to the app.
 
 ## The steps
 
-**This is the process for every film.** Chris makes the pictures and Flow clips; the script, voice, cards, animation, fixes and joining
+**This is the process for every film.** Chris makes the pictures, and a few Flow clips when credits allow; the script, voice, cards, animation, fixes and joining
 are all done here. "Look and Live" was tried in Google Antigravity first: it came back to these same steps with worse results, so
 don't suggest it or write prompts for it.
 
