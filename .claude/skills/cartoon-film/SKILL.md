@@ -29,6 +29,10 @@ cards, labels, prompts, touch-ups, timing, joining, and adding it to the app.
 
 ## The steps
 
+**This is the process for every film.** Chris makes the pictures and Flow clips; the script, voice, cards, animation, fixes and joining
+are all done here. "Look and Live" was tried in Google Antigravity first: it came back to these same steps with worse results, so
+don't suggest it or write prompts for it.
+
 Stop for Chris at the steps marked **(Chris)**.
 
 1. **Choose and read the source.** The deck in `lessons/src/`, the study in `studies/data/books/`, or his essay.
