@@ -4,7 +4,7 @@ Built by `mkprompts.py`; edit that file, not this one. The first two groups are 
 
 ## Free GIFs from Gemini
 
-The first beam and the eight souls are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.
+The first beam, the eight souls and the first line of animals are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.
 
 ### 19. The fountains of the great deep
 
@@ -12,14 +12,6 @@ Attach: 5587.jpg
 
 ```
 Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Rain begins to fall hard. The long crack in the ground opens wider, and tall columns of water burst up out of it. Leave out: new people, writing, cuts, zoom, fire, lava, lightning, people.
-```
-
-### 17A. Two and two
-
-Attach: 5598.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. All the animals walk slowly to the right along the road, two and two, with natural steps. The elephants swing their trunks. The birds flap their wings and fly toward the ark. Leave out: new people, writing, cuts, zoom, a third of any animal, animals walking backward.
 ```
 
 ### 17A2. Two and two, the second line

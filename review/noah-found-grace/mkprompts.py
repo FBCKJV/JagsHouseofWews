@@ -97,7 +97,6 @@ def gif(what,no="",hold="The camera stays perfectly still."):
     return " ".join(["Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only.",hold,what,"Leave out: new people, writing, cuts, zoom"+(", "+no if no else "")+"."])
 GIFS=[  # one small action each: three seconds is short
 ("19","The fountains of the great deep","5587.jpg",gif("Rain begins to fall hard. The long crack in the ground opens wider, and tall columns of water burst up out of it.","fire, lava, lightning, people")),
-("17A","Two and two","5598.jpg",gif("All the animals walk slowly to the right along the road, two and two, with natural steps. The elephants swing their trunks. The birds flap their wings and fly toward the ark.","a third of any animal, animals walking backward")),
 ("17A2","Two and two, the second line","5595.jpg",gif("All the animals walk slowly to the right along the road, two and two, with natural steps. The birds flap their wings and fly toward the ark.","a third of any animal, animals walking backward")),
 ("17B","The last two","5585.jpg",gif("The two tortoises plod slowly up the ramp, side by side, toward the dark door.","a third tortoise")),
 ("9","Noah walked with God","5576.jpg",gif("Noah, the big man on the left, walks slowly and calmly to the right with his head up. The crowd behind him walks the other way, to the left, laughing.","a second Noah")),
@@ -113,7 +112,7 @@ GIFS=[  # one small action each: three seconds is short
 ("29","Today","5573.jpg",gif("Everyone hurries past in both directions with natural steps. Only the young man in the middle stands still, looking at us. He blinks.","a tenth person")),
 ("31","The same feast, today","5575.jpg",gif("The people at the table laugh, eat and lift their glasses. The strings of lights sway. Nobody looks at the shining door on the hill.","an eighth person")),
 ]
-NEXT=[("Free GIFs from Gemini","The first beam and the eight souls are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.",[(i,m,[p],g) for i,m,p,g in GIFS])]
+NEXT=[("Free GIFs from Gemini","The first beam, the eight souls and the first line of animals are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.",[(i,m,[p],g) for i,m,p,g in GIFS])]
 PAGE=re.search(r'PAGE="""(.*?)"""',(H.parent/'himself-a-lamb'/'mkprompts.py').read_text(),re.S).group(1).replace('God Will Provide Himself a Lamb','But Noah Found Grace').replace('Himself a Lamb','Noah').replace('himself-a-lamb-prompts','noah-found-grace-next')
 if __name__=="__main__":
     n=[len(g[2]) for g in GROUPS]; tot=sum(n); flow=[(len(p),i) for i,_,_,p in CLIPS if i.endswith('-2')]
