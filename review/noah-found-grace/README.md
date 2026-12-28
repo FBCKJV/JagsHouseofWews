@@ -25,8 +25,8 @@ rainbow are drawn here; the three crosses in scene 30 come from `himself-a-lamb/
 - [x] 13A `hammer.py` (Gemini's drawings, the blow redrawn here), 17A and 17A2 `animals.py`, 17B `tortoises.py`, 18 `walk.py`, 20 the people outside. `gif/*.mp4` are Gemini's GIFs, one frame a drawing
 - [ ] Free GIFs made in Gemini from the pictures (3 seconds, 640x360, 30 drawings), 15 more of them, in the order on the copy page. `gifclip.py` redraws
       each one at 1280x720. Tested on `20-flood`: looks like the rest of the film
-- [ ] New: 17C, the animals going up the ramp and in at the door (picture, then GIF), because the lines on the road never reach the ark. Order of 17: 17A wide,
-      17A2 close, 17C, 17B the tortoises last
+- [x] Scene 17 finished: `python scene.py 17 out/scene-17.mp4` (pictures, George, the verse card, film look; the next scenes go in its SHOTS)
+- [x] Chris: no rain in 17 or 18. The first drop falls in 19, after the door is shut
 - [ ] Flow only for what the GIFs can't do. Everything else is animated here (15 can also use the poses in `15-laughing.jpg`)
 - [x] `20-flood` goes in at "and took them all away": dark, heavy rain, about 3 seconds, without the choking man at the lower left
 - Fix here in 28: the ark's door should stand open, as in 27

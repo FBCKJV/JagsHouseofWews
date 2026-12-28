@@ -1,0 +1,33 @@
+"""One finished scene: python scene.py 17 out/scene-17.mp4 .  Pictures from out/, George from voice.wav, a verse card wherever he reads, the old film look.
+SHOTS: (clip, from, to, seconds on the screen). Cards are put in by themselves from timing.json; the shots fill the time between them in order."""
+import sys,json,subprocess,numpy as np
+from PIL import Image,ImageDraw,ImageFilter
+from card import card,W,HH as H
+F=24
+SHOTS={'17':[('17a-two-and-two',0,3.05,3.05),
+             ('17a-two-and-two',3.75,7.5,4.2),('17a2-second-line',0,3.75,4.0),('17a2-second-line',3.75,7.5,4.2),('17c-into-the-ark',0,4.6,4.9),('17b-tortoises',0,4.7,None)]}
+def load(f): return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',f'out/{f}.mp4','-f','rawvideo','-pix_fmt','gray','-']),'uint8').reshape(-1,H,W)
+if __name__=='__main__':
+    sid,out=sys.argv[1:3]; s=next(s for s in json.load(open('timing.json'))['shots'] if s['id']==sid); END=s['dur']; shots=list(SHOTS[sid]); clips={f:load(f) for f in {q[0] for q in shots}}
+    T=[]; t=0.
+    cards=[(g['a']-.3,g['b']+.3,card(g['q'],g['ref'],'crimson-pro-600.ttf','crimson-pro-700.ttf')) for g in s['segs'] if g.get('ref')]+[(END,END,None)]
+    for a,b,c in cards:                                              # pictures up to the card, then the card
+        while t<a-.01 and shots:
+            f,x,y,d=shots.pop(0); e=a if d is None else min(a,t+d); T.append((t,e,None,f,x,y)); t=e
+        if c is not None: T.append((a,b,c,'',0,0)); t=b
+    print([(round(a,2),round(b,2),f or 'card') for a,b,_,f,_,_ in T]); assert abs(t-END)<.05 and not shots,(t,END,shots)
+    gate=Image.new('L',(W,H),255); ImageDraw.Draw(gate).rounded_rectangle((16,10,W-16,H-10),105,fill=0); gate=np.asarray(gate.filter(ImageFilter.GaussianBlur(13))).astype('float32')[...,None]/255
+    rng=np.random.default_rng(4); grain=[rng.normal(0,5,(H,W,1)).astype('float32') for _ in range(7)]; tone=np.array([1.02,.997,.90],'float32')
+    fc=(f"[1:a]atrim={s['start']}:{s['start']+END},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=1.9,apad=whole_dur={END}[v];"
+        f"anoisesrc=r=48000:c=brown:a=.5:d={END},highpass=f=140,lowpass=f=520,tremolo=f=.13:d=.6,volume=.10,aformat=channel_layouts=stereo,afade=in:d=1,afade=out:st={END-1}:d=1[w];[v][w]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5[a]")
+    w=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i','voice.wav','-filter_complex',fc,'-map','0:v','-map','[a]','-t',str(END),'-pix_fmt','yuv420p','-c:v','libx264','-crf','19','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',out],stdin=subprocess.PIPE)
+    for i in range(int(END*F)):
+        t=i/F; z=next(k for k,q in enumerate(T) if q[1]>t or k==len(T)-1); a,b,c,f,x,y=T[z]
+        if c is not None: im=np.roll(c+rng.normal(0,3,(H,W,1))+4*np.sin(i*1.7),int(rng.integers(0,2)),0)
+        else:
+            n=int((x+(t-a)/(b-a)*(y-x))*F); im=clips[f][min(len(clips[f])-1,n)].astype('float32')[...,None]*tone+np.roll(grain[i%7],int(rng.integers(0,W)),1); im=im*(1+.012*np.sin(i*2.1)); im=im*(1-gate)+np.array([14,11,7],'float32')*gate
+        edge=lambda k: k<0 or k>=len(T) or T[k][2] is not None
+        if z==0 or c is not None or edge(z-1): im=im*min(1,(t-a)/(.5 if z==0 else .25)+.02)
+        if z==len(T)-1 or c is not None or edge(z+1): im=im*min(1,(b-t)/(.45 if z==len(T)-1 else .25))
+        w.stdin.write(np.clip(im,0,255).astype('uint8').tobytes())
+    w.stdin.close(); w.wait(); print(out,round(END,2))
