@@ -4,7 +4,7 @@ Built by `mkprompts.py`; edit that file, not this one. The first two groups are 
 
 ## Free GIFs from Gemini
 
-The first beam, the eight souls and both lines of animals are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.
+The first beam, the eight souls and both lines of animals and the tortoises are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.
 
 ### 19. The fountains of the great deep
 
@@ -20,14 +20,6 @@ Attach: 5607.jpg
 
 ```
 Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. All four animals walk away from us, up the ramp. The two elephants squeeze close together, go in through the open door and disappear into the dark. The lion and the lioness follow them up the ramp. We only see their backs. Leave out: new people, writing, cuts, zoom, any animal turning around, any animal walking toward us, a third elephant, a third lion.
-```
-
-### 17B. The last two
-
-Attach: 5585.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The two tortoises plod slowly up the ramp, side by side, toward the dark door. Leave out: new people, writing, cuts, zoom, a third tortoise.
 ```
 
 ### 9. Noah walked with God

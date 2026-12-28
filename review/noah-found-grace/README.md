@@ -22,7 +22,7 @@ rainbow are drawn here; the three crosses in scene 30 come from `himself-a-lamb/
 - [x] Noah, made by the author
 - [x] The author's pictures, 46 of them (`file_art.py` files them by scene and makes small touch-ups; `sheets/art/`)
 - [ ] Fix here in 23: swap the metal lantern for the clay lamp in `inside.jpg`
-- [x] 13A `hammer.py` (Gemini's drawings, the blow redrawn here), 17A and 17A2 `animals.py`, 18 `walk.py`, 20 the people outside. `gif/*.mp4` are Gemini's GIFs, one frame a drawing
+- [x] 13A `hammer.py` (Gemini's drawings, the blow redrawn here), 17A and 17A2 `animals.py`, 17B `tortoises.py`, 18 `walk.py`, 20 the people outside. `gif/*.mp4` are Gemini's GIFs, one frame a drawing
 - [ ] Free GIFs made in Gemini from the pictures (3 seconds, 640x360, 30 drawings), 15 more of them, in the order on the copy page. `gifclip.py` redraws
       each one at 1280x720. Tested on `20-flood`: looks like the rest of the film
 - [ ] New: 17C, the animals going up the ramp and in at the door (picture, then GIF), because the lines on the road never reach the ark. Order of 17: 17A wide,
