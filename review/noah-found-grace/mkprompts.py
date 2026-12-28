@@ -87,17 +87,30 @@ GROUPS=[("The cast and the ark","Gemini, no Flow credits. Do these first, in thi
 ("Clips: picture first, then movement","Two steps each. Step 1 in Gemini, free: send me the picture to check. Step 2 in Flow: use it as the start frame. Video, Omni Flash, landscape 16:9, 720p, 8 seconds, one video, 24 credits.",CLIPS)]
 FILE={"noah":"noah.jpg","noah-old":"noah-old (your P2)","wife":"your P3","sons":"your P4","shem":"your P4 (use only Shem, the man on the left)","wives":"your P5","ark-1":"your A1","ark-2":"your A2","ark-inside":"your A3",S:"style-sheet.png"}
 fn=lambda at:", ".join(FILE.get(a,a) for a in at) or "nothing"
-PAGE=re.search(r'PAGE="""(.*?)"""',(H.parent/'himself-a-lamb'/'mkprompts.py').read_text(),re.S).group(1).replace('God Will Provide Himself a Lamb','But Noah Found Grace').replace('Himself a Lamb','Noah').replace('himself-a-lamb-prompts','noah-found-grace-prompts')
+SAME="Make the attached picture again exactly the same: the same view, the same place, the same people and animals in the same poses, the same drawing style and shading. Change only this:"
+def fix(what,no): return "\n\n".join([WIDE%"picture",SAME,what,BW,"LEAVE OUT: "+OUT+", "+no+"."])
+JAPH="Japheth, the young man with straight black hair and one stripe at the hem of his robe, is now a grown man of about thirty: as big as the woman beside him or a little bigger, broad shoulders, a grown man's face, a short neat black beard, long sleeves."
+FIXES=[("3","Out of the garden",[S],next(p for i,_,_,p in STILLS if i=="3")),
+("17A","A lioness beside the lion",["5583.jpg (the elephants)"],fix("The lion farther from us is now a lioness: no mane at all, smooth short fur on her head and neck, a little smaller. The lion nearer to us keeps his mane. There are still exactly two of each animal.","people, a second mane, a third of any animal")),
+("17A2","A doe beside the deer",["5584.jpg (the giraffes)"],fix("The deer farther from us is now a doe: no antlers at all. The deer nearer to us keeps his antlers. There are still exactly two of each animal.","people, a second pair of antlers, a third of any animal")),
+("23","Inside the ark",["5588.jpg (the family in the straw)"],fix("1. The metal lantern is gone. In its place hangs one small clay oil lamp, a low bowl with a spout and one small flame, on the same rope, with the same soft white light. 2. "+JAPH+" He sits against the wooden post, asleep, and his wife leans on his shoulder.","glass, metal, a lantern, a child, a ninth person")),
+("26","Go forth",["5590.jpg (the open doorway)"],fix("1. The two swinging doors are gone. The doorway is one plain open square with nothing hanging in it, and a wide wooden ramp goes down from it into the daylight. 2. The broad man with curly hair has no beard: a clean chin and cheek. 3. The young man with straight hair is as tall as the women beside him, with a grown man's shoulders.","door leaves, hinges, a child, a ninth person")),
+("27","The altar",["5591.jpg (the altar)"],fix(JAPH+" He kneels in the same place, looking up.","a child, bare arms, a ninth person, a second lamb")),
+]
+MINE={"13A":"5578.jpg","18":"5586.jpg","19":"5587.jpg","9":"5576.jpg","13B":"5579.jpg","32":"5592.jpg","25":"5589.jpg","17A":"your NEW picture 17A, after I check it"}   # paid clips, best first
+NEXT=[("Six pictures to finish","Gemini, free. Start a new chat for each one and attach the picture it names. Send me all six.",FIXES),
+("Eight Flow clips","Video, Omni Flash, landscape 16:9, 720p, 8 seconds, one video, 24 credits each. Attach the picture as the START FRAME. They are in order: the most important first.",[(i+" clip",m.split(":")[0],[MINE[i]+(" as the START FRAME" if "after" not in MINE[i] else ", as the START FRAME")],p) for i in MINE for j,m,_,p in CLIPS if j==i+"-2"])]
+PAGE=re.search(r'PAGE="""(.*?)"""',(H.parent/'himself-a-lamb'/'mkprompts.py').read_text(),re.S).group(1).replace('God Will Provide Himself a Lamb','But Noah Found Grace').replace('Himself a Lamb','Noah').replace('himself-a-lamb-prompts','noah-found-grace-next')
 if __name__=="__main__":
     n=[len(g[2]) for g in GROUPS]; tot=sum(n); flow=[(len(p),i) for i,_,_,p in CLIPS if i.endswith('-2')]
     print(n,'longest',max((len(p),i) for g in GROUPS for i,_,_,p in g[2]),'longest Flow',max(flow),'clips',len(flow),'credits',24*len(flow))
     ids=[i for g in GROUPS for i,*_ in g[2]]; assert len(ids)==len(set(ids))
-    (H/"art-prompts.md").write_text("# Art prompts: But Noah Found Grace\n\nBuilt by `mkprompts.py`; edit that file, not this one.\n\n"+"".join(f"## {t}\n\n{d}\n\n"+"".join(f"### {i}. {m}\n\nAttach: {fn(at)}\n\n```\n{p}\n```\n\n" for i,m,at,p in L) for t,d,L in GROUPS))
+    (H/"art-prompts.md").write_text("# Art prompts: But Noah Found Grace\n\nBuilt by `mkprompts.py`; edit that file, not this one. The first two groups are what is left to make.\n\n"+"".join(f"## {t}\n\n{d}\n\n"+"".join(f"### {i}. {m}\n\nAttach: {fn(at)}\n\n```\n{p}\n```\n\n" for i,m,at,p in L) for t,d,L in NEXT+GROUPS))
     e=html.escape; C_=""
-    for t,d,L in GROUPS:
+    for t,d,L in NEXT:
         C_+=f"<h2>{t}</h2><p>{e(d)}</p>"
         for i,m,at,p in L:
-            body=f'<p class=at>{e(p)}</p>' if i=="P1" else f'<p class=at>Attach: {e(fn(at))}</p><button type=button>Copy this prompt</button><details><summary>Read it</summary><textarea readonly rows=14 aria-label="Prompt {i}">{e(p)}</textarea></details>'
+            body=f'<p class=at>Attach: {e(fn(at))}</p><button type=button>Copy this prompt</button><details><summary>Read it</summary><textarea readonly rows=14 aria-label="Prompt {i}">{e(p)}</textarea></details>'
             C_+=f'<section><label><input type=checkbox id="k{i}"{" checked" if i in DONE else ""}><b>{i}. {e(m)}</b></label>{body}</section>'
-    pg=re.sub(r'<p>Attach the wide copies.*?</p>','<p>Start at the top. Each prompt says what to attach. In Gemini, start a new chat for each picture. In Flow, check that the shape is landscape 16:9 before every clip.</p>',PAGE)
-    (H/"sheets"/"copy-prompts.html").write_text(pg.replace("@@",C_).replace("##",str(tot)))
+    pg=re.sub(r'<p>Attach the wide copies.*?</p>','<p>Only what is left to make. Numbers like 5583.jpg are the names of your own pictures. In Flow, check that the shape is landscape 16:9 before every clip.</p>',PAGE)
+    (H/"sheets"/"copy-prompts.html").write_text(pg.replace("@@",C_).replace("##",str(sum(len(g[2]) for g in NEXT))))

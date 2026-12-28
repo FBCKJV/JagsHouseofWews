@@ -1,6 +1,244 @@
 # Art prompts: But Noah Found Grace
 
-Built by `mkprompts.py`; edit that file, not this one.
+Built by `mkprompts.py`; edit that file, not this one. The first two groups are what is left to make.
+
+## Six pictures to finish
+
+Gemini, free. Start a new chat for each one and attach the picture it names. Send me all six.
+
+### 3. Out of the garden
+
+Attach: style-sheet.png
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Use the attached style sheet only for the drawing style and the shading. Do not copy its people, places, gold light or panels.
+
+Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
+
+PLACE: The edge of the garden of Eden at dusk. On the left, thick rich trees and one gap between them like a gateway. On the right, bare stony ground and thorns, going on forever.
+
+WHO AND HOW MANY: exactly one man and one woman: Adam, with dark hair and a short dark beard, and Eve, with long dark hair. Both wear long, rough coats of animal skin from the shoulders to below the knees.
+
+WHAT WE SEE: they walk away from us to the right, out into the bare country, seen from behind, heads down, close together. Behind them in the gateway one long straight sword of white fire hangs in the air by itself.
+
+COLOR: black, white and grey only. Any light is plain white.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, a snake, angels, bare skin, a second sword, a sword shaped like a cross.
+```
+
+### 17A. A lioness beside the lion
+
+Attach: 5583.jpg (the elephants)
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Make the attached picture again exactly the same: the same view, the same place, the same people and animals in the same poses, the same drawing style and shading. Change only this:
+
+The lion farther from us is now a lioness: no mane at all, smooth short fur on her head and neck, a little smaller. The lion nearer to us keeps his mane. There are still exactly two of each animal.
+
+COLOR: black, white and grey only. Any light is plain white.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, people, a second mane, a third of any animal.
+```
+
+### 17A2. A doe beside the deer
+
+Attach: 5584.jpg (the giraffes)
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Make the attached picture again exactly the same: the same view, the same place, the same people and animals in the same poses, the same drawing style and shading. Change only this:
+
+The deer farther from us is now a doe: no antlers at all. The deer nearer to us keeps his antlers. There are still exactly two of each animal.
+
+COLOR: black, white and grey only. Any light is plain white.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, people, a second pair of antlers, a third of any animal.
+```
+
+### 23. Inside the ark
+
+Attach: 5588.jpg (the family in the straw)
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Make the attached picture again exactly the same: the same view, the same place, the same people and animals in the same poses, the same drawing style and shading. Change only this:
+
+1. The metal lantern is gone. In its place hangs one small clay oil lamp, a low bowl with a spout and one small flame, on the same rope, with the same soft white light. 2. Japheth, the young man with straight black hair and one stripe at the hem of his robe, is now a grown man of about thirty: as big as the woman beside him or a little bigger, broad shoulders, a grown man's face, a short neat black beard, long sleeves. He sits against the wooden post, asleep, and his wife leans on his shoulder.
+
+COLOR: black, white and grey only. Any light is plain white.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, glass, metal, a lantern, a child, a ninth person.
+```
+
+### 26. Go forth
+
+Attach: 5590.jpg (the open doorway)
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Make the attached picture again exactly the same: the same view, the same place, the same people and animals in the same poses, the same drawing style and shading. Change only this:
+
+1. The two swinging doors are gone. The doorway is one plain open square with nothing hanging in it, and a wide wooden ramp goes down from it into the daylight. 2. The broad man with curly hair has no beard: a clean chin and cheek. 3. The young man with straight hair is as tall as the women beside him, with a grown man's shoulders.
+
+COLOR: black, white and grey only. Any light is plain white.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, door leaves, hinges, a child, a ninth person.
+```
+
+### 27. The altar
+
+Attach: 5591.jpg (the altar)
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Make the attached picture again exactly the same: the same view, the same place, the same people and animals in the same poses, the same drawing style and shading. Change only this:
+
+Japheth, the young man with straight black hair and one stripe at the hem of his robe, is now a grown man of about thirty: as big as the woman beside him or a little bigger, broad shoulders, a grown man's face, a short neat black beard, long sleeves. He kneels in the same place, looking up.
+
+COLOR: black, white and grey only. Any light is plain white.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, a child, bare arms, a ninth person, a second lamb.
+```
+
+## Eight Flow clips
+
+Video, Omni Flash, landscape 16:9, 720p, 8 seconds, one video, 24 credits each. Attach the picture as the START FRAME. They are in order: the most important first.
+
+### 13A clip. The first beam
+
+Attach: 5578.jpg as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+Noah swings the hammer down and drives the peg, three slow, strong blows. The sons hold the beam. He stops, wipes his forehead with his arm, looks at the great length of the beam, and lifts the hammer again.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a second hammer.
+```
+
+### 18 clip. Eight souls
+
+Attach: 5586.jpg as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+The family walks slowly up the ramp and in at the dark door, one after another. Noah is last. Halfway up he stops, turns, and looks back with sad eyes at the empty country. Then he turns and goes on up.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a ninth person, the door closing.
+```
+
+### 19 clip. The fountains of the great deep
+
+Attach: 5587.jpg as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the land, the town, the place and the drawing style exactly as they are.
+
+A few large drops of rain hit the dust. The ground shakes, the long crack opens, and great columns of water burst up out of it, higher and higher. The sky breaks open and hard rain pours down.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, fire, lava, lightning, people.
+```
+
+### 9 clip. Noah walked with God
+
+Attach: 5576.jpg as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+Noah walks slowly and steadily to the right along the road, looking up. All the others walk past him to the left. One turns his head to stare at Noah, then goes on.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a second Noah.
+```
+
+### 13B clip. Year after year
+
+Attach: 5579.jpg as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+Noah, old now, swings the hammer more slowly, two blows. He stops to rest, breathing hard, one hand on the plank. He looks up at the sky a moment, nods to himself, and lifts the hammer again. A few snowflakes fall.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a second hammer, rain.
+```
+
+### 32 clip. Whosoever
+
+Attach: 5592.jpg as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+She stands still a moment. Then she walks slowly up the ramp toward the light. She stops at the door, then steps inside, and the light surrounds her. The door stays open.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a second person, the door closing.
+```
+
+### 25 clip. The olive leaf
+
+Attach: 5589.jpg as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the people, their clothes, the place and the drawing style exactly as they are.
+
+The dove settles on Noah's hand and folds its wings. Noah brings it slowly close to his face and sees the leaf. His eyes fill with tears, and he begins to smile, then laughs softly for joy.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a second bird.
+```
+
+### 17A clip. Two and two
+
+Attach: your NEW picture 17A, after I check it, as the START FRAME
+
+```
+Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Bring this exact picture to life. Keep the animals, the ark, the place and the drawing style exactly as they are.
+
+The animals walk slowly to the right, two and two, toward the ramp, calm and in order. The elephants swing their trunks. The birds fly over in pairs toward the ark.
+
+Black-and-white 1930s hand-inked cartoon, black, white and grey only. One continuous shot. The camera stays perfectly still.
+
+LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths, a third of any animal, running, fighting.
+```
 
 ## The cast and the ark
 
