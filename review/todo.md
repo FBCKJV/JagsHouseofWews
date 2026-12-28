@@ -9,6 +9,9 @@ Taking a break here. Next time, in this order:
 
 - [ ] **Genesis 26**: the author writes the study (none was ever posted), then its deck; then decks for Genesis 27 on,
   in the Genesis class pattern.
+- [ ] **Animated Bible story lessons that stand on their own** (28 Dec 2026): films that someone with little Bible knowledge can
+  watch and understand without the author stopping to explain. Next film to be chosen in a new chat. The goal and how to meet it
+  are in the cartoon-film skill.
 - [ ] **New Psalms decks** as the daily studies come in (the decks run through Psalm 76; next group from Psalm 77).
 - [x] **Psalms 64 and 65** added from Telegram (18 and 20 Nov 2026), with Drive docs and the Psalms 64–65 deck (v2.56).
 - [x] **Psalm 66** added from Telegram (23 Nov 2026), with its Drive doc (v2.59).

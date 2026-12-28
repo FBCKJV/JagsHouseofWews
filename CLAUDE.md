@@ -88,8 +88,11 @@ in the repo, without publishing artifacts or building a separate page:
   Transcribe every clip back to check it. On-screen text and the KJV never change. Older videos are left as they are.
 - **Cartoon films** (like "Yet It Was"): follow `.claude/skills/cartoon-film/SKILL.md`. 1930s black-and-white cartoon, three acts,
   silent-era KJV cards, gold saved for Christ, Christ a faceless silhouette with no halo. The author makes the clips in Google
-  Flow; flawed clips are fixed here, never by paying Flow to change them. The next film is a familiar Bible story, simpler and
-  shorter (2 to 3 minutes) than Yet It Was.
+  Flow; flawed clips are fixed here, never by paying Flow to change them. **The goal: a film stands on its own.** The author could send it to
+  someone with little Bible knowledge and they would get something out of it, with nobody there to stop it and explain. (He
+  showed the first two in Sunday school in December 2026 and had to keep pausing to explain.) The films add to his studies and
+  decks; they don't replace them. Thoroughness comes before shortness: no set length, and never cut an explanation to save time or credits.
+  Plan each film so it can be finished without Flow (he has very few credits): still pictures animated here come first, a Flow clip is a bonus.
 - Whenever a file is changed, give the user the full file (SendUserFile), not fragments.
 - Links go one way only: nothing is ever added to fbckjv.app.
 - The "View on Telegram" buttons are off (`TELEGRAM_LINKS` in `studies/app.js`) because the text is in the app. The 69

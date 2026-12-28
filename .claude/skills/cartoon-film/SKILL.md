@@ -9,7 +9,30 @@ The first film is the model: `review/yet-it-was/` (its README lists every scene 
 CLAUDE.md rules all apply: KJV only and pulled by code, Chris's words, claims and doctrine as he wrote them, no paid
 services unless he asks, merge only on "merge".
 
-**Who does what.** Chris makes the clips in Google Flow on his phone. Claude does everything else: script, voice, verse
+## The goal: it stands on its own
+
+Chris wants to send a film to someone with minimal Bible understanding and have them get something out of it without him there.
+He showed the first two films in Sunday school (December 2026) and had to keep pausing to explain: they were held back by
+credits and length, and not as thorough as he wants. So, for every film from here on:
+
+- **Assume the viewer knows nothing.** The first time a person, place, object or Bible word comes up (Moses, the ark, atonement,
+  Pharisee), the film says or shows who or what it is, in a plain line. Say when and where we are, and what happened before.
+- **Give the why, not only the what**: why it happened, why it matters, how it points to Christ, and what the viewer should do.
+- **After a hard verse card, say it plainly** before moving on. The card stays pure KJV; the plain words are Chris's, from his
+  studies and decks. If he hasn't written the explanation, ask him; don't invent doctrine.
+- **End with the gospel**, clear enough for someone who has never heard it.
+- **Length follows the teaching.** No set limit. A long subject can be a series of short parts, each complete by itself.
+- **Don't depend on Flow.** Chris has Google AI Pro, but on 28 December 2026 he was down to 2 Flow credits and believes it gives about 50 a
+  day; a clip has cost about 30, so count on one clip a day at most. Plan every scene so the film can be finished with no Flow at
+  all: still pictures from Gemini brought to life here, cards, maps and labelled drawings. Reuse sets and people from scene to
+  scene and film to film (`review/*/art`, `bg`, `mk`), so fewer new pictures are needed. At the script stage, name the one to three
+  scenes a Flow clip would help most, in order; each has a puppet version that stands if the clip never comes. Never suggest
+  buying credits or an add-on.
+- **The cold-viewer test, before any picture is made:** go through the script line by line as someone who has never opened a Bible, and
+  list every place they would ask "who?", "what does that mean?" or "why?". Fix each, and show Chris the list with the script.
+  Ask him where he had to stop and explain in class; those answers go in the script.
+
+**Who does what.** Chris makes the pictures in Gemini, and a Flow clip when he has credits, on his phone. Claude does everything else: script, voice, verse
 cards, labels, prompts, touch-ups, timing, joining, and adding it to the app.
 
 ## The style (settled; don't reopen it)
@@ -23,13 +46,14 @@ cards, labels, prompts, touch-ups, timing, joining, and adding it to the app.
 - **Labels** (small cream tags) name people and places the voice doesn't make plain. No other words on the picture.
 - **Three acts**, each with a title card. An opening before the title, and a very short last line. A verse or picture
   that returns ties the acts together.
-- About 5 minutes and 16 scenes was a deep subject. **A Bible story should be 2 to 3 minutes and 8 to 10 scenes.**
+- Length: as long as it takes to stand on its own (see the goal above). The first three ran 4 to 6 minutes, and that was too
+  tight to teach without stopping.
 - Voice: Kokoro "George", free and local. See "Narration in Chris's videos" in the `hyperframes` skill.
 - Sound: the clips' own wind, fire and crowds, kept low under the voice. No music or speech.
 
 ## The steps
 
-**This is the process for every film.** Chris makes the pictures and Flow clips; the script, voice, cards, animation, fixes and joining
+**This is the process for every film.** Chris makes the pictures, and a few Flow clips when credits allow; the script, voice, cards, animation, fixes and joining
 are all done here. "Look and Live" was tried in Google Antigravity first: it came back to these same steps with worse results, so
 don't suggest it or write prompts for it.
 
@@ -37,7 +61,7 @@ Stop for Chris at the steps marked **(Chris)**.
 
 1. **Choose and read the source.** The deck in `lessons/src/`, the study in `studies/data/books/`, or his essay.
 2. **Script and storyboard (Chris).** Start the folder with `python3 .claude/skills/cartoon-film/new_film.py <film-id>`, write
-   `script.py`, and send him the script as a readable page: what is said, what is seen, the running time. Mark any
+   `script.py`, and send him the script as a readable page: what is said, what is seen, the running time, and the cold-viewer list. Mark any
    sentence that isn't his. One idea to a scene; a scene over 9 seconds of speech needs two clips or a verse card.
 3. **Voice.** `tts.py`, `hear.py` (transcribes it back; every difference must be explained), `timing.py`. Fix misread
    names by sound in `FIX` in `tts.py`.
