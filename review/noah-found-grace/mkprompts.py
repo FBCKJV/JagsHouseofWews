@@ -95,14 +95,7 @@ FIXES=[("26","Go forth",["5590.jpg (the open doorway)"],fix("1. The two swinging
 ]
 def gif(what,no="",hold="The camera stays perfectly still."):
     return " ".join(["Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only.",hold,what,"Leave out: new people, writing, cuts, zoom"+(", "+no if no else "")+"."])
-GIFS=[  # one small action each: three seconds is short
-("13B","Year after year","5579.jpg",gif("The hammer stays up in the air and never comes down. The old man is tired: his shoulders rise and fall with two deep breaths, and he looks up at the sky, then back at his work. The younger man holds the plank and watches him. A few snowflakes fall.","a hammer blow, dust, flying wood, a third man")),
-("27","The altar","5600.jpg",gif("The fire burns and pale smoke rises straight up. Noah lifts his arms a little higher and raises his face to the sky. The others bow their heads. The lamb stands still and blinks.","blood, knives, the lamb moving away")),
-("32","Whosoever","5592.jpg",gif("The young woman walks slowly up the ramp, away from us, toward the shining open door.","a second person, the door closing")),
-("3","Out of the garden","5594.jpg",gif("Adam and Eve walk slowly away to the right with their heads down. The sword of fire flickers and turns in the air behind them.","a snake, angels")),
-("6","Filled with violence","5563.jpg",gif("The two shadows on the wall struggle and strike at each other. The flames leap and the smoke rolls up. No real people are seen, only the shadows.","blood, weapons")),
-("29","Today","5573.jpg",gif("Everyone hurries past in both directions with natural steps. Only the young man in the middle stands still, looking at us. He blinks.","a tenth person")),
-("31","The same feast, today","5575.jpg",gif("The people at the table laugh, eat and lift their glasses. The strings of lights sway. Nobody looks at the shining door on the hill.","an eighth person")),
+GIFS=[  # all made: the last seven (13B, 27, 32, 3, 6, 29, 31) came on 28 December and are in gif/
 ]
 SEVEN="""Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
@@ -115,6 +108,13 @@ COLOR: black, white and grey only. Any light is plain white.
 LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, people, tortoises, any other animal, an eighth sheep, any sheep facing us, door leaves."""
 NEXT=[("Free GIFs from Gemini","The first beam, the eight souls and all the animals are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.",[(i,m,[p],g) for i,m,p,g in GIFS])]
 PAGE=re.search(r'PAGE="""(.*?)"""',(H.parent/'himself-a-lamb'/'mkprompts.py').read_text(),re.S).group(1).replace('God Will Provide Himself a Lamb','But Noah Found Grace').replace('Himself a Lamb','Noah').replace('himself-a-lamb-prompts','noah-found-grace-next')
+# Chris doesn't know the file numbers: say what the picture shows, and put the picture itself on the page, in this order
+SHOWS={"27":"Noah with his arms up beside the stone altar, the family kneeling, the little lamb in front","32":"The girl seen from behind, on the ramp before the shining door","13B":"Old Noah with the hammer up and his son holding the plank, snow on the wood","6":"Two shadows fighting on a wall, houses burning","3":"Adam and Eve in fur coats walking away, the fiery sword between the trees","29":"The young man standing still on the busy city street","31":"The wedding table under strings of lights, a shining door on the hill"}
+NEXT[0][2].sort(key=lambda q:list(SHOWS).index(q[0]) if q[0] in SHOWS else 99)
+def picture(i):
+    import base64,io; from PIL import Image
+    f=H/"sheets"/"art"/((i[:-1].zfill(2)+i[-1].lower() if i[-1].isalpha() else i.zfill(2))+".jpg"); b=io.BytesIO(); im=Image.open(f).convert("RGB"); im.thumbnail((1600,900)); im.save(b,"JPEG",quality=88)
+    return f'<img alt="{html.escape(SHOWS[i])}" style="width:100%;border-radius:6px;display:block;margin:6px 0" src="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}"><p class=at>{html.escape(SHOWS[i])}. Press and hold the picture to save it, then attach it.</p>'
 if __name__=="__main__":
     n=[len(g[2]) for g in GROUPS]; tot=sum(n); flow=[(len(p),i) for i,_,_,p in CLIPS if i.endswith('-2')]
     print(n,'longest',max((len(p),i) for g in GROUPS for i,_,_,p in g[2]),'longest Flow',max(flow),'clips',len(flow),'credits',24*len(flow))
@@ -124,7 +124,7 @@ if __name__=="__main__":
     for t,d,L in NEXT:
         C_+=f"<h2>{t}</h2><p>{e(d)}</p>"
         for i,m,at,p in L:
-            body=f'<p class=at>Attach: {e(fn(at))}</p><button type=button>Copy this prompt</button><details><summary>Read it</summary><textarea readonly rows=14 aria-label="Prompt {i}">{e(p)}</textarea></details>'
+            body=(picture(i) if i in SHOWS else f'<p class=at>Attach: {e(fn(at))}</p>')+f'<button type=button>Copy this prompt</button><details><summary>Read it</summary><textarea readonly rows=14 aria-label="Prompt {i}">{e(p)}</textarea></details>'
             C_+=f'<section><label><input type=checkbox id="k{i}"{" checked" if i in DONE else ""}><b>{i}. {e(m)}</b></label>{body}</section>'
-    pg=re.sub(r'<p>Attach the wide copies.*?</p>','<p>Only what is left to make. Numbers like 5583.jpg are the names of your own pictures. In Flow, check that the shape is landscape 16:9 before every clip.</p>',PAGE)
+    pg=re.sub(r'<p>Attach the wide copies.*?</p>','<p>Only what is left to make, most important first. Each picture is above its prompt.</p>',PAGE)
     (H/"sheets"/"copy-prompts.html").write_text(pg.replace("@@",C_).replace("##",str(sum(len(g[2]) for g in NEXT))))

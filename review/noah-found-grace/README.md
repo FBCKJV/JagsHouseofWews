@@ -29,6 +29,8 @@ rainbow are drawn here; the three crosses in scene 30 come from `himself-a-lamb/
 - [x] Chris: in 17 the animals leave the picture at the right and the road to the door comes back from the right (`road.py`); footsteps and birds in the quiet
       (`sounds.py`, made here)
 - [x] Chris: in 17 the first line comes round again, small and turned about, on the far road behind the second line (`herd.py`)
+- [x] Scenes 20 and 25 built (`birds.py`). Noah's empty window and the flying dove both come out of the dove GIF. 20 runs in order: lights out one by one, the verse, the flood, then only water
+- [x] The last seven GIFs are in: 03, 06, 13b, 27, 29, 31, 32 (saved in `gif/`). Next: build those scenes
 - [x] Scenes 09, 14, 19 and 26 built (`flow.py`, `four.py`, `sounds.py`, `scene.py`) from Chris's Flow clips, 3 seconds each. 14 uses only the first 46 frames: after that Flow brought storm clouds and rain, years too soon
 - [ ] Chris: a low grain in the sound, fine with the old style; when the scenes are joined, measure the quiet parts of each, make them even, and lower it if it builds up
 - [x] Scene 18 built (`shut.py`, `sounds.py 18`, `scene.py 18`): the eight, Noah looks back, the empty ramp, the door shut with gold round its edge

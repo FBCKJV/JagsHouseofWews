@@ -19,7 +19,7 @@ def chirp():                                   # one small bird: two to five qui
         s=np.sin(2*np.pi*np.cumsum(f)/R)*e; i=int(R*t0); o[i:i+n]+=s[:len(o)-i]; t0+=d+g.uniform(.03,.09)
     return o
 def flaps(n=5): 
-    o=np.zeros(int(R*1.2))
+    o=np.zeros(int(R*max(1.2,n*.17+.2)))
     for k in range(n): m=int(R*.09); s=band(g.normal(0,1,m),250,1100)*np.sin(np.pi*np.arange(m)/m)**2; i=int(R*k*.17); o[i:i+m]+=s/np.abs(s).max()
     return o
 def far(x): return band(np.convolve(x,np.r_[1,np.zeros(int(R*.045)),.25,np.zeros(int(R*.06)),.12])[:len(x)+int(R*.1)],60,6500)
@@ -52,6 +52,13 @@ def more(sid):
     if sid=='26':
         x=make(21.33,[(17.2,21,.3)],[],[],[(16.2,21,.9)])*2.4; n=int(R*2.7); t=np.arange(n)/R; ph=2*np.pi*np.cumsum(62+15*np.sin(2*np.pi*.3*t))/R; cr=sum(np.sin(k*ph)/k for k in range(1,12))*(.5+.5*np.abs(np.sin(2*np.pi*2.1*t)))+g.normal(0,.5,n)
         i=int(R*13.8); x[i:i+n]+=(band(cr,70,900)*np.sin(np.pi*t/2.7)**.7*.12)[:,None]; m=int(R*1.4); t=np.arange(m)/R; i=int(R*16.35); x[i:i+m]+=((np.sin(2*np.pi*(50*t+1.2*(1-np.exp(-t*25))))*np.exp(-t*4.5)+band(g.normal(0,1,m),120,700)*np.exp(-t*16)*.5)*np.minimum(1,t/.004)*.42)[:,None]; return x
+    if sid=='20': return wash(21.52,900,5200,[(0,.035),(5,.035),(5.4,.012),(10,.012),(10.3,.055),(15,.05),(16,.024),(20.4,.024),(21.5,.01)])+wash(21.52,60,420,[(0,.02),(5.5,.01),(10,.01),(10.3,.09),(14.8,.08),(16,.03),(20.4,.03),(21.5,.01)])
+    if sid=='25':
+        x=wash(38.88,150,600,[(0,.008),(6,.012),(10,.012),(38.8,.008)])+wash(38.88,400,1500,[(0,0),(2,.006),(6,.012),(10,.012),(11,.004),(38,.004)])*(.6+.4*np.sin(2*np.pi*np.arange(int(R*38.88))/R/3.6))[:,None]      # air, and small water
+        def put(o,t,v): o=o*v; i=int(R*t); x[i:i+len(o)]+=o[:len(x)-i,None]
+        n=int(R*1.1); t=np.arange(n)/R; ph=2*np.pi*np.cumsum(95+30*t+12*np.sin(2*np.pi*3*t))/R; o=sum(np.sin(k*ph)/k for k in range(1,9))*(.4+.6*np.abs(np.sin(2*np.pi*3.2*t)))+g.normal(0,.5,n); o=band(o,120,1300)*np.sin(np.pi*t/1.1)**.8; put(o/np.abs(o).max(),.95,.16)                 # the shutter
+        for t0,n,v in ((2.8,9,.12),(4.25,9,.11),(6.2,18,.05),(20.05,9,.13),(33.0,9,.12)): o=flaps(n); put(o/np.abs(o).max()*np.linspace(1,.25 if t0<30 else 1,len(o)),t0,v)
+        return x
     D=27.03; x=wash(D,900,5200,[(0,0),(4.2,0),(5.4,.01),(5.5,0),(13.5,.012),(15,.045),(18.2,.04),(18.7,.018),(25.6,.018),(26.1,.045),(27,0)])+wash(D,60,420,[(0,0),(13.5,0),(16,.03),(16.7,.13),(18.2,.10),(18.8,.03),(21.8,.03),(22.3,.05),(25.5,.045),(26,.12),(27,0)])       # rain; the deep
     for t0 in (1.35,3.0,3.9,4.3,4.65,4.9,5.05,5.2):                                       # one drop on dust. Then another
         n=int(R*.16); t=np.arange(n)/R; f=620*g.uniform(.85,1.2)*(1+.7*t/.16); d=(np.sin(2*np.pi*np.cumsum(f)/R)*np.exp(-t*38)*.5+band(g.normal(0,1,n),300,2200)*np.exp(-t*70)*.5)*np.minimum(1,t/.002); i=int(R*t0); x[i:i+n]+=(d*.30)[:,None]
@@ -70,7 +77,7 @@ if __name__=='__main__':
             while t<b:
                 p=g.uniform(.84,1.2); q=np.interp(np.arange(0,len(la)-1,p),np.arange(len(la)),la); m=int(R*.16); w=np.ones(len(q)); w[:m]=np.linspace(0,1,m); w[-m:]=np.linspace(1,0,m); z=g.uniform(.2,.8); i=int(R*t)
                 e=min(1,(b-t)/1.1)*min(1,.4+(t-a)/.8); q=q*w*v*e*g.uniform(.5,1); x[i:i+len(q)]+=np.stack([q*np.sqrt(1-z),q*np.sqrt(z)],1)[:len(x)-i]; t+=g.uniform(.22,.42)
-    if sys.argv[1] in ('09','14','19','26'): x=more(sys.argv[1])
+    if sys.argv[1] in ('09','14','19','20','25','26'): x=more(sys.argv[1])
     n=int(R*.02)
     for a in (3.05,) if sys.argv[1]=='17' else (): x[int(R*a):int(R*11.0)]=0
     print('peak',round(float(np.abs(x).max()),2)); sf.write(f'out/sounds-{sys.argv[1]}.wav',np.tanh(x),R)

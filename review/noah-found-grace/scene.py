@@ -8,6 +8,8 @@ SHOTS={'09':[('09a-who-was-noah',0,4.3,4.3),('09b-three-sons',0,3.5,None),('09c-
        '14':[('14a-he-preached',0,3.6,None),('14b-pleading',0,3.7,3.7),('14c-the-crowd',0,2.6,2.6),('14d-still-open',0,4.7,None)],
        '19':[('19a-the-first-drop',0,5.5,None),('19b-the-deep-broken-up',0,5,4.9),('19c-windows-of-heaven',0,3.6,3.6),('19d-like-a-fountain',0,5.4,None)],
        '26':[('26a-waiting-inside',0,6.9,None),('26b-the-door-comes-down',0,3.1,3.1),('26c-go-forth',0,5,None)],
+       '20':[('20a-one-by-one',0,5.2,None),('20-people-outside',0,3,4.9),('20c-only-water',0,6.6,None)],
+       '25':[('25a-the-window',0,6.05,6.05),('25b-over-the-water',0,4.3,None),('25c-again',0,4.8,4.8),('25d-waiting',0,5.9,None),('25-olive-leaf',0,7,None)],
        '15':[('15a-the-feast',0,3.7,3.7),('15b-the-mocker',0,3.7,None),('15c-the-wedding',0,6.55,6.55),('15d-waiting',0,4.2,None),('15e-the-open-door',0,7.2,None)],
        '17':[('17a-two-and-two',0,3.05,3.05),
              ('17a-two-and-two',3.75,7.2,3.2),('17a2-second-line',0,3.4,3.2),('17a2-second-line',3.75,6.6,2.6),('17c-into-the-ark',.3,4.6,4.0),

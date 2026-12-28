@@ -6,62 +6,6 @@ Built by `mkprompts.py`; edit that file, not this one. The first two groups are 
 
 The first beam, the eight souls and all the animals are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.
 
-### 13B. Year after year
-
-Attach: 5579.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The hammer stays up in the air and never comes down. The old man is tired: his shoulders rise and fall with two deep breaths, and he looks up at the sky, then back at his work. The younger man holds the plank and watches him. A few snowflakes fall. Leave out: new people, writing, cuts, zoom, a hammer blow, dust, flying wood, a third man.
-```
-
-### 27. The altar
-
-Attach: 5600.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The fire burns and pale smoke rises straight up. Noah lifts his arms a little higher and raises his face to the sky. The others bow their heads. The lamb stands still and blinks. Leave out: new people, writing, cuts, zoom, blood, knives, the lamb moving away.
-```
-
-### 32. Whosoever
-
-Attach: 5592.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The young woman walks slowly up the ramp, away from us, toward the shining open door. Leave out: new people, writing, cuts, zoom, a second person, the door closing.
-```
-
-### 3. Out of the garden
-
-Attach: 5594.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Adam and Eve walk slowly away to the right with their heads down. The sword of fire flickers and turns in the air behind them. Leave out: new people, writing, cuts, zoom, a snake, angels.
-```
-
-### 6. Filled with violence
-
-Attach: 5563.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The two shadows on the wall struggle and strike at each other. The flames leap and the smoke rolls up. No real people are seen, only the shadows. Leave out: new people, writing, cuts, zoom, blood, weapons.
-```
-
-### 29. Today
-
-Attach: 5573.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Everyone hurries past in both directions with natural steps. Only the young man in the middle stands still, looking at us. He blinks. Leave out: new people, writing, cuts, zoom, a tenth person.
-```
-
-### 31. The same feast, today
-
-Attach: 5575.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The people at the table laugh, eat and lift their glasses. The strings of lights sway. Nobody looks at the shining door on the hill. Leave out: new people, writing, cuts, zoom, an eighth person.
-```
-
 ## The cast and the ark
 
 Gemini, no Flow credits. Do these first, in this order, and send them to me. Every other prompt attaches them.
