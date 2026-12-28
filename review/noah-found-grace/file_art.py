@@ -4,10 +4,10 @@ from PIL import Image
 U=pathlib.Path(sys.argv[1]); O=pathlib.Path(__file__).parent/'sheets'/'art'
 M={
 'c77f3a10':'noah-old','1893203c':'wife','33c22696':'sons','58cd9d2f':'wives','af8363ea':'ark-open','2297486c':'ark-shut','c70dc580':'inside',
-'4f517a09':'01','ed611078':'33','e2469fb0':'24-hilltops','a97c0fda':'02','52d3f2f7':'04','6562e9f2':'05a','1c5f550f':'05b','22304b55':'06','f65a830b':'07',
+'4f517a09':'01','ed611078':'33','e2469fb0':'24-hilltops','a97c0fda':'02','a9127562':'03','52d3f2f7':'04','6562e9f2':'05a','1c5f550f':'05b','22304b55':'06','f65a830b':'07',
 '09f20349':'08','abf93737':'10','bab3916f':'13c','28bff798':'13d','2482f59a':'16','e12dc98d':'20','fc7a5904':'24','6e89b4a2':'28','6a3191e5':'29',
-'a0521a5e':'30','1f1f4a2a':'31','51837308':'09','4521c683':'11','16f82c7c':'13a','fb4b97a9':'13b','3f1a7ff7':'14','5c679aed':'15','44cf3064':'17a',
-'ee7ff770':'15-laughing','b56a27c3':'17a-second','63439b55':'17b','f75c8eb3':'18','ee05b8b5':'19','4a5ffd4b':'23','6ab47fb9':'25','e67e43bc':'26',
+'a0521a5e':'30','1f1f4a2a':'31','51837308':'09','4521c683':'11','d2891336':'13a','fb4b97a9':'13b','3f1a7ff7':'14','5c679aed':'15','0fd4d694':'17a',
+'ee7ff770':'15-laughing','af641185':'17a-second','63439b55':'17b','f75c8eb3':'18','ee05b8b5':'19','5d13c5ea':'23','6ab47fb9':'25','e67e43bc':'26',
 '9e3a7a66':'27','241ec22d':'32','ec4eced8':'20-flood'}
 def lace(i,box,p,q):   # the crossed laces on the big man's shirt look like a star: smooth them away
     import cv2,numpy as np

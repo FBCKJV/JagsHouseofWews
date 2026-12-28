@@ -2,79 +2,9 @@
 
 Built by `mkprompts.py`; edit that file, not this one. The first two groups are what is left to make.
 
-## Six pictures to finish
+## Two pictures to finish
 
-Gemini, free. Start a new chat for each one and attach the picture it names. Send me all six.
-
-### 3. Out of the garden
-
-Attach: style-sheet.png
-
-```
-Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Use the attached style sheet only for the drawing style and the shading. Do not copy its people, places, gold light or panels.
-
-Black-and-white 1930s rubber-hose cartoon, hand-inked. Bold wavering ink outlines, pie-cut eyes, white gloves, soft grey wash shading, detailed painted background, light film grain. Original character designs. One still picture. The picture fills the whole frame to every edge.
-
-PLACE: The edge of the garden of Eden at dusk. On the left, thick rich trees and one gap between them like a gateway. On the right, bare stony ground and thorns, going on forever.
-
-WHO AND HOW MANY: exactly one man and one woman: Adam, with dark hair and a short dark beard, and Eve, with long dark hair. Both wear long, rough coats of animal skin from the shoulders to below the knees.
-
-WHAT WE SEE: they walk away from us to the right, out into the bare country, seen from behind, heads down, close together. Behind them in the gateway one long straight sword of white fire hangs in the air by itself.
-
-COLOR: black, white and grey only. Any light is plain white.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, crosses, churches, minarets, domes, modern buildings, a snake, angels, bare skin, a second sword, a sword shaped like a cross.
-```
-
-### 17A. A lioness beside the lion
-
-Attach: 5583.jpg (the elephants)
-
-```
-Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Make the attached picture again exactly the same: the same view, the same place, the same people and animals in the same poses, the same drawing style and shading. Change only this:
-
-The lion farther from us is now a lioness: no mane at all, smooth short fur on her head and neck, a little smaller. The lion nearer to us keeps his mane. There are still exactly two of each animal.
-
-COLOR: black, white and grey only. Any light is plain white.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, people, a second mane, a third of any animal.
-```
-
-### 17A2. A doe beside the deer
-
-Attach: 5584.jpg (the giraffes)
-
-```
-Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Make the attached picture again exactly the same: the same view, the same place, the same people and animals in the same poses, the same drawing style and shading. Change only this:
-
-The deer farther from us is now a doe: no antlers at all. The deer nearer to us keeps his antlers. There are still exactly two of each animal.
-
-COLOR: black, white and grey only. Any light is plain white.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, people, a second pair of antlers, a third of any animal.
-```
-
-### 23. Inside the ark
-
-Attach: 5588.jpg (the family in the straw)
-
-```
-Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
-
-Make the attached picture again exactly the same: the same view, the same place, the same people and animals in the same poses, the same drawing style and shading. Change only this:
-
-1. The metal lantern is gone. In its place hangs one small clay oil lamp, a low bowl with a spout and one small flame, on the same rope, with the same soft white light. 2. Japheth, the young man with straight black hair and one stripe at the hem of his robe, is now a grown man of about thirty: as big as the woman beside him or a little bigger, broad shoulders, a grown man's face, a short neat black beard, long sleeves. He sits against the wooden post, asleep, and his wife leans on his shoulder.
-
-COLOR: black, white and grey only. Any light is plain white.
-
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, glass, metal, a lantern, a child, a ninth person.
-```
+Gemini, free. Start a new chat for each one and attach the picture it names. Send me both.
 
 ### 26. Go forth
 
@@ -114,7 +44,7 @@ Video, Omni Flash, landscape 16:9, 720p, 8 seconds, one video, 24 credits each. 
 
 ### 13A clip. The first beam
 
-Attach: 5578.jpg as the START FRAME
+Attach: 5597.jpg as the START FRAME
 
 ```
 Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
@@ -226,7 +156,7 @@ LEAVE OUT: cuts, camera moves, new people, writing, music, speech, moving mouths
 
 ### 17A clip. Two and two
 
-Attach: your NEW picture 17A, after I check it, as the START FRAME
+Attach: 5598.jpg as the START FRAME
 
 ```
 Wide landscape video, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
