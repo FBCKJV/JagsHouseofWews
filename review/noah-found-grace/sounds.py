@@ -36,16 +36,16 @@ def make(dur,walk,ramp,small,birds):
         while t<b: put(wood(g.uniform(.6,1)),t,.26,g.uniform(.42,.58)); t+=g.uniform(.34,.5)
         t=a
         while t<b: put(wood(g.uniform(.05,.25)),t,.18,g.uniform(.4,.6)); t+=g.uniform(.2,.34)
-    for a,b in small:                          # tortoises: small, slow, by themselves
+    for a,b in small:                          # sheep (three sets of small feet), then the tortoises
         t=a+.3
-        while t<b: put(wood(g.uniform(.05,.2)),t,.24,g.uniform(.42,.58)); t+=g.uniform(.45,.7)
+        while t<b: put(wood(g.uniform(.05,.2)),t,.24 if len(small)>1 and a<small[-1][0] else .8,g.uniform(.42,.58)); t+=g.uniform(.45,.7)
     for a,b,gap in birds:
         t=a+.2
         while t<b: put(far(chirp()),t,g.uniform(.035,.075),g.uniform(.15,.85)); t+=g.uniform(.5,1.5)*gap
         put(far(flaps(6)),a+.3,.05,.35)
     return L[:int(R*dur)]
 if __name__=='__main__':
-    if sys.argv[1]=='17': x=make(34.64,[(.1,3.0,1),(11.05,23.4,1)],[(23.4,28.2)],[(28.4,33.8)],[(0,2.4,1),(11.2,22.5,1),(23.5,33.5,2.2)])
+    if sys.argv[1]=='17': x=make(38.54,[(.1,3.0,1),(11.05,20.0,1)],[(20.0,23.9)],[(24.1,33.2),(24.4,33.2),(24.2,33.2),(33.6,37.6)],[(0,2.4,1),(11.2,19.5,1),(20.5,33,2.4),(33.5,37.5,1.2)])
     n=int(R*.02)
     for a in (3.05,): x[int(R*a):int(R*11.0)]=0
     print('peak',round(float(np.abs(x).max()),2)); sf.write(f'out/sounds-{sys.argv[1]}.wav',np.tanh(x),R)

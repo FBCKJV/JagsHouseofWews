@@ -30,7 +30,7 @@ rainbow are drawn here; the three crosses in scene 30 come from `himself-a-lamb/
       (`sounds.py`, made here)
 - [x] Chris: in 17 the first line comes round again, small and turned about, on the far road behind the second line (`herd.py`)
 - [x] 25, the olive leaf (`dove.py` → `out/25-olive-leaf.mp4`)
-- [ ] 17D, seven clean beasts going in (picture, then GIF), on "God told Noah to take them by sevens"; then the tortoises
+- [x] 17D, seven clean beasts going in (`sevens.py`), on "of the clean beasts… by sevens. Remember that"; then the tortoises, in the quiet after George
 - [x] Chris: no rain in 17 or 18. The first drop falls in 19, after the door is shut
 - [ ] Flow only for what the GIFs can't do. Everything else is animated here (15 can also use the poses in `15-laughing.jpg`)
 - [x] `20-flood` goes in at "and took them all away": dark, heavy rain, about 3 seconds, without the choking man at the lower left

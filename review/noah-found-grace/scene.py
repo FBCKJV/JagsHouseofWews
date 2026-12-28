@@ -5,10 +5,12 @@ from PIL import Image,ImageDraw,ImageFilter
 from card import card,W,HH as H
 F=24
 SHOTS={'17':[('17a-two-and-two',0,3.05,3.05),
-             ('17a-two-and-two',3.75,7.5,4.2),('17a2-second-line',0,3.75,4.0),('17a2-second-line',3.75,7.5,4.2),('17c-into-the-ark',0,4.6,4.9),('17b-tortoises',0,4.7,None)]}
+             ('17a-two-and-two',3.75,7.2,3.2),('17a2-second-line',0,3.4,3.2),('17a2-second-line',3.75,6.6,2.6),('17c-into-the-ark',.3,4.6,4.0),
+             ('17d-by-sevens',0,9.3,9.3),('17b-tortoises',0,4.7,None)]}
+TAIL={'17':3.9}                                     # quiet seconds added after George's last word
 def load(f): return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',f'out/{f}.mp4','-f','rawvideo','-pix_fmt','gray','-']),'uint8').reshape(-1,H,W)
 if __name__=='__main__':
-    sid,out=sys.argv[1:3]; s=next(s for s in json.load(open('timing.json'))['shots'] if s['id']==sid); END=s['dur']; shots=list(SHOTS[sid]); clips={f:load(f) for f in {q[0] for q in shots}}
+    sid,out=sys.argv[1:3]; s=next(s for s in json.load(open('timing.json'))['shots'] if s['id']==sid); VO=s['dur']; END=VO+TAIL.get(sid,0); shots=list(SHOTS[sid]); clips={f:load(f) for f in {q[0] for q in shots}}
     T=[]; t=0.
     cards=[(g['a']-.3,g['b']+.3,card(g['q'],g['ref'],'crimson-pro-600.ttf','crimson-pro-700.ttf')) for g in s['segs'] if g.get('ref')]+[(END,END,None)]
     for a,b,c in cards:                                              # pictures up to the card, then the card
@@ -19,7 +21,7 @@ if __name__=='__main__':
     gate=Image.new('L',(W,H),255); ImageDraw.Draw(gate).rounded_rectangle((16,10,W-16,H-10),105,fill=0); gate=np.asarray(gate.filter(ImageFilter.GaussianBlur(13))).astype('float32')[...,None]/255
     rng=np.random.default_rng(4); grain=[cv2.GaussianBlur(rng.normal(0,9,(H,W)).astype('float32'),(0,0),.8)[...,None] for _ in range(7)]; tone=np.array([1.02,.997,.90],'float32')
     snd=f'out/sounds-{sid}.wav'; has=os.path.exists(snd)                # footsteps, birds: sounds.py. They sink under George and come back when he stops
-    fc=(f"[1:a]atrim={s['start']}:{s['start']+END},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=1.9,apad=whole_dur={END},asplit[v][k];"
+    fc=(f"[1:a]atrim={s['start']}:{s['start']+VO},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=1.9,apad=whole_dur={END},asplit[v][k];"
         f"anoisesrc=r=48000:c=brown:a=.5:d={END},highpass=f=140,lowpass=f=520,tremolo=f=.13:d=.6,volume=.05,aformat=channel_layouts=stereo,afade=in:d=1,afade=out:st={END-1}:d=1[w];"
         +(f"[2:a]aformat=channel_layouts=stereo,volume=0.36[f];[f][k]sidechaincompress=threshold=0.02:ratio=5:attack=80:release=500[d];[v][w][d]amix=inputs=3" if has else "[k]anullsink;[v][w]amix=inputs=2")+":normalize=0,loudnorm=I=-16:TP=-1.5[a]")
     w=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i','voice.wav',*(['-i',snd] if has else []),'-filter_complex',fc,'-map','0:v','-map','[a]','-t',str(END),'-pix_fmt','yuv420p','-c:v','libx264','-crf','24','-preset','medium','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',out],stdin=subprocess.PIPE)
