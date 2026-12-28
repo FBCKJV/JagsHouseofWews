@@ -22,7 +22,8 @@ rainbow are drawn here; the three crosses in scene 30 come from `himself-a-lamb/
 - [x] Noah, made by the author
 - [x] The author's pictures, 46 of them (`file_art.py` files them by scene and makes small touch-ups; `sheets/art/`)
 - [ ] Fix here in 23: swap the metal lantern for the clay lamp in `inside.jpg`
-- [ ] Free GIFs made in Gemini from the pictures (3 seconds, 640x360, 30 drawings), 19 of them, in the order on the copy page. `gifclip.py` redraws
+- [x] 13A `hammer.py` (Gemini's drawings, the blow redrawn here), 18 `walk.py`, 20 the people outside. `gif/*.mp4` are Gemini's GIFs, one frame a drawing
+- [ ] Free GIFs made in Gemini from the pictures (3 seconds, 640x360, 30 drawings), 16 more of them, in the order on the copy page. `gifclip.py` redraws
       each one at 1280x720. Tested on `20-flood`: looks like the rest of the film
 - [ ] Flow only for what the GIFs can't do. Everything else is animated here (15 can also use the poses in `15-laughing.jpg`)
 - [x] `20-flood` goes in at "and took them all away": dark, heavy rain, about 3 seconds, without the choking man at the lower left

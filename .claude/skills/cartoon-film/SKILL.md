@@ -73,6 +73,8 @@ Stop for Chris at the steps marked **(Chris)**.
 - **Try a free GIF before Flow.** Gemini's app offers to turn a picture into a GIF (Chris found it December 2026): 3 seconds, 640x360, 30 real drawings, true
   acting, no Flow credits. `review/noah-found-grace/gifclip.py` redraws it at 1280x720 (needs `torch` and `realesr-animevideov3.pth`). Ask for one small action
   with the camera still; an action that ends where it began (a hammer blow) can repeat. Use Flow only for what a GIF gets wrong.
+  Walking, crowds, water and faces come out well. **Things striking or touching do not** (a hammer went behind its peg three times): ask for everything but the
+  blow, and draw the blow here from the GIF's own drawings (`hammer.py`). Two or three drawings are enough.
 - **Make every clip in two steps.** Flow ignores attached portraits, but it keeps a start frame exactly. First a wide start picture in Gemini
   (free, portraits attached, checked here), then Flow with that picture as the start frame and a short prompt that only says what moves.
   Ask for wide 16:9 in the first line and check Flow's own shape setting. Clips may come back 8 seconds long; that is enough.

@@ -4,31 +4,7 @@ Built by `mkprompts.py`; edit that file, not this one. The first two groups are 
 
 ## Free GIFs from Gemini
 
-Do the first two, then send them to me before you make the rest. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.
-
-### 13A. The first beam
-
-Attach: 5597.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Noah swings the big hammer down once onto the wooden peg, strong and heavy, then lifts it back up to exactly where it began. The two men on the left hold the beam and brace at the blow. The young man on the right watches. Leave out: new people, writing, cuts, zoom, a second hammer.
-```
-
-### 18. Eight souls
-
-Attach: 5586.jpg
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. All eight people walk slowly up the ramp toward the dark door, with natural steps. The old man at the back steps onto the ramp last. The dark clouds drift. Leave out: new people, writing, cuts, zoom, a ninth person, anyone walking backward, the door closing.
-```
-
-### 20. The people outside
-
-Attach: 20-flood.jpg (the cleaned picture I sent)
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The water rises and falls in heavy waves. The bride and groom hold on to the roof and to each other, and the groom reaches out toward the far-off ark. Hard rain falls. The ark rocks slowly, far away. Everyone is frightened. Nothing is funny. Leave out: new people, writing, cuts, zoom, anyone going under the water.
-```
+The first beam and the eight souls are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.
 
 ### 19. The fountains of the great deep
 
@@ -91,7 +67,7 @@ Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the
 Attach: 5579.jpg
 
 ```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The old man swings his hammer down once onto the wooden peg, slow and tired, then lifts it back up to exactly where it began. The younger man holds the plank. A few snowflakes fall. Leave out: new people, writing, cuts, zoom, a second hammer, a third man.
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The hammer stays up in the air and never comes down. The old man is tired: his shoulders rise and fall with two deep breaths, and he looks up at the sky, then back at his work. The younger man holds the plank and watches him. A few snowflakes fall. Leave out: new people, writing, cuts, zoom, a hammer blow, dust, flying wood, a third man.
 ```
 
 ### 25. The olive leaf
