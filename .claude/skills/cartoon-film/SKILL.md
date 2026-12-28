@@ -23,7 +23,10 @@ cards, labels, prompts, touch-ups, timing, joining, and adding it to the app.
 - **Labels** (small cream tags) name people and places the voice doesn't make plain. No other words on the picture.
 - **Three acts**, each with a title card. An opening before the title, and a very short last line. A verse or picture
   that returns ties the acts together.
-- About 5 minutes and 16 scenes was a deep subject. **A Bible story should be 2 to 3 minutes and 8 to 10 scenes.**
+- **More patience** (Chris's son's words, December 2026, after viewers said the films were too short, a digest). Tell one story slowly for
+  someone who barely knows the Bible: one idea at a time, a plain meaning after each verse or hard word, quiet stretches with no voice
+  (`P(seconds, what we watch)`), a question and a pause before its answer, and one line at the end of each chapter saying what it taught.
+  12 to 17 minutes in chapters that can each be shown alone. The model for this is `review/noah-found-grace/` (its `script.py`, `timing.py` and `storyboard.py`).
 - Voice: Kokoro "George", free and local. See "Narration in Chris's videos" in the `hyperframes` skill.
 - Sound: the clips' own wind, fire and crowds, kept low under the voice. No music or speech.
 
@@ -53,7 +56,8 @@ Stop for Chris at the steps marked **(Chris)**.
 
 ## Flow: what works
 
-- Settings: **Video, Omni Flash, 16:9, 720p, 10 seconds, one video.** About 30 credits on his plan in December 2026.
+- Settings: **Video, Omni Flash, 16:9, 720p, 10 seconds, one video.** 24 credits for 8 seconds, 30 for 10 (December 2026). His Pro plan gives 1,000 a month
+  on his billing date, plus 50 a day that don't carry over. Veo 3.1 Lite is 10 for 8 seconds, not yet tried with a start picture.
   A daily limit can stop him, so give the most important scenes first.
 - Flow takes only pictures and video as attachments, and long pasted text gets cut off. Keep a prompt under about 1,800
   letters.
