@@ -104,6 +104,11 @@ For harder scenes copy from `review/yet-it-was/`: `scene02.py` (gold in one ligh
 joints (head, arms, hands), with breathing, blinking and tears, over an empty set with moving clouds. Cut to closer shots inside
 a scene. Keep hands wholly inside or outside a joint, or the fingers melt. Ask Flow only for what puppets can't do: walking, a hammer blow.
 
+**Direct George, don't just record him.** Left alone he starts nearly every sentence high and falls away, so the first words get the weight (measured
+December 2026: right in 77 of 171 breaths). Copy `direction.py`, `voice.py`, `measure.py` and `listen.py` from `review/noah-found-grace/` in place of `tts.py`:
+every line gets a mood, its key words marked and its breaths, then is measured and transcribed back. Keep it to one or two marked words a breath.
+Send Chris `listen.py`'s page; his ear has the last word. Paste his notes back into `direction.py`.
+
 **Words George gets wrong** (start from `review/look-and-live/fix.json`): wrath is "rath", loatheth is "LOATH-eth", Nehushtan is
 "nih-HUSH-tan", and "live" at the end of a sentence comes out as "lyve", so check the sounds of every "live". Transcribing does
 not catch these; print the sounds he is given and read them.
