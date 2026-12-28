@@ -30,14 +30,6 @@ Attach: 5580.jpg
 Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. Noah pleads with the crowd: he stretches both hands out to them, then points back to the open door. His face is loving and urgent. Two people in the crowd slowly shake their heads. Leave out: new people, writing, cuts, zoom, a book, a staff.
 ```
 
-### 15. The scoffers
-
-Attach: 15.jpg (the cleaned picture I sent)
-
-```
-Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. The big man on the right jerks his thumb back at the far-off ark and roars with laughter. Everyone at the table laughs and rocks. The ark does not move. Leave out: new people, writing, cuts, zoom, an eighth person.
-```
-
 ### 13B. Year after year
 
 Attach: 5579.jpg

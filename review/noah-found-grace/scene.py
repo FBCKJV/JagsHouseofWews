@@ -6,9 +6,12 @@ from card import card,W,HH as H
 F=24
 SHOTS={'17':[('17a-two-and-two',0,3.05,3.05),
              ('17a-two-and-two',3.75,7.2,3.2),('17a2-second-line',0,3.4,3.2),('17a2-second-line',3.75,6.6,2.6),('17c-into-the-ark',.3,4.6,4.0),
-             ('17d-by-sevens',0,9.3,9.3),('17b-tortoises',0,4.7,None)]}
+             ('17d-by-sevens',0,9.3,9.3),('17b-tortoises',0,4.7,None)],
+       '18':[('18a-along-the-line',0,4.7,4.7),('18b-eight',0,3.5,3.5),('18c-noah-looks-back',0,4.8,4.8),('18d-empty-ramp',0,3.2,None),
+             ('18e-the-door',0,6.1,6.0),('18g-outside-shut',0,2.4,3.6),('18f-those-inside',0,4,3.1),('18g-outside-shut',2.4,6.5,3.9),('18h-open-then-shut',0,6.9,None)]}
+COLOR={'18e-the-door'}                              # the only clips with gold in them
 TAIL={'17':3.9}                                     # quiet seconds added after George's last word
-def load(f): return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',f'out/{f}.mp4','-f','rawvideo','-pix_fmt','gray','-']),'uint8').reshape(-1,H,W)
+def load(f): c=f in COLOR; return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',f'out/{f}.mp4','-f','rawvideo','-pix_fmt','rgb24' if c else 'gray','-']),'uint8').reshape(-1,H,W,3 if c else 1)
 if __name__=='__main__':
     sid,out=sys.argv[1:3]; s=next(s for s in json.load(open('timing.json'))['shots'] if s['id']==sid); VO=s['dur']; END=VO+TAIL.get(sid,0); shots=list(SHOTS[sid]); clips={f:load(f) for f in {q[0] for q in shots}}
     T=[]; t=0.
@@ -29,7 +32,7 @@ if __name__=='__main__':
         t=i/F; z=next(k for k,q in enumerate(T) if q[1]>t or k==len(T)-1); a,b,c,f,x,y=T[z]
         if c is not None: im=np.roll(c+rng.normal(0,3,(H,W,1))+4*np.sin(i*1.7),int(rng.integers(0,2)),0)
         else:
-            n=int((x+(t-a)/(b-a)*(y-x))*F); im=clips[f][min(len(clips[f])-1,n)].astype('float32')[...,None]*tone+np.roll(grain[i%7],int(rng.integers(0,W)),1); im=im*(1+.012*np.sin(i*2.1)); im=im*(1-gate)+np.array([14,11,7],'float32')*gate
+            n=int((x+(t-a)/(b-a)*(y-x))*F); im=clips[f][min(len(clips[f])-1,n)].astype('float32')*tone+np.roll(grain[i%7],int(rng.integers(0,W)),1); im=im*(1+.012*np.sin(i*2.1)); im=im*(1-gate)+np.array([14,11,7],'float32')*gate
         edge=lambda k: k<0 or k>=len(T) or T[k][2] is not None
         if z==0 or c is not None or edge(z-1): im=im*min(1,(t-a)/(.5 if z==0 else .25)+.02)
         if z==len(T)-1 or c is not None or edge(z+1): im=im*min(1,(b-t)/(.45 if z==len(T)-1 else .25))
