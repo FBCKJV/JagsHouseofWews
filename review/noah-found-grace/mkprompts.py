@@ -96,6 +96,7 @@ FIXES=[("26","Go forth",["5590.jpg (the open doorway)"],fix("1. The two swinging
 def gif(what,no="",hold="The camera stays perfectly still."):
     return " ".join(["Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only.",hold,what,"Leave out: new people, writing, cuts, zoom"+(", "+no if no else "")+"."])
 GIFS=[  # one small action each: three seconds is short
+("17D","By sevens","the NEW picture 17D",gif("All seven sheep walk slowly away from us, up the ramp, in the same rows, with small natural steps. The first two go in through the open door into the dark. The small young sheep comes last, all alone. We only see their backs.","an eighth sheep, any sheep turning around, any sheep walking toward us")),
 ("19","The fountains of the great deep","5587.jpg",gif("Rain begins to fall hard. The long crack in the ground opens wider, and tall columns of water burst up out of it.","fire, lava, lightning, people")),
 ("9","Noah walked with God","5576.jpg",gif("Noah, the big man on the left, walks slowly and calmly to the right with his head up. The crowd behind him walks the other way, to the left, laughing.","a second Noah")),
 ("14","A preacher of righteousness","5580.jpg",gif("Noah pleads with the crowd: he stretches both hands out to them, then points back to the open door. His face is loving and urgent. Two people in the crowd slowly shake their heads.","a book, a staff")),
@@ -110,16 +111,16 @@ GIFS=[  # one small action each: three seconds is short
 ("29","Today","5573.jpg",gif("Everyone hurries past in both directions with natural steps. Only the young man in the middle stands still, looking at us. He blinks.","a tenth person")),
 ("31","The same feast, today","5575.jpg",gif("The people at the table laugh, eat and lift their glasses. The strings of lights sway. Nobody looks at the shining door on the hill.","an eighth person")),
 ]
-INTO="""Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+SEVEN="""Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
 
 Make the attached picture again exactly the same: the same view, the same ark, ramp, door, ground and sky, the same drawing style and shading. Change only the animals:
 
-The two tortoises are gone. In their place are exactly four animals, all seen from behind, walking away from us up the ramp toward the dark open door. First, on the upper half of the ramp, two elephants side by side, small enough to fit through the door together. Behind them, at the foot of the ramp, a lion with a dark mane on the left and a lioness with no mane on the right, side by side. All four look straight ahead at the door. We see their backs and tails, not their faces.
+The two tortoises are gone. In their place are exactly seven sheep, all seen from behind, walking away from us up the ramp toward the dark open door. They go in four rows: two at the top of the ramp by the door, two behind them, two behind those, and one small young sheep all alone, last, at the foot of the ramp in the middle. Two, two, two and one: seven. In each row of two, the one on the left is a ram with curled horns and the one on the right is a ewe with no horns. White wool, small dark hooves. We can see every one of the seven clearly, with space between the rows.
 
 COLOR: black, white and grey only. Any light is plain white.
 
-LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, people, tortoises, any other animal, any animal facing us, door leaves."""
-NEXT=[("Free GIFs from Gemini","The first beam, the eight souls and all the animals are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.",[(i,m,[p],g) for i,m,p,g in GIFS])]
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, people, tortoises, any other animal, an eighth sheep, any sheep facing us, door leaves."""
+NEXT=[("The seven clean beasts","Make this in Gemini as a picture first, count seven, then use it for GIF 17D below.",[("17D picture","By sevens",["5585.jpg (the tortoises at the ramp)"],SEVEN)]),("Free GIFs from Gemini","The first beam, the eight souls and all the animals are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.",[(i,m,[p],g) for i,m,p,g in GIFS])]
 PAGE=re.search(r'PAGE="""(.*?)"""',(H.parent/'himself-a-lamb'/'mkprompts.py').read_text(),re.S).group(1).replace('God Will Provide Himself a Lamb','But Noah Found Grace').replace('Himself a Lamb','Noah').replace('himself-a-lamb-prompts','noah-found-grace-next')
 if __name__=="__main__":
     n=[len(g[2]) for g in GROUPS]; tot=sum(n); flow=[(len(p),i) for i,_,_,p in CLIPS if i.endswith('-2')]

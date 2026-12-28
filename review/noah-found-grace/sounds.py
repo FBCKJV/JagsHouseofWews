@@ -1,0 +1,51 @@
+"""Footsteps and birds, made here from nothing (no recordings): python sounds.py 17 -> out/sounds-17.wav . Two channels, quiet; scene.py lowers them under George."""
+import numpy as np,soundfile as sf,sys
+R=48000; g=np.random.default_rng(7)
+def band(x,lo,hi):
+    f=np.fft.rfftfreq(len(x),1/R); return np.fft.irfft(np.fft.rfft(x)*(1/(1+(lo/np.maximum(f,1))**6))*(1/(1+(f/hi)**6)),len(x))
+def step(w):                                   # a foot on dry ground: a soft thump and a little grit; w = weight 0..1
+    n=int(R*(.10+.22*w)); t=np.arange(n)/R; f=95-45*w
+    th=np.sin(2*np.pi*(f*t+14*(1-np.exp(-t*40))/40*6))*np.exp(-t*(34-20*w))*np.minimum(1,t/.004)
+    gr=band(g.normal(0,1,n),500,2600)*np.exp(-t*(45-15*w))*np.minimum(1,t/.006); gr/=np.abs(gr).max()
+    return th*(.25+.75*w)+gr*(.16-.07*w)
+def wood(w):                                   # a foot on the ramp
+    n=int(R*.22); t=np.arange(n)/R
+    k=sum(a*np.sin(2*np.pi*f*t)*np.exp(-t*d) for f,a,d in ((118-20*w,1,26),(214,.45,38),(395,.18,60)))*np.minimum(1,t/.003)
+    gr=band(g.normal(0,1,n),400,1800)*np.exp(-t*50); return (k*.8+gr/np.abs(gr).max()*.12)*(.25+.75*w)
+def chirp():                                   # one small bird: two to five quick falling or rising notes
+    o=np.zeros(int(R*1.1)); t0=0; base=g.uniform(2900,4300); up=g.choice([-1,1])
+    for _ in range(g.integers(2,6)):
+        d=g.uniform(.05,.11); n=int(R*d); t=np.arange(n)/n; f=base*(1+up*.16*(t-.5)+.03*np.sin(2*np.pi*t*2)); e=np.sin(np.pi*t)**1.4
+        s=np.sin(2*np.pi*np.cumsum(f)/R)*e; i=int(R*t0); o[i:i+n]+=s[:len(o)-i]; t0+=d+g.uniform(.03,.09)
+    return o
+def flaps(n=5): 
+    o=np.zeros(int(R*1.2))
+    for k in range(n): m=int(R*.09); s=band(g.normal(0,1,m),250,1100)*np.sin(np.pi*np.arange(m)/m)**2; i=int(R*k*.17); o[i:i+m]+=s/np.abs(s).max()
+    return o
+def far(x): return band(np.convolve(x,np.r_[1,np.zeros(int(R*.045)),.25,np.zeros(int(R*.06)),.12])[:len(x)+int(R*.1)],60,6500)
+def make(dur,walk,ramp,small,birds):
+    L=np.zeros((int(R*dur)+R*2,2))
+    def put(s,t,v,pan): i=int(R*max(0,t)); L[i:i+len(s)]+=np.stack([s*v*np.sqrt(1-pan),s*v*np.sqrt(pan)],1)
+    for a,b,big in walk:                       # the line: a slow heavy tread, and many lighter feet behind it
+        t=a
+        while t<b: put(step(g.uniform(.75,1)),t,.30*big,g.uniform(.5,.68)); t+=g.uniform(.40,.52)
+        t=a
+        while t<b: put(step(g.uniform(.05,.4)),t,.17,g.uniform(.15,.8)); t+=g.uniform(.07,.2)
+    for a,b in ramp:
+        t=a
+        while t<b: put(wood(g.uniform(.6,1)),t,.26,g.uniform(.42,.58)); t+=g.uniform(.34,.5)
+        t=a
+        while t<b: put(wood(g.uniform(.05,.25)),t,.18,g.uniform(.4,.6)); t+=g.uniform(.2,.34)
+    for a,b in small:                          # tortoises: small, slow, by themselves
+        t=a+.3
+        while t<b: put(wood(g.uniform(.05,.2)),t,.24,g.uniform(.42,.58)); t+=g.uniform(.45,.7)
+    for a,b,gap in birds:
+        t=a+.2
+        while t<b: put(far(chirp()),t,g.uniform(.035,.075),g.uniform(.15,.85)); t+=g.uniform(.5,1.5)*gap
+        put(far(flaps(6)),a+.3,.05,.35)
+    return L[:int(R*dur)]
+if __name__=='__main__':
+    if sys.argv[1]=='17': x=make(34.64,[(.1,3.0,1),(11.05,23.4,1)],[(23.4,28.2)],[(28.4,33.8)],[(0,2.4,1),(11.2,22.5,1),(23.5,33.5,2.2)])
+    n=int(R*.02)
+    for a in (3.05,): x[int(R*a):int(R*11.0)]=0
+    print('peak',round(float(np.abs(x).max()),2)); sf.write(f'out/sounds-{sys.argv[1]}.wav',np.tanh(x),R)

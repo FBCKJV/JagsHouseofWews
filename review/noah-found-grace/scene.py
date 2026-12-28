@@ -1,6 +1,6 @@
 """One finished scene: python scene.py 17 out/scene-17.mp4 .  Pictures from out/, George from voice.wav, a verse card wherever he reads, the old film look.
 SHOTS: (clip, from, to, seconds on the screen). Cards are put in by themselves from timing.json; the shots fill the time between them in order."""
-import sys,json,subprocess,cv2,numpy as np
+import sys,json,subprocess,os,cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 from card import card,W,HH as H
 F=24
@@ -18,9 +18,11 @@ if __name__=='__main__':
     print([(round(a,2),round(b,2),f or 'card') for a,b,_,f,_,_ in T]); assert abs(t-END)<.05 and not shots,(t,END,shots)
     gate=Image.new('L',(W,H),255); ImageDraw.Draw(gate).rounded_rectangle((16,10,W-16,H-10),105,fill=0); gate=np.asarray(gate.filter(ImageFilter.GaussianBlur(13))).astype('float32')[...,None]/255
     rng=np.random.default_rng(4); grain=[cv2.GaussianBlur(rng.normal(0,9,(H,W)).astype('float32'),(0,0),.8)[...,None] for _ in range(7)]; tone=np.array([1.02,.997,.90],'float32')
-    fc=(f"[1:a]atrim={s['start']}:{s['start']+END},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=1.9,apad=whole_dur={END}[v];"
-        f"anoisesrc=r=48000:c=brown:a=.5:d={END},highpass=f=140,lowpass=f=520,tremolo=f=.13:d=.6,volume=.10,aformat=channel_layouts=stereo,afade=in:d=1,afade=out:st={END-1}:d=1[w];[v][w]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5[a]")
-    w=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i','voice.wav','-filter_complex',fc,'-map','0:v','-map','[a]','-t',str(END),'-pix_fmt','yuv420p','-c:v','libx264','-crf','24','-preset','medium','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',out],stdin=subprocess.PIPE)
+    snd=f'out/sounds-{sid}.wav'; has=os.path.exists(snd)                # footsteps, birds: sounds.py. They sink under George and come back when he stops
+    fc=(f"[1:a]atrim={s['start']}:{s['start']+END},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=1.9,apad=whole_dur={END},asplit[v][k];"
+        f"anoisesrc=r=48000:c=brown:a=.5:d={END},highpass=f=140,lowpass=f=520,tremolo=f=.13:d=.6,volume=.05,aformat=channel_layouts=stereo,afade=in:d=1,afade=out:st={END-1}:d=1[w];"
+        +(f"[2:a]aformat=channel_layouts=stereo,volume=0.36[f];[f][k]sidechaincompress=threshold=0.02:ratio=5:attack=80:release=500[d];[v][w][d]amix=inputs=3" if has else "[k]anullsink;[v][w]amix=inputs=2")+":normalize=0,loudnorm=I=-16:TP=-1.5[a]")
+    w=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i','voice.wav',*(['-i',snd] if has else []),'-filter_complex',fc,'-map','0:v','-map','[a]','-t',str(END),'-pix_fmt','yuv420p','-c:v','libx264','-crf','24','-preset','medium','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',out],stdin=subprocess.PIPE)
     for i in range(int(END*F)):
         t=i/F; z=next(k for k,q in enumerate(T) if q[1]>t or k==len(T)-1); a,b,c,f,x,y=T[z]
         if c is not None: im=np.roll(c+rng.normal(0,3,(H,W,1))+4*np.sin(i*1.7),int(rng.integers(0,2)),0)

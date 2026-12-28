@@ -1,7 +1,9 @@
-"""Scene 17A, from Gemini's GIF: python animals.py 17a.npy out.mp4 , or 17a2.npy (its birds fly by themselves) .  Its birds flapped on the spot, so they are lifted off the sky and flown on toward the ark.
+"""Scene 17A, from Gemini's GIF: python animals.py 17a.npy out.mp4 , or 17a2.npy (its birds fly by themselves; its first drawing gives road.py the bare ground, so keep both side by side) .  Its birds flapped on the spot, so they are lifted off the sky and flown on toward the ark.
 First the whole road, then closer on the front of the line. Eight drawings a second."""
 import numpy as np,cv2,sys
+import pathlib
 from gifclip import film
+from road import ground,relaid
 a=np.load(sys.argv[1],mmap_mode='r'); n=len(a); X0,Y0,X1,Y1=690,150,1460,560          # the patch of open sky the birds are in
 def flown(k,dx,dy):
     y=a[k].astype('float32'); p=y[Y0:Y1,X0:X1].copy(); h,w=p.shape
@@ -17,7 +19,8 @@ def flown(k,dx,dy):
     r=cv2.warpAffine(ratio.astype('float32'),M,s,borderValue=1.); q=cv2.warpAffine(soft,M,s)
     return np.clip(y*(1-q)+y*r*q,0,255).astype('uint8')
 if __name__=='__main__':
-    w=film(sys.argv[2]); two='17a2' in sys.argv[1]; fr=[a[k] if two else flown(k,k*13.,-k*2.2) for k in range(n)]
+    w=film(sys.argv[2]); two='17a2' in sys.argv[1]; P=np.load(str(pathlib.Path(sys.argv[1]).parent/'17a2.npy'),mmap_mode='r')[0]; N,E=ground(P)
+    fr=[relaid(a[k] if two else flown(k,k*13.,-k*2.2),P,N,E) for k in range(n)]
     for shot in 'WC':
         for i in range(n*3):
             y=fr[i//3]; e=i/(n*3)

@@ -2,9 +2,37 @@
 
 Built by `mkprompts.py`; edit that file, not this one. The first two groups are what is left to make.
 
+## The seven clean beasts
+
+Make this in Gemini as a picture first, count seven, then use it for GIF 17D below.
+
+### 17D picture. By sevens
+
+Attach: 5585.jpg (the tortoises at the ramp)
+
+```
+Wide landscape picture, 16:9 aspect ratio, 1280x720, wider than it is tall. Not portrait, not vertical, not square.
+
+Make the attached picture again exactly the same: the same view, the same ark, ramp, door, ground and sky, the same drawing style and shading. Change only the animals:
+
+The two tortoises are gone. In their place are exactly seven sheep, all seen from behind, walking away from us up the ramp toward the dark open door. They go in four rows: two at the top of the ramp by the door, two behind them, two behind those, and one small young sheep all alone, last, at the foot of the ramp in the middle. Two, two, two and one: seven. In each row of two, the one on the left is a ram with curled horns and the one on the right is a ewe with no horns. White wool, small dark hooves. We can see every one of the seven clearly, with space between the rows.
+
+COLOR: black, white and grey only. Any light is plain white.
+
+LEAVE OUT: writing, letters, numbers, labels, picture frames, borders, paper edges, people, tortoises, any other animal, an eighth sheep, any sheep facing us, door leaves.
+```
+
 ## Free GIFs from Gemini
 
 The first beam, the eight souls and all the animals are done. Start a new chat for each one, attach the picture, and paste the prompt. If a GIF comes back wrong (a doubled person, a melted face, walking backward), make it again: it costs no Flow credits. Don't buy any Flow clips until we see what these can't do.
+
+### 17D. By sevens
+
+Attach: the NEW picture 17D
+
+```
+Animate this exact picture as a smooth 3-second GIF. Keep the drawing style, the faces, the clothes, the place and the number of people and animals exactly as they are. Black, white and grey only. The camera stays perfectly still. All seven sheep walk slowly away from us, up the ramp, in the same rows, with small natural steps. The first two go in through the open door into the dark. The small young sheep comes last, all alone. We only see their backs. Leave out: new people, writing, cuts, zoom, an eighth sheep, any sheep turning around, any sheep walking toward us.
+```
 
 ### 19. The fountains of the great deep
 

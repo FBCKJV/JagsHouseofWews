@@ -26,6 +26,9 @@ rainbow are drawn here; the three crosses in scene 30 come from `himself-a-lamb/
 - [ ] Free GIFs made in Gemini from the pictures (3 seconds, 640x360, 30 drawings), 15 more of them, in the order on the copy page. `gifclip.py` redraws
       each one at 1280x720. Tested on `20-flood`: looks like the rest of the film
 - [x] Scene 17 finished: `python scene.py 17 out/scene-17.mp4` (pictures, George, the verse card, film look; the next scenes go in its SHOTS)
+- [x] Chris: in 17 the animals leave the picture at the right and the road to the door comes back from the right (`road.py`); footsteps and birds in the quiet
+      (`sounds.py`, made here)
+- [ ] 17D, seven clean beasts going in (picture, then GIF), on "God told Noah to take them by sevens"; then the tortoises
 - [x] Chris: no rain in 17 or 18. The first drop falls in 19, after the door is shut
 - [ ] Flow only for what the GIFs can't do. Everything else is animated here (15 can also use the poses in `15-laughing.jpg`)
 - [x] `20-flood` goes in at "and took them all away": dark, heavy rain, about 3 seconds, without the choking man at the lower left
