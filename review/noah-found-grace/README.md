@@ -30,7 +30,7 @@ rainbow are drawn here; the three crosses in scene 30 come from `himself-a-lamb/
       (`sounds.py`, made here)
 - [x] Chris: in 17 the first line comes round again, small and turned about, on the far road behind the second line (`herd.py`)
 - [x] Scene 18 built (`shut.py`, `sounds.py 18`, `scene.py 18`): the eight, Noah looks back, the empty ramp, the door shut with gold round its edge
-- [x] 15, the scoffers: Chris made it in Flow, 3 seconds, 9 credits (`gif/15.mp4`)
+- [x] Scene 15 built (`feast.py`, `sounds.py 15`, `scene.py 15`) from the clip Chris made in Flow, 3 seconds, 9 credits (`gif/15.mp4`). A man in it says "Look at that big ship!", left out
 - [x] 25, the olive leaf (`dove.py` → `out/25-olive-leaf.mp4`)
 - [x] 17D, seven clean beasts going in (`sevens.py`), on "of the clean beasts… by sevens. Remember that"; then the tortoises, in the quiet after George
 - [x] Chris: no rain in 17 or 18. The first drop falls in 19, after the door is shut

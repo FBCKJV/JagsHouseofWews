@@ -4,12 +4,13 @@ import sys,json,subprocess,os,cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 from card import card,W,HH as H
 F=24
-SHOTS={'17':[('17a-two-and-two',0,3.05,3.05),
+SHOTS={'15':[('15a-the-feast',0,3.7,3.7),('15b-the-mocker',0,3.7,None),('15c-the-wedding',0,6.55,6.55),('15d-waiting',0,4.2,None),('15e-the-open-door',0,7.2,None)],
+       '17':[('17a-two-and-two',0,3.05,3.05),
              ('17a-two-and-two',3.75,7.2,3.2),('17a2-second-line',0,3.4,3.2),('17a2-second-line',3.75,6.6,2.6),('17c-into-the-ark',.3,4.6,4.0),
              ('17d-by-sevens',0,9.3,9.3),('17b-tortoises',0,4.7,None)],
        '18':[('18a-along-the-line',0,4.7,4.7),('18b-eight',0,3.5,3.5),('18c-noah-looks-back',0,4.8,4.8),('18d-empty-ramp',0,3.2,None),
              ('18e-the-door',0,6.1,6.0),('18g-outside-shut',0,2.4,3.6),('18f-those-inside',0,4,3.1),('18g-outside-shut',2.4,6.5,3.9),('18h-open-then-shut',0,6.9,None)]}
-COLOR={'18e-the-door'}                              # the only clips with gold in them
+COLOR={'18e-the-door','15e-the-open-door'}                              # the only clips with gold in them
 TAIL={'17':3.9}                                     # quiet seconds added after George's last word
 def load(f): c=f in COLOR; return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',f'out/{f}.mp4','-f','rawvideo','-pix_fmt','rgb24' if c else 'gray','-']),'uint8').reshape(-1,H,W,3 if c else 1)
 if __name__=='__main__':
@@ -19,6 +20,7 @@ if __name__=='__main__':
     for a,b,c in cards:                                              # pictures up to the card, then the card
         while t<a-.01 and shots:
             f,x,y,d=shots.pop(0); e=a if d is None else min(a,t+d); T.append((t,e,None,f,x,y)); t=e
+            if d is None: break
         if c is not None: T.append((a,b,c,'',0,0)); t=b
     print([(round(a,2),round(b,2),f or 'card') for a,b,_,f,_,_ in T]); assert abs(t-END)<.05 and not shots,(t,END,shots)
     gate=Image.new('L',(W,H),255); ImageDraw.Draw(gate).rounded_rectangle((16,10,W-16,H-10),105,fill=0); gate=np.asarray(gate.filter(ImageFilter.GaussianBlur(13))).astype('float32')[...,None]/255

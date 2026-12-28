@@ -50,6 +50,14 @@ if __name__=='__main__':
         x=make(41.92,[],[(.3,8.1)],[(1.,7.6),(11.4,12.6)],[])*2.6; T=4.; n=int(R*T); t=np.arange(n)/R; f=58+16*np.sin(2*np.pi*.21*t)+7*np.sin(2*np.pi*.9*t)+np.cumsum(g.normal(0,.02,n))
         ph=2*np.pi*np.cumsum(f)/R; cr=sum(np.sin(k*ph)/k for k in range(1,12))*(.5+.5*np.abs(np.sin(2*np.pi*1.7*t))); cr=band(cr+g.normal(0,.5,n),70,900)*np.sin(np.pi*np.minimum(1,t/3.1))**.7*(t<3.1)*.12
         i=int(R*19.0); x[i:i+n]+=cr[:,None]; m=int(R*1.6); t=np.arange(m)/R; bm=(np.sin(2*np.pi*(46*t+1.2*(1-np.exp(-t*25))))*np.exp(-t*4.2)+band(g.normal(0,1,m),120,700)*np.exp(-t*16)*.5)*np.minimum(1,t/.004); i=int(R*21.75); x[i:i+m]+=bm[:,None]*.5
+    if sys.argv[1]=='15':                      # the feast: only the laughter at the end of Chris's clip (before that a man speaks), many times over at different pitches
+        import subprocess
+        la=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-ss','2.08','-i','gif/15.mp4','-ac','1','-ar',str(R),'-f','f32le','-']),'float32').astype(float); la=la[:int(R*.94)]; x=make(42.35,[],[],[],[])
+        for a,b,v in ((.0,7.6,.54),(18.0,24.7,.40)):
+            t=a
+            while t<b:
+                p=g.uniform(.84,1.2); q=np.interp(np.arange(0,len(la)-1,p),np.arange(len(la)),la); m=int(R*.16); w=np.ones(len(q)); w[:m]=np.linspace(0,1,m); w[-m:]=np.linspace(1,0,m); z=g.uniform(.2,.8); i=int(R*t)
+                e=min(1,(b-t)/1.1)*min(1,.4+(t-a)/.8); q=q*w*v*e*g.uniform(.5,1); x[i:i+len(q)]+=np.stack([q*np.sqrt(1-z),q*np.sqrt(z)],1)[:len(x)-i]; t+=g.uniform(.22,.42)
     n=int(R*.02)
     for a in (3.05,) if sys.argv[1]=='17' else (): x[int(R*a):int(R*11.0)]=0
     print('peak',round(float(np.abs(x).max()),2)); sf.write(f'out/sounds-{sys.argv[1]}.wav',np.tanh(x),R)
