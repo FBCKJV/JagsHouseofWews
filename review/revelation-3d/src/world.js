@@ -282,7 +282,7 @@ const flocks=[[70,9,15,5,.24],[80,17,20,6,-.17],[70,26,26,8,.12]].map(([n,R1,y,h
 const slainG=frames('soldierlo')[0].clone().rotateX(-Math.PI/2),slainP=Array.from({length:120},()=>{const x=9.5+(rnd()-.5)*16,z=19+(rnd()-.5)*14;return[x,H(x,z)+.09,z,rnd()*6.283,1.02]}),slainM=(()=>{const m=litM(fig4,.08);m.color.set('#c9b8b0');return m})(),slainA=add(crowd(slainG,slainM,slainP));
 const eating=add(crowd(frames('fowlg')[0],birdG,slainP.filter((_,i)=>i%4===0).map(q=>[q[0]+Math.sin(q[3])*-.55,q[1]-.09,q[2]-Math.cos(q[3])*.55,q[3]+.3,.72])));
 // Babylon: the merchants afar off, and those who come out of her (18:4, 11-15); the ten horns burn her (17:16)
-const merch=army(34,-4.5,-13.5,8,3.4,-2.55,'common'),comeOut=add(folk(MWl,folkM(.3,'#ffffff',['march',.8]),Array.from({length:16},(_,i)=>[(rnd()-.5)*2.6,0,(rnd()-.5)*2.6,.75,1.05])));const burnQ=D({n:170,at:[-10.5,2.6,-19.5],spread:[2.4,1.4,2.4],vel:[0,5,0],life:1.1,size:1.9,color:'#ffd25a',color2:'#d8300a'});
+const merch=army(34,-4.5,-13.5,8,3.4,-2.55,'common'),comeOut=add(folk(MWl,folkM(.3,'#ffffff',['march',.8]),Array.from({length:16},(_,i)=>[(rnd()-.5)*2.6,0,(rnd()-.5)*2.6,.75,1.05])));const burnQ=D({n:130,at:[-10.5,1.6,-19.5],spread:[4.2,.8,4.2],vel:[0,3,0],life:1,size:1.05,op:.42,color:'#ffd25a',color2:'#d8300a'});
 const press=add(thing('press',3,.06),1.5,H(1.5,27)-.15,27);press.rotation.y=.35;
 // "a mighty angel took up a stone like a great millstone, and cast it into the sea" (18:21)
 // "another angel come down from heaven, having great power; and the earth was lightened with his glory" (18:1)
@@ -459,7 +459,7 @@ export function update(T,time,px){
    wthrone:V(0,18,-14),books:V(-7.5,9.8,-4.5),dead:V(-13,1.6,16),lakeW:V(33,-1,16),nosea:V(-38,2.6,8),city:V(0,cityG.position.y+22,0),highmt:V(33,6.5,38),gate:V(0,5.8,26.5),found:V(12,-2.4,27.6),wall:V(-9.5,4.6,26),bangel:cryer.position.clone().add(V(0,7,0)),cthrone:V(0,49.8,0),criver:V(0,44.5,11),ctree:V(2.8,47.4,12.5)};
   const u=globe.userData;globe.updateMatrixWorld(true);A.pos.cubeTop=u.box3.localToWorld(V(-u.L/2,u.L,u.L/2));A.pos.cubeSide=u.box3.localToWorld(V(u.L/2,u.L*.35,u.L/2));
 }
-const babF=D({n:320,at:[BAB[0],3,BAB[1]],spread:[11,1.5,11],vel:[0,5,0],life:1.3,size:2.2,color:'#ffd25a',color2:'#d8300a'}),babS=D({n:240,at:[BAB[0],6,BAB[1]],spread:[9,2,9],vel:[5,26,-3],life:8,size:6,color:'#332a28',color2:'#14131a',add:false,op:.6,grow:1.8,swirl:1});
+const babF=D({n:260,at:[BAB[0]-.8,2.6,BAB[1]-1],spread:[8.5,1.5,8.5],vel:[0,4,0],life:1.2,size:1.35,op:.5,color:'#ffd25a',color2:'#d8300a'}),babS=D({n:240,at:[BAB[0],6,BAB[1]],spread:[9,2,9],vel:[5,26,-3],life:8,size:6,color:'#332a28',color2:'#14131a',add:false,op:.6,grow:1.8,swirl:1});
 // the layers, from the highest down: what it is, its verse, where its name stands, and where to stand to look at it
 export const LAYERS=[['The third heaven','2 Corinthians 12:2',V(-4,59,-8),[[-7,53,15],[0,46,-9]]],['The sun, moon and stars','Genesis 1:14-16',V(-58,47,-75),[[20,14,60],[-20,50,-50]]],['The clouds','1 Thessalonians 4:17',V(-52,20,-22),[[6,12,50],[-22,20,-40]]],
  ['The earth, and the sea','Revelation 12:12',V(-30,1,16),[[-4,26,58],[-6,0,0]]],['The great city, called Sodom and Egypt','Revelation 11:8',V(0,7,0),[[9,11,17],[0,4,0]]],['The bottomless pit','Revelation 9:1-2',V(19,2,33),[[27,13,51],[18,0,32]]],['Hell from beneath','Isaiah 14:9',V(22,-17,46),[[36,-17,82],[20,-20,40]]]];
