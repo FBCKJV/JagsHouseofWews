@@ -17,6 +17,7 @@ The two witnesses, John, the angels with the trumpets and vials, the calf, the m
 The golden altar is measured on the author's own sheet and wears its front view (`altar.py`, built in `src/kit.js`).
 The four and twenty elders on their seats, the seven lamps of fire, the throne and the sealed of the twelve tribes are carved from the author's own sheets by `figures3.py`.
 The pearl gates, the three palaces of the holy city, the tree of life and the jasper of the wall are measured on, and wear, the author's own sheets (`city.py`, built in `src/kit.js`).
+The cube of the holy city: its streets, smaller houses, gardens, jewelled cornice and the top of its wall are modelled and shaded in Blender (`holycity.py`, with the free `bpy` package); the great palaces and the pavement of gold are still the author's sheets.
 The street of gold, the twelve foundations, the mouth of the pit, the lake of fire, the rock of hell and the first house of Jerusalem are cut from the author's own sheets (`ground.py`, built in `src/kit.js`).
 The man and the woman in white, the common man, the soldier, the kings, Michael, the image of the beast, the Lamb and the scroll that unrolls seal by seal are carved from the author's own sheets by `figures4.py`.
 The temple at Jerusalem, the temple in heaven, the gate towers, the wall, the second house, the great white throne and the opened books are measured on, and wear, the author's own sheets (`buildings.py`).

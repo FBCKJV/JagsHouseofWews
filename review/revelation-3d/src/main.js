@@ -34,7 +34,7 @@ function drawCard(P,spot){const d=P.d,c=P.card;c.className='card'+(P.shut?' shut
 const fit=P=>Math.pow(Math.max(1,1.3/P.asp),.78);
 function aim(P,snap){const pl=PLAYS.test(P.d.id),[p,t]=P.d.cam2&&P.half?P.d.cam2:P.d.cam,t3=V(...t),q=V(...p).sub(t3).multiplyScalar(fit(P)*(pl?1.2:1)).add(t3);if(pl){t3.y+=8;q.y+=3}if(P.whole){t3.set(-4,3,0);q.set(8,27,160).sub(t3).multiplyScalar(fit(P)).add(t3)}go(P,q,t3,snap)}
 function go(P,p,t,snap){if(snap||still){P.cam.position.copy(p);P.ctl.target.copy(t);P.to=null}else P.to={p0:P.cam.position.clone(),t0:P.ctl.target.clone(),p,t,s:performance.now()}}
-function focus(P,a,t,r){const at=A.pos[a];if(!at)return;P.over=a;drawCard(P,[t,r]);const far=at.length()>100;if(!far){const d=P.cam.position.clone().sub(at),D=clamp(d.length()*.5,7,26)*Math.min(fit(P),1.5);d.normalize();d.y=Math.max(d.y,.22);go(P,at.clone().add(d.normalize().multiplyScalar(D)),at.clone().add(V(0,-1.6,0)))}else go(P,V(at.x*-.12,9,48),at.clone().multiplyScalar(.7));P.follow=true}
+function focus(P,a,t,r){const at=A.pos[a];if(!at){if(r){P.over=t;drawCard(P,[t,r])}return}P.over=a;drawCard(P,[t,r]);const far=at.length()>100;if(!far){const d=P.cam.position.clone().sub(at),D=clamp(d.length()*.5,7,26)*Math.min(fit(P),1.5);d.normalize();d.y=Math.max(d.y,.22);go(P,at.clone().add(d.normalize().multiplyScalar(D)),at.clone().add(V(0,-1.6,0)))}else go(P,V(at.x*-.12,9,48),at.clone().multiplyScalar(.7));P.follow=true}
 
 /* ── layout ── */
 function layout(){const s=$('#stage'),P=pane;W=s.clientWidth;Hh=s.clientHeight;gl.setPixelRatio(dpr);gl.setSize(W,Hh,false);P.asp=W/Hh;P.cam.aspect=P.asp;P.narrow=W<700;if(mopen===null)openMean(W>=1100&&Hh>=480);if(P.shut===null&&P.narrow)P.shut=true;if(P.d){aim(P,true);drawCard(P)}}

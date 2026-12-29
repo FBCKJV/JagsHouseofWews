@@ -77,7 +77,7 @@ back=[(297,600),(297,460),(300,440),(302,425),(308,404),(315,425),(318,440),(326
 M.append(slab(back,(363,520),put,fr,stone,922,952))
 box=lambda x0,x1,y0,y1:[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
 M+=[slab(box(287,440,600,685),(363,642),put,fr,lambda h,t:sd(925+120*t,610+min(h,60)),923,1047)]
-ped=slab(box(923,1047,600,685),(985,642),puts,sd,stone,-77.3,77.3);M.append(ped)
+ped=slab(box(926,1044,600,685),(985,642),puts,sd,stone,-78.6,78.6);M.append(ped) # its ends a little behind the carved front, its sides a little before: two faces in one place flicker
 M.append(slab(box(315,412,570,601),(363,585),put,lambda x,y:fr(x,min(y,592)),lambda h,t:top(1595+80*t,560+min(h,70)),950,1040))
 for a,b in((-76,-47),(47,76)):M.append(slab([(948,534),(1035,533),(1049,545),(1046,560),(1036,570),(1046,585),(1046,601),(948,601)],(990,568),puts,sd,lambda h,t:fr(292+24*t,540+min(h,50)),a,b))
 M.append(slab(box(316,411,655,685),(363,670),put,fr,lambda h,t:top(1597+82*t,645+min(h,40)),1040,1090))
