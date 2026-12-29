@@ -35,11 +35,12 @@ console.log(BEATS.length,'scenes,',Object.keys(KJV).length,'passages from the KJ
 const script = {};
 for(const b of BEATS){ if(!VOICE[b.id]) throw Error('George has nothing to read in '+b.id);
   script[b.id] = VOICE[b.id].map(l=>l.map(x=>{ if(x[0]!=='#') return verses(x).map(v=>v[1]).join(' '); const t=b.say[+x.slice(1)]; if(!t) throw Error(b.id+' has no words '+x); return t[0].toUpperCase()+t.slice(1)+(/[.?!]$/.test(t)?'':'.'); })); }
+script.close = VOICE.close.map(l=>l.map(x=>(KJV[x]=verses(x)).map(v=>v[1]).join(' ')));
 if(process.argv[2]==='--check') process.exit();
 if(process.argv[2]==='--script'){ fs.writeFileSync(process.argv[3],JSON.stringify(script,null,1)); process.exit(); }
 const quiet = process.argv[2]==='--quiet'; // to look at the pictures before George has read
 const LONG = quiet ? {} : JSON.parse(fs.readFileSync(path.join(here,'voice/long.json')));
-const voice = Object.fromEntries(BEATS.map(b=>[b.id,script[b.id].map((_,j)=>{ const k=b.id+'-'+j; if(quiet) return [20,'']; if(LONG[k]?.text!==script[b.id][j].join(' ')) throw Error('George has not read '+k+' as it now stands: run voice.py'); return [LONG[k].s,fs.readFileSync(path.join(here,'voice',k+'.mp3')).toString('base64')]; })]));
+const voice = Object.fromEntries([...BEATS.map(b=>b.id),'close'].map(id=>[id,script[id].map((_,j)=>{ const k=id+'-'+j; if(quiet) return [20,'']; if(LONG[k]?.text!==script[id][j].join(' ')) throw Error('George has not read '+k+' as it now stands: run voice.py'); return [LONG[k].s,fs.readFileSync(path.join(here,'voice',k+'.mp3')).toString('base64')]; })]));
 const topo = JSON.parse(fs.readFileSync(req.resolve('world-atlas/land-110m.json')));
 const font = (p,f)=>fs.readFileSync(path.join(deps,'node_modules/@fontsource',p,'files',f)).toString('base64');
 const r = await req('esbuild').build({entryPoints:[path.join(here,'src/main.js')],bundle:true,minify:true,write:false,format:'iife',loader:{'.jpg':'dataurl','.png':'dataurl','.webp':'dataurl'},target:'es2020',

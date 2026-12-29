@@ -51,4 +51,5 @@ export const VOICE = {
  gates:[['Revelation 21:12-14','Revelation 21:21']],
  river:[['Revelation 22:1-5','#0']],
  come:[['Revelation 22:17','Revelation 22:20-21','#0']],
+ close:[['Mark 13:35-37']], // the closing card, after the last scene
 };
