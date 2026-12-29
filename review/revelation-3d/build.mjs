@@ -27,6 +27,8 @@ for(const m of fs.readFileSync(path.join(here,'src/world.js'),'utf8').match(/exp
 SPANS.flat().forEach(s=>KJV[s[4]]=verses(s[4]));
 { const at = BEATS.map(b=>b.id); let was;
   for(const [n,l] of PIECES){ was=-1; for(const [id,t,,r] of l){ const i=at.indexOf(id); if(i<=was) throw Error(n+': '+id+' is not a scene, or is out of order'); was=i; if(t) KJV[r]=verses(r); } } }
+// the names that come up at a tap
+{ const w=fs.readFileSync(path.join(here,'src/world.js'),'utf8'); for(const m of w.matchAll(/'((?:[12] )?[A-Z][a-z]+ \d+:\d+(?:-\d+)?)'/g)) KJV[m[1]]=verses(m[1]); }
 if(bad.length) throw Error('Not in the studies word for word:\n'+bad.join('\n'));
 console.log(BEATS.length,'scenes,',Object.keys(KJV).length,'passages from the KJV, every quotation found in the studies');
 // what George reads, from the same verses; "--script" writes it out for voice/voice.py

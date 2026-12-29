@@ -1,8 +1,9 @@
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {THREE,V,clamp,ss,lerp} from './kit.js';
+import {light,looks,LIT,RIMK} from './light.js';
 import {BEATS,PHASES,SPANS,PIECES} from './beats.js';
-import {scene,update,sceneOf,shadows,A,PLACES,LAYERS} from './world.js';
+import {scene,update,sceneOf,shadows,A,PLACES,LAYERS,named,calling,together,ring} from './world.js';
 const KJV=__KJV__,$=s=>document.querySelector(s),N=BEATS.length;
 const mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const gl=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,powerPreference:'high-performance'});gl.setScissorTest(true);gl.toneMapping=THREE.ACESFilmicToneMapping;gl.toneMappingExposure=1.12;gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -33,7 +34,25 @@ function drawCard(P,spot){const d=P.d,c=P.card;c.className='card'+(P.shut?' shut
 const fit=P=>Math.pow(Math.max(1,1.3/P.asp),.78);
 function aim(P,snap){const pl=PLAYS.test(P.d.id),[p,t]=P.d.cam2&&P.half?P.d.cam2:P.d.cam,t3=V(...t),q=V(...p).sub(t3).multiplyScalar(fit(P)*(pl?1.2:1)).add(t3);if(pl){t3.y+=8;q.y+=3}if(P.whole){t3.set(-4,3,0);q.set(8,27,160).sub(t3).multiplyScalar(fit(P)).add(t3)}go(P,q,t3,snap)}
 function go(P,p,t,snap){if(snap||still){P.cam.position.copy(p);P.ctl.target.copy(t);P.to=null}else P.to={p0:P.cam.position.clone(),t0:P.ctl.target.clone(),p,t,s:performance.now()}}
-function focus(P,a,t,r){const at=A.pos[a];if(!at)return;P.over=a;drawCard(P,[t,r]);const far=at.length()>100;if(!far){const d=P.cam.position.clone().sub(at),D=clamp(d.length()*.5,7,26)*Math.min(fit(P),1.5);d.normalize();d.y=Math.max(d.y,.22);go(P,at.clone().add(d.normalize().multiplyScalar(D)),at.clone().add(V(0,-1.6,0)))}else go(P,V(at.x*-.12,9,48),at.clone().multiplyScalar(.7));P.follow=true}
+function focus(P,a,t,r){const at=A.pos[a];if(!at){if(r){P.over=t;drawCard(P,[t,r])}return}P.over=a;drawCard(P,[t,r]);const far=at.length()>100;if(!far){const d=P.cam.position.clone().sub(at),D=clamp(d.length()*.5,7,26)*Math.min(fit(P),1.5);d.normalize();d.y=Math.max(d.y,.22);go(P,at.clone().add(d.normalize().multiplyScalar(D)),at.clone().add(V(0,-1.6,0)))}else go(P,V(at.x*-.12,9,48),at.clone().multiplyScalar(.7));P.follow=true}
+
+/* ── tap any figure, group or place: its name comes up for a moment ── */
+const pop=mk('button','lab pop'),ray=new THREE.Raycaster(),pt=new THREE.Vector2(),pm=new THREE.Matrix4(),pv=V(0,0,0);let open=null;pop.addEventListener('pointerdown',e=>{e.stopPropagation();open?.()});pop.onclick=e=>{if(!e.detail)open?.()}; // at the press, for the name moves with its figure; a click with no press is the keyboard's
+pane.el.append(pop);let popped=null,down=null,fingers=0;
+// what stands at that point: what is touched, or else the figure nearest the finger; a place only if no figure stands in it
+function whoAt(x,y,wide){const P=pane,l=named(T),w=W,h=Hh;P.cam.updateMatrixWorld();pt.set(x/w*2-1,1-y/h*2);ray.setFromCamera(pt,P.cam);
+  let hit=null,wall=1e9;for(const q of ray.intersectObjects(l.filter(([o,n])=>n||!o.material.transparent&&o.material.side!==THREE.BackSide).map(q=>q[0]),false)){let n=q.object;while(n&&!n.userData.name)n=n.parent;wall=q.distance;if(n)hit={n:n.userData.name,at:q.point.clone()};break}
+  if(hit&&!hit.n.place)return hit;
+  let best=null,bs=1e9;const near=(o,b,M,n)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<8;i++){pv.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(M).project(P.cam);if(pv.z>=1)return;const X=(pv.x+1)/2*w,Y=(1-pv.y)/2*h;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
+    if(x1-x0>w*.6)return;const d=Math.hypot(Math.max(x0-x,x-x1,0),Math.max(y0-y,y-y1,0));if(d>wide)return;b.getCenter(pv).applyMatrix4(M);const far=pv.distanceTo(P.cam.position);if(far>wall+4)return;const s=d*40+Math.sqrt((x1-x0)*(y1-y0));if(s<bs){bs=s;best={n,at:pv.clone()}}};
+  for(const[o,n]of l){if(!n||n.place)continue;const g=o.geometry;g.boundingBox||g.computeBoundingBox();if(!o.isInstancedMesh)near(o,g.boundingBox,o.matrixWorld,n);else for(let i=0;i<o.count;i++){o.getMatrixAt(i,pm);near(o,g.boundingBox,pm.premultiply(o.matrixWorld),n)}}
+  return best||hit}
+function tap(x,y){const q=whoAt(x,y,16);if(!q){popped=null;return null}const[t,r]=calling(q.n,T);pop.innerHTML='';pop.append(mk('span','',t),mk('small','',r));open=()=>{open=null;popped=null;pane.over=t;if(pane.narrow)openMean(false);drawCard(pane,[t,r])};popped={w:together(q.n,T),off:q.n.o.worldToLocal(q.at.clone()),o:q.n.o,i:Math.floor(T),t};pop.style.width='';return t}
+function popping(now){if(popped){popped.left=(popped.left??3200)-Math.min(250,now-(popped.was??now));popped.was=now} // a slow frame uses up no more than a quarter second of it
+ const k=!popped||popped.i!==Math.floor(T)?0:Math.min(1,popped.left/450);if(k<=0){popped=null;pop.style.opacity=0;pop.style.pointerEvents='none';pop.tabIndex=-1;ring(null,0);return}
+  pv.copy(popped.off);popped.o.localToWorld(pv).project(pane.cam);if(pv.z>=1){popped=null;return}const a=pop.offsetWidth,b=pop.offsetHeight,x=clamp((pv.x+1)/2*W-a/2,6,W-a-6),y=clamp((1-pv.y)/2*Hh-b-26,6,Hh-b-6);pop.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;pop.style.opacity=k;pop.style.pointerEvents='auto';pop.tabIndex=0;ring(popped.w,k)}
+pane.el.addEventListener('pointerdown',e=>{fingers=e.isPrimary?1:2;down=e.button?null:{x:e.clientX,y:e.clientY,s:e.timeStamp,f:pane.follow,to:pane.to}},true);
+pane.el.addEventListener('pointerup',e=>{const d=down;down=null;if(!d||fingers>1||e.target.closest('.lab,.card,.mean')||e.timeStamp-d.s>500||Math.hypot(e.clientX-d.x,e.clientY-d.y)>(e.pointerType==='mouse'?6:12))return;pane.follow=d.f;pane.to=d.to;const r=pane.el.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top)},true);
 
 /* ── layout ── */
 function layout(){const s=$('#stage'),P=pane;W=s.clientWidth;Hh=s.clientHeight;gl.setPixelRatio(dpr);gl.setSize(W,Hh,false);P.asp=W/Hh;P.cam.aspect=P.asp;P.narrow=W<700;if(mopen===null)openMean(W>=1100&&Hh>=480);if(P.shut===null&&P.narrow)P.shut=true;if(P.d){aim(P,true);drawCard(P)}}
@@ -81,7 +100,7 @@ $('#help').onclick=()=>$('#about').showModal();$('#shut').onclick=()=>$('#about'
 addEventListener('keydown',e=>{if($('#about').open||e.ctrlKey||e.metaKey)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown')$('#next').click();else if(k==='ArrowLeft'||k==='PageUp')$('#prev').click();else if(k===' '&&e.target.tagName!=='BUTTON')$('#play').click();else if(k==='m'||k==='M')vbtn.click();else return;e.preventDefault()});
 
 /* ── draw ── */
-const tmp=V(0,0,0);let last=performance.now(),slow=0,lowest=0;
+const tmp=V(0,0,0);let last=performance.now(),first=last,slow=0,lowest=0;
 // where the figures and crowds stand on the screen, in squares of 12, so the names can keep off them
 const SQ=12,ppl={g:new Uint8Array(1),c:1,r:1,n:0,at:''};let beings=null;const mx=new THREE.Matrix4(),q3=V(0,0,0);
 function stand(P,w,h){const at=w+'x'+h+Math.floor(T*2+.001);if(ppl.at===at&&++ppl.n%10)return;ppl.at=at;ppl.c=Math.ceil(w/SQ);ppl.r=Math.ceil(h/SQ);if(ppl.g.length!==ppl.c*ppl.r)ppl.g=new Uint8Array(ppl.c*ppl.r);else ppl.g.fill(0);
@@ -106,13 +125,16 @@ function labels(P){const w=W,h=Hh,world=sceneOf(T)==='world',used=[];const cr=P.
     o.e.style.transform=`translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px)`;
     if(o.s){const X=clamp(o.ax,o.x+8,o.x+o.w-8),Y=clamp(o.ay,o.y,o.y+o.h),dx=o.ax-X,dy=o.ay-Y,l=Math.hypot(dx,dy);o.line=l>7;o.s.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) rotate(${Math.atan2(dy,dx).toFixed(3)}rad)`;o.s.style.width=l.toFixed(1)+'px'}});
   P.items.forEach(o=>{const ok=o.ok;if(!ok)o.x=null;o.e.style.opacity=ok?1:0;if(o.s)o.s.style.opacity=ok&&o.line?1:0;o.e.style.pointerEvents=ok&&!o.v?'auto':'none';o.e.tabIndex=ok&&!o.v?0:-1})}
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(Math.max(now-last,0)/1000,.1);slow=slow*.95+(now-last)*.05;last=now;if(slow>48&&now>6000){if(dpr>1){dpr=1;slow=20;layout()}else if(lowest<1){lowest=1;slow=20;shadows(false)}}
+// what shines of itself (Christ, the lamps, the mark) is made brighter than white, so that it glows
+let bright=null,was=-1;const hold=/[?&#]light=1/.test(location.href);if(/[?&#]light=0/.test(location.href))LIT.value=0;
+function glare(on){if(!bright){bright=new Set();scene.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(m=>{if(m.toneMapped===false&&m.isMeshBasicMaterial)bright.add(m)});})}if(on===was)return;const k=on?2.2:was===1?1/2.2:1;was=on;bright.forEach(m=>m.color.multiplyScalar(k));}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(Math.max(now-last,0)/1000,.1);slow=slow*.95+Math.min(now-last,200)*.05;last=now;if(slow>48&&now-first>4000){if(dpr>1){dpr=1;slow=20;layout()}else if(LIT.value&&!hold){LIT.value=0;slow=20}else if(lowest<1){lowest=1;slow=20;shadows(false)}}
   if(running&&!drag&&!follow(dt)){const pl=halves(BEATS[Math.floor(T)]),sp=1/((playing?15:9)+(pl?5:0));if(T<target)T=Math.min(target,T+dt*sp);else if(playing){if(Math.floor(T)<N-1)step(Math.floor(T)+1);else setPlay(false)}}
-  changed();clock();const time=window.__t??now/1000;
+  changed();clock();popping(now);const time=window.__t??now/1000;
   const near=Math.round(T);$('#fade').style.opacity=near>0&&near<N&&sceneOf(near-.5)!==sceneOf(near+.01)?1-ss(0,.07,Math.abs(T-near)):0;
   {const P=pane,w=W,h=Hh;if(P.to){const t=clamp((now-P.to.s)/1700),e=t*t*t*(t*(6*t-15)+10);P.cam.position.lerpVectors(P.to.p0,P.to.p,e);P.ctl.target.lerpVectors(P.to.t0,P.to.t,e);if(t>=1)P.to=null}
     P.ctl.autoRotate=P.follow&&!still&&!P.over;P.ctl.autoRotateSpeed=.3*Math.cos((now-(P.born||0))*.00012);P.ctl.update();
     const sh=!P.d||P.card.classList.contains('shut');let ox=0,oy=0;if(!sh){if(P.narrow)oy=Math.min(P.card.offsetHeight,h*.6)*.45;else ox=-Math.min(P.card.offsetWidth,w*.5)*.42}if(mopen&&!P.narrow)ox+=mean.offsetWidth*.42;P.ox=lerp(P.ox??ox,ox,.12);P.oy=lerp(P.oy??oy,oy,.12);P.cam.setViewOffset(w,h,P.ox,P.oy,w,h);
-    update(T,time,h*dpr/(2*Math.tan(21*Math.PI/180)));gl.setViewport(0,0,w,h);gl.setScissor(0,0,w,h);gl.render(scene,P.cam);labels(P)}}
-window.__rev={A,covers,go:(i,p=.7)=>{setPlay(false);step(i,p);running=false;hush();ear()},snd,get cur(){return cur},N,ids:BEATS.map(b=>b.id),get T(){return T},panes,snap:()=>panes.forEach(P=>aim(P,true))};
+    update(T,time,h*dpr/(2*Math.tan(21*Math.PI/180)));gl.setViewport(0,0,w,h);gl.setScissor(0,0,w,h);glare(LIT.value);if(LIT.value)light(gl,scene,P.cam,w,h,dpr);else gl.render(scene,P.cam);labels(P)}}
+window.__rev={tap,whoAt,named,pop,bump:on=>scene.traverse(o=>o.isMesh&&[].concat(o.material).forEach(m=>{if(m.bumpMap){m.userData.bs??=m.bumpScale;m.bumpScale=on?m.userData.bs:0}})),looks,LIT,RIMK,A,covers,go:(i,p=.7)=>{setPlay(false);step(i,p);running=false;hush();ear()},snd,get cur(){return cur},N,ids:BEATS.map(b=>b.id),get T(){return T},panes,snap:()=>panes.forEach(P=>aim(P,true))};
 $('#load').remove();talk=false;ear();layout();changed(true);aim(pane,true);requestAnimationFrame(frame);

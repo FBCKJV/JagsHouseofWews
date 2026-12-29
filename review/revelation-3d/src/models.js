@@ -11,12 +11,12 @@ import dryT from '../models/dry.jpg'; import grassT from '../models/grass.jpg'; 
 import womanJ from '../models/woman.json'; import womanSkin from '../models/woman.jpg'; import birdsJ from '../models/birds.json'; import birdSkin from '../models/birds.jpg'; import horsesJ from '../models/horses.json'; import horseSkin from '../models/horses.jpg'; import things from '../models/things.json'; import thingSkin from '../models/things.jpg'; import palmT from '../models/palm.webp';
 import babs from '../models/babylon.json'; import babSkin from '../models/babylon.jpg'; import landTrees from '../models/trees.webp'; import TREES from '../models/trees.json';
 import altarSkin from '../models/altar.jpg';
-import citySkin from '../models/city.jpg'; import jasper from '../models/jasper.jpg'; import treeCut from '../models/tree.webp'; import CITY from '../models/city.json';
+import citySkin from '../models/city.jpg'; import jasper from '../models/jasper.jpg'; import treeCut from '../models/tree.webp'; import CITY from '../models/city.json'; import HOLY from '../models/holycity.json'; import citySideT from '../models/cityside.jpg'; import cityTopT from '../models/citytop.jpg';
 import goldT from '../models/gold.jpg'; import foundT from '../models/found.jpg'; import lavaT from '../models/lava.jpg'; import rockT from '../models/scorch.jpg'; import pitT from '../models/pit.jpg'; import houseT from '../models/house.jpg'; import PITM from '../models/pit.json';
 import riders from '../models/riders.json'; import rskin from '../models/riders.jpg';
 const RAW={...figs4,...build,...babs,...horsesJ,...birdsJ,...things,...figs,...figs2,...figs3,...womanJ,...Object.fromEntries(riders.flatMap((r,i)=>['body','frontU','frontL','hindU','hindL'].map(k=>[k+i,r[k]]))),horse,horselo,wing,dragon,dragonw};
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer, done={};
-export {womanSkin,birdSkin,horseSkin,thingSkin,palmT,babSkin,landTrees,TREES,figureSkin4,buildSkin,dryT,grassT,cragT,seaT,limeT,stormT,gloryT,crownT,altarSkin,goldT,foundT,lavaT,rockT,pitT,houseT,PITM,jasper,citySkin,treeCut,CITY,fskin3 as figureSkin3};
+export {womanSkin,birdSkin,horseSkin,thingSkin,palmT,babSkin,landTrees,TREES,figureSkin4,buildSkin,dryT,grassT,cragT,seaT,limeT,stormT,gloryT,crownT,altarSkin,goldT,foundT,lavaT,rockT,pitT,houseT,PITM,jasper,citySkin,treeCut,CITY,HOLY,citySideT,cityTopT,fskin3 as figureSkin3};
 export const figureSkin=fskin, figureSkin2=fskin2, onSkin2=n=>n in figs2, dragonSkin=skin, wingCut=cut, riderSkin=rskin, riderAt=(i,k)=>riders[i][k+'At'], tips=n=>RAW[n].tips.map(t=>new THREE.Vector3(...t));
 // every frame of a model, indexed, smooth; flip = turn x round (the wing is modelled from its tip)
 export function frames(n,flip){const key=n+(flip?1:0); if(done[key])return done[key]; const m=RAW[n],id=new Uint16Array(bytes(m.i)),src=new Uint8Array(m.c?bytes(m.c):0),col=new Float32Array(src.length),c=new THREE.Color();
