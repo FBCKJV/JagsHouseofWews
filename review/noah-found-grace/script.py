@@ -11,7 +11,7 @@ def S(t): return dict(k='s',t=t)                  # the author's words, from the
 def M(t): return dict(k='s',t=t,mine=True)        # a joining line or a plain meaning for a new reader. Not his
 def P(sec,see=''): return dict(k='p',sec=sec,t=see)   # a quiet stretch, no talking: how long, and what we watch
 def L(t): return dict(k='l',t=t)                  # the one-line lesson that closes a chapter: spoken, on its own card
-NAME="But Noah Found Grace"; WHOLE=set(); TITLE_AFTER=1
+NAME="Noah: He Walked with God"; WHOLE=set(); TITLE_AFTER=1
 # Built from the author's posts: Genesis 5 (6557), Genesis 6 (6575-6577, 6581), Genesis 7 (6591, 6592), Genesis 8 (6605, 6606),
 # Genesis 9 (6615, 6618), 1 Timothy (5878), Job (16895), 1 Chronicles (15014), and the Genesis 4-9 and Sons of God decks.
 # Left out on purpose, at his word: the sons of God, the giants, Noah's drunkenness and Canaan. The 120 years of Genesis 6:3 is not used
@@ -56,7 +56,7 @@ SHOTS=[
 ('31','The Lesson','As the days of Noah',[M("Jesus spoke about Noah too. He said He is coming back, and that it will be like this."),V('Matthew 24:37','Matthew',24,[37]),P(2.5,'The same feast as before, but now the tables and lamps are ours.'),S("Just as God was longsuffering as Noah built his ark, and then shut the door, so too is His offer of grace."),P(1.5),M("The door is open now. It will not always be.")]),
 ('32','The Lesson','Whosoever',[M("You do not have to build an ark. You do not have to be good enough. Noah wasn’t."),S("Not of ourselves, but as a gift of God."),M("Believe on the Lord Jesus Christ, and call upon Him."),V('Romans 10:13','Romans',10,[13]),P(4,'One person, seen from behind, walks up to the open door and into the light.')]),
 ('32b','The Lesson','Scoffers in our day',[M("The young man believed on Christ, and he was saved."),S("There are scoffers in our day as well."),P(3,'The same street. He stands with his Bible, and they laugh at him.'),V('2 Peter 3:3–4','2 Peter',3,[3,4]),P(1.2),M("They laughed at Noah too."),V('2 Peter 3:5–6','2 Peter',3,[5,6]),P(3,'Only water.'),V('2 Peter 3:7','2 Peter',3,[7]),P(1.5,'The sky grows dark over the city.'),M("But if you have believed on Christ, do not be afraid of them."),V('John 16:33','John',16,[33],"In the world ye shall have tribulation: but be of good cheer; I have overcome the world."),P(5,'They are still laughing. He holds his Bible, and he smiles.')]),
-('33','The Lesson','The water again',[P(3,'The first picture again: the ark, small, on all that water. But the sea is calm, and the sky is gold.'),V('Genesis 6:8','Genesis',6,[8]),P(2.5),M("And so can you."),P(4,'The circle closes.')]),
+('33','The Lesson','The water again',[P(3,'The first picture again: the ark, small, on all that water. But the sea is calm, and the sky is gold.'),V('Genesis 6:8','Genesis',6,[8]),P(2),S("And he walked with God."),P(1.6),S("You can too."),P(4,'The circle closes.')]),
 ]
 SAY=[('Noe ','Noah '),('GOD','God')]
 def voice(t):

@@ -397,10 +397,10 @@ def calm():
     b=art('33'); s=spot(1000,470,900,420,1.1); return lambda t: gold(afloat(sea(b,t,.6,4),t,1000,612,.115,.55,roll=1.),s*.72,1.)
 @shot('33a-the-water-again',3.8)
 def _(): f=calm(); return lambda t,i: cam(f(t),1000,590,1100+60*t)
-@shot('33b-and-so-can-you',10.8)
+@shot('33b-you-can-too',13.7)
 def _():
     f=calm(); yy,xx=np.mgrid[0:720,0:1280]; r=np.hypot(xx-640,yy-352)[...,None]
-    def g(t,i): y=np.asarray(cam(f(t+5),1000,590,1330+430*ease(t/7))).astype('float32'); R=760-700*ease((t-6.2)/2.4)-70*ease((t-9.4)/.7); return y*np.clip((R-r)/5,0,1) if t>6.2 else y
+    def g(t,i): y=np.asarray(cam(f(t+5),1000,590,1330+430*ease(t/9))).astype('float32'); R=760-700*ease((t-8.5)/2.6)-70*ease((t-12.1)/.7); return y*np.clip((R-r)/5,0,1) if t>8.5 else y
     return g
 if __name__=='__main__':
     for n in sys.argv[2:] or N:

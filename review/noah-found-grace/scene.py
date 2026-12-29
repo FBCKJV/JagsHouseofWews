@@ -41,8 +41,8 @@ SHOTS.update({'01':full(('01a-only-water',10.4,10.),('01b-one-ark',17.6,None)),
  '30':full(('30a-one-ark',5.4,5.2),('30b-one-door',3.2,2.5),('30c-i-am-the-door',4.4,None),('30d-he-shall-be-saved',4.2,3.9),('30e-the-storm',6.4,6.),('30f-the-cross',7.2,None),('30g-that-he-might-bring-us',2.6,None)),
  '31':full(('31a-he-is-coming-back',8.,None),('31b-the-feast-today',6.6,6.2),('31c-the-open-door',9.8,9.4),('31d-not-always',6.2,None)),
  '32':full(('32a-you',7.4,7.2),('32b-believe',8.4,None),('32c-in',6.2,None)),
- '33':full(('33a-the-water-again',3.8,None),('33b-and-so-can-you',10.8,None))})
-COLOR={'18e-the-door','15e-the-open-door','08a-a-small-light','08b-grace','10c-by-grace','10d-he-believed','11d-covenant','11f-by-grace','27b-the-altar','27c-a-picture-of-christ','28d-the-bow','28e-his-reminder','30b-one-door','30c-i-am-the-door','30d-he-shall-be-saved','30f-the-cross','30g-that-he-might-bring-us','31a-he-is-coming-back','31c-the-open-door','31d-not-always','32a-you','32b-believe','32c-in','33a-the-water-again','33b-and-so-can-you'}                              # the only clips with gold in them
+ '33':full(('33a-the-water-again',3.8,None),('33b-you-can-too',13.7,None))})
+COLOR={'18e-the-door','15e-the-open-door','08a-a-small-light','08b-grace','10c-by-grace','10d-he-believed','11d-covenant','11f-by-grace','27b-the-altar','27c-a-picture-of-christ','28d-the-bow','28e-his-reminder','30b-one-door','30c-i-am-the-door','30d-he-shall-be-saved','30f-the-cross','30g-that-he-might-bring-us','31a-he-is-coming-back','31c-the-open-door','31d-not-always','32a-you','32b-believe','32c-in','33a-the-water-again','33b-you-can-too'}                              # the only clips with gold in them
 TAIL={'17':3.9}                                     # quiet seconds added after George's last word
 def load(f): c=f in COLOR; return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',f'out/{f}.mp4','-f','rawvideo','-pix_fmt','rgb24' if c else 'gray','-']),'uint8').reshape(-1,H,W,3 if c else 1)
 if __name__=='__main__':

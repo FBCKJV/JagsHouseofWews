@@ -1,4 +1,4 @@
-# But Noah Found Grace (cartoon film, joined; waiting for the author's look)
+# Noah: He Walked with God (cartoon film, joined; waiting for the author's look)
 
 Genesis 6-9 for someone who barely knows the Bible, in five chapters and a closing lesson. The words are in `script.py`, built from the author's posts
 and decks named there; lines marked `M(...)` are joining lines or plain meanings that aren't his. `P(...)` is a quiet stretch, `L(...)` a chapter's one-line lesson.
@@ -44,5 +44,6 @@ rainbow are drawn here; the three crosses in scene 30 come from `himself-a-lamb/
 - [x] 32B, the scoffers of our day (`scoffers.py`), Chris's own idea: 2 Peter 3:3-7, then John 16:33. The young man believes; he is also the one on the ramp in 32
       (the girl's tied hair is painted out in `rest.py`)
 - [x] 30: Christ opens His arms in the door, from Chris's clip (`gif/30.mp4`), the push smoothed and the light turned gold
-- [x] Everything else, 01 to 33: `python rest.py <folder of enlarged GIFs>`, then `scene.py`, `level.py`, `join.py noah-found-grace out $(cat out/level/order.txt)`
+- [x] Everything else, 01 to 33: `python rest.py <folder of enlarged GIFs>`, then `scene.py`, `level.py`, `join.py noah-he-walked-with-god out $(cat out/level/order.txt)`
 - [ ] Chris watches the whole film. Then into the app when he asks
+- [x] Chris renamed it from "But Noah Found Grace" (still the Chapter Two card) and gave it its ending: Noah found grace in the eyes of the LORD, "And he walked with God. You can too."

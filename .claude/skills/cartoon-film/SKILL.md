@@ -30,7 +30,7 @@ cards, labels, prompts, touch-ups, timing, joining, and adding it to the app.
 - Voice: Kokoro "George", free and local. See "Narration in Chris's videos" in the `hyperframes` skill.
 - Sound: the clips' own wind, fire and crowds, kept low under the voice. No music or speech.
 
-## The standard: "But Noah Found Grace"
+## The standard: "Noah: He Walked with God"
 
 Chris, December 2026: "This will be the standard." For a Bible story, copy `review/noah-found-grace/` (its tools, not only its look), and follow
 this section wherever it differs from the older notes below.
