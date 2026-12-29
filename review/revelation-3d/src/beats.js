@@ -90,7 +90,7 @@ export const BEATS = [
   say:['God will send His witnesses to preach the Word.','The witnesses preach, with fire coming from their mouths.','And the rest of Jerusalem is given unto the Gentiles to occupy for forty and two months.'],
   spots:[['Two witnesses','witnesses','Revelation 11:3-6'],['John','john','Revelation 11:1'],['The holy city: forty and two months','jerus','Revelation 11:2']]},
  {id:'mark', phase:'great', day:1300, when:'The 75 days', t:'The mark, and war with the saints',
-  r:['Revelation 13:16-18','Revelation 13:7','Revelation 12:17','Matthew 24:22','Revelation 14:12-13'], cam:[[17,8,20],[3,4,7]],
+  r:['Revelation 13:16-18','Revelation 13:7','Revelation 12:17','Matthew 24:22','Revelation 14:12-13'], cam:[[15,13,37],[-1,3,10]],
   say:['for a period described by the Bible in Daniel 12 as 75 days, the beast will make war on the saints, and overcome them.','Multitudes of Christians are killed for their faith, the patience of the saints is tried.','That is Christ, and making war on those who believe on Him.'],
   spots:[['The other beast, the false prophet','prophet','Revelation 13:11-14'],['The mark in the right hand or forehead','marked','Revelation 13:16-17'],['The patience of the saints','saints','Revelation 14:12']]},
  {id:'gospel', phase:'great', day:1318, when:'In the midst of heaven', t:'Three angels, and the everlasting gospel',
