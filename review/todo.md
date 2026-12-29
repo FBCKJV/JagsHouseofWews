@@ -28,6 +28,19 @@ Taking a break here. Next time, in this order:
 - [x] **Raw link text on slides** fixed (Genesis 8 showed "[[lesson:genesis-9-…"); six decks rebuilt, and the
   builder now stops on any slide that would show raw link code or asterisks (Nov 20, 2026, PR #137).
 
+## Cartoon film series: Genesis (planned 28 December 2026)
+
+Made slowly, for someone who barely knows the Bible. Each one leads into the next.
+
+- [ ] **Creation, Adam and Eve, to the fall** (Genesis 1-3)
+- [ ] **Cain and Abel, the line of Cain and the line of Seth** (Genesis 4-5), leading straight to Noah
+- [ ] **Noah: "But Noah Found Grace"** (Genesis 6-9). **Being made first**, in `review/noah-found-grace/`. No sons of God or giants, it ends at
+  the rainbow, and it is plain that the wickedness was man's
+- [ ] **After the flood: the Tower of Babel** (Genesis 10-11)
+- [x] **Abraham and Isaac: "God Will Provide Himself a Lamb"** (done, v2.83)
+- [ ] **More of Abraham's life**, companion films to that one, perhaps two
+- [ ] **Sodom and Gomorrah**, a film of its own (Genesis 18-19)
+
 ## Studies to write
 
 After the Psalms series is finished (about 100 days from November 2026), every chapter that still has no study.

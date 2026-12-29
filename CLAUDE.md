@@ -88,8 +88,8 @@ in the repo, without publishing artifacts or building a separate page:
   Transcribe every clip back to check it. On-screen text and the KJV never change. Older videos are left as they are.
 - **Cartoon films** (like "Yet It Was"): follow `.claude/skills/cartoon-film/SKILL.md`. 1930s black-and-white cartoon, three acts,
   silent-era KJV cards, gold saved for Christ, Christ a faceless silhouette with no halo. The author makes the clips in Google
-  Flow; flawed clips are fixed here, never by paying Flow to change them. The next film is a familiar Bible story, simpler and
-  shorter (2 to 3 minutes) than Yet It Was.
+  Flow; flawed clips are fixed here, never by paying Flow to change them. Noah
+  (`review/noah-found-grace/`) is the standard for every Bible story after it: slower and longer, with "more patience", for someone who barely knows the Bible.
 - Whenever a file is changed, give the user the full file (SendUserFile), not fragments.
 - Links go one way only: nothing is ever added to fbckjv.app.
 - The "View on Telegram" buttons are off (`TELEGRAM_LINKS` in `studies/app.js`) because the text is in the app. The 69
