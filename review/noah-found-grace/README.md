@@ -1,4 +1,4 @@
-# Noah: He Walked with God (cartoon film, joined; waiting for the author's look)
+# Noah: He Walked with God (cartoon film; in the app as lesson `noah-he-walked-with-god`, v2.87)
 
 Genesis 6-9 for someone who barely knows the Bible, in five chapters and a closing lesson. The words are in `script.py`, built from the author's posts
 and decks named there; lines marked `M(...)` are joining lines or plain meanings that aren't his. `P(...)` is a quiet stretch, `L(...)` a chapter's one-line lesson.
