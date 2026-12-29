@@ -25,8 +25,19 @@ def stress(p,word,nth):
     if 'ˌ' in w: w=w.replace('ˌ','ˈ',1)
     else: j=next((j for j,c in enumerate(w) if c in VOW),0); w=w[:j]+'ˈ'+w[j:]
     return p[:s0]+w+p[e:],True
+def steady(x,f):
+    """the pitch reading, mended: a point an octave off is put back, any other that no voice could reach is dropped (it made George croak or yelp)"""
+    v=f>0; s=np.full(len(f),np.nan); s[v]=12*np.log2(f[v]/np.median(f[v])); o=s.copy(); W=24
+    for i in np.where(v)[0]:
+        near=o[max(0,i-W):i+W+1]; c=np.nanmedian(near); d=o[i]-c
+        if abs(d)>5.5: s[i]=next((o[i]+k for k in (12,-12) if abs(o[i]+k-c)<3),np.nan)
+    ok=~np.isnan(s); e=np.flatnonzero(np.diff(np.r_[0,ok.astype(int),0]))
+    for p,q in zip(e[::2],e[1::2]):
+        if q-p<4: s[p:q]=np.nan                     # a stray blip
+        else: s[p:q]=[np.median(s[max(p,k-3):min(q,k+4)]) for k in range(p,q)]
+    return np.where(np.isnan(s),0,np.median(f[v])*2**(np.nan_to_num(s)/12))
 def shape(a,sr,W,foc,mood,rise):
-    _,mp,rng=MOODS[mood]; R,T,_=words(a,sr,' '.join(W)); x,f=f0(a,sr); v=f>0
+    _,mp,rng=MOODS[mood]; R,T,_=words(a,sr,' '.join(W)); x,f=f0(a,sr); f=steady(x,f); v=f>0
     if v.sum()<8: return a
     base=np.median(f[v]); st=np.zeros(len(f)); st[v]=12*np.log2(f[v]/base); n=len(W); last=n-1
     def pk(j):
@@ -35,21 +46,22 @@ def shape(a,sr,W,foc,mood,rise):
     P=[pk(j) for j in range(n)]; sh=np.zeros(len(x)); goal={}
     for j in foc:
         if P[j] is None: continue
-        g=3.2 if j==last and n>1 else 5.0; goal[j]=P[j]+np.clip(g-P[j],0,4.2)
+        g=2.8 if j==last and n>1 else 4.4; goal[j]=P[j]+np.clip(g-P[j],0,2.4)       # more than this and he stops sounding like a man talking
     if goal:
         top=max(goal.values())
         for j in range(n):
             if P[j] is None: continue
-            d=goal[j]-P[j] if j in goal else (np.clip((top-1.4)-P[j],-4.5,0) if P[j]>top-1.4 else 0)
+            d=goal[j]-P[j] if j in goal else (np.clip((top-1.2)-P[j],-2.4,0) if P[j]>top-1.4 else 0)
             m=(x>=T[j][0])&(x<=T[j][1]); sh[m]=d
         # words with no timing lean on their neighbours; then smooth so nothing jumps
-        g=np.exp(-.5*(np.arange(-24,25)/9.)**2); sh=np.convolve(np.pad(sh,24,'edge'),g/g.sum(),'valid')
+        g=np.exp(-.5*(np.arange(-36,37)/14.)**2); sh=np.convolve(np.pad(sh,36,'edge'),g/g.sum(),'valid')
     if rise and T[last]:
-        t0=T[last][0]; sh+=np.clip((x-t0)/max(.12,T[last][1]-t0),0,1)*5.5
+        t0=T[last][0]; sh+=np.clip((x-t0)/max(.12,T[last][1]-t0),0,1)*4.0
     new=np.where(v,st*rng+sh+mp,0)
     s=parselmouth.Sound(a.astype('float64'),sr); M=call(s,'To Manipulation',.01,60,260); pt=call(M,'Extract pitch tier'); call(pt,'Remove points between',0,s.duration)
     for t,q,ok in zip(x[::2],new[::2],v[::2]):
-        if ok: call(pt,'Add point',float(t),float(base*2**(np.clip(q,-9,10)/12)))
+        # no floor near his low notes: one at -9 made the end of nearly every sentence drone on a single note
+        if ok: call(pt,'Add point',float(t),float(base*2**(np.clip(q,-15,6.5)/12)))
     call([pt,M],'Replace pitch tier')
     dt=call(M,'Extract duration tier'); call(dt,'Remove points between',0,s.duration); call(dt,'Add point',0.0,1.0)
     for j in sorted(goal):

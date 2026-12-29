@@ -15,4 +15,4 @@ def one(id):
     subprocess.check_call(['ffmpeg','-v','error','-y','-i',f,'-c:v','copy','-af',f'volume={q:.2f}dB,alimiter=limit=.84:level=0:attack=3:release=60','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',o]); return id,o,(round(v,1),round(q,1))
 ids=list(T)
 with P(4) as p: r=list(p.map(one,ids))
-print([(a,c) for a,_,c in r]); open('out/level/order.txt','w').write(' '.join(b for _,b,_ in r)); print(open('out/level/order.txt').read())
+print([(a,c) for a,_,c in r]); open('out/level/order.txt','w').write(' '.join([b for _,b,_ in r]+['out/end.mp4'])); print(open('out/level/order.txt').read())

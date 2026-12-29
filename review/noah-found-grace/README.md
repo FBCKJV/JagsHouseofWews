@@ -48,3 +48,4 @@ rainbow are drawn here; the three crosses in scene 30 come from `himself-a-lamb/
 - [ ] Chris watches the whole film. Then into the app when he asks
 - [x] Chris renamed it from "But Noah Found Grace" (still the Chapter Two card) and gave it its ending: Noah found grace in the eyes of the LORD, "And he walked with God. You can too."
 - [x] 15: the crossed laces on the big mocker's shirt made a five-pointed star; painted out to a plain V neck (`feast.py`)
+- [x] Chris watched it. A half second of picture flashed up before the card in every scene that opens on a verse (6, 12, 21, 22, 24): the card now opens the scene. George sounded odd: the pitch reading was sometimes an octave wrong, the lift on marked words was too strong, and a floor under his pitch made sentence ends drone; all mended in `voice.py`. Chris's own raven and dove at the window. "The End" card.

@@ -66,10 +66,15 @@ def s25b():
     run('25b-over-the-water',4.6,f)
 def rest(k):                                      # she sits on his hand; no leaf yet
     y=a[k].astype('float32').copy(); m=np.zeros((H,W),'float32'); cv2.fillPoly(m,[np.array([(1270,520),(1400,520),(1445,600),(1433,650),(1470,672),(1490,745),(1452,745),(1425,680),(1290,680)])],1.); m=cv2.GaussianBlur(m,(0,0),1.5); return y*(1-m)+P*m
+def s25out(n):                                    # Chris's raven and dove (gif/25-raven.gif, gif/25-dove-out.gif), ten drawings a second
+    v=np.load(f'{D}/25-{n}.npy',mmap_mode='r'); pic=lambda t: v[min(len(v)-1,int(t*10))].astype('float32')
+    if n=='raven': run('25e-the-raven',2.7,lambda t,i: cam(pic(t+.25),1520,700,2020+60*ease(t/2.7)))
+    else: run('25f-the-dove',2.9,lambda t,i: cam(pic(t+.1),1280+90*ease(t/2.9),720-30*ease(t/2.9),2540-300*ease(t/2.9)))
 def s25c():
+    v=np.load(D+'/25-dove-out.npy',mmap_mode='r')
     def f(t,i):
         if t<3.35: y=rest(27); q=.0035*np.sin(t*4.2); M=np.float32([[1,0,0],[0,1+q,-930*q]]); z=cv2.warpAffine(y,M,(W,H),borderMode=cv2.BORDER_REPLICATE); g=np.zeros((H,W),'float32'); g[500:930,1345:1900]=1; g=cv2.GaussianBlur(g,(0,0),14); y=y*(1-g)+z*g; y[:,:1285]=a[bounce(19,int(t*7))][:,:1285]
-        else: u=(t-3.35)/2.1; y=bird(noah(bounce(19,int(t*7))),i,1640+470*u,720-420*ease(u),.95*(1-u*.8),ST,tilt=-14)
+        else: return cam(v[int((t-3.35)*10)+4].astype('float32'),1500,700,2160-60*ease((t-3.35)/1.5))      # Chris's dove: mine still had a trace of the leaf in her beak
         d=.72+.28*(.5+.5*np.cos(2*np.pi*min(t,3.)/1.5)); y=y*d; return cam(y,1560,700,2000-160*ease(t/4.8))
     run('25c-again',4.9,f)
 def s25d():
@@ -101,6 +106,6 @@ def s20(which='ab'):
         w=cv2.imread('sheets/art/01.jpg',0).astype('float32'); w=255*(w/255)**1.25*.72; h,n=w.shape; X,Y=np.meshgrid(np.arange(n,dtype='float32'),np.arange(h,dtype='float32')); d=np.clip((Y-566)/500,0,1)
         def sea(t,i): return rain(cam(cv2.remap(w,X+d*13*np.sin(t*1.5+Y/85),Y+d*(15*np.sin(t*1.9+X/210+Y/140)+6*np.sin(t*2.7-X/120)),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE),1000,640,1500+260*ease(t/6.8)),i,210,6)
         run('20c-only-water',6.8,sea)
-ALL=dict(s25a=s25a,s25b=s25b,s25c=s25c,s25d=s25d,s20a=lambda:s20('a'),s20b=lambda:s20('b'))
+ALL=dict(s25a=s25a,s25raven=lambda:s25out('raven'),s25dove=lambda:s25out('dove-out'),s25b=s25b,s25c=s25c,s25d=s25d,s20a=lambda:s20('a'),s20b=lambda:s20('b'))
 if __name__=='__main__':
     for n in sys.argv[2:] or ALL: ALL[n]()

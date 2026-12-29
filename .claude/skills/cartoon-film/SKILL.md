@@ -48,6 +48,10 @@ this section wherever it differs from the older notes below.
   kept under GitHub's 100 MB).
 - **Look before the long render.** One frame from the start, middle and end of every shot first; it takes seconds and shows most mistakes.
 - **Check** with `check.py` (words, length, loudness), `jumps.py` (jumps and frozen shots) and a sheet of every scene.
+- **George's voice.** Transcribing never catches an odd voice. After any reshaping of his pitch, measure it: no jumps over 8 half-steps, no
+  lift over about 2.5 on a stressed word, and no single held note at the end of a sentence (`steady()` in Noah's `voice.py`).
+- **No flashes.** A scene that opens on a verse opens on its card. Look for any picture on the screen under a second and a half.
+- **End with "The End"** (`titles.py`), after the last picture closes.
 - Look for marks nobody asked for: Flow laced a shirt into a five-pointed star.
 - Watch for things out of their time: a sword at the tree before the fall, a lantern in the ark, rain before the door is shut, a door shut that
   should stand open. The same person must be the same person: the one who walks up the ramp is the young man from the street.

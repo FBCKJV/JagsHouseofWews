@@ -57,7 +57,7 @@ def more(sid):
         x=wash(38.88,150,600,[(0,.008),(6,.012),(10,.012),(38.8,.008)])+wash(38.88,400,1500,[(0,0),(2,.006),(6,.012),(10,.012),(11,.004),(38,.004)])*(.6+.4*np.sin(2*np.pi*np.arange(int(R*38.88))/R/3.6))[:,None]      # air, and small water
         def put(o,t,v): o=o*v; i=int(R*t); x[i:i+len(o)]+=o[:len(x)-i,None]
         n=int(R*1.1); t=np.arange(n)/R; ph=2*np.pi*np.cumsum(95+30*t+12*np.sin(2*np.pi*3*t))/R; o=sum(np.sin(k*ph)/k for k in range(1,9))*(.4+.6*np.abs(np.sin(2*np.pi*3.2*t)))+g.normal(0,.5,n); o=band(o,120,1300)*np.sin(np.pi*t/1.1)**.8; put(o/np.abs(o).max(),.95,.16)                 # the shutter
-        for t0,n,v in ((2.8,9,.12),(4.25,9,.11),(6.2,18,.05),(20.05,9,.13),(33.0,9,.12)): o=flaps(n); put(o/np.abs(o).max()*np.linspace(1,.25 if t0<30 else 1,len(o)),t0,v)
+        for t0,n,v in ((2.35,10,.12),(4.9,10,.11),(7.65,9,.05),(20.05,9,.13),(33.0,9,.12)): o=flaps(n); put(o/np.abs(o).max()*np.linspace(1,.25 if t0<30 else 1,len(o)),t0,v)
         return x
     D=27.03; x=wash(D,900,5200,[(0,0),(4.2,0),(5.4,.01),(5.5,0),(13.5,.012),(15,.045),(18.2,.04),(18.7,.018),(25.6,.018),(26.1,.045),(27,0)])+wash(D,60,420,[(0,0),(13.5,0),(16,.03),(16.7,.13),(18.2,.10),(18.8,.03),(21.8,.03),(22.3,.05),(25.5,.045),(26,.12),(27,0)])       # rain; the deep
     for t0 in (1.35,3.0,3.9,4.3,4.65,4.9,5.05,5.2):                                       # one drop on dust. Then another

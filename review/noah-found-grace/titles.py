@@ -44,4 +44,5 @@ from script import NAME,SHOTS
 ICON={}   # act number -> crown, headdress, sceptre, or a new drawing function(d,y); no entry = no picture
 acts=[s for s in SHOTS if not s[3]]
 make('title','',NAME,None,4.,0)
+make('end','','The End',None,4.2,9)
 for n,(id,act,name,_) in enumerate(acts,1): make(id,act,name,ICON.get(n),3.,n)

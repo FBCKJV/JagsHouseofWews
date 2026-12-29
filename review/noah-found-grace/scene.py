@@ -10,7 +10,7 @@ SHOTS={'09':[('09a-who-was-noah',0,4.3,4.3),('09b-three-sons',0,3.5,None),('09c-
        '26':[('26a-waiting-inside',0,6.9,None),('26b-the-door-comes-down',0,3.1,3.1),('26c-go-forth',0,5,None)],
        '32b':[('32b-a-his-bible',0,5.8,5.8),('32b-b-scoffers',0,6.7,None),('32b-c-left',0,2.1,2.0),('15b-the-mocker',0,2.4,None),('20c-only-water',0,3.8,None),('32b-d-the-day-of-judgment',0,7.6,None),('32b-e-good-cheer',0,7.2,None)],
        '20':[('20a-one-by-one',0,5.2,None),('20-people-outside',0,3,4.9),('20c-only-water',0,6.6,None)],
-       '25':[('25a-the-window',0,6.05,6.05),('25b-over-the-water',0,4.3,None),('25c-again',0,4.8,4.8),('25d-waiting',0,5.9,None),('25-olive-leaf',0,7,None)],
+       '25':[('25a-the-window',0,2.3,2.3),('25e-the-raven',0,2.55,2.55),('25f-the-dove',0,2.75,2.75),('25b-over-the-water',.6,3.0,None),('25c-again',0,4.8,4.8),('25d-waiting',0,5.9,None),('25-olive-leaf',0,7,None)],
        '15':[('15a-the-feast',0,3.7,3.7),('15b-the-mocker',0,3.7,None),('15c-the-wedding',0,6.55,6.55),('15d-waiting',0,4.2,None),('15e-the-open-door',0,7.2,None)],
        '17':[('17a-two-and-two',0,3.05,3.05),
              ('17a-two-and-two',3.75,7.2,3.2),('17a2-second-line',0,3.4,3.2),('17a2-second-line',3.75,6.6,2.6),('17c-into-the-ark',.3,4.6,4.0),
@@ -23,18 +23,18 @@ SHOTS.update({'01':full(('01a-only-water',10.4,10.),('01b-one-ark',17.6,None)),
  '03':full(('03a-the-garden',5.6,5.4),('03b-one-commandment',5.4,5.3),('03c-out',4.4,4.3),('03d-the-sword',7.8,None),('03e-far-away',2.3,None)),
  '04':full(('04a-two-brothers',9.6,9.5),('04b-murder',9.1,None),('04c-the-ground',4.,None)),
  '05':full(('05a-ten-men',10.4,10.2),('05b-adam-and-lamech',7.2,7.),('05c-one-by-one',7.2,None)),
- '06':[('06a-the-street',0,.5,None),('06a-the-street',.5,3.8,None),('06b-shadows',0,4.6,4.2),('06c-fire',0,6.2,None)],
+ '06':[('06a-the-street',.5,3.8,None),('06b-shadows',0,4.6,4.2),('06c-fire',0,6.2,None)],
  '07':full(('07a-the-dark-earth',6.4,None),('07b-from-above',11.8,11.5),('07c-whose-fault',6.6,6.5),('07d-his-own-wickedness',6.4,6.3),('07e-our-own',6.6,None)),
  '08':full(('08a-a-small-light',3.4,None),('08b-grace',9.8,None)),
  '10':full(('10a-alone',6.3,6.1),('10b-the-question',5.,4.7),('10c-by-grace',4.6,None),('10d-he-believed',11.,None)),
  '11':full(('11a-god-spoke',3.6,None),('11b-holding-still',8.6,8.3),('11c-never-seen',7.,None),('11d-covenant',5.2,5.),('11e-same-breath',6.4,5.7),('11f-by-grace',7.2,None)),
- '12':full(('12z-paper',.8,None),('12a-the-drawing',19.,18.9),('12b-one-door',9.8,None)),
+ '12':full(('12a-the-drawing',19.,18.9),('12b-one-door',9.8,None)),
  '13':full(('13a-first-beam',6.5,None),('13b-summer',3.6,3.4),('13c-winter',3.7,3.5),('13d-year-after-year',9.4,9.2),('13e-faith-obeys',5.4,None)),
  '16':full(('16a-finished',7.6,None),('16b-seven-days',6.8,None)),
- '21':full(('21z',.8,None),('21a-lifted-up',6.,None),('21b-the-whole-earth',7.9,None)),
- '22':full(('22z',.8,None),('22a-nothing-but-water',11.2,10.8),('22b-they-that-were-with-him',10.,None)),
+ '21':full(('21a-lifted-up',6.,None),('21b-the-whole-earth',7.9,None)),
+ '22':full(('22a-nothing-but-water',11.2,10.8),('22b-they-that-were-with-him',10.,None)),
  '23':full(('23a-inside',8.8,8.5),('23b-bore-up',6.6,6.3),('23c-lifted',9.8,9.3),('23d-god-saves',7.2,None)),
- '24':full(('24z',.8,None),('24a-the-rain-stops',11.2,None),('24b-the-waters-went-down',7.6,7.2),('24c-still',4.6,None)),
+ '24':full(('24a-the-rain-stops',11.2,None),('24b-the-waters-went-down',7.6,7.2),('24c-still',4.6,None)),
  '27':full(('27a-he-gave-thanks',5.2,None),('27b-the-altar',9.,8.7),('27c-a-picture-of-christ',11.6,None)),
  '28':full(('28a-still-evil',7.6,7.4),('28b-because-he-promised',8.,None),('28c-the-clouds',2.8,None),('28d-the-bow',8.,7.6),('28e-his-reminder',13.2,None)),
  '29':full(('29a-today',4.2,4.1),('29b-the-same',9.,None),('29c-you',3.2,None),('29d-the-gift',4.4,None)),
@@ -47,8 +47,8 @@ TAIL={'17':3.9}                                     # quiet seconds added after 
 def load(f): c=f in COLOR; return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',f'out/{f}.mp4','-f','rawvideo','-pix_fmt','rgb24' if c else 'gray','-']),'uint8').reshape(-1,H,W,3 if c else 1)
 if __name__=='__main__':
     sid,out=sys.argv[1:3]; s=next(s for s in json.load(open('timing.json'))['shots'] if s['id']==sid); VO=s['dur']; END=VO+TAIL.get(sid,0); shots=list(SHOTS[sid]); clips={f:load(f) for f in {q[0] for q in shots}}
-    T=[]; t=0.
-    cards=[(g['a']-.3,g['b']+.3,card(g['q'],g['ref'],'crimson-pro-600.ttf','crimson-pro-700.ttf')) for g in s['segs'] if g.get('ref')]+[(END,END,None)]
+    T=[]; t=0.; first=next(g for g in s['segs'])
+    cards=[(0. if g is first else g['a']-.3,g['b']+.3,card(g['q'],g['ref'],'crimson-pro-600.ttf','crimson-pro-700.ttf')) for g in s['segs'] if g.get('ref')]+[(END,END,None)]
     for a,b,c in cards:                                              # pictures up to the card, then the card
         while t<a-.01 and shots:
             f,x,y,d=shots.pop(0); e=a if d is None else min(a,t+d); T.append((t,e,None,f,x,y)); t=e
