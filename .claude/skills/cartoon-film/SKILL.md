@@ -30,6 +30,28 @@ cards, labels, prompts, touch-ups, timing, joining, and adding it to the app.
 - Voice: Kokoro "George", free and local. See "Narration in Chris's videos" in the `hyperframes` skill.
 - Sound: the clips' own wind, fire and crowds, kept low under the voice. No music or speech.
 
+## The standard: "But Noah Found Grace"
+
+Chris, December 2026: "This will be the standard." For a Bible story, copy `review/noah-found-grace/` (its tools, not only its look), and follow
+this section wherever it differs from the older notes below.
+
+- **Patience.** About 19 minutes, in five chapters and a closing lesson, for someone who barely knows the Bible. Quiet stretches with only the
+  sound of the place. A slow camera. Dissolve between people; never whip past them.
+- **Nearly free.** Chris makes one still for each scene in Gemini, then lets Gemini turn the best ones into GIFs (3 seconds, 30 drawings).
+  Flow only for acting (9 credits a clip). When asking him for a picture, show him the picture it starts from; he doesn't know file names.
+- **George is directed** line by line: `direction.py` (mood, the word that carries it, the breaths), `voice.py`, `hear.py`, `measure.py`, `timing.py`.
+- **Pictures.** `upscale.py` / `gifclip.py` redraw the GIFs at full size. `rest.py` holds the general tools: `cam` (camera), `sky`, `water`, `rain`, `snow`,
+  `breathe`, `lid` (blinks), `afloat` (the ark on the sea), `gold`, `tag`, each shot one small function. Clouds may move; whatever stands
+  against them must not bend.
+- **Sounds** are made in `sounds.py`: rain, deep water, wind, fire, hammers, feet, birds. Soft, and they sink under George.
+- **Putting it together.** `scene.py` puts in the verse cards by itself. Then `level.py` (George equally loud in every scene) and `join.py` (app copy
+  kept under GitHub's 100 MB).
+- **Look before the long render.** One frame from the start, middle and end of every shot first; it takes seconds and shows most mistakes.
+- **Check** with `check.py` (words, length, loudness), `jumps.py` (jumps and frozen shots) and a sheet of every scene.
+- Watch for things out of their time: a sword at the tree before the fall, a lantern in the ark, rain before the door is shut, a door shut that
+  should stand open. The same person must be the same person: the one who walks up the ramp is the young man from the street.
+- **The gold** is soft on a man (it is grace on him), stronger behind Christ.
+
 ## The steps
 
 **This is the process for every film.** Chris makes the pictures and Flow clips; the script, voice, cards, animation, fixes and joining

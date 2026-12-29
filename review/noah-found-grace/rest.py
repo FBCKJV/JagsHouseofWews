@@ -116,8 +116,9 @@ def _(): R,M=men(); y=line(R,M,lambda j:0); return lambda t,i: cam(y,620+3700*ea
 @shot('05b-adam-and-lamech',7.2)
 def _():
     R,M=men(); y=line(R,M,lambda j:0)
-    def f(t,i):
-        u=ease((t-2.9)/1.7); o=cam(y,M[0][4]+140+(M[8][4]-140-M[0][4]-140+0)*u,488,880); return tag(tag(o,'Adam',427,640,min(t/.4,1)*(1-ease((t-2.7)/.3)),40),'Lamech, Noah’s father',853,640,ease((t-4.5)/.4),40)
+    def f(t,i):                                              # Adam, then Lamech: one melts into the other
+        u=ease((t-2.9)/1.); g=lambda q: np.asarray(q).astype('float32'); o=g(cam(y,M[0][4]+150-6*t,488,890-14*t))*(1-u)+g(cam(y,M[8][4]-150+6*(t-3),488,890-14*(t-3)))*u
+        return tag(tag(o,'Adam',427,640,min(t/.4,1)*(1-ease((t-2.6)/.4)),40),'Lamech, Noah’s father',853,640,ease((t-4.1)/.4),40)
     return f
 @shot('05c-one-by-one',7.2)
 def _():
@@ -336,8 +337,15 @@ def _(): f=lad((1.3,)); s=spot(1000,680,420,620,1.4); return lambda t,i: cam(f(t
 @shot('30a-one-ark',5.4)
 def _(): b=art('ark-open'); return lambda t,i: cam(warp(b,*sky(t,230,6)),1000+30*ease(t/5),600,1900-420*ease(t/5.2))
 def door():
-    v=gif('30'); x,y=np.meshgrid(np.arange(2560),np.arange(1440)); q=np.exp(-(((x-1280)/620)**2+((y-640)/620)**2)**1.2).astype('float32')
-    return lambda k,g: gold(v[int(np.clip(k,0,35))].astype('float32'),q*.85,g)
+    v=gif('30'); x,y=np.meshgrid(np.arange(2560),np.arange(1440)); q=.85*np.exp(-(((x-1280)/620)**2+((y-640)/620)**2)**1.2).astype('float32')
+    L=[0.]                                                   # Gemini's camera moves in once a drawing; measured, and carried on smoothly between them
+    for k in range(35):
+        o=cv2.ORB_create(1500); p,d=zip(*(o.detectAndCompute(cv2.resize(v[n],(1280,720),interpolation=cv2.INTER_AREA),None) for n in (k,k+1))); m=cv2.BFMatcher(cv2.NORM_HAMMING,crossCheck=True).match(*d)
+        M,_=cv2.estimateAffinePartial2D(np.float32([p[0][h.queryIdx].pt for h in m]),np.float32([p[1][h.trainIdx].pt for h in m]),ransacReprojThreshold=2.); L.append(L[-1]+np.log(np.hypot(M[0,0],M[0,1])))
+    c=np.polyfit(range(36),L,3); print('zoom',round(float(np.exp(L[-1])),3))
+    def f(k,g):
+        k=float(np.clip(k,0,35)); n=int(k); z=float(np.exp(np.polyval(c,k)-np.polyval(c,n))); return gold(cv2.warpAffine(v[n],np.float32([[z,0,1280*(1-z)],[0,z,720*(1-z)]]),(2560,1440),borderMode=cv2.BORDER_REPLICATE).astype('float32'),q,g)
+    return f
 @shot('30b-one-door',3.2)
 def _(): f=door(); return lambda t,i: cam(f(t*1.2,0),1280,720,2560)
 @shot('30c-i-am-the-door',4.4)

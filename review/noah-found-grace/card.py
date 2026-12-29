@@ -26,6 +26,19 @@ def card(text,ref,f6,f7):
         if len(L)*lh<=385: break
     if len(L)>1 and f.getlength(L[-1])<.35*max(f.getlength(l) for l in L):   # no stray word alone on the last line
         L=next(q for m in range(300,881,10) if len(q:=wrap(text,f,m))==len(L))
+    if len(L)>1 and len([w for w in L[-1].split() if w.strip('.…')])==1:      # still one word alone: share the words out again over the same lines
+        w=text.split(); n=len(L)
+        ln=lambda i,j: f.getlength(' '.join(w[i:j])); INF=1e18; N=len(w); C=[[INF]*(N+1) for _ in range(n+1)]; B=[[0]*(N+1) for _ in range(n+1)]; C[0][0]=0; mean=f.getlength(text)/n
+        for k in range(1,n+1):
+            for j in range(1,N+1):
+                for i in range(j):
+                    l=ln(i,j)
+                    if C[k-1][i]<INF and l<=880 and not (k==n and len([q for q in w[i:j] if q.strip('.…')])<2):
+                        c=C[k-1][i]+(l-mean)**2
+                        if c<C[k][j]: C[k][j]=c; B[k][j]=i
+        if C[n][N]<INF:
+            j=N; L=[]
+            for k in range(n,0,-1): i=B[k][j]; L.insert(0,' '.join(w[i:j])); j=i
     fr=ImageFont.truetype(f7,36); h=len(L)*lh+80; y=HH/2-h/2+lh/2
     for l in L: d.text((W/2,y),l,font=f,fill=IV,anchor='mm'); y+=lh
     y+=2; d.line([(W/2-120,y),(W/2-14,y)],fill=IV,width=2); d.line([(W/2+14,y),(W/2+120,y)],fill=IV,width=2); d.polygon([(W/2,y-7),(W/2+7,y),(W/2,y+7),(W/2-7,y)],fill=IV)
