@@ -1,6 +1,7 @@
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {THREE,V,clamp,ss,lerp} from './kit.js';
+import {light,looks,LIT,RIMK} from './light.js';
 import {BEATS,PHASES,SPANS,PIECES} from './beats.js';
 import {scene,update,sceneOf,shadows,A,PLACES,LAYERS} from './world.js';
 const KJV=__KJV__,$=s=>document.querySelector(s),N=BEATS.length;
@@ -81,7 +82,7 @@ $('#help').onclick=()=>$('#about').showModal();$('#shut').onclick=()=>$('#about'
 addEventListener('keydown',e=>{if($('#about').open||e.ctrlKey||e.metaKey)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown')$('#next').click();else if(k==='ArrowLeft'||k==='PageUp')$('#prev').click();else if(k===' '&&e.target.tagName!=='BUTTON')$('#play').click();else if(k==='m'||k==='M')vbtn.click();else return;e.preventDefault()});
 
 /* ── draw ── */
-const tmp=V(0,0,0);let last=performance.now(),slow=0,lowest=0;
+const tmp=V(0,0,0);let last=performance.now(),first=last,slow=0,lowest=0;
 // where the figures and crowds stand on the screen, in squares of 12, so the names can keep off them
 const SQ=12,ppl={g:new Uint8Array(1),c:1,r:1,n:0,at:''};let beings=null;const mx=new THREE.Matrix4(),q3=V(0,0,0);
 function stand(P,w,h){const at=w+'x'+h+Math.floor(T*2+.001);if(ppl.at===at&&++ppl.n%10)return;ppl.at=at;ppl.c=Math.ceil(w/SQ);ppl.r=Math.ceil(h/SQ);if(ppl.g.length!==ppl.c*ppl.r)ppl.g=new Uint8Array(ppl.c*ppl.r);else ppl.g.fill(0);
@@ -106,13 +107,16 @@ function labels(P){const w=W,h=Hh,world=sceneOf(T)==='world',used=[];const cr=P.
     o.e.style.transform=`translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px)`;
     if(o.s){const X=clamp(o.ax,o.x+8,o.x+o.w-8),Y=clamp(o.ay,o.y,o.y+o.h),dx=o.ax-X,dy=o.ay-Y,l=Math.hypot(dx,dy);o.line=l>7;o.s.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) rotate(${Math.atan2(dy,dx).toFixed(3)}rad)`;o.s.style.width=l.toFixed(1)+'px'}});
   P.items.forEach(o=>{const ok=o.ok;if(!ok)o.x=null;o.e.style.opacity=ok?1:0;if(o.s)o.s.style.opacity=ok&&o.line?1:0;o.e.style.pointerEvents=ok&&!o.v?'auto':'none';o.e.tabIndex=ok&&!o.v?0:-1})}
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(Math.max(now-last,0)/1000,.1);slow=slow*.95+(now-last)*.05;last=now;if(slow>48&&now>6000){if(dpr>1){dpr=1;slow=20;layout()}else if(lowest<1){lowest=1;slow=20;shadows(false)}}
+// what shines of itself (Christ, the lamps, the mark) is made brighter than white, so that it glows
+let bright=null,was=-1;const hold=/[?&#]light=1/.test(location.href);if(/[?&#]light=0/.test(location.href))LIT.value=0;
+function glare(on){if(!bright){bright=new Set();scene.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(m=>{if(m.toneMapped===false&&m.isMeshBasicMaterial)bright.add(m)});})}if(on===was)return;const k=on?2.2:was===1?1/2.2:1;was=on;bright.forEach(m=>m.color.multiplyScalar(k));}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(Math.max(now-last,0)/1000,.1);slow=slow*.95+Math.min(now-last,200)*.05;last=now;if(slow>48&&now-first>4000){if(dpr>1){dpr=1;slow=20;layout()}else if(LIT.value&&!hold){LIT.value=0;slow=20}else if(lowest<1){lowest=1;slow=20;shadows(false)}}
   if(running&&!drag&&!follow(dt)){const pl=halves(BEATS[Math.floor(T)]),sp=1/((playing?15:9)+(pl?5:0));if(T<target)T=Math.min(target,T+dt*sp);else if(playing){if(Math.floor(T)<N-1)step(Math.floor(T)+1);else setPlay(false)}}
   changed();clock();const time=window.__t??now/1000;
   const near=Math.round(T);$('#fade').style.opacity=near>0&&near<N&&sceneOf(near-.5)!==sceneOf(near+.01)?1-ss(0,.07,Math.abs(T-near)):0;
   {const P=pane,w=W,h=Hh;if(P.to){const t=clamp((now-P.to.s)/1700),e=t*t*t*(t*(6*t-15)+10);P.cam.position.lerpVectors(P.to.p0,P.to.p,e);P.ctl.target.lerpVectors(P.to.t0,P.to.t,e);if(t>=1)P.to=null}
     P.ctl.autoRotate=P.follow&&!still&&!P.over;P.ctl.autoRotateSpeed=.3*Math.cos((now-(P.born||0))*.00012);P.ctl.update();
     const sh=!P.d||P.card.classList.contains('shut');let ox=0,oy=0;if(!sh){if(P.narrow)oy=Math.min(P.card.offsetHeight,h*.6)*.45;else ox=-Math.min(P.card.offsetWidth,w*.5)*.42}if(mopen&&!P.narrow)ox+=mean.offsetWidth*.42;P.ox=lerp(P.ox??ox,ox,.12);P.oy=lerp(P.oy??oy,oy,.12);P.cam.setViewOffset(w,h,P.ox,P.oy,w,h);
-    update(T,time,h*dpr/(2*Math.tan(21*Math.PI/180)));gl.setViewport(0,0,w,h);gl.setScissor(0,0,w,h);gl.render(scene,P.cam);labels(P)}}
-window.__rev={A,covers,go:(i,p=.7)=>{setPlay(false);step(i,p);running=false;hush();ear()},snd,get cur(){return cur},N,ids:BEATS.map(b=>b.id),get T(){return T},panes,snap:()=>panes.forEach(P=>aim(P,true))};
+    update(T,time,h*dpr/(2*Math.tan(21*Math.PI/180)));gl.setViewport(0,0,w,h);gl.setScissor(0,0,w,h);glare(LIT.value);if(LIT.value)light(gl,scene,P.cam,w,h,dpr);else gl.render(scene,P.cam);labels(P)}}
+window.__rev={bump:on=>scene.traverse(o=>o.isMesh&&[].concat(o.material).forEach(m=>{if(m.bumpMap){m.userData.bs??=m.bumpScale;m.bumpScale=on?m.userData.bs:0}})),looks,LIT,RIMK,A,covers,go:(i,p=.7)=>{setPlay(false);step(i,p);running=false;hush();ear()},snd,get cur(){return cur},N,ids:BEATS.map(b=>b.id),get T(){return T},panes,snap:()=>panes.forEach(P=>aim(P,true))};
 $('#load').remove();talk=false;ear();layout();changed(true);aim(pane,true);requestAnimationFrame(frame);
