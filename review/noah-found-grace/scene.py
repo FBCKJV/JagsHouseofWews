@@ -51,9 +51,10 @@ if __name__=='__main__':
     cards=[(0. if g is first else g['a']-.3,g['b']+.3,card(g['q'],g['ref'],'crimson-pro-600.ttf','crimson-pro-700.ttf')) for g in s['segs'] if g.get('ref')]+[(END,END,None)]
     for a,b,c in cards:                                              # pictures up to the card, then the card
         while t<a-.01 and shots:
-            f,x,y,d=shots.pop(0); e=a if d is None else min(a,t+d); T.append((t,e,None,f,x,y)); t=e
+            f,x,y,d=shots.pop(0); e=a if d is None or abs(a-t-d)<.12 else min(a,t+d); T.append((t,e,None,f,x,y)); t=e
             if d is None: break
         if c is not None: T.append((a,b,c,'',0,0)); t=b
+    assert all(b-a>1.5 for a,b,*_ in T),'a picture flashes by'
     print([(round(a,2),round(b,2),f or 'card') for a,b,_,f,_,_ in T]); assert abs(t-END)<.05 and not shots,(t,END,shots)
     gate=Image.new('L',(W,H),255); ImageDraw.Draw(gate).rounded_rectangle((16,10,W-16,H-10),105,fill=0); gate=np.asarray(gate.filter(ImageFilter.GaussianBlur(13))).astype('float32')[...,None]/255
     rng=np.random.default_rng(4); grain=[cv2.GaussianBlur(rng.normal(0,9,(H,W)).astype('float32'),(0,0),.8)[...,None] for _ in range(7)]; tone=np.array([1.02,.997,.90],'float32')
