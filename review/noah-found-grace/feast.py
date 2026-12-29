@@ -25,14 +25,27 @@ def big(D,n):
     with get_context('spawn').Pool(4) as p: r=sum(p.map(job,[(D,n,i) for i in range(4)]),[])
     np.save(f'{D}/15-{n}.npy',np.stack([y for _,y in sorted(r,key=lambda q:q[0])]))
 def there_and_back(n,k): k%=2*n-2; return k if k<n else 2*n-2-k
+def plain_neck(y,T=[None]):
+    """the big man's shirt: Flow's crossed laces made a five-pointed star. Painted out, a plain V neck in its place. y at the enlarged size"""
+    if T[0] is None: a=np.load(sys.argv[1]+'/15-mocker.npy',mmap_mode='r'); T[0]=a[0][1179:1284,1171:1296].copy()
+    H,W=y.shape; m=cv2.matchTemplate(y,T[0],cv2.TM_CCOEFF_NORMED); _,v,_,(px,py)=cv2.minMaxLoc(m); px-=68; py-=60; assert v>.6,v
+    b=y.astype('float32'); P=lambda *q: np.array([((px+x)*16,(py+h)*16) for x,h in q],'int32')
+    def fill(q,t,f=2.): 
+        k=np.zeros((H,W),'uint8'); cv2.fillPoly(k,[P(*q)],255,cv2.LINE_AA,4); k=cv2.GaussianBlur(k,(0,0),f).astype('float32')/255; return b*(1-k)+t*k
+    shirt=float(np.median(y[py+165:py+180,px+60:px+190])); skin=float(np.median(y[py+66:py+76,px+122:px+140]))
+    b=fill([(66,68),(103,72),(172,72),(196,82),(196,146),(130,168),(114,168),(66,140)],shirt); b=fill([(109,66),(166,66),(125,150),(121,150)],skin,1.)
+    for q in ([(107,58),(109,85),(113,112),(118,136),(123,153)],[(169,60),(158,84),(146,109),(134,133),(123,153)]): cv2.polylines(b,[P(*q)],False,16.,8,cv2.LINE_AA,4)
+    return np.clip(b,0,255).astype('uint8')
+def plain_neck_small(y):                                     # the same on the clip itself, where he is a quarter the size
+    x0,y0=880,330; r=cv2.resize(y[y0:y0+190,x0:x0+140],None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC); n=plain_neck(r); d=cv2.resize(n.astype('float32')-r,(140,190),interpolation=cv2.INTER_AREA); y=y.copy(); y[y0:y0+190,x0:x0+140]=np.clip(y[y0:y0+190,x0:x0+140]+d,0,255).astype('uint8'); return y
 def shots(D):
     sys.argv[1]=D; from shut import film,put,cam,ease,plate,region,wide,OPEN,X0,Y0,X1,Y1,F
     def go(n):
         if n=='feast':
             v=clip(); w=film('15a-the-feast')
-            for i in range(int(3.7*F)): put(w,v[min(71,int(i/F*19.5)//2*2)])
+            for i in range(int(3.7*F)): put(w,plain_neck_small(v[min(71,int(i/F*19.5)//2*2)]))
         if n=='mocker':
-            a=np.load(D+'/15-mocker.npy',mmap_mode='r'); w=film('15b-the-mocker')
+            a=[plain_neck(y) for y in np.load(D+'/15-mocker.npy',mmap_mode='r')]; w=film('15b-the-mocker')
             for i in range(int(4*F)): e=ease(i/F/4); put(w,cam(a[there_and_back(len(a),int(i/F*10))],1190-10*e,690+20*e,2340-300*e))
         if n=='wedding':
             a=np.load(D+'/15-wedding.npy',mmap_mode='r'); w=film('15c-the-wedding')

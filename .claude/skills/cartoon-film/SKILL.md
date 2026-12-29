@@ -48,6 +48,7 @@ this section wherever it differs from the older notes below.
   kept under GitHub's 100 MB).
 - **Look before the long render.** One frame from the start, middle and end of every shot first; it takes seconds and shows most mistakes.
 - **Check** with `check.py` (words, length, loudness), `jumps.py` (jumps and frozen shots) and a sheet of every scene.
+- Look for marks nobody asked for: Flow laced a shirt into a five-pointed star.
 - Watch for things out of their time: a sword at the tree before the fall, a lantern in the ark, rain before the door is shut, a door shut that
   should stand open. The same person must be the same person: the one who walks up the ramp is the young man from the street.
 - **The gold** is soft on a man (it is grace on him), stronger behind Christ.

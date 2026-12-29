@@ -47,3 +47,4 @@ rainbow are drawn here; the three crosses in scene 30 come from `himself-a-lamb/
 - [x] Everything else, 01 to 33: `python rest.py <folder of enlarged GIFs>`, then `scene.py`, `level.py`, `join.py noah-he-walked-with-god out $(cat out/level/order.txt)`
 - [ ] Chris watches the whole film. Then into the app when he asks
 - [x] Chris renamed it from "But Noah Found Grace" (still the Chapter Two card) and gave it its ending: Noah found grace in the eyes of the LORD, "And he walked with God. You can too."
+- [x] 15: the crossed laces on the big mocker's shirt made a five-pointed star; painted out to a plain V neck (`feast.py`)
